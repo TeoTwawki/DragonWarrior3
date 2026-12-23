@@ -6637,8 +6637,8 @@ sub_B1D9:				; CODE XREF: sub_B198+5-p sub_B1A5+5-p
 		ADC		#1		; code used at a000
 		JSR		sub_B2AD	; code used at a000
 		PLA				; code used at a000
-		CLC				; code used at a000
-		ADC		byte_63F	; code used at a000
+		JSR		_add_stat_capped
+		DS		1,$EA		; NOP, keeps later addresses unchanged
 		PHA				; code used at a000
 		LDA		byte_48		; code used at a000
 		CLC				; code used at a000
@@ -7019,6 +7019,15 @@ _stat_baseline:
 		LDY		word_4+1
 		BEQ		.done
 .cap:
+		LDA		#$FF
+.done:
+		RTS
+
+; A = stat. Returns A = stat + seed gain (byte_63F), capped at 255
+_add_stat_capped:
+		CLC
+		ADC		byte_63F
+		BCC		.done
 		LDA		#$FF
 .done:
 		RTS
