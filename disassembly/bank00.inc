@@ -4619,14 +4619,9 @@ loc_A448:				; CODE XREF: sub_A3FB+D4-j
 		LDX		byte_52		; code used at a000
 		INX				; code used at a000
 		JSR		sub_A725	; code used at a000
-		LDA		word_4		; code used at a000
-		CLC				; code used at a000
-		ADC		#$A		; code used at a000
-		STA		byte_42		; code used at a000
-		PLA				; code used at a000
-		LSR		; code used at a000
-		CLC				; code used at a000
-		ADC		byte_42		; code used at a000
+		PLA				; A = level
+		JSR		_stat_baseline
+		DS		8,$EA		; NOPs, keeps later addresses unchanged
 		LDY		byte_51		; code used at a000
 		CMP		(word_40),Y	; code used at a000
 		BCS		loc_A47D	; code used at a000
@@ -7013,6 +7008,20 @@ loc_BFA9:				; CODE XREF: _b0_s66+A-j
 		CPX		#$A0       ; code used at a000
 		BNE		loc_BFA9	; code used at a000
 		RTS				; code used at a000
+
+; A = level. Returns A = base*level (u16 at word_4) + 10 + level/2, capped at 255
+_stat_baseline:
+		LSR
+		CLC
+		ADC		#10
+		ADC		word_4
+		BCS		.cap
+		LDY		word_4+1
+		BEQ		.done
+.cap:
+		LDA		#$FF
+.done:
+		RTS
 
 		ECHO "bank 00 size", [.-$8000], "free space", [$BFD8-.]
 
