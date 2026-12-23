@@ -2620,7 +2620,7 @@ loc_B2F5C:				; CODE XREF: sub_B2DBE+155-j
 loc_B2F5F:				; CODE XREF: sub_B2DBE+19C-j
 		INX				; code used at a000
 		INY				; code used as ind data	at a000
-		CPY		#8		; code used at a000
+		CPY		#7		; first pass stores 2 items, so 7 passes fill the 8 slots
 		BNE		loc_B2F0A	; code used at a000
 		DEX				; code used at a000
 		PLA				; code used at a000
