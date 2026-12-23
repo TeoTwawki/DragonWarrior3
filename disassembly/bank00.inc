@@ -5232,7 +5232,7 @@ byte_AA44:
 		.ROM	$02A54, 63
 byte_AA83:
 					; DATA XREF: BANK0:9CAF-o BANK0:A6F4-o
-		.ROM	$02A93, 63
+		.ROM	$02A93, 63, 11:$20, 12:$1A
 byte_AAC2:
 					; DATA XREF: BANK0:A6F6-o
 		.ROM	$02AD2, 35
