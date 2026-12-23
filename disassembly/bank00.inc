@@ -5225,7 +5225,7 @@ byte_A9C6:
 byte_AA05:
 					; DATA XREF: BANK0:9CAB-o BANK0:A6F0-o
 		;	ind data used at a000
-		.ROM	$02A15, 63
+		.ROM	$02A15, 63, 11:$20, 12:$1A
 byte_AA44:
 					; DATA XREF: BANK0:9CAD-o BANK0:A6F2-o
 		;	ind data used at a000
