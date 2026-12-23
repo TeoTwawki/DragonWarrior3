@@ -5352,7 +5352,7 @@ byte_A9C6:
 		.BYTE $23,$3F,$10,$3F,$12,$3F,	7,$3F,$3F,$3F, $C,$3F,$3F,$3F,$3F,$3F
 		.BYTE $3F,$3F,$3F,$3F,$3F,$3F,$3F,$14,$3F,$3F,$3F, $E,$3F,$3F,$FF
 byte_AA05:
-		.BYTE	1,$11,$24,$87, $E,$1D, $B,$17,$26,  5,$14,$1A,$20,$3F,$3F,$3F
+		.BYTE	1,$11,$24,$87, $E,$1D, $B,$17,$26,  5,$14,$20,$1A,$3F,$3F,$3F
 					; DATA XREF: BANK0:9CAB-o BANK0:A6F0-o
 		.BYTE $3F,$3F,$3F,$3F,$3F,$3F,$3F,$8F, $C,$3F,$3F,$3F,$3F,$3F,$3F,$3F ;	ind data used at a000
 		.BYTE $3F,$3F,$3F,$3F,$3F,$3F, $D,$9B,$A5,$A2,$3F,$3F,$3F,$84,$89,$3F
