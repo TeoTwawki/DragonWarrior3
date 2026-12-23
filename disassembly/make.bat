@@ -3,15 +3,7 @@
 if "%computername%" == "HELL" (
   rem start "" "c:\Program Files\EmEditor\EmEditor.exe" bank00.inc bank01.inc bank02.inc bank03.inc bank04.inc bank05.inc bank06.inc bank07.inc bank08.inc bank09.inc bank0A.inc bank0B.inc bank0C.inc bank0D.inc bank0E.inc bank0F.inc ram.inc bank10.inc bank11.inc bank12.inc bank13.inc bank14.inc bank15.inc bank16.inc bank17.inc bank18.inc bank19.inc bank1A.inc bank1B.inc bank1C.inc bank1D.inc bank1E.inc bank1F.inc system_bank0F_only.inc system_footer.inc system_shared.inc
 ) else (
-  if "%computername%" == "MINI" (
-    rem do nothing	
-  ) else (
-	  if "%computername%" == "FUJITSU" (
-	    rem do nothing	
-	  ) else (
-	    start "" "..\..\..\tools\TextPad 5\TextPad.exe" bank00.inc bank01.inc bank02.inc bank03.inc bank04.inc bank05.inc bank06.inc bank07.inc bank08.inc bank09.inc bank0A.inc bank0B.inc bank0C.inc bank0D.inc bank0E.inc ram.inc bank10.inc bank11.inc bank12.inc bank13.inc bank14.inc bank15.inc bank16.inc bank17.inc bank18.inc bank19.inc bank1A.inc bank1B.inc bank1C.inc bank1D.inc bank1E.inc system_bank0F_only.inc system_footer.inc system_shared.inc macros.inc notes.txt dw3_faq.txt dw3_raw_script.txt item_ids.inc locations.txt
-	  )
-	)
+  start "" "..\..\..\tools\TextPad 5\TextPad.exe" bank00.inc bank01.inc bank02.inc bank03.inc bank04.inc bank05.inc bank06.inc bank07.inc bank08.inc bank09.inc bank0A.inc bank0B.inc bank0C.inc bank0D.inc bank0E.inc bank0F.inc ram.inc bank10.inc bank11.inc bank12.inc bank13.inc bank14.inc bank15.inc bank16.inc bank17.inc bank18.inc bank19.inc bank1A.inc bank1B.inc bank1C.inc bank1D.inc bank1E.inc bank1F.inc system_bank0F_only.inc system_footer.inc system_shared.inc
 ) 
 
 pause 0
@@ -19,10 +11,8 @@ pause 0
 :again
 
 del !err.log
-del !output.log
 del !dw3.nes
 del !dw3.hdr
-del !dw3.prg
 
 echo start.
 
@@ -31,7 +21,7 @@ dasm system_footer.nas -f3 -l!dw3.lst -osystem_footer.bin >> !err.log
 
 echo assemble...
 
-for %%f in (*.nas) do call :dodasm %%f > !output.log
+for %%f in (bank*.nas) do call :dodasm %%f > NUL
 
 dasm hdr.nas -f3 -o!dw3.hdr > NUL
 

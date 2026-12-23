@@ -1,623 +1,600 @@
 
 		ORG $8000
 
-		PTR_IDX		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
+		.WORD _b4_s0		; data used at 8000
+		.WORD _b4_s1		; data used at 8000
+		.WORD _b4_s2		; data used at 8000
+		.WORD _b4_s3		; data used at 8000
+		.WORD _b4_s4
+		.WORD _b4_s5		; data used at 8000
+		.WORD _b4_s6		; data used at 8000
+		.WORD _b4_s7		; data used at 8000
+		.WORD _b4_s8		; data used at 8000
+		.WORD _b4_s9		; data used at 8000
+		.WORD _b4_sA		; data used at 8000
+		.WORD _b4_sB
+		.WORD _b4_sC		; data used at 8000
+		.WORD _b4_dD_spells_list ; data	used at	8000
+		.WORD _b4_sE		; data used at 8000
+		.WORD _b4_sF		; data used at 8000
+		.WORD _b4_s10
+		.WORD _b4_d11
+		.WORD _b4_s12		; data used at 8000
+		.WORD _b4_s13
+		.WORD _b4_s14
+		.WORD _b4_d15
+		.WORD _b4_s16
+		.WORD _b4_s17		; data used at 8000
+		.WORD _b4_s18		; data used at 8000
+		.WORD _b4_s19		; data used at 8000
+		.WORD _b4_s1A		; data used at 8000
+		.WORD _b4_s1B		; data used at 8000
+		.WORD _b4_s1C		; data used at 8000
+		.WORD _b4_s1D		; data used at 8000
+		.WORD _b4_s1E		; data used at 8000
+		.WORD _b4_s1F
+		.WORD _b4_s20
+		.WORD _b4_s21		; data used at 8000
+		.WORD _b4_s22
+		.WORD _b4_s23
+		.WORD _b4_s24		; data used at 8000
+		.WORD _b4_s25		; data used at 8000
+		.WORD _b4_s26		; data used at 8000
+		.WORD _b4_s27		; data used at 8000
+		.WORD _b4_s28		; data used at 8000
+		.WORD _b4_s29		; data used at 8000
+		.WORD _b4_s2A		; data used at 8000
+		.WORD _b4_s2B
 
-		PTR_IDX		_b4_s5_do_message_speed_delay
-		PTR_IDX		_b4_s16_do_half_message_speed_delay
-		PTR_IDX		_b4_s21_message_half_delay_or_wait_for_keypress
-
-		PTR_IDX		_b4_s0_type00_battle_mode_handler
-		PTR_IDX		_b4_s24_type80_battle_mode_handler
-		PTR_IDX		_b4_s25_typeC0_battle_mode_handler
-		PTR_IDX		_b4_s1
-		PTR_IDX		_b4_s2
-		PTR_IDX		_b4_s3
-		PTR_IDX		_b4_s6_display_bs_status_wnd
-		PTR_IDX		_b4_sA_clear_chatbox
-		PTR_IDX		_b4_sC
-		PTR_IDX		_b4_dD_spells_list
-		PTR_IDX		_b4_sE
-		PTR_IDX		_b4_sF_rand_mul_A
-		PTR_IDX		_b4_s10
-		PTR_IDX		_b4_s12
-		PTR_IDX		_b4_s13
-		PTR_IDX		_b4_s14
-		PTR_IDX		_b4_s17
-		PTR_IDX		_b4_s18
-		PTR_IDX		_b4_s19_heal_enemy
-		PTR_IDX		_b4_s1A_status_pal_adjust_and_update
-		PTR_IDX		_b4_s1B
-		PTR_IDX		_b4_s1E_healing_randrange
-		PTR_IDX		_b4_s1F
-		PTR_IDX		_b4_s20
-		PTR_IDX		_b4_s23
-		PTR_IDX		_b4_s26
-		PTR_IDX		_b4_s27
-		PTR_IDX		_b4_s28
-		PTR_IDX		_b4_s29
-		PTR_IDX		_b4_s2A
-		PTR_IDX		_b4_s2B_emove_stage2_02_through_06_attacks
-
-; =============== S U B	R O U T	I N E =======================================
-; sets up a battle for _battle_type_fight=01
-_b4_s25_typeC0_battle_mode_handler:
-		LDA		#$C0
-		BNE		sub_680F1
-
-; =============== S U B	R O U T	I N E =======================================
-; sets up a battle for _battle_type_fight=FF
-_b4_s24_type80_battle_mode_handler:
-		LDA		#$80
-
-;; FALLTHROUGH ;;
+_b4_d11:
+		.BYTE 2			; DATA XREF: BANK4:8022-o
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_680F1:
-		STA		byte_6A64		; temp battle type flags var copy, not accessed directly if any
-		JMP		_common_battle_handler
+_b4_s0:					; CODE XREF: sub_8683:loc_8721-P
+					; DATA XREF: BANK4:8000-o
+		LDA		#0		; code used at 8000
+		STA		byte_6A63	; code used at 8000
+		JSR		_b4_s1A		; code used at 8000
+loc_68061:				; CODE XREF: sub_680F1+6-j
+		LDA		byte_62		; code used at 8000
+		STA		byte_6A6B	; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		byte_6A66	; code used at 8000
+		LDA		byte_60B7	; code used at 8000
+		ORA		#$20       ; code used at 8000
+		STA		byte_60B7	; code used at 8000
+		BRK
+		.BYTE 5, 7		; ofs 0x0015800a, -> dst _bE_s5
+		LDA		#$FD       ; code used at 8000
+		STA		byte_32		; code used at 8000
+		JSR		_b4_s22		; code used at 8000
+		BRK
+		.BYTE $D8, 7		; ofs 0x00020012, -> dst _b1_s9
+loc_68080:				; CODE XREF: _b4_s0+79-j sub_6A1EE+11-j
+		BRK
+		.BYTE $DA, 7		; ofs 0x00020016, -> dst _b1_sB
+		JSR		sub_6814E	; code used as ind data	at 8000
+		BRK
+		.BYTE $79, 7		; ofs 0x00038016, -> dst _b2_sB
+		CMP		#$FD       ; code used at 8000
+		BEQ		loc_680D6	; code used at 8000
+		BRK
+		.BYTE $9B, $17		; ofs 0x000f8004, -> dst _bA_s2
+		JSR		sub_6AE36	; code used as ind data	at 8000
+		JSR		sub_6AE51	; code used at 8000
+		INC		byte_6A66	; code used at 8000
+		JSR		sub_6889C	; code used at 8000
+		CMP		#$FF		; code used at 8000
+		BNE		loc_680AA	; code used at 8000
+loc_680A0:				; CODE XREF: _b4_s0+7B-j
+		BRK
+		.BYTE $DB, 7		; ofs 0x00020018, -> dst _b1_sC
+		LDA		#0		; code used at 8000
+		STA		byte_32		; code used at 8000
+		JMP		sub_174BB3	; code used at 8000
+loc_680AA:				; CODE XREF: _b4_s0+45-j
+		CMP		#$FE       ; code used at 8000
+		BNE		loc_680B4	; code used at 8000
+		BRK
+		.BYTE $DC, 7		; ofs 0x0002001a, -> dst _b1_sD
+		JMP		loc_680D6	; code used at 8000
+loc_680B4:				; CODE XREF: _b4_s0+53-j
+		BIT		byte_6A63	; code used at 8000
+		BPL		loc_680CD	; code used at 8000
+		CMP		#$FC       ; code used at 8000
+		BEQ		loc_6811D	; code used at 8000
+		CMP		#$FD       ; code used at 8000
+		BEQ		sub_680FE	; code used at 8000
+		BIT		byte_6A63	; code used at 8000
+		BVS		loc_680CD	; code used at 8000
+		LDA		byte_6A66	; code used at 8000
+		CMP		#$A		; code used at 8000
+		BCS		loc_6810D	; code used at 8000
+loc_680CD:				; CODE XREF: _b4_s0+5E-j _b4_s0+6B-j
+		BRK
+		.BYTE $D9, 7		; ofs 0x00020014, -> dst _b1_sA
+		LDA		byte_4C		; code used at 8000
+		BNE		loc_68080	; code used at 8000
+		BEQ		loc_680A0
+loc_680D6:				; CODE XREF: _b4_s0+32-j _b4_s0+58-j
+					; sub_680FE+37-j
+		BRK
+		.BYTE $E9, 7		; ofs 0x00158062, -> dst _bE_s31
+		BRK
+		.BYTE $A0, 7		; ofs 0x00020006, -> dst _b1_s3_far_apu_load
+loc_680DC:				; CODE XREF: sub_680FE+40-j
+		BRK
+		.BYTE $49, $17		; ofs 0x000080a0, -> dst _b0_s50
+		LDA		byte_60B7	; code used at 8000
+		AND		#$DF       ; code used at 8000
+		STA		byte_60B7	; code used at 8000
+		JSR		sub_174C62	; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		byte_8E		; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; sets up for a _battle_type_fight=00 (normal battle)
-_b4_s0_type00_battle_mode_handler:
-		JSR		_b4_s1A_status_pal_adjust_and_update
-		LDA		#0
-
-;; FALLTHROUGH ;;
+_b4_s24:				; CODE XREF: sub_8683+92-P
+					; DATA XREF: BANK4:8048-o
+		LDA		#$80       ; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_common_battle_handler:
-		STA		_curent_battle_type_flags
-		LDA		_battle_type_fight
-		STA		byte_6A6B
-		LDA		#0
-		STA		byte_6A66
-		LDA		_global_flags_array.byte2	; "in battle" mode flag set
-		ORA		#$20
-		STA		_global_flags_array.byte2
-		FARX	_bE_s5
-		LDA		#$FD
-		STA		_spr_force_shuffle_mode
-		JSR		_b4_s22
-		FARX	_b1_s9
-loc_68080:
-		FARX	_b1_sB
-		JSR		sub_6814E ; actor-order table setup
-		FARX	_b2_sB
-		CMP		#$FD
-		BEQ		.common_battle_won
-		FARX	_bA_s2
-		JSR		sub_6AE36
-		JSR		sub_6AE51
-		INC		byte_6A66
-		JSR		sub_6889C
-		CMP		#$FF
-		BNE		loc_680AA
-.comon_battle_death:
-; this is happening at game over after defeat in battle
-; it's the main death sequence
-		FARX	_b1_sC
-; return back to the sprite shuffle logic, disabled in battle
-		LDA		#0
-		STA		_spr_force_shuffle_mode
-; directly return to the _MAIN_ENTRY where the game does some
-; test if game was started after the power up or restarted after
-; the party death, so it decides not to show a title screen and
-; copyrights or goes directly to the king or shrine save point location
-; if we jump there from this point for example (there at
-; least one more place with the same behaviour, when wiping the
-; party with some spell?)
-;
-; this can be done from any point of the game, because it will
-; reinitialize a game banks and reset the stack pointer, as if we start
-; the new game
-		JMP		_MAIN_ENTRY
-loc_680AA:
-		CMP		#$FE
-		BNE		loc_680B4
-		FARX	_b1_sD_post_win_battle_handler ; seems to be some kind of battle system high level logic or loop, but not sure
-		JMP		.common_battle_won
-loc_680B4:
-		BIT		_curent_battle_type_flags
-		BPL		loc_680CD
-		CMP		#$FC
-		BEQ		loc_6811D
-		CMP		#$FD
-		BEQ		sub_680FE
-		BIT		_curent_battle_type_flags
-		BVS		loc_680CD
-		LDA		byte_6A66
-		CMP		#$A
-		BCS		loc_6810D
-loc_680CD:
-		FARX	_b1_sA_test_ironize
-		LDA		_bs_num_live_players
-		BNE		loc_68080 ; branch if we have live players
-		BEQ		.comon_battle_death ; UNCONDITIONAL - branch if no live players
-
-.common_battle_won:							; battle won, restore the location music
-		JSR		_map_music_select_and_load
-.common_battle_won_ex:
-		FARX	_b0_s50_players_item_buffs_refresh
-		LDA		_global_flags_array.byte2	; and clear the battle flag
-		AND		#$DF
-		STA		_global_flags_array.byte2
-		JSR		sub_174C62
-		LDA		#0
-		STA		byte_8E
-		RTS
+sub_680F1:				; CODE XREF: _b4_s25+2-j
+		STA		byte_6A63	; code used at 8000
+		STA		byte_6A64	; code used at 8000
+		JMP		loc_68061	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_680FE:
-		LDX		#0
-		STX		byte_6A64
-loc_68103:
-		LDA		byte_6A77,X
-		BMI		loc_68114
-		INX
-		CPX		#4
-		BNE		loc_68103
-loc_6810D:
-		LDA		#$FF
+_b4_s25:				; CODE XREF: sub_8683:loc_871B-P
+					; DATA XREF: BANK4:804A-o
+		LDA		#$C0       ; code used at 8000
+		BNE		sub_680F1	; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_680FE:				; CODE XREF: _b4_s0+66-j
+		LDX		#0		; code used at 8000
+		STX		byte_6A64	; code used at 8000
+loc_68103:				; CODE XREF: sub_680FE+D-j
+		LDA		byte_6A77,X	; code used at 8000
+		BMI		loc_68114	; code used at 8000
+		INX				; code used at 8000
+		CPX		#4		; code used at 8000
+		BNE		loc_68103	; code used at 8000
+loc_6810D:				; CODE XREF: _b4_s0+72-j
+		LDA		#$FF		; code used at 8000
+		STA		byte_6A65	; code used at 8000
+		BNE		loc_68122	; code used at 8000
+loc_68114:				; CODE XREF: sub_680FE+8-j
+		STX		byte_6A65	; code used at 8000
+		JSR		sub_68141	; code used at 8000
+		JMP		loc_68122	; code used at 8000
+loc_6811D:				; CODE XREF: _b4_s0+62-j
+		LDA		#$FE 
 		STA		byte_6A65
-		BNE		loc_68122
-loc_68114:
-		STX		byte_6A65
-		JSR		sub_68141
-		JMP		loc_68122
-loc_6811D:
-		LDA		#$FE
-		STA		byte_6A65
-loc_68122:
-		LDA		_global_flags_array.byte2
-		AND		#$DF
-		STA		_global_flags_array.byte2
-		BIT		_curent_battle_type_flags
-		BVS		loc_68138
-		FARX	_bD_sC
-		JSR		_pause_or_skip
-		JMP		.common_battle_won
-loc_68138:
-		SYSX	_apu_load,BGM_BATTLE_INTRO_SLOW_29
-		FARX	_bC_s2E_sleep_X_sync_50_wait_50_or_skip
-		JMP		.common_battle_won_ex
+loc_68122:				; CODE XREF: sub_680FE+14-j
+					; sub_680FE+1C-j
+		LDA		byte_60B7	; code used at 8000
+		AND		#$DF       ; code used at 8000
+		STA		byte_60B7	; code used at 8000
+		BIT		byte_6A63	; code used at 8000
+		BVS		loc_68138	; code used at 8000
+		BRK
+		.BYTE $83, $17		; ofs 0x00140018, -> dst _bD_sC
+		JSR		__pause_or_skip	; code used at 8000
+		JMP		loc_680D6	; code used at 8000
+loc_68138:				; CODE XREF: sub_680FE+2F-j
+		BRK
+		.BYTE $29, $2F		; _syscall12
+		BRK
+		.BYTE $70, $17		; ofs 0x0012805c, -> dst _bC_s2E_vblank_count_50_wait_50_or_skip
+		JMP		loc_680DC	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68141:
-		LDX		#0
-loc_68143:
-		LDA		#$80
-		STA		byte_6A77,X
-		INX
-		CPX		#4
-		BNE		loc_68143
-		RTS
+sub_68141:				; CODE XREF: sub_680FE+19-p
+		LDX		#0		; code used at 8000
+loc_68143:				; CODE XREF: sub_68141+A-j
+		LDA		#$80       ; code used at 8000
+		STA		byte_6A77,X	; code used at 8000
+		INX				; code used at 8000
+		CPX		#4		; code used at 8000
+		BNE		loc_68143	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; table at $540 gets EAAAAMMM - E for enemy, A for actor number (1100 at most), and M for marking.
-;
-sub_6814E:
-		JSR		sub_68183
-
-; 8-times loop: table 540 gets the contents of table 558, multiplied by 8 (leaving room for later marking)
-		LDX		#0
-loc_68153:
-		LDA		byte_558,X
-		ASL
-		ASL
-		ASL
-		STA		byte_540,X
-		INX
-		CPX		#$C
-		BNE		loc_68153
-
-; oddly, mark first 4 entries of table 540 with numbers 0,1,2,3
-		LDX		#0
-loc_68163:
-		TXA
-		ORA		byte_540,X
-		STA		byte_540,X
-		INX
-		CPX		#4
-		BNE		loc_68163
-
-; mark next 8 entries (enemies) ORING with #$80 as well as numbers 0,1,2,3,4,5,6,7
-		LDX		#0
-		LDY		#4
-loc_68173:
-		TXA
-		ORA		#$80
-		ORA		byte_540,Y
-		STA		byte_540,Y
-		INX
-		INY
-		CPX		#8
-		BNE		loc_68173
-		RTS
+sub_6814E:				; CODE XREF: _b4_s0+2A-p
+		JSR		sub_68183	; code used as ind data	at 8000
+		LDX		#0		; code used at 8000
+loc_68153:				; CODE XREF: sub_6814E+11-j
+		LDA		byte_558,X	; code used at 8000
+		ASL		; code used at 8000
+		ASL		; code used at 8000
+		ASL		; code used as ind data	at 8000
+		STA		byte_540,X	; code used at 8000
+		INX				; code used as ind data	at 8000
+		CPX		#$C		; code used as ind data	at 8000
+		BNE		loc_68153	; code used at 8000
+		LDX		#0		; code used at 8000
+loc_68163:				; CODE XREF: sub_6814E+1F-j
+		TXA				; code used at 8000
+		ORA		byte_540,X	; code used as ind data	at 8000
+		STA		byte_540,X	; code used at 8000
+		INX				; code used at 8000
+		CPX		#4		; code used at 8000
+		BNE		loc_68163	; code used as ind data	at 8000
+		LDX		#0		; code used at 8000
+		LDY		#4		; code used at 8000
+loc_68173:				; CODE XREF: sub_6814E+32-j
+		TXA				; code used as ind data	at 8000
+		ORA		#$80       ; code used as ind data at 8000
+		ORA		byte_540,Y	; code used as ind data	at 8000
+		STA		byte_540,Y	; code used as ind data	at 8000
+		INX				; code used as ind data	at 8000
+		INY				; code used as ind data	at 8000
+		CPX		#8		; code used as ind data	at 8000
+		BNE		loc_68173	; code used as ind data	at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Main purpose seems to be to setup a 12-entry table at u8[558] containing the turn # for each actor
-; (beginning at turn number 0, who goes first). This happens before command entry occurs!
-;
-sub_68183:
-		LDY		#0
-
-; loop 4 times for each player
-loc_68185:
-		STY		byte_CE
-		TYA ; stash Y
-		PHA	
-		LDA		_players_rAGI,Y
-		STA		word_4
-		JSR		_randomize_75_percent
-		PLA
-		TAY ; unstash Y
-		LDA		word_3C ; load randomized AGI
-		STA		byte_54C,Y ; store
-		INY
-		CPY		#4 
-		BNE		loc_68185
-
-; setup loop across 8 enemies, probably
-		LDX		#0
-		LDY		#4
-loc_681A1:
-		STX		_acting_enemy
-		TXA
-		PHA
-		TYA
-		PHA
-		JSR		sub_6B73E ; load enemy's agility
-		LDA		byte_59
-		STA		word_4
-		JSR		_randomize_75_percent
-		PLA
-		TAY
-		PLA
-		TAX
-		LDA		word_3C
-		STA		byte_54C,Y ; store to actor speed table
-		INY
-		INX
-		CPX		#8
-		BNE		loc_681A1
-
-; initialize u8[$42] and the 12-entry table at u8[$540] to FF
-		LDA		#$FF
-		LDX		#0
-		STX		byte_42
-loc_681C6:
-		STA		byte_540,X
-		INX
-		CPX		#$C
-		BNE		loc_681C6
-
-;repeat 12 times:
-;look for maximum unused agility in table at byte_54C
-loc_681CE:
-		LDA		#0
-		STA		byte_43
-		LDX		#0
-loc_681D4:
-		LDA		byte_540,X
-		BEQ		loc_681E6 ; branch down (next iteration) if we find 0 in table 540 (it's already been used)
-		LDA		byte_54C,X ; read speed
-		CMP		byte_43
-		BEQ		loc_681E2 ; branch down in case of tie
-		BCC		loc_681E6 ; BCC->JB branch down (next iteration) if speed table entry is < byte_43
-loc_681E2:
-		STA		byte_43 ; store that table entry in byte_43
-		STX		byte_44 ; store that index in byte_44
-loc_681E6:
-		INX
-		CPX		#$C ; no more than 12 entries to look through
-		BNE		loc_681D4
-
-		LDX		byte_44 ; load the index with the maximum unused speed
-		LDA		#0
-		STA		byte_540,X ; mark as used
-		LDA		byte_42 ; unstash current actor counter
-		STA		byte_558,X ; 
-		CLC
-		ADC		#1
-		STA		byte_42 ; actor counter is incremented
-		CMP		#$C
-		BNE		loc_681CE ; run again if we havent run 12 times
-		RTS
+sub_68183:				; CODE XREF: sub_6814E-p
+		LDY		#0		; code used at 8000
+loc_68185:				; CODE XREF: sub_68183+18-j
+		STY		byte_CE		; code used as ind data	at 8000
+		TYA				; code used at 8000
+		PHA				; code used as ind data	at 8000
+		LDA		byte_6A9F,Y	; code used at 8000
+		STA		word_4		; code used as ind data	at 8000
+		JSR		sub_68201	; code used as ind data	at 8000
+		PLA				; code used as ind data	at 8000
+		TAY				; code used at 8000
+		LDA		word_3C		; code used as ind data	at 8000
+		STA		byte_54C,Y	; code used at 8000
+		INY				; code used as ind data	at 8000
+		CPY		#4		; code used at 8000
+		BNE		loc_68185	; code used as ind data	at 8000
+		LDX		#0		; code used at 8000
+		LDY		#4		; code used at 8000
+loc_681A1:				; CODE XREF: sub_68183+3B-j
+		STX		byte_64		; code used as ind data	at 8000
+		TXA				; code used at 8000
+		PHA				; code used at 8000
+		TYA				; code used as ind data	at 8000
+		PHA				; code used at 8000
+		JSR		sub_6B73E	; code used at 8000
+		LDA		byte_59		; code used as ind data	at 8000
+		STA		word_4		; code used at 8000
+		JSR		sub_68201	; code used as ind data	at 8000
+		PLA				; code used at 8000
+		TAY				; code used as ind data	at 8000
+		PLA				; code used as ind data	at 8000
+		TAX				; code used as ind data	at 8000
+		LDA		word_3C		; code used as ind data	at 8000
+		STA		byte_54C,Y	; code used as ind data	at 8000
+		INY				; code used as ind data	at 8000
+		INX				; code used as ind data	at 8000
+		CPX		#8		; code used at 8000
+		BNE		loc_681A1	; code used at 8000
+		LDA		#$FF		; code used at 8000
+		LDX		#0		; code used at 8000
+		STX		byte_42		; code used at 8000
+loc_681C6:				; CODE XREF: sub_68183+49-j
+		STA		byte_540,X	; code used as ind data	at 8000
+		INX				; code used as ind data	at 8000
+		CPX		#$C		; code used at 8000
+		BNE		loc_681C6	; code used as ind data	at 8000
+loc_681CE:				; CODE XREF: sub_68183+7B-j
+		LDA		#0		; code used at 8000
+		STA		byte_43		; code used as ind data	at 8000
+		LDX		#0		; code used as ind data	at 8000
+loc_681D4:				; CODE XREF: sub_68183+66-j
+		LDA		byte_540,X	; code used as ind data	at 8000
+		BEQ		loc_681E6	; code used as ind data	at 8000
+		LDA		byte_54C,X	; code used as ind data	at 8000
+		CMP		byte_43		; code used as ind data	at 8000
+		BEQ		loc_681E2	; code used as ind data	at 8000
+		BCC		loc_681E6	; code used as ind data	at 8000
+loc_681E2:				; CODE XREF: sub_68183+5B-j
+		STA		byte_43		; code used as ind data	at 8000
+		STX		byte_44		; code used as ind data	at 8000
+loc_681E6:				; CODE XREF: sub_68183+54-j
+					; sub_68183+5D-j
+		INX				; code used as ind data	at 8000
+		CPX		#$C		; code used as ind data	at 8000
+		BNE		loc_681D4	; code used as ind data	at 8000
+		LDX		byte_44		; code used as ind data	at 8000
+		LDA		#0		; code used as ind data	at 8000
+		STA		byte_540,X	; code used as ind data	at 8000
+		LDA		byte_42		; code used as ind data	at 8000
+		STA		byte_558,X	; code used as ind data	at 8000
+		CLC				; code used as ind data	at 8000
+		ADC		#1		; code used as ind data	at 8000
+		STA		byte_42		; code used as ind data	at 8000
+		CMP		#$C		; code used as ind data	at 8000
+		BNE		loc_681CE	; code used as ind data	at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; u8[$3C] gets randomized roughly to a [25%,99%] range (doubtful that 100% is possible)
-; basically, 75% is passed into the randomizing function, and 25% is added back as a base
-; returns also in A
-; 
-_randomize_75_percent:
-		LDA		word_4
-		LSR
-		LSR
-		STA		word_4+1
-		LDA		word_4
-		SEC
-		SBC		word_4+1
-		JSR		_b4_sF_rand_mul_A
-		CLC
-		ADC		word_4+1
-		STA		word_3C
-		RTS
+sub_68201:				; CODE XREF: sub_68183+B-p
+					; sub_68183+2B-p
+		LDA		word_4		; code used as ind data	at 8000
+		LSR		; code used as ind data	at 8000
+		LSR		; code used at 8000
+		STA		word_4+1	; code used at 8000
+		LDA		word_4		; code used as ind data	at 8000
+		SEC				; code used at 8000
+		SBC		word_4+1	; code used as ind data	at 8000
+		JSR		_b4_sF		; code used as ind data	at 8000
+		CLC				; code used as ind data	at 8000
+		ADC		word_4+1	; code used as ind data	at 8000
+		STA		word_3C		; code used as ind data	at 8000
+		RTS				; code used as ind data	at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; initializes battle status type stuff
-_b4_s22:
-		LDA		#0
-		STA		byte_566
-		STA		byte_567
-		STA		byte_568
-		STA		byte_565
-		STA		byte_569 ; fill
-		STA		byte_56A ; an
-		STA		byte_56B ; array
-		STA		byte_56C ; with 0
-		TAX
-loc_68230:
-		STA		byte_5D,X
-		INX
-		CPX		#5
-		BNE		loc_68230
-		LDA		#$FF
-		STA		_battle_type_fight
-		FARX	_b0_s55_test_spell_allow_location		; test whether spells are allowed here
-		BCS		loc_68245
-		LDA		#$10
-		STA		byte_568		; set flag indicating spells are broken here
-loc_68245:
-		LDX		#0
-		LDY		#0
-loc_68249:
-		LDA		_players_status,X
-		AND		_players_status+1,X
-		BPL		loc_68252
-		INY
-loc_68252:
-		INX
-		INX
-		CPX		#8
-		BNE		loc_68249
-		STY		_bs_num_live_players
-
-; setup a 4-times loop across each player
-		LDX		#0
-.bs_init_player:
-		STX		_bs_curr_actor
-		TXA
-		STA		_player_battle_order_and_flags,X
-		STA		byte_CE
-
-; calculate EffAGI as default rAGI
-		JSR		_sram_b0_s12_player_EffAGI_calc
-		LDX		_bs_curr_actor
-		LDA		word_4 ; load the EffAGI calculated above
-		STA		_players_rAGI,X
-
-; calculate EffDEF as default rDEF
-		JSR		_sram_b0_s18_player_EffDEF_calc
-		LDA		_bs_curr_actor
-		ASL
-		TAX
-		LDA		word_4
-		STA		_players_rDEF,X
-		LDA		word_4+1
-		STA		_players_rDEF+1,X
-
-		LDA		_bs_curr_actor
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#$80
-		STA		_players_status,X
-		LDA		_players_status+1,X
-		AND		#$E0 ; %11100000
-		STA		_players_status+1,X
-
-; calculate EffATK as default rATK
-		JSR		_sram_b0_s16_player_EffATK_calc
-		LDA		_bs_curr_actor
-		ASL
-		TAX
-		LDA		word_4
-		STA		_players_rATK,X
-		LDA		word_4+1
-		STA		_players_rATK+1,X
-		LDX		_bs_curr_actor
-		INX
-		CPX		#4
-		BNE		.bs_init_player ; branch up if we're not done for all 4 characters
-
-;; FALLTHROUGH ;;
+_b4_s22:				; CODE XREF: _b4_s0+21-p sub_692D4+25-p
+					; DATA XREF: BANK4:8044-o
+		LDA		#0		; code used at 8000
+		STA		byte_566	; code used at 8000
+		STA		byte_567	; code used at 8000
+		STA		byte_568	; code used at 8000
+		STA		byte_565	; code used at 8000
+		STA		byte_569	; code used at 8000
+		STA		byte_56A	; code used at 8000
+		STA		byte_56B	; code used at 8000
+		STA		byte_56C	; code used at 8000
+		TAX				; code used at 8000
+loc_68230:				; CODE XREF: _b4_s22+20-j
+		STA		byte_5D,X	; code used at 8000
+		INX				; code used at 8000
+		CPX		#5		; code used at 8000
+		BNE		loc_68230	; code used at 8000
+		LDA		#$FF		; code used at 8000
+		STA		byte_62		; code used at 8000
+		BRK
+		.BYTE $73, $17		; ofs 0x000080aa, -> dst _b0_s55
+		BCS		loc_68245	; code used at 8000
+		LDA		#$10		; code used at 8000
+		STA		byte_568	; code used at 8000
+loc_68245:				; CODE XREF: _b4_s22+29-j
+		LDX		#0		; code used at 8000
+		LDY		#0		; code used at 8000
+loc_68249:				; CODE XREF: _b4_s22+41-j
+		LDA		byte_73C,X	; code used at 8000
+		AND		byte_73D,X	; code used at 8000
+		BPL		loc_68252	; code used at 8000
+		INY				; code used at 8000
+loc_68252:				; CODE XREF: _b4_s22+3A-j
+		INX				; code used at 8000
+		INX				; code used at 8000
+		CPX		#8		; code used at 8000
+		BNE		loc_68249	; code used at 8000
+		STY		byte_4C		; code used at 8000
+		LDX		#0		; code used at 8000
+loc_6825C:				; CODE XREF: _b4_s22+94-j
+		STX		byte_51		; code used at 8000
+		TXA				; code used at 8000
+		STA		byte_6A9B,X	; code used at 8000
+		STA		byte_CE		; code used at 8000
+		JSR		_sram_bank0_sub12 ; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		word_4		; code used at 8000
+		STA		byte_6A9F,X	; code used at 8000
+		JSR		_sram_bank0_sub18 ; code used at 8000
+		LDA		byte_51		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		word_4		; code used at 8000
+		STA		byte_6AA3,X	; code used at 8000
+		LDA		word_4+1	; code used at 8000
+		STA		byte_6AA4,X	; code used at 8000
+		LDA		byte_51		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		#$80       ; code used at 8000
+		STA		byte_73C,X	; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		#$E0       ; code used at 8000
+		STA		byte_73D,X	; code used at 8000
+		JSR		_sram_bank0_sub16 ; code used at 8000
+		LDA		byte_51		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		word_4		; code used at 8000
+		STA		byte_6AAB,X	; code used at 8000
+		LDA		word_4+1	; code used at 8000
+		STA		byte_6AAC,X	; code used at 8000
+		LDX		byte_51		; code used at 8000
+		INX				; code used at 8000
+		CPX		#4		; code used at 8000
+		BNE		loc_6825C	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s26:
-		LDX		#0
-		STX		_bs_num_live_enemies
-		TXA
-loc_682B0:
-		STA		byte_530,X
-		INX
-		CPX		#$10
-		BNE		loc_682B0
-		LDX		#0
-loc_682BA:
-		STA		byte_6A7B,X
-		INX
-		CPX		#$20
-		BNE		loc_682BA
-		LDX		#0
-loc_682C4:
-		STX		_bs_curr_actor
-		LDA		#0
-		STA		byte_6A77,X
-		LDA		_enemy_roster_index_list,X
-		CMP		#ENEMY_NONE
-		BEQ		loc_68308
-		STA		byte_6A6F,X
-		STA		byte_6A73,X
-		LDA		_enemy_group_count,X
-		BEQ		loc_682F5
-		LDA		#$80
-		STA		byte_6A77,X
-		LDY		_enemy_group_count,X
-		TYA
-		CLC
-		ADC		_bs_num_live_enemies
-		STA		_bs_num_live_enemies
-loc_682EB:
-		TYA
-		PHA
-		JSR		loc_68312
-		PLA
-		TAY
-		DEY
-		BNE		loc_682EB
-loc_682F5:
-		LDX		_bs_curr_actor
-		INX
-		CPX		#4
-		BNE		loc_682C4
-		FARX	_bD_s29
-		JSR		sub_6BA99
-		JSR		sub_6B3DB
-		JMP		loc_6833E
-loc_68308:
-		LDA		#ENEMY_NONE
-		STA		byte_6A6F,X
-		STA		byte_6A73,X
-		BNE		loc_682F5
-loc_68312:
-		LDX		#0
-		LDY		#0
-loc_68316:
-		STX		_acting_enemy
-		JSR		sub_6B8E7
-		BCS		loc_6833A
-loc_6831D:
-		JSR		loc_68356
-		LDA		byte_6A7B,Y
-		BPL		loc_6832B
-		LDY		word_4
-		INY
-		JMP		loc_6831D
-loc_6832B:
-		TXA
-		ORA		#$80
-		STA		byte_6A7B,Y
-		TXA
-		ASL
-		TAX
-		LDA		#$80
-		STA		byte_530,X
+_b4_s26:				; CODE XREF: sub_80D4+D4-P
+					; sub_6B027+1E-j _b1B_s0+22-P
+					; DATA XREF: BANK4:804C-o
+		LDX		#0		; code used at 8000
+		STX		byte_4D		; code used at 8000
+		TXA				; code used at 8000
+loc_682B0:				; CODE XREF: _b4_s26+B-j
+		STA		byte_530,X	; code used at 8000
+		INX				; code used at 8000
+		CPX		#$10		; code used at 8000
+		BNE		loc_682B0	; code used at 8000
+		LDX		#0		; code used at 8000
+loc_682BA:				; CODE XREF: _b4_s26+15-j
+		STA		byte_6A7B,X	; code used at 8000
+		INX				; code used at 8000
+		CPX		#$20       ; code used at 8000
+		BNE		loc_682BA	; code used at 8000
+		LDX		#0		; code used at 8000
+loc_682C4:				; CODE XREF: _b4_s26+4F-j
+		STX		byte_51		; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		byte_6A77,X	; code used at 8000
+		LDA		_enemy_roster_index_list,X ; code used at 8000
+		CMP		#$FF		; code used at 8000
+		BEQ		loc_68308	; code used at 8000
+		STA		byte_6A6F,X	; code used at 8000
+		STA		byte_6A73,X	; code used at 8000
+		LDA		byte_571,X	; code used at 8000
+		BEQ		loc_682F5	; code used at 8000
+		LDA		#$80       ; code used at 8000
+		STA		byte_6A77,X	; code used at 8000
+		LDY		byte_571,X	; code used at 8000
+		TYA				; code used at 8000
+		CLC				; code used at 8000
+		ADC		byte_4D		; code used at 8000
+		STA		byte_4D		; code used at 8000
+loc_682EB:				; CODE XREF: _b4_s26+48-j
+		TYA				; code used at 8000
+		PHA				; code used at 8000
+		JSR		loc_68312	; code used at 8000
+		PLA				; code used at 8000
+		TAY				; code used at 8000
+		DEY				; code used at 8000
+		BNE		loc_682EB	; code used at 8000
+loc_682F5:				; CODE XREF: _b4_s26+30-j _b4_s26+65-j
+		LDX		byte_51		; code used at 8000
+		INX				; code used at 8000
+		CPX		#4		; code used at 8000
+		BNE		loc_682C4	; code used at 8000
+		BRK
+		.BYTE $7A, $17		; ofs 0x00140052, -> dst _bD_s29
+		JSR		sub_6BA99	; code used at 8000
+		JSR		sub_6B3DB	; code used at 8000
+		JMP		loc_6833E	; code used as ind data	at 8000
+loc_68308:				; CODE XREF: _b4_s26+25-j
+		LDA		#$FF		; code used at 8000
+		STA		byte_6A6F,X	; code used at 8000
+		STA		byte_6A73,X	; code used at 8000
+		BNE		loc_682F5	; code used at 8000
+loc_68312:				; CODE XREF: _b4_s26+42-p
+		LDX		#0		; code used at 8000
+		LDY		#0		; code used at 8000
+loc_68316:				; CODE XREF: _b4_s26+90-j
+		STX		byte_64		; code used at 8000
+		JSR		sub_6B8E7	; code used at 8000
+		BCS		loc_6833A	; code used as ind data	at 8000
+loc_6831D:				; CODE XREF: _b4_s26+7D-j
+		JSR		loc_68356	; code used at 8000
+		LDA		byte_6A7B,Y	; code used as ind data	at 8000
+		BPL		loc_6832B	; code used at 8000
+		LDY		word_4		; code used at 8000
+		INY				; code used at 8000
+		JMP		loc_6831D	; code used at 8000
+loc_6832B:				; CODE XREF: _b4_s26+78-j
+		TXA				; code used at 8000
+		ORA		#$80       ; code used at 8000
+		STA		byte_6A7B,Y	; code used at 8000
+		TXA				; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		#$80       ; code used at 8000
+		STA		byte_530,X	; code used at 8000
+		RTS				; code used at 8000
+loc_6833A:				; CODE XREF: _b4_s26+70-j
+		INX				; code used at 8000
+		BNE		loc_68316	; code used at 8000
 		RTS
-loc_6833A:
-		INX
-		BNE		loc_68316
-		RTS
-loc_6833E:
-		LDA		#7
-		STA		_acting_enemy
-loc_68342:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530+1,X
-		AND		byte_530,X
-		BPL		loc_68351
-		JSR		sub_68453
-loc_68351:
-		DEC		_acting_enemy
-		BPL		loc_68342
-		RTS
-loc_68356:
-		STY		word_4
-		LDA		_bs_curr_actor
-		ASL
-		ASL
-		ASL
-		CLC
-		ADC		word_4
-		TAY
-		RTS
+loc_6833E:				; CODE XREF: _b4_s26+5A-j
+		LDA		#7		; code used at 8000
+		STA		byte_64		; code used at 8000
+loc_68342:				; CODE XREF: _b4_s26+A8-j
+		LDA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used as ind data	at 8000
+		LDA		byte_531,X	; code used at 8000
+		AND		byte_530,X	; code used at 8000
+		BPL		loc_68351	; code used as ind data	at 8000
+		JSR		sub_68453	; code used as ind data	at 8000
+loc_68351:				; CODE XREF: _b4_s26+A1-j
+		DEC		byte_64		; code used at 8000
+		BPL		loc_68342	; code used as ind data	at 8000
+		RTS				; code used at 8000
+loc_68356:				; CODE XREF: _b4_s26:loc_6831D-p
+		STY		word_4		; code used as ind data	at 8000
+		LDA		byte_51		; code used at 8000
+		ASL		; code used at 8000
+		ASL		; code used at 8000
+		ASL		; code used at 8000
+		CLC				; code used as ind data	at 8000
+		ADC		word_4		; code used at 8000
+		TAY				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; called from _bA_s3...
-;
-_b4_s27:
-		JSR		sub_6B960 ; read info from enemy moveset into byte_59
-		LDA		byte_59
-		CMP		#3
-		BNE		loc_6836E ; branch for values 0,1,2
-		JMP		loc_683BC ; handle value 3
-loc_6836E:
-		ASL
-		TAX
-		LDA		off_68406,X
-		STA		word_3E
-		LDA		off_68406+1,X
-		STA		word_3E+1
-		JSR		sub_6840C
-		LDA		byte_49
-		STA		byte_43
-		LDA		#$FF
-		STA		byte_47
-		JSR		_rand_ex
-		STA		byte_45
-		LDY		#0
-		STY		byte_42
-loc_6838E:
-		LSR		byte_47
-		LSR		byte_43
-		BCC		loc_68398
-		INY
-		BNE		loc_6838E
+_b4_s27:				; CODE XREF: _bA_s3:loc_F82CC-P
+					; DATA XREF: BANK4:804E-o
+		JSR		sub_6B960	; code used at 8000
+		LDA		byte_59		; code used at 8000
+		CMP		#3		; code used at 8000
+		BNE		loc_6836E	; code used at 8000
+		JMP		loc_683BC	; code used at 8000
+loc_6836E:				; CODE XREF: _b4_s27+7-j
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		off_68406,X	; code used at 8000
+		STA		word_3E		; code used at 8000
+		LDA		off_68406+1,X	; code used at 8000
+		STA		word_3E+1	; code used as ind data	at 8000
+		JSR		sub_6840C	; code used at 8000
+		LDA		byte_49		; code used as ind data	at 8000
+		STA		byte_43		; code used at 8000
+		LDA		#$FF		; code used at 8000
+		STA		byte_47		; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		STA		byte_45		; code used at 8000
+		LDY		#0		; code used at 8000
+		STY		byte_42		; code used at 8000
+loc_6838E:				; CODE XREF: _b4_s27+33-j _b4_s27+4E-j
+		LSR		byte_47		; code used as ind data	at 8000
+		LSR		byte_43		; code used as ind data	at 8000
+		BCC		loc_68398	; code used at 8000
+		INY				; code used at 8000
+		BNE		loc_6838E	; code used at 8000
 		RTS
-loc_68398:
-		LDA		byte_43
-		EOR		byte_47
-		BEQ		loc_683B3
-		LDA		(word_3E),Y
-		ADC		byte_44
-		ADC		byte_42
-		STA		byte_42
-		CPY		#7
-		BEQ		loc_683B3
-		INY
-		SEC
-		SBC		#1
-		CMP		byte_45
-		BCC		loc_6838E
-		DEY
-loc_683B3:
-		JSR		loc_683F6
-		JSR		sub_6B9F2
-		AND		#$3F
-		RTS
-loc_683BC:
-		LDA		_acting_enemy
-		LSR
-		PHP
-		TAX
-		LDA		byte_569,X
-		BCC		loc_683CA
+loc_68398:				; CODE XREF: _b4_s27+30-j
+		LDA		byte_43		; code used at 8000
+		EOR		byte_47		; code used as ind data	at 8000
+		BEQ		loc_683B3	; code used at 8000
+		LDA		(word_3E),Y	; code used as ind data	at 8000
+		ADC		byte_44		; code used as ind data	at 8000
+		ADC		byte_42		; code used as ind data	at 8000
+		STA		byte_42		; code used as ind data	at 8000
+		CPY		#7		; code used as ind data	at 8000
+		BEQ		loc_683B3	; code used as ind data	at 8000
+		INY				; code used at 8000
+		SEC				; code used at 8000
+		SBC		#1		; code used at 8000
+		CMP		byte_45		; code used as ind data	at 8000
+		BCC		loc_6838E	; code used at 8000
+		DEY				; code used as ind data	at 8000
+loc_683B3:				; CODE XREF: _b4_s27+3A-j _b4_s27+46-j
+					; _b4_s27+91-j
+		JSR		loc_683F6	; code used at 8000
+		JSR		sub_6B9F2	; code used at 8000
+		AND		#$3F       ; code used at 8000
+		RTS				; code used at 8000
+loc_683BC:				; CODE XREF: _b4_s27+9-j
+		LDA		byte_64		; code used at 8000
+		LSR		; code used at 8000
+		PHP				; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_569,X	; code used at 8000
+		BCC		loc_683CA	; code used at 8000
 		LSR
 		LSR
 		LSR
 		LSR
-loc_683CA:
-		AND		#7
-		STA		word_4+1
-		LDY		#$F0
-		STY		word_4
-		TAY
-		CLC
-		ADC		#1
-		PLP
-		BCC		loc_683E3
+loc_683CA:				; CODE XREF: _b4_s27+62-j
+		AND		#7		; code used at 8000
+		STA		word_4+1	; code used at 8000
+		LDY		#$F0       ; code used at 8000
+		STY		word_4		; code used at 8000
+		TAY				; code used at 8000
+		CLC				; code used at 8000
+		ADC		#1		; code used at 8000
+		PLP				; code used at 8000
+		BCC		loc_683E3	; code used at 8000
 		ASL
 		ASL
 		ASL
@@ -626,661 +603,698 @@ loc_683CA:
 		LDA		#$F
 		STA		word_4
 		PLA
-loc_683E3:
-		PHA
-		LDA		byte_569,X
-		AND		word_4
-		STA		word_4
-		PLA
-		ORA		word_4
-		STA		byte_569,X
-		LDY		word_4+1
-		JMP		loc_683B3
-loc_683F6:
-		TYA
-		PHA
-		LDA		#0
-		SEC
-loc_683FB:
-		ROL
-		DEY
-		BPL		loc_683FB
+loc_683E3:				; CODE XREF: _b4_s27+75-j
+		PHA				; code used at 8000
+		LDA		byte_569,X	; code used at 8000
+		AND		word_4		; code used at 8000
+		STA		word_4		; code used at 8000
+		PLA				; code used at 8000
+		ORA		word_4		; code used at 8000
+		STA		byte_569,X	; code used at 8000
+		LDY		word_4+1	; code used at 8000
+		JMP		loc_683B3	; code used at 8000
+loc_683F6:				; CODE XREF: _b4_s27:loc_683B3-p
+		TYA				; code used as ind data	at 8000
+		PHA				; code used at 8000
+		LDA		#0		; code used at 8000
+		SEC				; code used as ind data	at 8000
+loc_683FB:				; CODE XREF: _b4_s27+9B-j
+		ROL		; code used at 8000
+		DEY				; code used at 8000
+		BPL		loc_683FB	; code used as ind data	at 8000
+loc_683FF:				; code used at 8000
 		ORA		byte_49
-		STA		byte_49
-		PLA
-		TAY
-		RTS
+		STA		byte_49		; code used at 8000
+		PLA				; code used as ind data	at 8000
+		TAY				; code used at 8000
+		RTS				; code used at 8000
 off_68406:
-		.WORD	byte_6B422
-		.WORD	byte_6B42A
-		.WORD	byte_6B432
+		.WORD byte_6B422	; DATA XREF: _b4_s27+E-r _b4_s27+13-r
+					; data used at 8000
+		.WORD byte_6B42A	; data used at 8000
+		.WORD byte_6B432	; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6840C:
-		LDA		#7
-		STA		byte_46
-		LDY		#0
-		STY		byte_44
-		LDA		byte_49
-		STA		byte_43
-loc_68418:
-		LSR		byte_43
-		BCC		loc_68438
-		LDA		(word_3E),Y
-		STA		word_4
+sub_6840C:				; CODE XREF: _b4_s27+18-p
+		LDA		#7		; code used at 8000
+		STA		byte_46		; code used at 8000
+		LDY		#0		; code used as ind data	at 8000
+		STY		byte_44		; code used at 8000
+		LDA		byte_49		; code used as ind data	at 8000
+		STA		byte_43		; code used at 8000
+loc_68418:				; CODE XREF: sub_6840C+2F-j
+		LSR		byte_43		; code used as ind data	at 8000
+		BCC		loc_68438	; code used as ind data	at 8000
+		LDA		(word_3E),Y	; code used at 8000
+		STA		word_4		; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		word_4+1	; code used at 8000
+		TYA				; code used at 8000
+		PHA				; code used at 8000
+		LDX		#word_4		; code used as ind data	at 8000
+		LDA		byte_46		; code used at 8000
+		JSR		_div16_to_8	; code used at 8000
+		PLA				; code used at 8000
+		TAY				; code used at 8000
+		CLC				; code used at 8000
+		LDA		word_4		; code used at 8000
+		ADC		byte_44		; code used at 8000
+		STA		byte_44		; code used at 8000
+		DEC		byte_46		; code used at 8000
+loc_68438:				; CODE XREF: sub_6840C+E-j
+		INY				; code used as ind data	at 8000
+		CPY		#8		; code used at 8000
+		BNE		loc_68418	; code used as ind data	at 8000
+		RTS				; code used as ind data	at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6843E:				; CODE XREF: _b4_s2B+5-p
+		JSR		sub_6B91D	; code used at 8000
+		LDX		byte_59		; code used at 8000
+		LDA		byte_6A77,X	; code used at 8000
+		AND		#3		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		byte_73C,X	; code used at 8000
+		BPL		sub_68453	; code used at 8000
+		RTS				; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68453:				; CODE XREF: _b4_s26+A3-p sub_6843E+12-j
+		JSR		sub_686F4	; code used at 8000
+		CMP		#$F		; code used as ind data	at 8000
+		BNE		loc_6845B	; code used as ind data	at 8000
+		RTS
+loc_6845B:				; CODE XREF: sub_68453+5-j
+		JSR		_b4_s13		; code used at 8000
+		PHA				; code used as ind data	at 8000
+		JSR		sub_6B91D	; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6A77,X	; code used at 8000
+		AND		#$80       ; code used as ind data at 8000
+		STA		byte_6A77,X	; code used at 8000
+		PLA				; code used as ind data	at 8000
+		ORA		byte_6A77,X	; code used as ind data	at 8000
+		STA		byte_6A77,X	; code used at 8000
+		RTS				; code used as ind data	at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s28:				; CODE XREF: _bA_s3+9-P
+					; DATA XREF: BANK4:8050-o
+		JSR		_b4_s29		; code used as ind data	at 8000
+		BNE		loc_684B2	; code used as ind data	at 8000
+		LDA		byte_4F		; code used at 8000
+		CMP		#$2C       ; code used at 8000
+		BCS		loc_68486	; code used at 8000
+		LDA		#$F		; code used at 8000
+		JSR		_b4_s23		; code used at 8000
+		JMP		_b4_s13		; code used at 8000
+loc_68486:				; CODE XREF: _b4_s28+9-j
+		CMP		#$2F       ; code used at 8000
+		BEQ		loc_6848E	; code used at 8000
+		CMP		#$30       ; code used at 8000
+		BNE		loc_68496	; code used at 8000
+loc_6848E:				; CODE XREF: _b4_s28+15-j
 		LDA		#0
-		STA		word_4+1
-		TYA
-		PHA
-		LDX		#word_4
-		LDA		byte_46
-		JSR		_div16_by_8
-		PLA
-		TAY
-		CLC
-		LDA		word_4
-		ADC		byte_44
-		STA		byte_44
-		DEC		byte_46
-loc_68438:
-		INY
-		CPY		#8
-		BNE		loc_68418
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6843E:
-		JSR		sub_6B91D
-		LDX		byte_59
-		LDA		byte_6A77,X
-		AND		#3
-		ASL
-		TAX
-		LDA		_players_status+1,X
-		AND		_players_status,X
-		BPL		sub_68453
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_68453:
-		JSR		sub_686F4
-		CMP		#$F
-		BNE		loc_6845B
-		RTS
-loc_6845B:
-		JSR		_b4_s13
-		PHA
-		JSR		sub_6B91D
-		TAX
-		LDA		byte_6A77,X
-		AND		#$80
-		STA		byte_6A77,X
-		PLA
-		ORA		byte_6A77,X
-		STA		byte_6A77,X
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s28:
-		JSR		_b4_s29 ; read from enemy moveset
-		BNE		loc_684B2
-		LDA		byte_4F
-		CMP		#$2C
-		BCS		loc_68486
-		LDA		#$F
-		JSR		_b4_s23
-		JMP		_b4_s13
-loc_68486:
-		CMP		#$2F
-		BEQ		loc_6848E
-		CMP		#$30
-		BNE		loc_68496
-loc_6848E:
-		LDA		#0
-loc_68490:
+loc_68490:				; CODE XREF: _b4_s28+29-j
 		JSR		sub_6BC17
 		JMP		_b4_s14
-loc_68496:
-		CMP		#$36
-		BCS		loc_6849E
+loc_68496:				; CODE XREF: _b4_s28+19-j
+		CMP		#$36       ; code used at 8000
+		BCS		loc_6849E	; code used at 8000
 		LDA		#5
 		BNE		loc_68490
-loc_6849E:
-		CMP		#$39
-		BCS		loc_684A7
-		LDA		#5
-		JMP		sub_686BB
-loc_684A7:
-		CMP		#$3B
+loc_6849E:				; CODE XREF: _b4_s28+25-j
+		CMP		#$39       ; code used at 8000
+		BCS		loc_684A7	; code used at 8000
+		LDA		#5		; code used at 8000
+		JMP		sub_686BB	; code used at 8000
+loc_684A7:				; CODE XREF: _b4_s28+2D-j
+		CMP		#$3B 
 		BCS		locret_684EA
 		LDA		#5
 		LDX		#0
 		JMP		sub_6868C
-loc_684B2:
-		LDX		byte_4F
-		CPX		#$13
-		BCC		loc_684F5 ; BCC->JB branch down if we're a move before the spells
-		CPX		#EMOVE_ZOMA_FREEZE_BEAM
-		BEQ		loc_684F5 ; branch if we're zoma's freeze beam
-		CPX		#$3B ; 
-		BCS		loc_684F5 ; BCS->JAE branch if we're a reinforce specific
-		LDA		_bs_enemy_mp_cost-$13,X ; so, we must be a normal spell. rebase the first spell ($13) down to a zero index and load the corresponding MP
-		PHA
-		JSR		_bs_load_acting_enemy_MP
-		PLA
-		CMP		byte_59
-		BEQ		loc_684EB
-		BCC		loc_684EB
-		JSR		sub_686E1
-		BEQ		loc_684E9
-		LDA		_acting_enemy
-		JSR		_b4_s10
-		STA		byte_42
-		AND		byte_576
-		BNE		loc_684E9
-		LDA		byte_42
-		ORA		byte_576
-		STA		byte_576
-		BNE		loc_684EB
-loc_684E9:
-		CLC
-locret_684EA:
-		RTS
-loc_684EB:
-		JSR		sub_686E1
-		BNE		loc_684F5
-		JSR		sub_6B901
-		BCS		loc_684E9
-; run stage2 part of enemy action
-loc_684F5:
-		LDA		byte_4F
-		ASL
-		TAY
-		LDA		_bs_emove_fptr_stage2_tbl,Y
-		LDX		_bs_emove_fptr_stage2_tbl+1,Y
-		JSR		_store_AX_in_3C
-		JMP		(word_3C)
+loc_684B2:				; CODE XREF: _b4_s28+3-j
+		LDX		byte_4F		; code used at 8000
+		CPX		#$13		; code used at 8000
+		BCC		loc_684F5	; code used at 8000
+		CPX		#$2B       ; code used at 8000
+		BEQ		loc_684F5	; code used at 8000
+		CPX		#$3B       ; code used at 8000
+		BCS		loc_684F5	; code used at 8000
+		LDA		byte_6BD82-$13,X ; code	used at	8000
+		PHA				; code used at 8000
+		JSR		sub_6B6E3	; code used at 8000
+		PLA				; code used at 8000
+		CMP		byte_59		; code used at 8000
+		BEQ		loc_684EB	; code used at 8000
+		BCC		loc_684EB	; code used at 8000
+		JSR		sub_686E1	; code used at 8000
+		BEQ		loc_684E9	; code used at 8000
+		LDA		byte_64		; code used at 8000
+		JSR		_b4_s10		; code used at 8000
+		STA		byte_42		; code used at 8000
+		AND		byte_576	; code used at 8000
+		BNE		loc_684E9	; code used at 8000
+		LDA		byte_42		; code used at 8000
+		ORA		byte_576	; code used at 8000
+		STA		byte_576	; code used at 8000
+		BNE		loc_684EB	; code used at 8000
+loc_684E9:				; CODE XREF: _b4_s28+5E-j _b4_s28+6A-j
+					; _b4_s28+80-j
+		CLC				; code used at 8000
+locret_684EA:				; CODE XREF: _b4_s28+36-j
+		RTS				; code used at 8000
+loc_684EB:				; CODE XREF: _b4_s28+57-j _b4_s28+59-j
+					; _b4_s28+74-j
+		JSR		sub_686E1	; code used at 8000
+		BNE		loc_684F5	; code used at 8000
+		JSR		sub_6B901	; code used at 8000
+		BCS		loc_684E9	; code used at 8000
+loc_684F5:				; CODE XREF: _b4_s28+43-j _b4_s28+47-j
+					; _b4_s28+4B-j _b4_s28+7B-j
+		LDA		byte_4F		; code used at 8000
+		ASL		; code used at 8000
+		TAY				; code used as ind data	at 8000
+		LDA		off_6BD02,Y	; code used at 8000
+		LDX		off_6BD02+1,Y	; code used as ind data	at 8000
+		JSR		sub_6BBCB	; code used at 8000
+		JMP		(word_3C)	; code used as ind data	at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_nothing:
-		LDA		#0
-		SEC
-		RTS
+sub_68505:				; DATA XREF: BANK4:off_6BD02-o
+					; BANK4:BD16-o BANK4:BD18-o BANK4:BD1A-o
+					; BANK4:BD1C-o BANK4:BD1E-o BANK4:BD20-o
+					; BANK4:BD26-o BANK4:BD58-o
+		LDA		#0		; ind code used	at 8000
+		SEC				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; sets a bit in the status of the acting enemy. parrying?
-;
-_bs_emove_stage2_01_parry:
-		LDA		_acting_enemy ; acting enemy
-		ASL
-		TAX
-		LDA		#ENEMY_FLAG_PARRY
-		ORA		byte_530+1,X
-		STA		byte_530+1,X
-		SEC
-		RTS
+sub_68509:				; DATA XREF: BANK4:BD04-o
+		LDA		byte_64		; ind code used	at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		#$40       ; code used at 8000
+		ORA		byte_531,X	; code used at 8000
+		STA		byte_531,X	; code used at 8000
+		SEC				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; checking for target for an enemy's regular attack?
-;
-_b4_s2B_emove_stage2_02_through_06_attacks:
-		JSR		sub_6BA04
-		BEQ		loc_6852A
-		JSR		sub_6843E
-		JSR		sub_6B91D
-		TAX
-		LDA		byte_6A77,X
-		AND		#3
+_b4_s2B:				; CODE XREF: _bA_s3+1A-P
+					; DATA XREF: BANK4:8056-o BANK4:BD06-o
+					; BANK4:BD08-o BANK4:BD0A-o BANK4:BD0C-o
+					; BANK4:BD0E-o
+		JSR		sub_6BA04	; ind code used	as ind data at 8000
+		BEQ		loc_6852A	; code used at 8000
+		JSR		sub_6843E	; code used at 8000
+		JSR		sub_6B91D	; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6A77,X	; code used at 8000
+		AND		#3		; code used at 8000
+		SEC				; code used at 8000
+		RTS				; code used at 8000
+loc_6852A:				; CODE XREF: _b4_s2B+3-j
+		JSR		_sram_bank0_sub33 ; code used at 8000
+		DEC		word_4		; code used as ind data	at 8000
+		LDA		word_4		; code used at 8000
+		ASL		; code used at 8000
+		TAY				; code used at 8000
+		LDA		off_6855F,Y	; code used at 8000
+		LDX		off_6855F+1,Y	; code used at 8000
+		JSR		sub_6BBD0	; code used at 8000
+		JSR		sub_686F4	; code used at 8000
+		STA		byte_43		; code used at 8000
+		LDX		#0		; code used at 8000
+		LDY		#0		; code used as ind data	at 8000
+loc_68545:				; CODE XREF: _b4_s2B+35-j
+		LSR		byte_43		; code used at 8000
+		BCC		loc_68550	; code used at 8000
+loc_68549:				; CODE XREF: _b4_s2B+43-j
+		INX				; code used at 8000
+		CPX		#4		; code used at 8000
+		BNE		loc_68545	; code used at 8000
 		SEC
 		RTS
-loc_6852A:
-		JSR		_sram_b0_s33_count_non_dead_party_chars
-		DEC		word_4
-		LDA		word_4 ; A = maximum live player number (one minus # live players)
-		ASL
-		TAY
-		LDA		off_6855F,Y ; load A and X with a pointer based on # of live players
-		LDX		off_6855F+1,Y
-		JSR		_store_AX_in_3E
-		JSR		sub_686F4
-		STA		byte_43
-		LDX		#0
-		LDY		#0
-loc_68545:
-		LSR		byte_43
-		BCC		loc_68550
-loc_68549:
-		INX
-		CPX		#4
-		BNE		loc_68545
-		SEC
-		RTS
-loc_68550:
-		JSR		_rand_ex
-		CMP		(word_3E),Y
-		BEQ		loc_6855C
-		BCC		loc_6855C
-		INY
-		BNE		loc_68549
-loc_6855C:
-		TXA
-		SEC
-		RTS
+loc_68550:				; CODE XREF: _b4_s2B+30-j
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		(word_3E),Y	; code used at 8000
+		BEQ		loc_6855C	; code used as ind data	at 8000
+		BCC		loc_6855C	; code used at 8000
+		INY				; code used at 8000
+		BNE		loc_68549	; code used as ind data	at 8000
+loc_6855C:				; CODE XREF: _b4_s2B+3E-j _b4_s2B+40-j
+		TXA				; code used as ind data	at 8000
+		SEC				; code used as ind data	at 8000
+		RTS				; code used at 8000
 off_6855F:
-		.WORD	byte_6B43A
-		.WORD	byte_6B43E
-		.WORD	byte_6B442
-		.WORD	byte_6B446
+		.WORD byte_6B43A	; DATA XREF: _b4_s2B+1C-r _b4_s2B+1F-r
+					; data used at 8000
+		.WORD byte_6B43E	; data used at 8000
+		.WORD byte_6B442	; data used at 8000
+		.WORD byte_6B446	; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_07_try_flee:
-		JSR		_bs_read_enemy_prop_LV
-		LDA		#5
-		CLC
-		ADC		byte_59
-		CMP		_players_level
-		BCC		loc_6859E ; BCC->JB - if enemy.level + 5 < player level, set CF=1 and return. does that mean the player gets some kind of bonus attack against it?
-		CLC
-		RTS
+sub_68567:				; DATA XREF: BANK4:BD10-o
+		JSR		_b4_s4		; ind code used	at 8000
+		LDA		#5		; code used at 8000
+		CLC				; code used at 8000
+		ADC		byte_59		; code used at 8000
+		CMP		byte_700	; code used at 8000
+		BCC		loc_6859E	; code used at 8000
+		CLC				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68576:
-		LDA		_bs_num_live_enemies
-		CMP		#8
-		BCS		loc_68588
-		JSR		sub_6B91D
-		TAX
-		LDA		byte_6A6F,X
-		FARX	_b2_sA
-		BCC		loc_6859E
-loc_68588:
-		CLC
-		RTS
+sub_68576:				; DATA XREF: BANK4:BD12-o
+		LDA		byte_4D		; ind code used	at 8000
+		CMP		#8		; code used at 8000
+		BCS		loc_68588	; code used at 8000
+		JSR		sub_6B91D	; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6A6F,X	; code used at 8000
+		BRK
+		.BYTE $69, 7		; ofs 0x00038014, -> dst _b2_sA
+		BCC		loc_6859E	; code used at 8000
+loc_68588:				; CODE XREF: sub_68576+4-j sub_6858A+4-j
+					; sub_6858A+12-j
+		CLC				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_reinforce_specific:
-		LDA		_bs_num_live_enemies
-		CMP		#8
-		BCS		loc_68588
-		LDA		byte_4F
-		SEC
-		SBC		#$3B
-		TAX
-		LDA		_bs_reinforce_specific_tbl,X
-		FARX	_b2_sA
-		BCS		loc_68588
-loc_6859E:
-		SEC
-		RTS
+sub_6858A:				; DATA XREF: BANK4:BD78-o BANK4:BD7A-o
+					; BANK4:BD7C-o BANK4:BD7E-o BANK4:BD80-o
+		LDA		byte_4D		; ind code used	at 8000
+		CMP		#8		; code used at 8000
+		BCS		loc_68588	; code used at 8000
+		LDA		byte_4F		; code used at 8000
+		SEC				; code used at 8000
+		SBC		#$3B       ; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_68D88,X	; code used at 8000
+		BRK
+		.BYTE $69, 7		; ofs 0x00038014, -> dst _b2_sA
+		BCS		loc_68588	; code used at 8000
+loc_6859E:				; CODE XREF: sub_68567+B-j
+					; sub_68576+10-j
+		SEC				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_robmagic:
-		LDA		#$12 ; this is the handler for testing the enemy's MP condition
-		JSR		_b4_s23
-		JMP		_b4_s13
+sub_685A0:				; DATA XREF: BANK4:BD14-o BANK4:BD50-o
+		LDA		#$12		; ind code used	at 8000
+		JSR		_b4_s23		; code used at 8000
+		JMP		_b4_s13		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_sleep_and_sweet_breath:
-		LDA		#0
-		JMP		sub_68638 ; TAILCALL
+sub_685A8:				; DATA XREF: BANK4:BD22-o BANK4:BD46-o
+		LDA		#0		; ind code used	at 8000
+		JMP		sub_68638	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_toxic_breath:
-		LDA		#$D
-		JMP		sub_68638 ; TAILCALL
+sub_685AD:				; DATA XREF: BANK4:BD24-o
+		LDA		#$D		; ind code used	at 8000
+		JMP		sub_68638	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_single:
-		JSR		sub_686E1
-		BEQ		loc_685BA
+sub_685B2:				; DATA XREF: BANK4:BD28-o BANK4:BD2A-o
+					; BANK4:BD2C-o BANK4:BD2E-o BANK4:BD40-o
+		JSR		sub_686E1	; ind code used	at 8000
+		BEQ		sub_685BA	; code used at 8000
+		JMP		sub_686F9	; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_685BA:				; CODE XREF: sub_685B2+3-j
+		JSR		sub_686E7	; code used as ind data	at 8000
+		JMP		_b4_s13		; code used as ind data	at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_685C0:				; DATA XREF: BANK4:BD30-o BANK4:BD32-o
+					; BANK4:BD34-o BANK4:BD36-o BANK4:BD38-o
+					; BANK4:BD3A-o BANK4:BD3C-o BANK4:BD3E-o
+					; BANK4:BD42-o
+		JSR		sub_686E1	; ind code used	at 8000
+		BEQ		sub_685C8	; code used at 8000
 		JMP		sub_686F9
-loc_685BA:
-		JSR		sub_686E7
-		JMP		_b4_s13
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_party:
-		JSR		sub_686E1
-		BEQ		loc_685C8
-		JMP		sub_686F9
-loc_685C8:
-		JMP		sub_686FD
+sub_685C8:				; CODE XREF: sub_685C0+3-j
+		JMP		sub_686FD	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_sacrifice:
-		LDA		#2
-		LDX		#$FF
-		JSR		sub_68675
-		LDA		#0
-		RTS
+sub_685CB:				; DATA XREF: BANK4:BD44-o
+		LDA		#2		; ind code used	at 8000
+		LDX		#$FF		; code used at 8000
+		JSR		sub_68675	; code used at 8000
+		LDA		#0		; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_stopspell:
-		LDA		#5
-		JMP		sub_68643
+sub_685D5:				; DATA XREF: BANK4:BD48-o
+		LDA		#5		; ind code used	at 8000
+		JMP		sub_68643	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_sap:
+sub_685DA:				; DATA XREF: BANK4:BD4A-o
 		LDA		#$10
 		JMP		sub_68660
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_defence:
-		LDA		#$10
-		JMP		sub_68643
+sub_685DF:				; DATA XREF: BANK4:BD4C-o
+		LDA		#$10		; ind code used	at 8000
+		JMP		sub_68643	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_surround:
-		LDA		#4
-		JMP		sub_68643
+sub_685E4:				; DATA XREF: BANK4:BD4E-o
+		LDA		#4		; ind code used	at 8000
+		JMP		sub_68643	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_chaos:
+sub_685E9:				; DATA XREF: BANK4:BD52-o
 		LDA		#$C
 		JMP		sub_68660
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_slow:
-		LDA		#$11
-		JMP		sub_68643
+sub_685EE:				; DATA XREF: BANK4:BD54-o
+		LDA		#$11		; ind code used	at 8000
+		JMP		sub_68643	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_limbo:
-		JSR		_sram_b0_s31_get_party_chars_list
+sub_685F3:				; DATA XREF: BANK4:BD56-o
+		JSR		_sram_b0_s31
 		DEC		word_4
 		BEQ		loc_6863F
 		LDA		#$F
 		JMP		sub_68660
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_bounce:
+sub_685FF:				; DATA XREF: BANK4:BD5A-o
 		LDA		#4
 		LDX		#$FF
 		JMP		sub_68675
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_increase:
-		LDA		#3
-		LDX		#$FF
-		JMP		sub_6868C
+sub_68606:				; DATA XREF: BANK4:BD5C-o
+		LDA		#3		; ind code used	at 8000
+		LDX		#$FF		; code used at 8000
+		JMP		sub_6868C	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_increase2:
-		JSR		sub_686E1
-		LDA		#3
-		BCS		loc_68616
-		LDA		#5
-loc_68616:
-		JMP		sub_68707
+sub_6860D:				; DATA XREF: BANK4:BD5E-o
+		JSR		sub_686E1	; ind code used	at 8000
+		LDA		#3		; code used at 8000
+		BCS		loc_68616	; code used at 8000
+		LDA		#5		; code used at 8000
+loc_68616:				; CODE XREF: sub_6860D+5-j
+		JMP		sub_68707	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_spell_vivify_and_revive:
+sub_68619:				; DATA XREF: BANK4:BD60-o BANK4:BD62-o
 		LDA		#0
 		JMP		sub_68707
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_heal_single:
+sub_6861E:				; DATA XREF: BANK4:BD64-o BANK4:BD66-o
+					; BANK4:BD68-o
+		LDA		#1		; ind code used	at 8000
+		LDX		#$FF		; code used at 8000
+		JMP		sub_68675	; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68625:				; DATA XREF: BANK4:BD6A-o BANK4:BD6C-o
 		LDA		#1
 		LDX		#$FF
-		JMP		sub_68675
+		JMP		sub_6868C
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_heal_multi: ; stage2 heal multi
+sub_6862C:				; DATA XREF: BANK4:BD6E-o BANK4:BD70-o
+					; BANK4:BD72-o
 		LDA		#1
-		LDX		#$FF
-		JMP		sub_6868C ; TAILCALL
+		JMP		sub_686BB
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_heal_single_2:
-		LDA		#1
-		JMP		sub_686BB ; TAILCALL
-
-; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage2_heal_multi_2: ; stage2 multi
+sub_68631:				; DATA XREF: BANK4:BD74-o BANK4:BD76-o
 		LDA		#1
 		LDX		#0
-		JMP		sub_6868C ; TAILCALL
+		JMP		sub_6868C
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68638:
-		JSR		_b4_s23
-
-;; FALLTHROUGH ;;
+sub_68638:				; CODE XREF: sub_685A8+2-j sub_685AD+2-j
+		JSR		_b4_s23		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6863B:
-		CMP		#$F
-		BNE		loc_68641
-loc_6863F:
-		CLC
-		RTS
-loc_68641:
+sub_6863B:				; CODE XREF: sub_68643+5-p
+					; sub_68643+18-j
+		CMP		#$F		; code used at 8000
+		BNE		loc_68641	; code used at 8000
+loc_6863F:				; CODE XREF: sub_685F3+5-j
+		CLC				; code used at 8000
+		RTS				; code used at 8000
+loc_68641:				; CODE XREF: sub_6863B+2-j
+		SEC				; code used at 8000
+		RTS				; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68643:				; CODE XREF: sub_685D5+2-j sub_685DF+2-j
+					; sub_685E4+2-j	sub_685EE+2-j
+		STA		byte_43		; code used at 8000
+		JSR		_b4_s23		; code used at 8000
+		JSR		sub_6863B	; code used at 8000
+		BCS		loc_6864E	; code used at 8000
+		RTS				; code used at 8000
+loc_6864E:				; CODE XREF: sub_68643+8-j
+		JSR		sub_686E1	; code used at 8000
+		BNE		loc_6865E	; code used at 8000
+		LDA		byte_43		; code used at 8000
+		JSR		_b4_s23		; code used at 8000
+		JSR		sub_686EC	; code used at 8000
+		JMP		sub_6863B	; code used at 8000
+loc_6865E:				; CODE XREF: sub_68643+E-j
 		SEC
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68643:
-		STA		byte_43
-		JSR		_b4_s23
-		JSR		sub_6863B
-		BCS		loc_6864E
-		RTS
-loc_6864E:
-		JSR		sub_686E1
-		BNE		loc_6865E
-		LDA		byte_43
-		JSR		_b4_s23
-		JSR		sub_686EC
-		JMP		sub_6863B
-loc_6865E:
-		SEC
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_68660:
+sub_68660:				; CODE XREF: BANK4:85DC-j sub_685E9+2-j
+					; sub_685F3+9-j
 		STA		byte_43
 		JSR		sub_686E1
 		BEQ		loc_6866A
 		JMP		sub_686F9
-loc_6866A:
+loc_6866A:				; CODE XREF: sub_68660+5-j
 		LDA		byte_43
 		JSR		_b4_s23
 		JSR		sub_686EC
 		JMP		_b4_s13
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68675:
-		STA		byte_43
-		STX		byte_42
-		LDA		_acting_enemy
-		JSR		_b4_s10
-		EOR		byte_42
-		PHA
-		LDA		byte_43
-		JSR		sub_6BC17
-		PLA
-		ORA		word_6+1
-		JMP		_b4_s14
+sub_68675:				; CODE XREF: sub_685CB+4-p sub_685FF+4-j
+					; sub_6861E+4-j
+		STA		byte_43		; code used at 8000
+		STX		byte_42		; code used at 8000
+		LDA		byte_64		; code used at 8000
+		JSR		_b4_s10		; code used at 8000
+		EOR		byte_42		; code used at 8000
+		PHA				; code used at 8000
+		LDA		byte_43		; code used at 8000
+		JSR		sub_6BC17	; code used at 8000
+		PLA				; code used at 8000
+		ORA		word_6+1	; code used at 8000
+		JMP		_b4_s14		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Common handler for stage2 heal multi
-;
-sub_6868C:
-		STX		byte_42
-		STA		byte_43
-		JSR		sub_6B91D
-		JSR		_b4_s10
-		EOR		byte_42
-		PHA
-		LDA		byte_43
-		JSR		sub_6BC17
-		JSR		sub_6BCBF
-		PLA
-		ORA		word_6+1
-		CMP		#$F
-		BEQ		loc_686AE
-		JSR		_b4_s13
-		ORA		#$80
-		RTS
-loc_686AE:
+sub_6868C:				; CODE XREF: _b4_s28+3C-j sub_68606+4-j
+					; sub_68625+4-j	sub_68631+4-j
+					; sub_6868C+2A-j
+		STX		byte_42		; code used at 8000
+		STA		byte_43		; code used at 8000
+		JSR		sub_6B91D	; code used at 8000
+		JSR		_b4_s10		; code used at 8000
+		EOR		byte_42		; code used at 8000
+		PHA				; code used at 8000
+		LDA		byte_43		; code used at 8000
+		JSR		sub_6BC17	; code used at 8000
+		JSR		sub_6BCBF	; code used as ind data	at 8000
+		PLA				; code used at 8000
+		ORA		word_6+1	; code used at 8000
+		CMP		#$F		; code used at 8000
+		BEQ		loc_686AE	; code used at 8000
+		JSR		_b4_s13		; code used at 8000
+		ORA		#$80       ; code used at 8000
+		RTS				; code used at 8000
+loc_686AE:				; CODE XREF: sub_6868C+1A-j
 		LDA		byte_42
 		BNE		loc_686B9
 		LDA		#$FF
 		STA		byte_42
 		JMP		sub_6868C
-loc_686B9:
+loc_686B9:				; CODE XREF: sub_6868C+24-j
 		CLC
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686BB:
-		STA		byte_43
-		JSR		sub_6B91D
-		JSR		sub_6BCDE
-		EOR		#$FF
-		JSR		sub_686D5
-		BCC		loc_686CB
-		RTS
-loc_686CB:
-		JSR		sub_6B91D
-		JSR		sub_6BCDE
-		JSR		sub_686D5
-		RTS
+sub_686BB:				; CODE XREF: _b4_s28+31-j sub_6862C+2-j
+		STA		byte_43		; code used at 8000
+		JSR		sub_6B91D	; code used at 8000
+		JSR		sub_6BCDE	; code used at 8000
+		EOR		#$FF		; code used at 8000
+		JSR		sub_686D5	; code used at 8000
+		BCC		loc_686CB	; code used at 8000
+		RTS				; code used at 8000
+loc_686CB:				; CODE XREF: sub_686BB+D-j
+		JSR		sub_6B91D	; code used at 8000
+		JSR		sub_6BCDE	; code used at 8000
+		JSR		sub_686D5	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686D5:
-		PHA
-		LDA		byte_43
-		JSR		sub_6BC17
-		PLA
-		ORA		word_6+1
-		JMP		_b4_s14
+sub_686D5:				; CODE XREF: sub_686BB+A-p
+					; sub_686BB+16-p
+		PHA				; code used at 8000
+		LDA		byte_43		; code used at 8000
+		JSR		sub_6BC17	; code used at 8000
+		PLA				; code used at 8000
+		ORA		word_6+1	; code used at 8000
+		JMP		_b4_s14		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686E1:
-		JSR		_b4_s29
-		CMP		#2
-		RTS
+sub_686E1:				; CODE XREF: _b4_s28+5B-p
+					; _b4_s28:loc_684EB-p sub_685B2-p
+					; sub_685C0-p sub_6860D-p
+					; sub_68643:loc_6864E-p	sub_68660+2-p
+		JSR		_b4_s29		; code used at 8000
+		CMP		#2		; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686E7:
-		LDA		#8
-		JMP		_b4_s23
+sub_686E7:				; CODE XREF: sub_685BA-p sub_686EC+1-p
+		LDA		#8		; code used at 8000
+		JMP		_b4_s23		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686EC:
-		PHA
-		JSR		sub_686E7
-		PLA
-		ORA		word_6+1
-		RTS
+sub_686EC:				; CODE XREF: sub_68643+15-p
+					; sub_68660+F-p
+		PHA				; code used at 8000
+		JSR		sub_686E7	; code used at 8000
+		PLA				; code used at 8000
+		ORA		word_6+1	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686F4:
-		LDA		#$F
-		JMP		_b4_s23 ; TAILCALL
+sub_686F4:				; CODE XREF: sub_68453-p _b4_s2B+25-p
+					; sub_6870D+5B-p sub_6A4E4+24-p
+		LDA		#$F		; code used as ind data	at 8000
+		JMP		_b4_s23		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686F9:
-		LDA		#$F
-		BNE		sub_68701 ; UNCONDITIONAL TAILCALL
+sub_686F9:				; CODE XREF: sub_685B2+5-j sub_685C0+5-j
+					; sub_68660+7-j
+		LDA		#$F		; code used at 8000
+		BNE		sub_68701	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_686FD:
-		LDA		#8
-		BNE		sub_68701 ; UNCONDITIONAL TAILCALL
+sub_686FD:				; CODE XREF: sub_685C8-j
+		LDA		#8		; code used at 8000
+		BNE		sub_68701	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68701:
-		JSR		_b4_s23
-		JMP		_b4_s13
+sub_68701:				; CODE XREF: sub_686F9+2-j
+		JSR		_b4_s23		; code used at 8000
+		JMP		_b4_s13		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68707:
-		JSR		sub_6BC17
-		JMP		_b4_s14
+sub_68707:				; CODE XREF: sub_6860D:loc_68616-j
+					; sub_68619+2-j
+		JSR		sub_6BC17	; code used at 8000
+		JMP		_b4_s14		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6870D:
-		JSR		sub_6881F
-		BCC		locret_6875E
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		PHA
-		LSR
-		LSR
-		TAY
-		PLA
-		AND		#3
-		TAX
-		LDA		byte_68828,Y
-		CPX		#0
-		BEQ		loc_6872B
-loc_68726:
-		LSR
-		LSR
-		DEX
-		BNE		loc_68726
-loc_6872B:
-		LDX		_bs_curr_actor
-		LDY		byte_558,X
-		AND		#3
-		BEQ		loc_68747
-		CMP		#1
-		BEQ		loc_687A2
-		CMP		#2
-		BNE		loc_6873F
+sub_6870D:				; CODE XREF: sub_68A52:loc_68A8F-p
+		JSR		sub_6881F	; code used at 8000
+		BCC		locret_6875E	; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		PHA				; code used at 8000
+		LSR		; code used at 8000
+		LSR		; code used at 8000
+		TAY				; code used at 8000
+		PLA				; code used at 8000
+		AND		#3		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_68828,Y	; code used at 8000
+		CPX		#0		; code used at 8000
+		BEQ		loc_6872B	; code used at 8000
+loc_68726:				; CODE XREF: sub_6870D+1C-j
+		LSR		; code used at 8000
+		LSR		; code used at 8000
+		DEX				; code used at 8000
+		BNE		loc_68726	; code used at 8000
+loc_6872B:				; CODE XREF: sub_6870D+17-j
+		LDX		byte_51		; code used at 8000
+		LDY		byte_558,X	; code used at 8000
+		AND		#3		; code used at 8000
+		BEQ		loc_68747	; code used at 8000
+		CMP		#1		; code used at 8000
+		BEQ		loc_687A2	; code used at 8000
+		CMP		#2		; code used at 8000
+		BNE		loc_6873F	; code used at 8000
 		JMP		loc_687D3
-loc_6873F:
-		LDX		_bs_curr_actor
-		LDA		#2
-		STA		byte_558,X
-		TAY
-loc_68747:
-		CPY		#$2F
-		BCS		loc_6875F
-		JSR		sub_68808
-		BCC		locret_6875E
-loc_68750:
-		STA		word_4
-		LDX		_bs_curr_actor
-		LDA		byte_54C,X
-		AND		#$F8
-		ORA		word_4
-		STA		byte_54C,X
-locret_6875E:
-		RTS
-loc_6875F:
-		CPY		#$31
-		BCC		loc_68777
-		LDA		_curent_battle_type_flags
-		BNE		loc_68771
+loc_6873F:				; CODE XREF: sub_6870D+2D-j
+					; sub_6870D+92-j
+		LDX		byte_51		; code used at 8000
+		LDA		#2		; code used at 8000
+		STA		byte_558,X	; code used at 8000
+		TAY				; code used at 8000
+loc_68747:				; CODE XREF: sub_6870D+25-j
+		CPY		#$2F       ; code used at 8000
+		BCS		loc_6875F	; code used at 8000
+		JSR		sub_68808	; code used at 8000
+		BCC		locret_6875E	; code used at 8000
+loc_68750:				; CODE XREF: sub_6870D+61-j
+					; sub_6870D+68-j
+		STA		word_4		; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_54C,X	; code used at 8000
+		AND		#$F8       ; code used at 8000
+		ORA		word_4		; code used at 8000
+		STA		byte_54C,X	; code used at 8000
+locret_6875E:				; CODE XREF: sub_6870D+3-j
+					; sub_6870D+41-j sub_6870D+9C-j
+					; sub_6870D+C9-j
+		RTS				; code used at 8000
+loc_6875F:				; CODE XREF: sub_6870D+3C-j
+		CPY		#$31       ; code used at 8000
+		BCC		loc_68777	; code used at 8000
+		LDA		byte_6A63	; code used at 8000
+		BNE		loc_68771	; code used at 8000
 		JSR		sub_686F4
-loc_6876B:
+loc_6876B:				; CODE XREF: sub_6870D+90-j
 		JSR		_b4_s13
 		JMP		loc_68750
-loc_68771:
-		LDA		_acting_enemy
-		ORA		#$80
-		BNE		loc_68750
-loc_68777:
+loc_68771:				; CODE XREF: sub_6870D+59-j
+		LDA		byte_64		; code used at 8000
+		ORA		#$80       ; code used at 8000
+		BNE		loc_68750	; code used at 8000
+loc_68777:				; CODE XREF: sub_6870D+54-j
 		LDA		#1
 		STA		byte_43
 		LDX		#0
 		STX		byte_42
-loc_6877F:
+loc_6877F:				; CODE XREF: sub_6870D+8A-j
 		TXA
 		ASL
 		TAY
-		LDA		_players_status,Y
+		LDA		byte_73C,Y
 		BPL		loc_6878C
-		LDA		_players_status+1,Y
+		LDA		byte_73D,Y
 		BPL		loc_68792
-loc_6878C:
+loc_6878C:				; CODE XREF: sub_6870D+78-j
 		LDA		byte_42
 		ORA		byte_43
 		STA		byte_42
-loc_68792:
+loc_68792:				; CODE XREF: sub_6870D+7D-j
 		ASL		byte_43
 		INX
 		CPX		#4
@@ -1289,1947 +1303,2094 @@ loc_68792:
 		CMP		#$F
 		BNE		loc_6876B
 		JMP		loc_6873F
-loc_687A2:
-		CPY		#$2D
-		BCS		loc_687BC
-		JSR		sub_687E3
-		BCC		locret_6875E
-		ORA		#$80
+loc_687A2:				; CODE XREF: sub_6870D+29-j
+		CPY		#$2D       ; code used at 8000
+		BCS		loc_687BC	; code used at 8000
+		JSR		sub_687E3	; code used at 8000
+		BCC		locret_6875E	; code used at 8000
+		ORA		#$80       ; code used at 8000
+loc_687AD:				; code used at 8000
 		STA		word_4
-		LDX		_bs_curr_actor
-		LDA		byte_54C,X
-		AND		#$F8
-		ORA		word_4
+		LDX		byte_51		; code used at 8000
+		LDA		byte_54C,X	; code used at 8000
+		AND		#$F8       ; code used at 8000
+		ORA		word_4		; code used at 8000
+loc_687B8:				; code used at 8000
 		STA		byte_54C,X
-		RTS
-loc_687BC:
-		LDA		_curent_battle_type_flags
+		RTS				; code used at 8000
+loc_687BC:				; CODE XREF: sub_6870D+97-j
+		LDA		byte_6A63
 		BNE		loc_687CC
-		LDX		_bs_curr_actor
+		LDX		byte_51
 		LDA		byte_54C,X
-		AND		#$7F
-loc_687C8:
+		AND		#$7F 
+loc_687C8:				; CODE XREF: sub_6870D+C4-j
 		STA		byte_54C,X
 		RTS
-loc_687CC:
+loc_687CC:				; CODE XREF: sub_6870D+B2-j
 		JSR		sub_6B91D
-		ORA		#$80
+		ORA		#$80 
 		BNE		loc_687C8
-loc_687D3:
+loc_687D3:				; CODE XREF: sub_6870D+2F-j
 		JSR		sub_6881F
 		BCC		locret_6875E
-		LDX		_bs_curr_actor
-		LDA		#$80
+		LDX		byte_51
+		LDA		#$80 
 		ORA		byte_54C,X
 		STA		byte_54C,X
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_687E3:
-		JSR		sub_6B91D
-		JSR		_b4_s10
-		PHA
-		LDA		#5
-		JSR		sub_6BC17
-		JSR		sub_6BCBF
-		PLA
-		ORA		word_6+1
-		AND		#$F
-		CMP		#$F
-		BEQ		loc_687FE
-		JMP		_b4_s13
-loc_687FE:
+sub_687E3:				; CODE XREF: sub_6870D+99-p sub_68808-p
+		JSR		sub_6B91D	; code used at 8000
+		JSR		_b4_s10		; code used at 8000
+		PHA				; code used at 8000
+		LDA		#5		; code used at 8000
+		JSR		sub_6BC17	; code used at 8000
+		JSR		sub_6BCBF	; code used at 8000
+		PLA				; code used at 8000
+		ORA		word_6+1	; code used at 8000
+		AND		#$F		; code used at 8000
+		CMP		#$F		; code used at 8000
+		BEQ		loc_687FE	; code used at 8000
+		JMP		_b4_s13		; code used at 8000
+loc_687FE:				; CODE XREF: sub_687E3+16-j
 		JSR		sub_6881F
 		BCC		locret_68807
 		JSR		sub_6B91D
 		SEC
-locret_68807:
+locret_68807:				; CODE XREF: sub_687E3+1E-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68808:
-		JSR		sub_687E3
-		BCC		locret_6881E
-		JSR		sub_6A8B3
-		PHA
-		LDA		_acting_enemy
-		JSR		_b4_s10
-		STA		word_4
-		PLA
-		ORA		word_4
-		JSR		_b4_s14
-locret_6881E:
-		RTS
+sub_68808:				; CODE XREF: sub_6870D+3E-p
+		JSR		sub_687E3	; code used at 8000
+		BCC		locret_6881E	; code used at 8000
+		JSR		sub_6A8B3	; code used at 8000
+		PHA				; code used at 8000
+		LDA		byte_64		; code used at 8000
+		JSR		_b4_s10		; code used at 8000
+		STA		word_4		; code used at 8000
+		PLA				; code used at 8000
+		ORA		word_4		; code used as ind data	at 8000
+		JSR		_b4_s14		; code used at 8000
+locret_6881E:				; CODE XREF: sub_68808+3-j
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6881F:
-		LDX		_bs_num_live_enemies
-		DEX
-		BNE		loc_68826
+sub_6881F:				; CODE XREF: sub_6870D-p
+					; sub_6870D:loc_687D3-p
+					; sub_687E3:loc_687FE-p
+		LDX		byte_4D		; code used at 8000
+		DEX				; code used at 8000
+		BNE		loc_68826	; code used at 8000
 		CLC
 		RTS
-loc_68826:
-		SEC
-		RTS
+loc_68826:				; CODE XREF: sub_6881F+3-j
+		SEC				; code used at 8000
+		RTS				; code used at 8000
 byte_68828:
-		.BYTE	 $F,$FF,$53,$55,$3F,$40,$55,$15,$51,$14,$C7,$D7,  3,  5,$D4,$FF
+		.BYTE  $F,$FF,$53,$55,$3F,$40,$55,$15,$51,$14,$C7,$D7,	3,  5,$D4,$FF
+					; DATA XREF: sub_6870D+12-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s13:
-		ORA		#$F0
-		EOR		#$FF
-		STA		_tmp12+1
-		BEQ		loc_6884C
-		TXA
-		PHA
-		LDX		#4
-		JSR		sub_68864
-		PLA
-		TAX
-		LDA		_tmp12+1
-		RTS
-loc_6884C:
-		CLC
-		LDA		#0
-		RTS
+_b4_s13:				; CODE XREF: sub_68453:loc_6845B-p
+					; _b4_s28+10-j sub_685A0+5-j
+					; sub_685BA+3-j	sub_68660+12-j
+					; sub_6868C+1C-p sub_68701+3-j
+					; sub_6870D:loc_6876B-p	sub_687E3+18-j
+					; sub_6A0B4+5-p	sub_6A4E4+30-p
+					; sub_F846B+C-P
+					; DATA XREF: BANK4:8026-o
+		ORA		#$F0       ; code used as ind data at 8000
+		EOR		#$FF		; code used at 8000
+		STA		_tmp12+1	; code used at 8000
+		BEQ		loc_6884C	; code used as ind data	at 8000
+		TXA				; code used as ind data	at 8000
+		PHA				; code used as ind data	at 8000
+		LDX		#4		; code used as ind data	at 8000
+		JSR		sub_68864	; code used at 8000
+		PLA				; code used as ind data	at 8000
+		TAX				; code used at 8000
+		LDA		_tmp12+1	; code used at 8000
+		RTS				; code used at 8000
+loc_6884C:				; CODE XREF: _b4_s13+6-j _b4_s14+4-j
+		CLC				; code used at 8000
+		LDA		#0		; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s14:
-		EOR		#$FF
-		STA		_tmp12+1
-		BEQ		loc_6884C
-		TXA
-		PHA
-		LDX		#8
-		JSR		sub_68864
-		PLA
-		TAX
-		LDA		_tmp12+1
-		ORA		#$80
-		RTS
+_b4_s14:				; CODE XREF: _b4_s28+20-j sub_68675+14-j
+					; sub_686D5+9-j	sub_68707+3-j
+					; sub_68808+13-p sub_69840+5A-p
+					; sub_6990D+8-p	sub_69A2E+8-p
+					; sub_69A80+1C-p sub_69BA0+17-p
+					; sub_69C0B+4D-p sub_69E7F+8-p
+					; sub_69F05+C-p	sub_69F43+11-p
+					; sub_69FC5+24-p _bA_sB+54-P
+					; DATA XREF: BANK4:8028-o
+		EOR		#$FF		; code used at 8000
+		STA		_tmp12+1	; code used as ind data	at 8000
+		BEQ		loc_6884C	; code used at 8000
+		TXA				; code used at 8000
+		PHA				; code used at 8000
+		LDX		#8		; code used at 8000
+		JSR		sub_68864	; code used at 8000
+		PLA				; code used at 8000
+		TAX				; code used at 8000
+		LDA		_tmp12+1	; code used at 8000
+		ORA		#$80       ; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68864:
-		TYA
-		PHA
-		LDY		#0
-		LDA		_tmp12+1
-loc_6886A:
-		LSR
-		BCC		loc_6886E
-		INY
-loc_6886E:
-		DEX
-		BNE		loc_6886A
-		STX		_tmp12
-		DEX
-		STX		byte_11
-		TYA
-		LDX		#byte_11
-		JSR		_div16_by_8
-		JSR		_rand_ex
-		STA		byte_10
-		LDX		#0
-loc_68883:
-		LSR		_tmp12+1
-		BCC		loc_68893
-		BEQ		loc_68896
-		LDA		byte_11
-		ADC		_tmp12
-		STA		_tmp12
-		CMP		byte_10
-		BCS		loc_68896
-loc_68893:
-		INX
-		BNE		loc_68883
-loc_68896:
-		STX		_tmp12+1
-		PLA
-		TAY
-		SEC
-		RTS
+sub_68864:				; CODE XREF: _b4_s13+C-p _b4_s14+A-p
+		TYA				; code used at 8000
+		PHA				; code used as ind data	at 8000
+		LDY		#0		; code used as ind data	at 8000
+		LDA		_tmp12+1	; code used as ind data	at 8000
+loc_6886A:				; CODE XREF: sub_68864+B-j
+		LSR		; code used as ind data	at 8000
+		BCC		loc_6886E	; code used as ind data	at 8000
+		INY				; code used at 8000
+loc_6886E:				; CODE XREF: sub_68864+7-j
+		DEX				; code used as ind data	at 8000
+		BNE		loc_6886A	; code used as ind data	at 8000
+		STX		_tmp12		; code used at 8000
+		DEX				; code used as ind data	at 8000
+		STX		byte_11		; code used at 8000
+		TYA				; code used at 8000
+		LDX		#byte_11	; code used at 8000
+		JSR		_div16_to_8	; code used at 8000
+		JSR		sub_6ACBE	; code used as ind data	at 8000
+		STA		byte_10		; code used as ind data	at 8000
+		LDX		#0		; code used at 8000
+loc_68883:				; CODE XREF: sub_68864+30-j
+		LSR		_tmp12+1	; code used as ind data	at 8000
+		BCC		loc_68893	; code used as ind data	at 8000
+		BEQ		loc_68896	; code used as ind data	at 8000
+		LDA		byte_11		; code used as ind data	at 8000
+		ADC		_tmp12		; code used at 8000
+		STA		_tmp12		; code used at 8000
+		CMP		byte_10		; code used at 8000
+		BCS		loc_68896	; code used as ind data	at 8000
+loc_68893:				; CODE XREF: sub_68864+21-j
+		INX				; code used at 8000
+		BNE		loc_68883	; code used at 8000
+loc_68896:				; CODE XREF: sub_68864+23-j
+					; sub_68864+2D-j
+		STX		_tmp12+1	; code used at 8000
+		PLA				; code used as ind data	at 8000
+		TAY				; code used at 8000
+		SEC				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; The main battle action sequence loop. All actors play their actions in here before control returns
-;
-sub_6889C:
-		SYSX	_display_window_ex,WND_CHATBOX
-
-; start a 4-times loop across players
-		LDY		#0
-.bs_loop_scan_players:
-		JSR		_player_idx_to_X_and_status_check
-		BMI		.bs_loop_player_live
-.bs_loop_next_player:
-		INY
-		CPY		#4
-		BNE		.bs_loop_scan_players
-		BEQ		.bs_loop_round_begin ; unconditional branch - we've run out of players. none met the condition.
-
-; the following unknown logic happens before the round begins if any players meet the given criteria
-
-.bs_loop_player_live:
-		LDA		byte_54C,Y ; read that player's move and check for some special value
-		AND		#$70
-		CMP		#$10
-		BNE		.bs_loop_next_player
-		LDA		byte_558,Y
-		CMP		#$2A
-		BNE		.bs_loop_next_player
-
-; crack the byte_540 table entry for the player into word_4 and word_4+1
-		LDA		byte_540,Y ; investigate actor order table
+sub_6889C:				; CODE XREF: _b4_s0+40-p
+		LDA		#$3D       ; code used at 8000
+		JSR		_b4_s7		; code used at 8000
+		LDY		#0		; code used at 8000
+loc_688A3:				; CODE XREF: sub_6889C+F-j
+		JSR		sub_68F0C	; code used at 8000
+		BMI		loc_688AF	; code used at 8000
+loc_688A8:				; CODE XREF: sub_6889C+1A-j
+					; sub_6889C+21-j
+		INY				; code used at 8000
+		CPY		#4		; code used at 8000
+		BNE		loc_688A3	; code used at 8000
+		BEQ		loc_688E7	; code used at 8000
+loc_688AF:				; CODE XREF: sub_6889C+A-j
+		LDA		byte_54C,Y	; code used at 8000
+		AND		#$70       ; code used at 8000
+		CMP		#$10		; code used at 8000
+		BNE		loc_688A8	; code used at 8000
+		LDA		byte_558,Y	; code used at 8000
+		CMP		#$2A       ; code used at 8000
+		BNE		loc_688A8	; code used at 8000
+		LDA		byte_540,Y
 		PHA
-		AND		#$78 ; this masks off $80 (enemy flag) and the bottom 3 bits (player number) leaving only the action order
+		AND		#$78 
 		STA		word_4
 		PLA
-		AND		#$87 ; this fetches only the enemy flag and the player number
+		AND		#$87 
 		STA		word_4+1
-
-; start a loop across the entire byte_540 table, including enemies
 		LDX		#0
-loc_688CE:
-		LDA		byte_540,X ; investigate actor order table
-		AND		#$78 ; fetches only the action order
-		BEQ		loc_688D8 ; branch if it was 0.. odd
-		INX ; try next entry
-		BNE		loc_688CE ; unconditional
-
-; found the 0th turn actor for the round
-loc_688D8:
-		LDA		byte_540,X ; investigate actor order table
-		AND		#$87 ; fetch enemy flag and player number
-; X contains an actor index and Y contains a player index.
-; munge it all together somehow. really weird.
+loc_688CE:				; CODE XREF: sub_6889C+3A-j
+		LDA		byte_540,X
+		AND		#$78 
+		BEQ		loc_688D8
+		INX
+		BNE		loc_688CE
+loc_688D8:				; CODE XREF: sub_6889C+37-j
+		LDA		byte_540,X
+		AND		#$87 
 		ORA		word_4
 		STA		byte_540,X
 		LDA		word_4+1
 		STA		byte_540,Y
-
-; ; ; ; ; The actual main turn loop
-; initialize a couple of loops in _bs_curr_actor and byte_52
-.bs_loop_round_begin:
-		LDX		#0
-		STX		byte_52 ; main loop across turn numbers here?
-.bs_loop_turn_begin:
-		LDX		#0
-		STX		_bs_curr_actor ; loop across candidate actors
-
-.bs_loop_find_actor_for_turn:
-		LDX		_bs_curr_actor
-		LDA		byte_540,X ; read _bs_curr_actorst entry from byte_540 table
-		AND		#$78 ; fetch action order
-		LSR
-		LSR
-		LSR ; and shift it down to a turn number
-		CMP		byte_52 ; check against current turn number
-		BNE		.bs_loop_not_this_actor
-
-; we found the actor for this turn
-		JSR		sub_68931 ; probably the main action dispatch
-		LDA		_curent_battle_type_flags
-		BEQ		loc_6890E
-		LDX		_bs_num_live_enemies
-		BEQ		loc_6892E
-		DEX
-		BEQ		loc_6892B
-		BNE		.bs_loop_next_turn
-loc_6890E:
-		LDA		_bs_num_live_players
-		BEQ		loc_68925
-		LDA		_bs_num_live_enemies
-		BEQ		loc_68928
-
-; test whether we're done with turns (theres #$C turns) and return if we are
-.bs_loop_next_turn:
-		INC		byte_52
-		LDA		byte_52
-		CMP		#$C
-		BNE		.bs_loop_turn_begin
-		LDA		#0
-		RTS
-
-.bs_loop_not_this_actor:
-		INC		_bs_curr_actor ; increment actor candidate counter
-		BNE		.bs_loop_find_actor_for_turn ; unconditional
-
-loc_68925:
-		LDA		#$FF
-		RTS
-loc_68928:
-		LDA		#$FE
-		RTS
-loc_6892B:
-		LDA		#$FD
-		RTS
-loc_6892E:
-		LDA		#$FC
+loc_688E7:				; CODE XREF: sub_6889C+11-j
+		LDX		#0		; code used at 8000
+		STX		byte_52		; code used at 8000
+loc_688EB:				; CODE XREF: sub_6889C+80-j
+		LDX		#0		; code used at 8000
+		STX		byte_51		; code used at 8000
+loc_688EF:				; CODE XREF: sub_6889C+87-j
+		LDX		byte_51		; code used as ind data	at 8000
+		LDA		byte_540,X	; code used at 8000
+		AND		#$78       ; code used as ind data at 8000
+		LSR		; code used at 8000
+		LSR		; code used as ind data	at 8000
+		LSR		; code used at 8000
+		CMP		byte_52		; code used at 8000
+		BNE		loc_68921	; code used as ind data	at 8000
+		JSR		sub_68931	; code used at 8000
+		LDA		byte_6A63	; code used at 8000
+		BEQ		loc_6890E	; code used at 8000
+		LDX		byte_4D		; code used at 8000
+		BEQ		loc_6892E	; code used at 8000
+		DEX				; code used at 8000
+		BEQ		loc_6892B	; code used at 8000
+		BNE		loc_68916	; code used at 8000
+loc_6890E:				; CODE XREF: sub_6889C+67-j
+		LDA		byte_4C		; code used at 8000
+		BEQ		loc_68925	; code used at 8000
+		LDA		byte_4D		; code used at 8000
+		BEQ		loc_68928	; code used at 8000
+loc_68916:				; CODE XREF: sub_6889C+70-j
+		INC		byte_52		; code used at 8000
+		LDA		byte_52		; code used as ind data	at 8000
+		CMP		#$C		; code used at 8000
+		BNE		loc_688EB	; code used at 8000
+		LDA		#0		; code used at 8000
+		RTS				; code used at 8000
+loc_68921:				; CODE XREF: sub_6889C+5F-j
+		INC		byte_51		; code used at 8000
+		BNE		loc_688EF	; code used as ind data	at 8000
+loc_68925:				; CODE XREF: sub_6889C+74-j
+		LDA		#$FF		; code used at 8000
+		RTS				; code used at 8000
+loc_68928:				; CODE XREF: sub_6889C+78-j
+		LDA		#$FE       ; code used at 8000
+		RTS				; code used at 8000
+loc_6892B:				; CODE XREF: sub_6889C+6E-j
+		LDA		#$FD       ; code used at 8000
+		RTS				; code used at 8000
+loc_6892E:				; CODE XREF: sub_6889C+6B-j
+		LDA		#$FC 
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68931:
-		BIT		_curent_battle_type_flags
-		BPL		loc_6897F ; branch for the normal battle scenario
-		BVS		loc_6897F
-		JSR		_bs_get_current_actor_number
-		BPL		loc_6897F
-		JSR		_calc_pads
-		LDA		_pads
-		AND		#2
-		BEQ		loc_6897F
+sub_68931:				; CODE XREF: sub_6889C+61-p
+		BIT		byte_6A63	; code used at 8000
+		BPL		loc_6897F	; code used at 8000
+		BVS		loc_6897F	; code used at 8000
+		JSR		sub_6B2B3	; code used at 8000
+		BPL		loc_6897F	; code used at 8000
+		JSR		_calc_pads	; code used at 8000
+		LDA		_pads		; code used at 8000
+		AND		#2		; code used at 8000
+		BEQ		loc_6897F	; code used at 8000
 		LDX		#$F
 		LDA		#0
-loc_6894A:
-		STA		_window_draw_buf+$60,X
+loc_6894A:				; CODE XREF: sub_68931+1D-j
+		STA		byte_460,X
 		DEX
 		BPL		loc_6894A
 		LDX		byte_6A67
 		LDA		byte_6A77,X
 		BPL		loc_68974
-		MSGX	_msg_m00,$0CB	; "Oh, calling it quits, it's okay to loose your bet?"
-		SYSX	_apu_load,SFX_MENU_PROMPT
-		SYSX	_display_window_ex,WND_TAVERN_YESNO
+		LDA		#$CB 
+		JSR		_b4_s9
+		BRK
+		.BYTE $86, $2F		; _syscall12
+		BRK
+		.BYTE $45, $E7		; _syscall0E
 		PHA
 		JSR		sub_6AA51
 		PLA
 		BNE		loc_6897C
-		MSGX	_msg_m00,$0CC	; "Very well, please come again"
-loc_6896F:
+		LDA		#$CC 
+		JSR		_b4_s9
+loc_6896F:				; CODE XREF: sub_68931+48-j
 		PLA
 		PLA
-		LDA		#$FC
+		LDA		#$FC 
 		RTS
-loc_68974:
-		MSGX	_msg_m00,$0CD	; "Oh, packing it in, What a shame"
+loc_68974:				; CODE XREF: sub_68931+25-j
+		LDA		#$CD 
+		JSR		_b4_s9
 		JMP		loc_6896F
-loc_6897C:
-		FARX	_bE_s5
-
-; land here when processing a battle turn
-loc_6897F:
-		LDA		#$10
-		JSR		sub_6B2C4 ; affects byte_566
-		LDA		#$EF
-		JSR		sub_6B300 ; affects byte_567
-		LDA		#ATTACK_BUFF_NONE
-		STA		_attack_buff_flags
-		LDX		_bs_curr_actor ; load actor number for this turn
-		LDA		byte_540,X ; read his action order table for enemy flag
-		BMI		.bs_enemy_turn
-		JMP		_bs_player_turn ; TAILCALL
-locret_68998:
-		RTS
-.bs_enemy_turn:
-		JSR		sub_68AC6
-		BEQ		locret_68998
-		LDX		_bs_curr_actor
-		LDA		byte_566
-		AND		#8
-		BNE		locret_68998
-		LDA		byte_566
-		AND		#4
-		BEQ		loc_689BC
-		LDA		byte_568
-		AND		#8
-		BEQ		loc_689BC
-		JSR		_rand_ex ; <-- not used during battle normally
-		CMP		#$C0
-		BCS		locret_68998
-loc_689BC: ; <- normal codepath
-		LDA		byte_54C,X ; read enemy move table, retrieve basic move type
-		AND		#$70
-		CMP		#$70
-		BEQ		locret_68998 ; test for 'no action'
-		JSR		_bs_get_current_actor_number ; read the current actor's number
-		STA		_acting_enemy
-		LDA		byte_567
-		AND		#$C
-		BNE		locret_68998
-		JSR		_b4_s29
-		LDA		byte_59
-		CMP		#2
-		BNE		loc_68A1E
-		JSR		_b4_s2A
-		LDX		byte_59 ; analyze result of above call
-		LDA		byte_68AFC,X ; 
-		CPX		#0
-		BEQ		loc_689F3 ; special case for value==0
-		CPX		#3
-		BEQ		loc_689F3 ; special case for value==3
-		JSR		_b4_sF_rand_mul_A ; peculiar. A is a small value (one of 1,2,3) and we randomize it.
-		CMP		#0
-		BNE		loc_689F3 ; handle nonzero result
-		LDA		#2 ; treat zero result as 2
-loc_689F3:
-		AND		#3 ; make sure result is small
-		TAX
-loc_689F6:
-		TXA
-		PHA
-		FARX	_bA_s3
-		LDX		_bs_curr_actor
-		LDA		byte_50
-		STA		byte_54C,X
-		LDA		byte_4F
+loc_6897C:				; CODE XREF: sub_68931+37-j
+		BRK
+		.BYTE 5, 7		; ofs 0x0015800a, -> dst _bE_s5
+loc_6897F:				; CODE XREF: sub_68931+3-j sub_68931+5-j
+					; sub_68931+A-j	sub_68931+13-j
+		LDA		#$10		; code used at 8000
+		JSR		sub_6B2C4	; code used at 8000
+		LDA		#$EF       ; code used at 8000
+		JSR		sub_6B300	; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		byte_575	; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_540,X	; code used at 8000
+		BMI		loc_68999	; code used at 8000
+		JMP		sub_694DA	; code used at 8000
+locret_68998:				; CODE XREF: sub_68931+6B-j
+					; sub_68931+74-j sub_68931+89-j
+					; sub_68931+92-j sub_68931+9E-j
+		RTS				; code used at 8000
+loc_68999:				; CODE XREF: sub_68931+62-j
+		JSR		sub_68AC6	; code used at 8000
+		BEQ		locret_68998	; code used as ind data	at 8000
+		LDX		byte_51		; code used as ind data	at 8000
+		LDA		byte_566	; code used at 8000
+		AND		#8		; code used at 8000
+		BNE		locret_68998	; code used at 8000
+		LDA		byte_566	; code used at 8000
+		AND		#4		; code used at 8000
+		BEQ		loc_689BC	; code used at 8000
+		LDA		byte_568	; code used at 8000
+		AND		#8		; code used at 8000
+		BEQ		loc_689BC	; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		#$C0       ; code used at 8000
+		BCS		locret_68998	; code used at 8000
+loc_689BC:				; CODE XREF: sub_68931+7B-j
+					; sub_68931+82-j
+		LDA		byte_54C,X	; code used at 8000
+		AND		#$70       ; code used at 8000
+		CMP		#$70       ; code used at 8000
+		BEQ		locret_68998	; code used at 8000
+		JSR		sub_6B2B3	; code used at 8000
+		STA		byte_64		; code used at 8000
+		LDA		byte_567	; code used at 8000
+		AND		#$C		; code used at 8000
+		BNE		locret_68998	; code used at 8000
+		JSR		_b4_s29		; code used at 8000
+		LDA		byte_59		; code used at 8000
+		CMP		#2		; code used at 8000
+		BNE		loc_68A1E	; code used at 8000
+		JSR		_b4_s2A		; code used at 8000
+		LDX		byte_59		; code used at 8000
+		LDA		byte_68AFC,X	; code used at 8000
+		CPX		#0		; code used at 8000
+		BEQ		loc_689F3	; code used at 8000
+		CPX		#3		; code used at 8000
+		BEQ		loc_689F3	; code used at 8000
+		JSR		_b4_sF		; code used at 8000
+		CMP		#0		; code used at 8000
+		BNE		loc_689F3	; code used at 8000
+		LDA		#2
+loc_689F3:				; CODE XREF: sub_68931+B3-j
+					; sub_68931+B7-j sub_68931+BE-j
+		AND		#3		; code used at 8000
+		TAX				; code used at 8000
+loc_689F6:				; CODE XREF: sub_68931+EA-j
+		TXA				; code used at 8000
+		PHA				; code used at 8000
+		BRK
+		.BYTE $9C, $17		; ofs 0x000f8006, -> dst _bA_s3
+		LDX		byte_51		; code used at 8000
+		LDA		byte_50		; code used at 8000
+		STA		byte_54C,X	; code used at 8000
+		LDA		byte_4F		; code used at 8000
+		STA		byte_558,X	; code used at 8000
+		JSR		sub_68A52	; code used at 8000
+		JSR		sub_6B3C7	; code used at 8000
+		PLA				; code used as ind data	at 8000
+		TAX				; code used at 8000
+		LDA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAY				; code used at 8000
+		LDA		byte_531,Y	; code used at 8000
+		AND		#$20       ; code used at 8000
+		BNE		locret_68A1D	; code used at 8000
+		DEX				; code used at 8000
+		BNE		loc_689F6	; code used at 8000
+locret_68A1D:				; CODE XREF: sub_68931+E7-j
+					; sub_68931+F6-j sub_68931+10F-j
+					; sub_68A52+3-j
+		RTS				; code used at 8000
+loc_68A1E:				; CODE XREF: sub_68931+A7-j
+		JSR		sub_68A52	; code used at 8000
+		JSR		sub_6B3C7	; code used at 8000
+		JSR		sub_6B95A	; code used at 8000
+		BNE		locret_68A1D	; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_643,X	; code used at 8000
+		STA		byte_54C,X	; code used at 8000
+		LDA		byte_653,X	; code used at 8000
+		BEQ		loc_68A42	; code used at 8000
+		STA		byte_558,X	; code used at 8000
+		PHA				; code used at 8000
+		JSR		sub_68A52	; code used at 8000
+		PLA				; code used at 8000
+		CMP		#1		; code used at 8000
+		BEQ		locret_68A1D	; code used at 8000
+loc_68A42:				; CODE XREF: sub_68931+103-j
+		LDX		byte_51		; code used at 8000
+		LDA		byte_64B,X	; code used at 8000
+		STA		byte_54C,X	; code used at 8000
+		LDA		byte_65B,X	; code used at 8000
+		BEQ		locret_68AC5	; code used at 8000
 		STA		byte_558,X
-		JSR		sub_68A52
-		JSR		sub_6B3C7
-		PLA
-		TAX
-		LDA		_acting_enemy
-		ASL
-		TAY
-		LDA		byte_530+1,Y
-		AND		#$20
-		BNE		locret_68A1D
-		DEX
-		BNE		loc_689F6
-locret_68A1D:
-		RTS
-loc_68A1E:
-		JSR		sub_68A52
-		JSR		sub_6B3C7
-		JSR		sub_6B95A
-		BNE		locret_68A1D
-		LDX		_bs_curr_actor
-		LDA		byte_643,X
-		STA		byte_54C,X
-		LDA		byte_653,X
-		BEQ		loc_68A42
-		STA		byte_558,X
-		PHA
-		JSR		sub_68A52
-		PLA
-		CMP		#1
-		BEQ		locret_68A1D
-loc_68A42:
-		LDX		_bs_curr_actor
-		LDA		byte_64B,X
-		STA		byte_54C,X
-		LDA		byte_65B,X
-		BEQ		locret_68AC5
-		STA		byte_558,X
-
-; =============== S U B	R O U T	I N E =======================================
-sub_68A52:
-		JSR		sub_68AC6
-		BEQ		locret_68A1D
-		LDA		#ATTACK_BUFF_NONE
-		STA		_attack_buff_flags
-		JSR		sub_69580
-		JSR		sub_6B3C7
-		ASL
-		TAX
-		LDA		byte_530,X
-		AND		byte_530+1,X
-		BPL		locret_68AC5
-		JSR		_b4_sA_clear_chatbox
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530+1,X
-		AND		#$20
-		BEQ		loc_68A7D
-		JMP		sub_68B00
-loc_68A7D:
-		LDA		_curent_battle_type_flags
-		BNE		loc_68A8F
-		LDA		byte_530+1,X
-		AND		#$10
-		BEQ		loc_68A92
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$73 ; "is confused"
-		JSR		_b4_sA_clear_chatbox
-loc_68A8F:
-		JSR		sub_6870D
-loc_68A92:
-		JSR		sub_6B2F5
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		CMP		#$3B
-		BCC		loc_68AA4
-		JSR		sub_6B2FE
-		JMP		loc_68AAB
-loc_68AA4:
-		CMP		#$13
-		BCS		loc_68AAB
-		JSR		sub_6B2FE
-loc_68AAB:
-		LDA		byte_568
-		ORA		#8
-		STA		byte_568
-		LDA		byte_558,X
-		ASL
-		TAX
-		LDA		_bs_emove_fptr_stage1_tbl,X
-		STA		word_3C
-		LDA		_bs_emove_fptr_stage1_tbl+1,X
-		STA		word_3C+1
-		JMP		(word_3C)
-locret_68AC5:
-		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68AC6:
-		LDA		_curent_battle_type_flags
-		BEQ		loc_68AD1
-		LDX		_bs_num_live_enemies
-		BEQ		locret_68AD0
-		DEX
-locret_68AD0:
-		RTS
-loc_68AD1:
-		LDA		_bs_num_live_players
-		BEQ		locret_68AFB
-		JSR		_sram_b0_s33_count_non_dead_party_chars
-		LDX		#0
-loc_68ADA:
-		TXA
-		ASL
-		TAY
-		LDA		_players_status+1,Y
-		AND		_players_status,Y
-		BPL		loc_68AEE
-		LDA		_players_status+1,Y
-		AND		#$40
-		BEQ		loc_68AEE
-		DEC		word_4
-loc_68AEE:
-		INX
-		CPX		#4
-		BNE		loc_68ADA
-		LDA		word_4
-		BNE		loc_68AF9
-		STA		_bs_num_live_players
-loc_68AF9:
-		LDA		_bs_num_live_players
-locret_68AFB:
-		RTS
-; =============== T A B	L E =================================================
-; Related to enemy movesets
-;
+sub_68A52:				; CODE XREF: sub_68931+D6-p
+					; sub_68931:loc_68A1E-p	sub_68931+109-p
+		JSR		sub_68AC6	; code used at 8000
+		BEQ		locret_68A1D	; code used at 8000
+		LDA		#0		; code used as ind data	at 8000
+		STA		byte_575	; code used at 8000
+		JSR		sub_69580	; code used at 8000
+		JSR		sub_6B3C7	; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		AND		byte_531,X	; code used at 8000
+		BPL		locret_68AC5	; code used at 8000
+		JSR		_b4_sA		; code used at 8000
+		LDA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_531,X	; code used at 8000
+		AND		#$20       ; code used at 8000
+		BEQ		loc_68A7D	; code used at 8000
+		JMP		sub_68B00	; code used at 8000
+loc_68A7D:				; CODE XREF: sub_68A52+26-j
+		LDA		byte_6A63	; code used at 8000
+		BNE		loc_68A8F	; code used at 8000
+		LDA		byte_531,X	; code used at 8000
+		AND		#$10		; code used at 8000
+		BEQ		loc_68A92	; code used at 8000
+		BRK
+		.BYTE $73, $F7		; _syscall0F
+		JSR		_b4_sA
+loc_68A8F:				; CODE XREF: sub_68A52+2E-j
+		JSR		sub_6870D	; code used at 8000
+loc_68A92:				; CODE XREF: sub_68A52+35-j
+		JSR		sub_6B2F5	; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		CMP		#$3B       ; code used at 8000
+		BCC		loc_68AA4	; code used at 8000
+		JSR		sub_6B2FE	; code used at 8000
+		JMP		loc_68AAB	; code used at 8000
+loc_68AA4:				; CODE XREF: sub_68A52+4A-j
+		CMP		#$13		; code used at 8000
+		BCS		loc_68AAB	; code used at 8000
+		JSR		sub_6B2FE	; code used at 8000
+loc_68AAB:				; CODE XREF: sub_68A52+4F-j
+					; sub_68A52+54-j
+		LDA		byte_568	; code used at 8000
+		ORA		#8		; code used at 8000
+		STA		byte_568	; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		off_6BDAA,X	; code used at 8000
+		STA		word_3C		; code used at 8000
+		LDA		off_6BDAA+1,X	; code used at 8000
+		STA		word_3C+1	; code used at 8000
+		JMP		(word_3C)	; code used at 8000
+locret_68AC5:				; CODE XREF: sub_68931+11C-j
+					; sub_68A52+18-j
+		RTS				; code used as ind data	at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68AC6:				; CODE XREF: sub_68931:loc_68999-p
+					; sub_68A52-p sub_694DA+5-p
+		LDA		byte_6A63	; code used at 8000
+		BEQ		loc_68AD1	; code used at 8000
+		LDX		byte_4D		; code used at 8000
+		BEQ		locret_68AD0	; code used at 8000
+		DEX				; code used at 8000
+locret_68AD0:				; CODE XREF: sub_68AC6+7-j
+		RTS				; code used at 8000
+loc_68AD1:				; CODE XREF: sub_68AC6+3-j
+		LDA		byte_4C		; code used as ind data	at 8000
+		BEQ		locret_68AFB	; code used as ind data	at 8000
+		JSR		_sram_bank0_sub33 ; code used as ind data at 8000
+		LDX		#0		; code used at 8000
+loc_68ADA:				; CODE XREF: sub_68AC6+2B-j
+		TXA				; code used as ind data	at 8000
+		ASL		; code used as ind data	at 8000
+		TAY				; code used at 8000
+		LDA		byte_73D,Y	; code used at 8000
+		AND		byte_73C,Y	; code used as ind data	at 8000
+		BPL		loc_68AEE	; code used as ind data	at 8000
+		LDA		byte_73D,Y	; code used at 8000
+		AND		#$40       ; code used at 8000
+		BEQ		loc_68AEE	; code used at 8000
+		DEC		word_4		; code used at 8000
+loc_68AEE:				; CODE XREF: sub_68AC6+1D-j
+					; sub_68AC6+24-j
+		INX				; code used as ind data	at 8000
+		CPX		#4		; code used as ind data	at 8000
+		BNE		loc_68ADA	; code used at 8000
+		LDA		word_4		; code used at 8000
+		BNE		loc_68AF9	; code used at 8000
+		STA		byte_4C		; code used at 8000
+loc_68AF9:				; CODE XREF: sub_68AC6+2F-j
+		LDA		byte_4C		; code used as ind data	at 8000
+locret_68AFB:				; CODE XREF: sub_68AC6+D-j
+					; sub_68B3B+14-j
+		RTS				; code used at 8000
 byte_68AFC:
-		.BYTE	  1,  3,  3,  2
+		.BYTE	1,  3,	3,  2	; DATA XREF: sub_68931+AE-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68B00:
-		LDA		byte_530,X
-		AND		#3
-		TAY
-		LDA		byte_6B44E,Y
-		STA		word_4
-		JSR		_rand_ex
-		CMP		word_4
-		BEQ		loc_68B24
-		BCC		loc_68B24
-		DEY
-		STY		word_4
-		LDA		byte_530,X
-		AND		#$FC
-		ORA		word_4
-		STA		byte_530,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1B ; "is asleep"
-loc_68B24:
-		LDA		byte_530+1,X
-		AND		#$DF
-		STA		byte_530+1,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1C ; "has awakened"
+sub_68B00:				; CODE XREF: sub_68A52+28-j
+		LDA		byte_530,X	; code used at 8000
+		AND		#3		; code used at 8000
+		TAY				; code used at 8000
+		LDA		byte_6B44E,Y	; code used at 8000
+		STA		word_4		; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		word_4		; code used at 8000
+		BEQ		loc_68B24	; code used at 8000
+		BCC		loc_68B24	; code used at 8000
+		DEY				; code used at 8000
+		STY		word_4		; code used at 8000
+		LDA		byte_530,X	; code used as ind data	at 8000
+		AND		#$FC       ; code used at 8000
+		ORA		word_4		; code used at 8000
+		STA		byte_530,X	; code used at 8000
+		BRK
+		.BYTE $1B, $F		; _syscall10
+loc_68B24:				; CODE XREF: sub_68B00+10-j
+					; sub_68B00+12-j
+		LDA		byte_531,X	; code used at 8000
+		AND		#$DF       ; code used at 8000
+		STA		byte_531,X	; code used at 8000
+		BRK
+		.BYTE $1C, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_00_assessing:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$00 ; "is assessing the situation"
+sub_68B2F:				; DATA XREF: BANK4:off_6BDAA-o
+		BRK
+		.BYTE 0, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-; interesting that it just seems to print a message. same for the player's parry command. where does the parry flag get set?
-_bs_emove_stage1_01_protects_itself:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$04 ; "protects itself"
+sub_68B32:				; DATA XREF: BANK4:BDAC-o
+		BRK
+		.BYTE 4, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_02_regular_attack:
-		JSR		_attacks_msg_and_sound
-		JSR		sub_6B30E
+sub_68B35:				; CODE XREF: sub_68BC9+7-j
+					; DATA XREF: BANK4:BDAE-o
+		JSR		sub_68BB0	; ind code used	at 8000
+		JSR		sub_6B30E	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68B3B:
-		JSR		sub_6AD2B
-		JSR		_bs_extract_target_from_move
-		BPL		loc_68B49
-		JSR		sub_6AD8F
-		JMP		loc_68B5D
-loc_68B49:
-		STA		byte_CE
-		TAY
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_68AFB
-		JSR		sub_6B1E8
-		BCS		loc_68B75
-		JSR		_rand_ex
-		CMP		#4
-		BCC		loc_68B75
-loc_68B5D:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530,X
-		AND		#$10
-		BEQ		loc_68B84
-		JSR		_rand_ex
-		CMP		#$A0
-		BCS		loc_68B84
-		JSR		sub_68BB6
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$22 ; "missed! no damage to enemy"
-loc_68B75:
-		LDX		byte_CE
-		LDA		_player_battle_order_and_flags,X
-		AND		#8
-		BNE		loc_68B5D
-		JSR		sub_68BB6
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$07 ; "dodges nimbly"
-loc_68B84:
-		LDA		byte_565
-		LDX		_acting_enemy
-		INX
-loc_68B8A:
-		LSR
-		DEX
-		BNE		loc_68B8A
-		BCC		loc_68B94
+sub_68B3B:				; CODE XREF: sub_68BF0+6-p sub_68C0A+6-p
+					; sub_68C26+6-p
+		JSR		sub_6AD2B	; code used at 8000
+		JSR		sub_6B2A3	; code used as ind data	at 8000
+		BPL		loc_68B49	; code used as ind data	at 8000
+		JSR		sub_6AD8F	; code used at 8000
+		JMP		loc_68B5D	; code used at 8000
+loc_68B49:				; CODE XREF: sub_68B3B+6-j
+		STA		byte_CE		; code used at 8000
+		TAY				; code used at 8000
+		JSR		sub_68F0C	; code used as ind data	at 8000
+		BPL		locret_68AFB	; code used as ind data	at 8000
+		JSR		sub_6B1E8	; code used at 8000
+		BCS		loc_68B75	; code used as ind data	at 8000
+		JSR		sub_6ACBE	; code used as ind data	at 8000
+		CMP		#4		; code used as ind data	at 8000
+		BCC		loc_68B75	; code used at 8000
+loc_68B5D:				; CODE XREF: sub_68B3B+B-j
+					; sub_68B3B+41-j
+		LDA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		AND		#$10		; code used at 8000
+		BEQ		loc_68B84	; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		#$A0       ; code used at 8000
+		BCS		loc_68B84	; code used at 8000
+		JSR		sub_68BB6	; code used at 8000
+		BRK
+		.BYTE $22, $F		; _syscall10
+loc_68B75:				; CODE XREF: sub_68B3B+19-j
+					; sub_68B3B+20-j
+		LDX		byte_CE		; code used at 8000
+		LDA		byte_6A9B,X	; code used at 8000
+		AND		#8		; code used at 8000
+		BNE		loc_68B5D	; code used at 8000
+		JSR		sub_68BB6	; code used at 8000
+		BRK
+		.BYTE 7, $F		; _syscall10
+loc_68B84:				; CODE XREF: sub_68B3B+2B-j
+					; sub_68B3B+32-j
+		LDA		byte_565	; code used at 8000
+		LDX		byte_64		; code used at 8000
+		INX				; code used at 8000
+loc_68B8A:				; CODE XREF: sub_68B3B+51-j
+		LSR		; code used at 8000
+		DEX				; code used at 8000
+		BNE		loc_68B8A	; code used at 8000
+		BCC		loc_68B94	; code used at 8000
 		ASL		word_4
 		ROL		word_4+1
-loc_68B94:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_68BAB
-		STA		byte_D2
-		STA		byte_CE
-		LDA		_attack_buff_flags
-		AND		#$20
-		BEQ		loc_68BA8 ; branch of $20 flag is set
+loc_68B94:				; CODE XREF: sub_68B3B+53-j
+					; sub_68BC9+24-j
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_68BAB	; code used at 8000
+		STA		byte_D2		; code used at 8000
+		STA		byte_CE		; code used at 8000
+		LDA		byte_575	; code used at 8000
+		AND		#$20       ; code used at 8000
+		BEQ		loc_68BA8	; code used at 8000
 		LSR		word_4+1
 		ROR		word_4
-loc_68BA8:
-		JMP		loc_6A58C
-
-loc_68BAB:
-		STA		_acting_enemy
-		JMP		loc_6A42E
-
-; =============== S U B	R O U T	I N E =======================================
-_attacks_msg_and_sound:
-		SYSX	_apu_load,SFX_ENEMY_ATTACKING
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$01 ; "attacks!"
+loc_68BA8:				; CODE XREF: sub_68B3B+67-j
+		JMP		loc_6A58C	; code used at 8000
+loc_68BAB:				; CODE XREF: sub_68B3B+5C-j
+		STA		byte_64		; code used at 8000
+		JMP		loc_6A42E	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68BB6:
-		LDA		#$20
-		JSR		sub_6B2BB
-		SYSX	_apu_load,SFX_ENEMY_ATTACK_MISS
-		JSR		_bs_extract_target_from_move
-		BMI		loc_68BC6
-		JMP		sub_6B3D2
-loc_68BC6:
-		JMP		sub_6B5B7
+sub_68BB0:				; CODE XREF: sub_68B35-p
+					; sub_68BC9:loc_68BD3-p	sub_68BF0-p
+					; sub_68C0A-p sub_68C26-p
+		BRK
+		.BYTE $8B, $2F		; _syscall12
+		BRK
+		.BYTE 1, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-; Is this going to tweak a 'result' value to pick which "effect" to run depending on whether the crit passed or failed?
-;
-_bs_emove_stage1_03_attack_maybe_crit:
-		JSR		_rand_ex
-		CMP		#$20
-		BCC		loc_68BD3
-		JMP		_bs_emove_stage1_02_regular_attack
-loc_68BD3:
-		JSR		_attacks_msg_and_sound
-		JSR		sub_6B30E
-		SYSX	_apu_load,SFX_ENEMY_CRIT
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$11 ; "a terrible blow!"
-		JSR		_bs_load_enemy_prop_ATK
-		LDA		byte_59
-		STA		word_4
-		LDA		byte_5A
-		STA		word_4+1
-		JSR		sub_6ADA4
-		JMP		loc_68B94
+sub_68BB6:				; CODE XREF: sub_68B3B+34-p
+					; sub_68B3B+43-p
+		LDA		#$20       ; code used at 8000
+		JSR		sub_6B2BB	; code used at 8000
+		BRK
+		.BYTE $8D, $2F		; _syscall12
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_68BC6	; code used at 8000
+		JMP		sub_6B3D2	; code used at 8000
+loc_68BC6:				; CODE XREF: sub_68BB6+B-j
+		JMP		sub_6B5B7	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_04_attack_maybe_sleep:
-		JSR		_attacks_msg_and_sound
-		JSR		sub_6B30E
-		JSR		sub_68B3B
-		JSR		sub_68C42
-		BNE		locret_68C09
-		JSR		_bs_extract_target_from_move
-		LDA		byte_CE
-		JSR		sub_6B2E6
-		JSR		sub_69C9D
-locret_68C09:
-		RTS
+sub_68BC9:				; DATA XREF: BANK4:BDB0-o
+		JSR		sub_6ACBE	; ind code used	at 8000
+		CMP		#$20       ; code used at 8000
+		BCC		loc_68BD3	; code used at 8000
+		JMP		sub_68B35	; code used at 8000
+loc_68BD3:				; CODE XREF: sub_68BC9+5-j
+		JSR		sub_68BB0	; code used at 8000
+		JSR		sub_6B30E	; code used at 8000
+		BRK
+		.BYTE $88, $2F		; _syscall12
+		BRK
+		.BYTE $11, $F7		; _syscall0F
+		JSR		sub_6B763	; code used at 8000
+		LDA		byte_59		; code used at 8000
+		STA		word_4		; code used at 8000
+		LDA		byte_5A		; code used at 8000
+		STA		word_4+1	; code used at 8000
+		JSR		sub_6ADA4	; code used at 8000
+		JMP		loc_68B94	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_05_attack_maybe_poison:
-		JSR		_attacks_msg_and_sound
-		JSR		sub_6B30E
-		JSR		sub_68B3B
-		JSR		sub_68C42
-		BNE		locret_68C09
-		JSR		sub_6B2E6
-		JSR		_bs_extract_target_from_move
-		STA		byte_CE
-		JSR		sub_68E1E
-		JMP		_b4_s6_display_bs_status_wnd
+sub_68BF0:				; DATA XREF: BANK4:BDB2-o
+		JSR		sub_68BB0	; ind code used	at 8000
+		JSR		sub_6B30E	; code used at 8000
+		JSR		sub_68B3B	; code used at 8000
+		JSR		sub_68C42	; code used at 8000
+		BNE		locret_68C09	; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		LDA		byte_CE		; code used at 8000
+		JSR		sub_6B2E6	; code used at 8000
+		JSR		sub_69C9D	; code used at 8000
+locret_68C09:				; CODE XREF: sub_68BF0+C-j sub_68C0A+C-j
+					; sub_68C26+C-j
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_06_attack_maybe_numb:
-		JSR		_attacks_msg_and_sound
-		JSR		sub_6B30E
-		JSR		sub_68B3B
-		JSR		sub_68C42
-		BNE		locret_68C09
-		JSR		_bs_extract_target_from_move
-		STA		byte_CE
-		JSR		sub_6B2E6
-		JSR		_bs_emove_scorchingbreath_foreach_cb
-		JMP		_b4_s6_display_bs_status_wnd
+sub_68C0A:				; DATA XREF: BANK4:BDB4-o
+		JSR		sub_68BB0	; ind code used	at 8000
+		JSR		sub_6B30E	; code used at 8000
+		JSR		sub_68B3B	; code used at 8000
+		JSR		sub_68C42	; code used at 8000
+		BNE		locret_68C09	; code used at 8000
+		JSR		sub_6B2E6	; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		STA		byte_CE		; code used at 8000
+		JSR		sub_68E1E	; code used at 8000
+		JMP		_b4_s6		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68C42:
-		LDA		#$20
-		AND		byte_566
-		RTS
+sub_68C26:				; DATA XREF: BANK4:BDB6-o
+		JSR		sub_68BB0	; ind code used	at 8000
+		JSR		sub_6B30E	; code used at 8000
+		JSR		sub_68B3B	; code used at 8000
+		JSR		sub_68C42	; code used at 8000
+		BNE		locret_68C09	; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		STA		byte_CE		; code used at 8000
+		JSR		sub_6B2E6	; code used at 8000
+		JSR		sub_68E69	; code used at 8000
+		JMP		_b4_s6		; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_07_try_flee:
-		JSR		_bs_get_current_actor_number
-		STA		_acting_enemy
-		SYSX	_apu_load,SFX_RUNAWAY
-		LDA		#$50 ; "<enemy> starts to flee
-		JSR		_wrap_bE_s6_msg_mFF_arg0_safe
-		JSR		sub_6ADBF
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		#0
-		STA		byte_530,X ; clear out enemy status?
-		JMP		_b4_s21_message_half_delay_or_wait_for_keypress
+sub_68C42:				; CODE XREF: sub_68BF0+9-p sub_68C0A+9-p
+					; sub_68C26+9-p	sub_696E8+36-p
+		LDA		#$20       ; code used at 8000
+		AND		byte_566	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_08_reinforce_own_type:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$4B ; "calls for reinforcements"
-		JSR		_bs_get_current_actor_number
-		STA		_acting_enemy
-		JSR		sub_6B91D
-		LDX		byte_59
-		LDA		byte_6A6F,X ; get the type of enemy in this group
-		JSR		sub_68D59 ; are we testing to see if theres room?
-		BCS		loc_68C7C
+sub_68C48:				; DATA XREF: BANK4:BDB8-o
+		JSR		sub_6B2B3	; ind code used	at 8000
+		STA		byte_64		; code used at 8000
+		BRK
+		.BYTE $83, $2F		; _syscall12
+		LDA		#$50       ; code used at 8000
+		JSR		sub_6A96F	; code used at 8000
+		JSR		sub_6ADBF	; code used at 8000
+		LDA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		byte_530,X	; code used at 8000
+		JMP		_b4_s21		; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68C64:				; DATA XREF: BANK4:BDBA-o
+		BRK
+		.BYTE $4B, $F7		; _syscall0F
+		JSR		sub_6B2B3	; code used at 8000
+		STA		byte_64		; code used at 8000
+		JSR		sub_6B91D	; code used at 8000
+		LDX		byte_59		; code used at 8000
+		LDA		byte_6A6F,X	; code used at 8000
+		JSR		sub_68D59	; code used at 8000
+		BCS		loc_68C7C	; code used at 8000
 		JMP		loc_68D56
-loc_68C7C:
-		LDA		byte_45
-		FARX	_b2_sA
-		BCC		loc_68C86
-		JMP		loc_68D56
-loc_68C86:
-		LDX		byte_47
-		LDA		byte_45
-		STA		byte_6A6F,X
-		STA		byte_6A73,X
-		LDA		byte_6A77,X
-		ORA		#$80
-		STA		byte_6A77,X
-		LDX		#0
-loc_68C9A:
-		LDA		byte_530,X
-		BPL		loc_68CB2
-		INX
-		INX
-		CPX		#$10
-		BNE		loc_68C9A
-		LDX		#0
-loc_68CA7:
-		LDA		byte_530+1,X
-		BPL		loc_68CB2
-		INX
-		INX
-		CPX		#$10
-		BNE		loc_68CA7
-loc_68CB2:
-		TXA
-		LSR
-		STA		byte_46
-		LDA		byte_47
-		PHA
-		ASL
-		ASL
-		ORA		#$80
-		STA		byte_530,X
-		LDA		#$80
-		STA		byte_530+1,X
-		PLA
-		ASL
-		ASL
-		ASL
-		STA		byte_45
-		TAX
-		LDY		#8
-loc_68CCE:
-		LDA		byte_6A7B,X
-		BPL		loc_68CD9
-		AND		#7
-		CMP		byte_46
-		BEQ		loc_68CED
-loc_68CD9:
-		INX
-		DEY
-		BNE		loc_68CCE
-		LDX		byte_45
-		LDA		#8
-		STA		word_4
-loc_68CE3:
-		LDA		byte_6A7B,X
-		BPL		loc_68CED
-		INX
-		DEC		word_4
-		BNE		loc_68CE3
-loc_68CED:
-		LDA		#$80
-		ORA		byte_46
-		STA		byte_6A7B,X
-		LDA		byte_46
-		STA		_acting_enemy
-		JSR		_bs_read_enemy_prop_HP
-		JSR		_bs_enemy_prop_prepare_u16
-		STA		_enemy_HP,X
-		TYA
-		STA		_enemy_HP+1,X
-		JSR		_bs_load_enemy_prop_MP
-		LDA		byte_59
-		LDX		_acting_enemy
-		STA		_enemy_MP,X
-		JSR		_bs_load_enemy_prop_DEF
-		JSR		_bs_enemy_prop_prepare_u16
-		STA		_enemy_DEF,X
-		TYA
-		STA		byte_530+1,X ; weird, was that really DEF?
-		JSR		_bs_load_enemy_prop_AGI
-		LDX		_acting_enemy
-		STA		_enemy_AGI,X
-		TXA
+loc_68C7C:				; CODE XREF: sub_68C64+13-j
+					; sub_68D3F+14-j
+		LDA		byte_45		; code used at 8000
+		BRK
+		.BYTE $69, 7		; ofs 0x00038014, -> dst _b2_sA
+		BCC		loc_68C86	; code used at 8000
+		JMP		loc_68D56	; code used at 8000
+loc_68C86:				; CODE XREF: sub_68C64+1D-j
+		LDX		byte_47		; code used at 8000
+		LDA		byte_45		; code used at 8000
+		STA		byte_6A6F,X	; code used at 8000
+		STA		byte_6A73,X	; code used at 8000
+		LDA		byte_6A77,X	; code used at 8000
+		ORA		#$80       ; code used at 8000
+		STA		byte_6A77,X	; code used at 8000
+		LDX		#0		; code used at 8000
+loc_68C9A:				; CODE XREF: sub_68C64+3F-j
+		LDA		byte_530,X	; code used at 8000
+		BPL		loc_68CB2	; code used at 8000
+		INX				; code used at 8000
+		INX				; code used at 8000
+		CPX		#$10		; code used at 8000
+		BNE		loc_68C9A	; code used at 8000
+		LDX		#0		; code used at 8000
+loc_68CA7:				; CODE XREF: sub_68C64+4C-j
+		LDA		byte_531,X	; code used at 8000
+		BPL		loc_68CB2	; code used at 8000
+		INX				; code used at 8000
+		INX				; code used at 8000
+		CPX		#$10		; code used at 8000
+		BNE		loc_68CA7	; code used at 8000
+loc_68CB2:				; CODE XREF: sub_68C64+39-j
+					; sub_68C64+46-j
+		TXA				; code used at 8000
+		LSR		; code used at 8000
+		STA		byte_46		; code used at 8000
+		LDA		byte_47		; code used at 8000
+		PHA				; code used at 8000
+		ASL		; code used at 8000
+		ASL		; code used at 8000
+		ORA		#$80       ; code used at 8000
+		STA		byte_530,X	; code used at 8000
+		LDA		#$80       ; code used at 8000
+		STA		byte_531,X	; code used at 8000
+		PLA				; code used at 8000
+		ASL		; code used at 8000
+		ASL		; code used at 8000
+		ASL		; code used at 8000
+		STA		byte_45		; code used at 8000
+		TAX				; code used at 8000
+		LDY		#8		; code used at 8000
+loc_68CCE:				; CODE XREF: sub_68C64+77-j
+		LDA		byte_6A7B,X	; code used at 8000
+		BPL		loc_68CD9	; code used at 8000
+		AND		#7		; code used at 8000
+		CMP		byte_46		; code used at 8000
+		BEQ		loc_68CED	; code used at 8000
+loc_68CD9:				; CODE XREF: sub_68C64+6D-j
+		INX				; code used at 8000
+		DEY				; code used at 8000
+		BNE		loc_68CCE	; code used at 8000
+		LDX		byte_45		; code used at 8000
+		LDA		#8		; code used at 8000
+		STA		word_4		; code used at 8000
+loc_68CE3:				; CODE XREF: sub_68C64+87-j
+		LDA		byte_6A7B,X	; code used at 8000
+		BPL		loc_68CED	; code used at 8000
+		INX				; code used at 8000
+		DEC		word_4		; code used at 8000
+		BNE		loc_68CE3	; code used at 8000
+loc_68CED:				; CODE XREF: sub_68C64+73-j
+					; sub_68C64+82-j
+		LDA		#$80       ; code used at 8000
+		ORA		byte_46		; code used at 8000
+		STA		byte_6A7B,X	; code used at 8000
+		LDA		byte_46		; code used at 8000
+		STA		byte_64		; code used at 8000
+		JSR		sub_6B6B8	; code used at 8000
+		JSR		sub_68D7F	; code used at 8000
+		STA		byte_500,X	; code used at 8000
+		TYA				; code used at 8000
+		STA		byte_501,X	; code used at 8000
+		JSR		sub_6B72F	; code used at 8000
+		LDA		byte_59		; code used at 8000
+		LDX		byte_64		; code used at 8000
+		STA		byte_510,X	; code used at 8000
+		JSR		sub_6B786	; code used at 8000
+		JSR		sub_68D7F	; code used at 8000
+		STA		byte_520,X	; code used at 8000
+		TYA				; code used at 8000
+		STA		byte_521,X	; code used at 8000
+		JSR		sub_6B746	; code used at 8000
+		LDX		byte_64		; code used at 8000
+		STA		byte_518,X	; code used at 8000
+		TXA				; code used at 8000
+		CLC				; code used at 8000
+		ADC		#4		; code used at 8000
+		TAX				; code used at 8000
+		LDA		#$70       ; code used at 8000
+		STA		byte_54C,X	; code used at 8000
+		JSR		sub_6B5B7	; code used at 8000
+		INC		byte_4D		; code used at 8000
+		BRK
+		.BYTE $4C, $F7		; _syscall0F
+		JMP		sub_6AA34	; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68D39:				; DATA XREF: BANK4:BE20-o BANK4:BE22-o
+					; BANK4:BE24-o BANK4:BE26-o BANK4:BE28-o
+		JSR		sub_68D3F	; ind code used	at 8000
+		JMP		sub_6B3DB	; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68D3F:				; CODE XREF: sub_68D39-p
+		BRK
+		.BYTE $4B, $F7		; _syscall0F
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		SEC				; code used at 8000
+		SBC		#$3B       ; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_68D88,X	; code used at 8000
+		JSR		sub_68D59	; code used at 8000
+		BCC		loc_68D56	; code used at 8000
+		JMP		loc_68C7C	; code used at 8000
+loc_68D56:				; CODE XREF: sub_68C64+15-j
+					; sub_68C64+1F-j sub_68D3F+12-j
+		BRK
+		.BYTE $4D, $F		; _syscall10
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68D59:				; CODE XREF: sub_68C64+10-p
+					; sub_68D3F+F-p
+		STA		byte_45		; code used at 8000
+		LDX		#0		; code used at 8000
+loc_68D5D:				; CODE XREF: sub_68D59+10-j
+		LDA		byte_530,X	; code used at 8000
+		INX				; code used at 8000
+		AND		byte_530,X	; code used at 8000
+		BPL		loc_68D6D	; code used at 8000
+		INX				; code used at 8000
+		CPX		#$10		; code used at 8000
+		BNE		loc_68D5D	; code used at 8000
 		CLC
-		ADC		#4 ; adjust from enemy number to actor number
-		TAX
-		LDA		#$70 ; store 'no move' into enemy action table
-		STA		byte_54C,X
-		JSR		sub_6B5B7
-		INC		_bs_num_live_enemies
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$4C ; "another one of me appears"
-		JMP		sub_6AA34
-
-; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_reinforce_specific:
-		JSR		sub_68D3F
-		JMP		sub_6B3DB
-
-; =============== S U B	R O U T	I N E =======================================
-sub_68D3F:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$4B ; "calls for reinforcements"
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		SEC
-		SBC		#$3B
-		TAX
-		LDA		_bs_reinforce_specific_tbl,X
-		JSR		sub_68D59
-		BCC		loc_68D56
-		JMP		loc_68C7C
-loc_68D56:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$4D ; "but no help arrives!"
-
-; =============== S U B	R O U T	I N E =======================================
-sub_68D59:
-		STA		byte_45
-		LDX		#0
-loc_68D5D:
-		LDA		byte_530,X
-		INX
-		AND		byte_530,X
-		BPL		loc_68D6D
-		INX
-		CPX		#$10
-		BNE		loc_68D5D
+		RTS
+loc_68D6D:				; CODE XREF: sub_68D59+B-j
+		LDX		#3		; code used at 8000
+loc_68D6F:				; CODE XREF: sub_68D59+1E-j
+		LDA		byte_6A6F,X	; code used at 8000
+		CMP		byte_45		; code used at 8000
+		BEQ		loc_68D7B	; code used at 8000
+		DEX				; code used at 8000
+		BPL		loc_68D6F	; code used at 8000
 		CLC
 		RTS
-loc_68D6D:
-		LDX		#3
-loc_68D6F:
-		LDA		byte_6A6F,X
-		CMP		byte_45
-		BEQ		loc_68D7B
-		DEX
-		BPL		loc_68D6F
-		CLC
-		RTS
-loc_68D7B:
-		STX		byte_47
-		SEC
-		RTS
+loc_68D7B:				; CODE XREF: sub_68D59+1B-j
+		STX		byte_47		; code used at 8000
+		SEC				; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; A utility used while loading enemy props, loads A and Y with word[59] and X with a pointer suitable for storing it
-;
-_bs_enemy_prop_prepare_u16:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_59
-		LDY		byte_5A
-		RTS
-
-; =============== T A B	L E =================================================
-; Enemy arguments for the 'reinforce specific' enemy actions
-;
-_bs_reinforce_specific_tbl:
-		.BYTE	  #ENEMY_HEALER
-		.BYTE	  #ENEMY_GRANITE_TITAN
-		.BYTE	  #ENEMY_HORK
-		.BYTE	  #ENEMY_ELYSIUM_BIRD
-		.BYTE	  #ENEMY_VOODOO_SHAMAN
+sub_68D7F:				; CODE XREF: sub_68C64+97-p
+					; sub_68C64+AE-p
+		LDA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_59		; code used at 8000
+		LDY		byte_5A		; code used as ind data	at 8000
+		RTS				; code used at 8000
+byte_68D88:
+		.BYTE	9,$75,$47,$56,$59 ; DATA XREF: sub_6858A+C-r
+					; sub_68D3F+C-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_09_curious_dance:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$3A ; "dances a curious dance"
-		LDA		#1
-		JSR		sub_6B307
-		JSR		sub_6B30E
-		JSR		_bs_extract_target_from_move
-		BMI		loc_68DA8
-		STA		byte_CE
-		TAY
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_68DB0
-		JMP		sub_6A61F
-loc_68DA8:
-		STA		_acting_enemy
-		JSR		locret_68DB0
+sub_68D8D:				; DATA XREF: BANK4:BDBC-o
+		BRK
+		.BYTE $3A, $F7		; _syscall0F
+		LDA		#1		; code used at 8000
+		JSR		sub_6B307	; code used at 8000
+		JSR		sub_6B30E	; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_68DA8	; code used at 8000
+		STA		byte_CE		; code used at 8000
+		TAY				; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		nullsub_5	; code used at 8000
+		JMP		sub_6A61F	; code used at 8000
+loc_68DA8:				; CODE XREF: sub_68D8D+E-j
+		STA		byte_64
+		JSR		nullsub_5
 		JMP		sub_6A6D9
-locret_68DB0:
+
+; =============== S U B	R O U T	I N E =======================================
+nullsub_5:				; CODE XREF: sub_68D8D+16-j
+					; sub_68D8D+1D-p
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-; several breath attacks are handled by this one
-_bs_emove_stage1_0A_through_0F_breath_attacks:
-		SYSX	_apu_load,SFX_BREATH_ATTACK
-		LDA		#$36 ; "emits gales of blazing breath"
-		STA		word_4
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		CMP		#$D ; a key reference point in the middle of the breath attacks, dividing them in 2 probably
-		BCC		loc_68DC5
-		LDA		#$37 ; "emits gales of blizzard breath"
-		STA		word_4
-loc_68DC5:
-		LDA		word_4
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
-		JSR		sub_6B32F
-		JSR		_bs_extract_target_from_move
-		BMI		loc_68DD5
-		JMP		loc_68EE6
-loc_68DD5:
-		LDA		_bs_curr_actor
-		LDA		byte_558,X
-		CLC
-		ADC		#2
-		ASL
-		TAX
-		LDA		word_6B4C5,X
-		STA		byte_55
-		LDA		word_6B4C5+1,X
-		STA		byte_56
-		JMP		sub_697DE
+sub_68DB1:				; DATA XREF: BANK4:BDBE-o BANK4:BDC0-o
+					; BANK4:BDC2-o BANK4:BDC4-o BANK4:BDC6-o
+					; BANK4:BDC8-o
+		BRK
+		.BYTE $91, $2F		; _syscall12
+		LDA		#$36       ; code used at 8000
+		STA		word_4		; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		CMP		#$D		; code used at 8000
+		BCC		loc_68DC5	; code used at 8000
+		LDA		#$37       ; code used at 8000
+		STA		word_4		; code used at 8000
+loc_68DC5:				; CODE XREF: sub_68DB1+E-j
+		LDA		word_4		; code used at 8000
+		JSR		_b4_s8		; code used at 8000
+		JSR		sub_6B32F	; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_68DD5	; code used at 8000
+		JMP		loc_68EE6	; code used at 8000
+loc_68DD5:				; CODE XREF: sub_68DB1+1F-j
+		LDA		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		CLC				; code used at 8000
+		ADC		#2		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		word_6B4C5,X	; code used at 8000
+		STA		byte_55		; code used at 8000
+		LDA		word_6B4C5+1,X	; code used at 8000
+		STA		byte_56		; code used at 8000
+		JMP		sub_697DE	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_10_sweet_breath:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$30 ; "emits gales of sweet breath"
-		JSR		sub_6B32F
-		JSR		_bs_extract_target_from_move
-		BMI		loc_68DFD
-		JSR		sub_69096
-		JMP		_bs_action_foreach_live_player
-loc_68DFD:
-		JMP		_bs_spell_sleep
+sub_68DEC:				; DATA XREF: BANK4:BDCA-o
+		BRK
+		.BYTE $30, $F7		; _syscall0F
+		JSR		sub_6B32F	; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_68DFD	; code used at 8000
+		JSR		sub_69096	; code used at 8000
+		JMP		sub_694C1	; code used at 8000
+loc_68DFD:				; CODE XREF: sub_68DEC+9-j
+		JMP		sub_69C86
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_11_toxic_breath:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$31 ; "emits gales of toxic breath:
+sub_68E00:				; DATA XREF: BANK4:BDCC-o
+		BRK
+		.BYTE $31, $F7		; _syscall0F
+		JSR		sub_6B32F	; code used at 8000
+		LDA		off_68E16	; code used at 8000
+		STA		word_3E		; code used at 8000
+		LDA		off_68E16+1	; code used at 8000
+		STA		word_3E+1	; code used at 8000
+		JSR		sub_694C1	; code used at 8000
+		JMP		_b4_s6		; code used at 8000
+off_68E16:
+		.WORD sub_68E18		; DATA XREF: sub_68E00+6-r sub_68E00+B-r
+					; data used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68E18:				; DATA XREF: BANK4:off_68E16-o
+		JSR		sub_68E1E	; ind code used	at 8000
+		JMP		loc_694D2	; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68E1E:				; CODE XREF: sub_68C0A+16-p sub_68E18-p
+		JSR		sub_6B3D2	; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		locret_68E42	; code used at 8000
+		TYA				; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		#$20       ; code used at 8000
+		BNE		locret_68E42	; code used at 8000
+		LDA		#$60       ; code used at 8000
+		JSR		sub_6A84F	; code used at 8000
+		BCS		loc_68E43	; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		ORA		#$20       ; code used at 8000
+		STA		byte_73D,X	; code used at 8000
+		BRK
+		.BYTE $1D, $F		; _syscall10
+locret_68E42:				; CODE XREF: sub_68E1E+6-j
+					; sub_68E1E+10-j sub_68E1E+28-j
+		RTS				; code used at 8000
+loc_68E43:				; CODE XREF: sub_68E1E+17-j
+		JSR		sub_6B2EF	; code used at 8000
+		BNE		locret_68E42	; code used at 8000
+		BRK
+		.BYTE $32, $F		; _syscall10
+
+; =============== S U B	R O U T	I N E =======================================
+sub_68E4B:				; DATA XREF: BANK4:BDCE-o
+		BRK
+		.BYTE $33, $F7		; _syscall0F
 		JSR		sub_6B32F
-		LDA		#<[sub_68E18]
+		LDA		off_68E61
 		STA		word_3E
-		LDA		#>[sub_68E18]
+		LDA		off_68E61+1
 		STA		word_3E+1
-		JSR		_bs_action_foreach_live_player
-		JMP		_b4_s6_display_bs_status_wnd
+		JSR		sub_694C1
+		JMP		_b4_s6
+off_68E61:
+		.WORD sub_68E63		; DATA XREF: sub_68E4B+6-r sub_68E4B+B-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68E18:
-		JSR		sub_68E1E
-		JMP		.bs_action_foreach_live_player_continue
+sub_68E63:				; DATA XREF: BANK4:off_68E61-o
+		JSR		sub_68E69
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68E1E:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_68E42
-		TYA
-		ASL
-		TAX
-		LDA		_players_status+1,X
-		AND		#PLAYER_STATUS_B1_POISON
-		BNE		locret_68E42 ; skip processing if player isn't poisoned
-		LDA		#$60
-		JSR		_bs_player_luck_test
-		BCS		loc_68E43
-		LDA		_players_status+1,X
-		ORA		#PLAYER_STATUS_B1_POISON
-		STA		_players_status+1,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1D ; "the poison has affected"
-locret_68E42:
-		RTS
-loc_68E43:
-		JSR		sub_6B2EF
-		BNE		locret_68E42
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$32 ; "repels the poison"
+sub_68E69:				; CODE XREF: sub_68C26+16-p sub_68E63-p
+					; sub_6AF65+5-j
+		JSR		sub_6B3D2	; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		locret_68E8D	; code used at 8000
+		TYA				; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		#$40       ; code used at 8000
+		BNE		locret_68E8D	; code used at 8000
+		LDA		#$20       ; code used at 8000
+		JSR		sub_6A84F	; code used at 8000
+		BCS		loc_68E8E	; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		ORA		#$40       ; code used at 8000
+		STA		byte_73D,X	; code used at 8000
+		BRK
+		.BYTE $34, $F		; _syscall10
+locret_68E8D:				; CODE XREF: sub_68E69+6-j
+					; sub_68E69+10-j sub_68E69+28-j
+		RTS				; code used at 8000
+loc_68E8E:				; CODE XREF: sub_68E69+17-j
+		JSR		sub_6B2EF	; code used at 8000
+		BNE		locret_68E8D	; code used at 8000
+		BRK
+		.BYTE $35, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_12_scorching_breath:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$33 ; "emits gales of scorching breath"
-		JSR		sub_6B32F
-		LDA		#<[sub_68E63]
-		STA		word_3E
-		LDA		#>[sub_68E63]
-		STA		word_3E+1
-		JSR		_bs_action_foreach_live_player
-		JMP		_b4_s6_display_bs_status_wnd
-
-; =============== S U B	R O U T	I N E =======================================
-sub_68E63:
-		JSR		_bs_emove_scorchingbreath_foreach_cb
-		JMP		.bs_action_foreach_live_player_continue
-
-; =============== S U B	R O U T	I N E =======================================
-_bs_emove_scorchingbreath_foreach_cb:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_68E8D
-		TYA
-		ASL
-		TAX
-		LDA		_players_status+1,X ; test NUMB state
-		AND		#PLAYER_STATUS_B1_NUMB
-		BNE		locret_68E8D ; if player is already numb, don't numb again
-		LDA		#$20
-		JSR		_bs_player_luck_test
-		BCS		loc_68E8E ; branch if player was lucky
-		LDA		_players_status+1,X ; set NUMB status for that player
-		ORA		#PLAYER_STATUS_B1_NUMB
-		STA		_players_status+1,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$34 ; "is numb and unable to move"
-locret_68E8D:
-		RTS
-loc_68E8E:
-		JSR		sub_6B2EF
-		BNE		locret_68E8D ; test result of above call
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$35 ; "dodges the gale of breath"
-; uhhhh how can we fall through here? it makes no sense
-
-; =============== S U B	R O U T	I N E =======================================
-; enemy chants an offensive spell on a single party member
-;
-_bs_emove_stage1_spell_single:
-		JSR		_bs_sfx_enemy_casting
-		FARX	_b2_s7_screen_spell_blink
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		SEC
-		SBC		#$13
-		TAX
-		LDA		_bs_attackspell_single_tbl,X
-		STA		_msg_directobject_param
-		STA		byte_49
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$02 ; "chants spell"
-		JSR		sub_6A35F
-		JSR		sub_6B30E
-		JSR		sub_6BEB9
-loc_68EB8:
-		JSR		_bs_extract_target_from_move
+sub_68E96:				; DATA XREF: BANK4:BDD0-o BANK4:BDD2-o
+					; BANK4:BDD4-o BANK4:BDD6-o
+		JSR		sub_6983C	; ind code used	at 8000
+		BRK
+		.BYTE $66, 7		; ofs 0x0003800e, -> dst _b2_s7_screen_spell_blink
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		SEC				; code used at 8000
+		SBC		#$13		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6B490,X	; code used at 8000
+		STA		byte_D3		; code used at 8000
+		STA		byte_49		; code used at 8000
+		BRK
+		.BYTE 2, $F7		; _syscall0F
+		JSR		sub_6A35F	; code used at 8000
+		JSR		sub_6B30E	; code used at 8000
+		JSR		sub_6BEB9	; code used at 8000
+loc_68EB8:				; CODE XREF: sub_69840+4F-j
+		JSR		sub_6B2A3	; code used at 8000
+loc_68EBB:				; code used at 8000
 		BMI		loc_68EC4
-		STA		byte_CE
-		STA		byte_D2
-		JMP		sub_6A579
-loc_68EC4:
-		JMP		loc_6989F
+		STA		byte_CE		; code used at 8000
+		STA		byte_D2		; code used at 8000
+		JMP		sub_6A579	; code used at 8000
+loc_68EC4:				; CODE XREF: sub_68E96:loc_68EBB-j
+		JMP		loc_6989F	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; enemy chants an offensive spell on the entire party
-_bs_emove_stage1_spell_party:
-		JSR		_bs_sfx_enemy_casting
-		FARX	_b2_s7_screen_spell_blink
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		SEC
-		SBC		#$17
-		TAX
-		LDA		_bs_attackspell_multiple_tbl,X
-		STA		byte_49
-		STA		_msg_directobject_param ; store spell name dialog argument
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$02 ; "chants spell"
-		JSR		sub_6A35F
-		JSR		sub_6B32F
-loc_68EE6:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_68F09
-		LDY		#0
-loc_68EED:
-		STY		byte_CE
-		STY		byte_D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		loc_68F03
-		TYA
-		PHA
-		JSR		_b4_sB
-		JSR		sub_6BEB9
-		JSR		sub_6A579
-		PLA
-		TAY
-loc_68F03:
-		INY
-		CPY		#4
-		BNE		loc_68EED
-		RTS
-loc_68F09:
+sub_68EC7:				; DATA XREF: BANK4:BDD8-o BANK4:BDDA-o
+					; BANK4:BDDC-o BANK4:BDDE-o BANK4:BDE0-o
+					; BANK4:BDE2-o BANK4:BDE4-o BANK4:BDE6-o
+		JSR		sub_6983C	; ind code used	at 8000
+		BRK
+		.BYTE $66, 7		; ofs 0x0003800e, -> dst _b2_s7_screen_spell_blink
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		SEC				; code used at 8000
+		SBC		#$17		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6B494,X	; code used at 8000
+		STA		byte_49		; code used at 8000
+		STA		byte_D3		; code used at 8000
+		BRK
+		.BYTE 2, $F7		; _syscall0F
+		JSR		sub_6A35F	; code used at 8000
+		JSR		sub_6B32F	; code used at 8000
+loc_68EE6:				; CODE XREF: sub_68DB1+21-j
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_68F09	; code used at 8000
+		LDY		#0		; code used at 8000
+loc_68EED:				; CODE XREF: sub_68EC7+3F-j
+		STY		byte_CE		; code used at 8000
+		STY		byte_D2		; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		loc_68F03	; code used at 8000
+		TYA				; code used at 8000
+		PHA				; code used at 8000
+		JSR		_b4_sB		; code used at 8000
+		JSR		sub_6BEB9	; code used at 8000
+		JSR		sub_6A579	; code used at 8000
+		PLA				; code used at 8000
+		TAY				; code used at 8000
+loc_68F03:				; CODE XREF: sub_68EC7+2D-j
+		INY				; code used at 8000
+		CPY		#4		; code used at 8000
+		BNE		loc_68EED	; code used at 8000
+		RTS				; code used at 8000
+loc_68F09:				; CODE XREF: sub_68EC7+22-j
 		JMP		loc_698B4
 
 ; =============== S U B	R O U T	I N E =======================================
-; Y: a player number
-; N flag set so BPL branches for player dead
-;
-_player_idx_to_X_and_status_check:
-		TYA
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		_players_status+1,X
-		RTS
+sub_68F0C:				; CODE XREF: sub_6889C:loc_688A3-p
+					; sub_68B3B+11-p sub_68D8D+13-p
+					; sub_68E1E+3-p	sub_68E69+3-p
+					; sub_68EC7+2A-p sub_68F21+23-p
+					; sub_68FF8:loc_6900A-p	sub_69135+13-p
+					; sub_69173+1F-p sub_691DF+D-p
+					; sub_694C1:loc_694C3-p	sub_69840+B5-p
+					; sub_69BE5+7-p	sub_69CA7+3-p
+					; sub_69D35+B-p	sub_69D77+D-p
+					; sub_69DF6+D-p	sub_69FA3+6-p
+					; sub_69FC5+11-p sub_6A049+4-p
+					; sub_6A2CB+11-p sub_6A30D+3-p
+					; sub_6A57F+10-p sub_6A5F7+F-p
+					; sub_6A61F+8-p	sub_6A6DF+D-p
+					; sub_6A790+A-p	_b4_s1B:loc_6B33E-p
+		TYA				; code used as ind data	at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		byte_73D,X	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68F16:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530,X
-		AND		byte_530+1,X
-		RTS
+sub_68F16:				; CODE XREF: sub_69135+33-p
+					; sub_69453+3F-p sub_69840+8A-p
+					; sub_6990D+11-p sub_699A0+8-p
+					; sub_69A2E:loc_69A49-p	sub_69E98+3-p
+					; sub_69F43+18-p sub_69FC5+35-p
+					; sub_6A3B5+8-p	sub_6A3F8:loc_6A402-p
+					; sub_6A3F8+3F-p sub_6A5D6:loc_6A5E0-p
+					; sub_6A676+3-p	sub_6A74B+D-p
+		LDA		byte_64		; code used as ind data	at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		AND		byte_531,X	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_1F_chant_beat:
-		LDA		#SPELL_BEAT
-		JSR		_bs_enemy_chant_msg
+sub_68F21:				; DATA XREF: BANK4:BDE8-o
+		LDA		#$12
+		JSR		sub_68FEB
 		JSR		sub_6A35F
 		JSR		sub_6B30E
-loc_68F2C:
-		JSR		_bs_extract_target_from_move
+loc_68F2C:				; CODE XREF: sub_69955+3-j
+		JSR		sub_6B2A3
 		BMI		loc_68F70
 		STA		byte_CE
-		LDA		#$20 ; basic probability for luck test
+		LDA		#$20 
 		STA		byte_47
-loc_68F37:
+loc_68F37:				; CODE XREF: sub_68FCF-p
 		JSR		sub_6B347
 		BCC		loc_68F41
 		BEQ		loc_68F41
 		JMP		sub_69931
-loc_68F41:
+loc_68F41:				; CODE XREF: sub_68F21+19-j
+					; sub_68F21+1B-j sub_69927+7-j
 		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		locret_68F6C
-		JSR		_bs_check_sacred_amulet_equpped
-		BEQ		loc_68F6D ; branch down to avoid effect
-		LDA		#ITEM_ANGELS_ROBE ; check for angel's robe equipped
-		JSR		_bs_check_inventory
-		CMP		#ITEM_EANGELS_ROBE
-		BNE		loc_68F59 ; branch down if it isn't equipped
-		LSR		byte_47 ; reduce probability of being effectged
-loc_68F59:
+		JSR		sub_68F7E
+		BEQ		loc_68F6D
+		LDA		#$37 
+		JSR		sub_6B0B9
+		CMP		#$B7 
+		BNE		loc_68F59
+		LSR		byte_47
+loc_68F59:				; CODE XREF: sub_68F21+34-j
 		LDA		byte_47
-		JSR		_bs_player_luck_test
-		BCS		loc_68F6D ; branch if player is lucky
-		LDA		#ITEM_STONE_OF_LIGHT ; check for stone of light possessed
-		JSR		_bs_check_inventory
-		CMP		#ITEM_STONE_OF_LIGHT
-		BEQ		sub_68F73 ; branch if we have a stone of life - it will save the player.
-		JMP		sub_68F86 ; TAILCALL to handle death
-locret_68F6C:
+		JSR		sub_6A84F
+		BCS		loc_68F6D
+		LDA		#$55 
+		JSR		sub_6B0B9
+		CMP		#$55 
+		BEQ		sub_68F73
+		JMP		sub_68F86
+locret_68F6C:				; CODE XREF: sub_68F21+26-j
 		RTS
-loc_68F6D:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$83 ; "did not die"
-loc_68F70:
-		JMP		loc_6991A ; TAILCALL
+loc_68F6D:				; CODE XREF: sub_68F21+2B-j
+					; sub_68F21+3D-j
+		BRK
+		.BYTE $83, $F		; _syscall10
+loc_68F70:				; CODE XREF: sub_68F21+E-j
+		JMP		loc_6991A
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68F73:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$7E ; "the stone of life shatters in -names- hands"
-		LDA		#ITEM_STONE_OF_LIGHT
+sub_68F73:				; CODE XREF: sub_68F21+46-j
+					; sub_68FF8+2E-p
+		BRK
+		.BYTE $7E, $F7		; _syscall0F
+		LDA		#$55 
 		JSR		_b4_s20
-		JMP		_sram_b0_s2A_player_inventory_item_remove ; TAILCALL
+		JMP		_sram_bank0_sub2A
 
 ; =============== S U B	R O U T	I N E =======================================
-; 
-_bs_check_sacred_amulet_equpped:
-		LDA		#ITEM_SACRED_AMULET
-		JSR		_bs_check_inventory
-		CMP		#ITEM_ESACRED_AMULET
+sub_68F7E:				; CODE XREF: sub_68F21+28-p
+					; sub_68FF8+20-p
+		LDA		#$47 
+		JSR		sub_6B0B9
+		CMP		#$C7 
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68F86:
+sub_68F86:				; CODE XREF: sub_68F21+48-j
 		JSR		sub_68F8C
 		JSR		sub_6A4E4
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68F8C:
+sub_68F8C:				; CODE XREF: sub_68F86-p sub_68FF8+4A-p
 		JSR		loc_68F8F
 loc_68F8F:
 		LDA		#$FF
 		STA		byte_CF
 		STA		byte_D0
-		JMP		_sram_b0_s5_player_HP_subtract
+		JMP		_sram_bank0_sub5
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68F98:
-		JSR		_sram_b0_s2_player_HP_read
+sub_68F98:				; CODE XREF: sub_69050-p
+		JSR		_sram_bank0_sub2
 		LDX		#word_4
 		LDA		#4
-		JSR		_div16_by_8
-		LDA		#$FD
-		JSR		_mul16_by_8
+		JSR		_div16_to_8
+		LDA		#$FD 
+		JSR		_mul16_to_8
 		LDA		word_4+1
 		STA		word_4
 		LDA		#0
 		STA		word_4+1
 		LDA		#4
-		JSR		_mul16_by_8
+		JSR		_mul16_to_8
 		LDA		#5
 		JSR		_add8_to_16	; A = value
+					; X = ram var ofs
 		JMP		loc_6A582
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_20_chant_beat:
-		JSR		_bs_extract_target_from_move
+sub_68FBC:				; DATA XREF: BANK4:BDEA-o
+		JSR		sub_6B2A3
 		BMI		sub_68FE0
 		JSR		sub_68FD5
-		LDA		#$20
+		LDA		#$20 
 		STA		byte_47
 		LDA		#$13
 		JMP		sub_694B8
+off_68FCD:
+		.WORD sub_68FCF		; DATA XREF: sub_68FD5-r sub_68FD5+5-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68FCF:
+sub_68FCF:				; DATA XREF: BANK4:off_68FCD-o
 		JSR		loc_68F37
-		JMP		.bs_action_foreach_live_player_continue
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68FD5:
-		LDA		#<[sub_68FCF]
+sub_68FD5:				; CODE XREF: sub_68FBC+5-p
+		LDA		off_68FCD
 		STA		word_3E
-		LDA		#>[sub_68FCF]
+		LDA		off_68FCD+1
 		STA		word_3E+1
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_68FE0:
-		LDA		#SPELL_DEFEAT
-		JSR		_bs_enemy_chant_msg
-		JSR		_bs_extract_target_from_move
-		JMP		_bs_spell_defeat
+sub_68FE0:				; CODE XREF: sub_68FBC+3-j
+		LDA		#$13
+		JSR		sub_68FEB
+		JSR		sub_6B2A3
+		JMP		sub_6995B
 
 ; =============== S U B	R O U T	I N E =======================================
-; Prints "monster-N chants <spell>"!
-; A: index of spell name 
-;
-_bs_enemy_chant_msg:
-		PHA ; save spell #
-		JSR		_bs_sfx_enemy_casting
-		FARX	_b2_s7_screen_spell_blink
-		PLA
-		STA		_msg_directobject_param
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$02 ; "chants <spell>
+sub_68FEB:				; CODE XREF: sub_68F21+2-p sub_68FE0+2-p
+					; sub_68FF8+2-p	sub_69081+F-p
+					; sub_690A9+16-p sub_690CD+2-p
+					; sub_690E9+16-p sub_69111+16-p
+					; sub_69135+2-p	sub_69173+2-p
+					; sub_6921D+2-p	sub_69225+2-p
+					; sub_692B7+2-p	sub_69322+4-p
+					; sub_6934C+4-p	sub_69370+2-p
+					; sub_694B8-p sub_69782+22-p
+					; sub_69782+45-p
+		PHA				; code used at 8000
+		JSR		sub_6983C	; code used at 8000
+		BRK
+		.BYTE $66, 7		; ofs 0x0003800e, -> dst _b2_s7_screen_spell_blink
+		PLA				; code used at 8000
+		STA		byte_D3		; code used at 8000
+		BRK
+		.BYTE 2, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_21_chant_sacrifice:
-		LDA		#SPELL_SACRIFICE
-		JSR		_bs_enemy_chant_msg
+sub_68FF8:				; DATA XREF: BANK4:BDEC-o
+		LDA		#$14
+		JSR		sub_68FEB
 		JSR		sub_6A35F
 		JSR		sub_6B32F
-		JSR		_bs_extract_target_from_move
+		JSR		sub_6B2A3
 		BMI		loc_69079
 		LDY		#0
-loc_6900A:
-		JSR		_player_idx_to_X_and_status_check
+loc_6900A:				; CODE XREF: sub_69058+3-j
+		JSR		sub_68F0C
 		BPL		sub_69058
 		STY		byte_CE
 		STY		byte_D2
 		TYA
 		PHA
 		JSR		_b4_sB
-		JSR		_bs_check_sacred_amulet_equpped
+		JSR		sub_68F7E
 		BEQ		loc_6902C
-		LDA		#ITEM_STONE_OF_LIGHT ; check for stone of life equipped
-		JSR		_bs_check_inventory
-		CMP		#ITEM_STONE_OF_LIGHT
+		LDA		#$55 
+		JSR		sub_6B0B9
+		CMP		#$55 
 		BNE		loc_69032
 		JSR		sub_68F73
 		JMP		sub_69053
-loc_6902C:
-		JSR		_bs_it_has_no_effect_msg
+loc_6902C:				; CODE XREF: sub_68FF8+23-j
+		JSR		sub_6B3D8
 		JMP		sub_69053
-loc_69032:
-		JSR		_rand_ex
-		CMP		#$80
+loc_69032:				; CODE XREF: sub_68FF8+2C-j
+		JSR		sub_6ACBE
+		CMP		#$80 
 		BCS		sub_69050
 		LDA		byte_CE
 		ASL
 		TAX
-		LDA		#0 ; clear some of player's status, make them dead
-		STA		_players_status+1,X
+		LDA		#0
+		STA		byte_73D,X
 		JSR		sub_68F8C
-		JSR		_b4_s1A_status_pal_adjust_and_update
-		DEC		_bs_num_live_players
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$2C ; "shatters into pieces"
+		JSR		_b4_s1A
+		DEC		byte_4C
+		BRK
+		.BYTE $2C, $F7		; _syscall0F
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6904D:
 		JMP		sub_69053
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69050:
+sub_69050:				; CODE XREF: sub_68FF8+3F-j
 		JSR		sub_68F98
 
-;; FALLTHROUGH ;;
-
 ; =============== S U B	R O U T	I N E =======================================
-sub_69053:
-		JSR		_b4_s6_display_bs_status_wnd
+sub_69053:				; CODE XREF: sub_68FF8+31-j
+					; sub_68FF8+37-j sub_6904D-j
+		JSR		_b4_s6
 		PLA
 		TAY
 
-;; FALLTHROUGH ;;
-
 ; =============== S U B	R O U T	I N E =======================================
-sub_69058:
+sub_69058:				; CODE XREF: sub_68FF8+15-j
 		INY
 		CPY		#4
 		BNE		loc_6900A
-loc_6905D:
+loc_6905D:				; CODE XREF: sub_69058+26-j
 		JSR		_b4_sB
-		JSR		_bs_get_current_actor_number
-		STA		_acting_enemy
+		JSR		sub_6B2B3
+		STA		byte_64
 		ASL
 		TAX
-		LDA		byte_530+1,X
+		LDA		byte_531,X
 		BPL		locret_69078
 		JSR		sub_6B5B7
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$2D ; "X's power wanes and its life comes to an end"
+		BRK
+		.BYTE $2D, $F7		; _syscall0F
 		JSR		sub_6ADBF
-		JSR		_b4_s5_do_message_speed_delay
-locret_69078:
+		JSR		_b4_s5
+locret_69078:				; CODE XREF: sub_69058+12-j
 		RTS
-loc_69079:
-		LDA		#$80
+loc_69079:				; CODE XREF: sub_68FF8+E-j
+		LDA		#$80 
 		JSR		sub_699A0
 		JMP		loc_6905D
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_22_chant_sleep:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_6908E
-		JSR		sub_69096
-		LDA		#$22
-		JMP		sub_694B8
-loc_6908E:
-		LDA		#SPELL_SLEEP
-		JSR		_bs_enemy_chant_msg
-		JMP		_bs_spell_sleep ; TAILCALL
+sub_69081:				; DATA XREF: BANK4:BDEE-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BMI		loc_6908E	; code used at 8000
+		JSR		sub_69096	; code used at 8000
+		LDA		#$22       ; code used at 8000
+		JMP		sub_694B8	; code used at 8000
+loc_6908E:				; CODE XREF: sub_69081+3-j
+		LDA		#$22       ; code used at 8000
+		JSR		sub_68FEB	; code used at 8000
+		JMP		sub_69C86	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69096:
-		LDA		#<[sub_690A3]
-		STA		word_3E
-		LDA		#>[sub_690A3]
-		STA		word_3E+1
-		RTS
+sub_69096:				; CODE XREF: sub_68DEC+B-p sub_69081+5-p
+		LDA		off_690A1	; code used at 8000
+		STA		word_3E		; code used at 8000
+		LDA		off_690A1+1	; code used at 8000
+		STA		word_3E+1	; code used at 8000
+		RTS				; code used at 8000
+off_690A1:
+		.WORD sub_690A3		; DATA XREF: sub_69096-r sub_6A13C+F-r
+					; sub_69096+5-r	sub_6A13C+14-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_690A3:
-		JSR		sub_69C9D
-		JMP		.bs_action_foreach_live_player_continue
+sub_690A3:				; DATA XREF: BANK4:off_690A1-o
+		JSR		sub_69C9D	; ind code used	at 8000
+		JMP		loc_694D2	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_23_chant_stopspell:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_690BD
-		LDA		#<[sub_690C7]
-		STA		word_3E
-		LDA		#>[sub_690C7]
-		STA		word_3E+1
-		LDA		#$24
-		JMP		sub_694B8
-loc_690BD:
-		LDA		#SPELL_STOPSPELL
-		JSR		_bs_enemy_chant_msg
-		JMP		_bs_spell_stopspell
+sub_690A9:				; DATA XREF: BANK4:BDF0-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BMI		loc_690BD	; code used at 8000
+		LDA		off_690C5	; code used at 8000
+		STA		word_3E		; code used at 8000
+		LDA		off_690C5+1	; code used at 8000
+		STA		word_3E+1	; code used at 8000
+		LDA		#$24       ; code used at 8000
+		JMP		sub_694B8	; code used at 8000
+loc_690BD:				; CODE XREF: sub_690A9+3-j
+		LDA		#$24       ; code used at 8000
+		JSR		sub_68FEB	; code used at 8000
+		JMP		sub_69D60	; code used at 8000
+off_690C5:
+		.WORD sub_690C7		; DATA XREF: sub_690A9+5-r sub_690A9+A-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_690C7:
-		JSR		sub_69D77
-		JMP		.bs_action_foreach_live_player_continue
+sub_690C7:				; DATA XREF: BANK4:off_690C5-o
+		JSR		sub_69D77	; ind code used	at 8000
+		JMP		loc_694D2	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_24_chant_sap:
-		LDA		#SPELL_SAP
-		JSR		_bs_enemy_chant_msg
+sub_690CD:				; DATA XREF: BANK4:BDF2-o
+		LDA		#$2B 
+		JSR		sub_68FEB
 		JSR		sub_6A35F
 		JSR		sub_6B30E
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_690D8:
-		JSR		_bs_extract_target_from_move
+sub_690D8:				; CODE XREF: sub_69F05+1B-j
+		JSR		sub_6B2A3
 		BMI		loc_690E6
 		STA		byte_CE
 		LDA		#0
 		STA		byte_47
 		JMP		sub_6A6DF
-loc_690E6:
+loc_690E6:				; CODE XREF: sub_690D8+3-j
 		JMP		loc_69F16
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_25_chant_defence:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_690FD
-		LDA		#<[sub_69107]
-		STA		word_3E
-		LDA		#>[sub_69107]
-		STA		word_3E+1
-		LDA		#$2C
-		JMP		sub_694B8
-loc_690FD:
-		LDA		#SPELL_DEFENCE
-		JSR		_bs_enemy_chant_msg
-		JMP		_bs_spell_defence
+sub_690E9:				; DATA XREF: BANK4:BDF4-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BMI		loc_690FD	; code used at 8000
+		LDA		off_69105	; code used at 8000
+		STA		word_3E		; code used at 8000
+		LDA		off_69105+1	; code used at 8000
+		STA		word_3E+1	; code used at 8000
+		LDA		#$2C       ; code used at 8000
+		JMP		sub_694B8	; code used at 8000
+loc_690FD:				; CODE XREF: sub_690E9+3-j
+		LDA		#$2C       ; code used at 8000
+		JSR		sub_68FEB	; code used at 8000
+		JMP		sub_69F23	; code used at 8000
+off_69105:
+		.WORD sub_69107		; DATA XREF: sub_690E9+5-r sub_690E9+A-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69107:
-		LDA		#$FF
-		STA		byte_47
-		JSR		sub_6A6DF
-		JMP		.bs_action_foreach_live_player_continue
+sub_69107:				; DATA XREF: BANK4:off_69105-o
+		LDA		#$FF		; ind code used	at 8000
+		STA		byte_47		; code used at 8000
+		JSR		sub_6A6DF	; code used at 8000
+		JMP		loc_694D2	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_26_chant_surround:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_69125
-		LDA		#<[sub_6912F]
-		STA		word_3E
-		LDA		#>[sub_6912F]
-		STA		word_3E+1
-		LDA		#$25
-		JMP		sub_694B8
-loc_69125:
-		LDA		#SPELL_SURROUND
-		JSR		_bs_enemy_chant_msg
-		JMP		_bs_spell_surround
+sub_69111:				; DATA XREF: BANK4:BDF6-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BMI		loc_69125	; code used at 8000
+		LDA		off_6912D	; code used at 8000
+		STA		word_3E		; code used at 8000
+		LDA		off_6912D+1	; code used at 8000
+		STA		word_3E+1	; code used at 8000
+		LDA		#$25       ; code used at 8000
+		JMP		sub_694B8	; code used at 8000
+loc_69125:				; CODE XREF: sub_69111+3-j
+		LDA		#$25       ; code used at 8000
+		JSR		sub_68FEB	; code used at 8000
+		JMP		sub_69DDF	; code used at 8000
+off_6912D:
+		.WORD sub_6912F		; DATA XREF: sub_69111+5-r sub_69111+A-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6912F:
-		JSR		sub_69DF6
-		JMP		.bs_action_foreach_live_player_continue
+sub_6912F:				; DATA XREF: BANK4:off_6912D-o
+		JSR		sub_69DF6	; ind code used	at 8000
+		JMP		loc_694D2	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_27_chant_robmagic:
-		LDA		#SPELL_ROBMAGIC
-		JSR		_bs_enemy_chant_msg
+sub_69135:				; DATA XREF: BANK4:BDF8-o
+		LDA		#$17
+		JSR		sub_68FEB
 		JSR		sub_6A35F
 		JSR		sub_6B30E
-		JSR		_bs_extract_target_from_move
+		JSR		sub_6B2A3
 		BMI		loc_69166
 		STA		byte_CE
 		TAY
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		locret_6915D
 		JSR		sub_6A61F
 		LDA		byte_CF
 		STA		byte_65
 		LDA		byte_D0
 		STA		byte_66
-loc_69158:
+loc_69158:				; CODE XREF: sub_69135+3B-j
 		BIT		byte_567
 		BVC		loc_6915E
-locret_6915D:
+locret_6915D:				; CODE XREF: sub_69135+16-j
+					; sub_69135+36-j sub_69173+22-j
 		RTS
-loc_6915E:
-		JSR		_bs_get_current_actor_number
-		STA		_acting_enemy
+loc_6915E:				; CODE XREF: sub_69135+26-j
+		JSR		sub_6B2B3
+		STA		byte_64
 		JMP		sub_6B6EB
-loc_69166:
-		STA		_acting_enemy
+loc_69166:				; CODE XREF: sub_69135+E-j
+		STA		byte_64
 		JSR		sub_68F16
 		BPL		locret_6915D
 		JSR		sub_6A676
 		JMP		loc_69158
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_28_chant_chaos:
-		LDA		#SPELL_CHAOS
-		JSR		_bs_enemy_chant_msg
+sub_69173:				; DATA XREF: BANK4:BDFA-o
+		LDA		#$27 
+		JSR		sub_68FEB
 		JSR		sub_6A35F
 		JSR		sub_6B30E
-loc_6917E:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_691C0
+loc_6917E:				; CODE XREF: sub_69EC5+3-j
+		JSR		sub_6B2A3
+		BMI		sub_691C0
 		STA		byte_CE
 		JSR		sub_6B347
 		BCC		loc_6918F
 		BEQ		loc_6918F
 		JMP		sub_69E98
-loc_6918F:
+loc_6918F:				; CODE XREF: sub_69173+15-j
+					; sub_69173+17-j sub_69E7F+16-j
+					; sub_6A0EF-p
 		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		locret_6915D
-		LDA		_players_status,X
-		AND		#$40
-		BNE		loc_691BA
-		LDA		#$40
-		JSR		_bs_player_luck_test
-		BCS		loc_691BA
-		LDA		_players_status+1,X
+		LDA		byte_73C,X
+		AND		#$40 
+		BNE		sub_691BA
+		LDA		#$40 
+		JSR		sub_6A84F
+		BCS		sub_691BA
+		LDA		byte_73D,X
 		AND		#$10
 		BNE		loc_691BD
-		LDA		_players_status+1,X
+		LDA		byte_73D,X
 		ORA		#$10
-		STA		_players_status+1,X
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$46 ; "is confused"
-		JMP		_b4_s6_display_bs_status_wnd
-loc_691BA:
-		JMP		_bs_it_has_no_effect_msg
-loc_691BD:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$85 ; "becomes even more confused"
-loc_691C0:
-		JMP		_bs_spell_chaos
+		STA		byte_73D,X
+		BRK
+		.BYTE $46, $F7		; _syscall0F
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_29_chant_slow:
-		JSR		_bs_extract_target_from_move
-		BMI		sub_6921D
-		LDA		#<[sub_691D9]
-		STA		word_3E
-		LDA		#>[sub_691D9]
-		STA		word_3E+1
-		LDA		#$18
-		JMP		sub_694B8
+sub_691B7:
+		JMP		_b4_s6
 
 ; =============== S U B	R O U T	I N E =======================================
-; related to debuffing party's rAGI
-sub_691D9:
-		JSR		sub_691DF
-		JMP		.bs_action_foreach_live_player_continue
+sub_691BA:				; CODE XREF: sub_69173+29-j
+					; sub_69173+30-j
+		JMP		sub_6B3D8
+loc_691BD:				; CODE XREF: sub_69173+37-j
+		BRK
+		.BYTE $85, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_691DF:
-		JSR		sub_6B347
-		BCC		loc_691E9
+sub_691C0:				; CODE XREF: sub_69173+E-j
+		JMP		sub_69E7F
+
+; =============== S U B	R O U T	I N E =======================================
+sub_691C3:				; DATA XREF: BANK4:BDFC-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BMI		sub_6921D	; code used at 8000
+		LDA		off_691D7	; code used at 8000
+		STA		word_3E		; code used at 8000
+		LDA		off_691D7+1	; code used at 8000
+		STA		word_3E+1	; code used at 8000
+		LDA		#$18		; code used at 8000
+		JMP		sub_694B8	; code used at 8000
+off_691D7:
+		.WORD sub_691D9		; DATA XREF: sub_691C3+5-r sub_691C3+A-r
+					; data used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_691D9:				; DATA XREF: BANK4:off_691D7-o
+		JSR		sub_691DF	; ind code used	at 8000
+		JMP		loc_694D2	; code used at 8000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_691DF:				; CODE XREF: sub_691D9-p sub_69ABF+17-j
+		JSR		sub_6B347	; code used at 8000
+		BCC		loc_691E9	; code used at 8000
 		BEQ		loc_691E9
 		JMP		loc_69AEB
-loc_691E9:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_69219 ; branch if dead (I think)
-		LDA		#$C0
-		JSR		_bs_player_luck_test
-		BCS		loc_6921A
-		JSR		_sram_b0_s12_player_EffAGI_calc	; EffAGI calculated to word_4
-		LDA		_players_rAGI,X
-		CMP		word_4		; compare current rAGI against unmodified EffAGI
-		BCC		loc_69204 ; BCC->JB branch down if effective AGI is less than rAGI (do I have this right?)
-		LDA		word_4		; reload EffAGI
-loc_69204:
-		PHA
-		LDA		_players_rAGI,X
-		SEC
-		SBC		word_4
-		BCS		loc_6920F
+loc_691E9:				; CODE XREF: sub_691DF+3-j sub_691DF+5-j
+					; sub_69AE1+7-j
+		JSR		sub_6B3D2	; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		locret_69219	; code used at 8000
+		LDA		#$C0       ; code used at 8000
+		JSR		sub_6A84F	; code used at 8000
+		BCS		loc_6921A	; code used at 8000
+		JSR		_sram_bank0_sub12 ; code used at 8000
+		LDA		byte_6A9F,X	; code used at 8000
+		CMP		word_4		; code used at 8000
+		BCC		loc_69204	; code used at 8000
+		LDA		word_4		; code used at 8000
+loc_69204:				; CODE XREF: sub_691DF+21-j
+		PHA				; code used at 8000
+		LDA		byte_6A9F,X	; code used at 8000
+		SEC				; code used at 8000
+		SBC		word_4		; code used at 8000
+		BCS		loc_6920F	; code used at 8000
 		LDA		#0
-loc_6920F:
-		STA		_players_rAGI,X
-		PLA
-		JSR		_set_msg_number_parameter_F8_equ_A
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$3E ; Agility goes down <number> points
-locret_69219:
-		RTS
-loc_6921A:
-		JMP		_bs_it_has_no_effect_msg
+loc_6920F:				; CODE XREF: sub_691DF+2C-j
+		STA		byte_6A9F,X	; code used at 8000
+		PLA				; code used at 8000
+		JSR		sub_6B2CF	; code used at 8000
+		BRK
+		.BYTE $3E, $F7		; _syscall0F
+locret_69219:				; CODE XREF: sub_691DF+10-j
+		RTS				; code used at 8000
+loc_6921A:				; CODE XREF: sub_691DF+17-j
+		JMP		sub_6B3D8
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6921D:
-		LDA		#SPELL_SLOW
-		JSR		_bs_enemy_chant_msg
-		JMP		_bs_spell_slow
+sub_6921D:				; CODE XREF: sub_691C3+3-j
+		LDA		#$18
+		JSR		sub_68FEB
+		JMP		sub_69ABF
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_2A_chant_limbo:
-		LDA		#SPELL_LIMBO
-		JSR		_bs_enemy_chant_msg
+sub_69225:				; DATA XREF: BANK4:BDFE-o
+		LDA		#$16
+		JSR		sub_68FEB
 		JSR		sub_6A35F
 		JSR		sub_6B30E
-loc_69230:
-		JSR		_bs_extract_target_from_move
+loc_69230:				; CODE XREF: sub_69A7A+3-j
+		JSR		sub_6B2A3
 		BPL		loc_69238
 		JMP		loc_69A3B
-loc_69238:
+loc_69238:				; CODE XREF: sub_69225+E-j
 		STA		byte_CE
 		JSR		sub_6B347
 		BCC		loc_69244
 		BEQ		loc_69244
 		JMP		loc_69A49
-loc_69244:
+loc_69244:				; CODE XREF: sub_69225+18-j
+					; sub_69225+1A-j sub_69A2E+18-j
 		LDA		byte_CE
 		ASL
 		TAX
-		LDA		_players_status,X
-		AND		_players_status+1,X
+		LDA		byte_73C,X
+		AND		byte_73D,X
 		BMI		loc_69251
 		RTS
-loc_69251:
-		LDA		#$32
-		JSR		_bs_player_luck_test
+loc_69251:				; CODE XREF: sub_69225+29-j
+		LDA		#$32 
+		JSR		sub_6A84F
 		BCS		loc_69264
-		LDX		_bs_num_live_players
+		LDX		byte_4C
 		DEX
 		BEQ		loc_69264
-		JSR		_sram_b0_s2C_player_CLASS_read
+		JSR		_sram_b0_s2C
 		LDA		word_4
 		BNE		loc_69267
-loc_69264:
-		JMP		_bs_it_has_no_effect_msg
-loc_69267:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$4F ; "is sent flying far away"
+loc_69264:				; CODE XREF: sub_69225+31-j
+					; sub_69225+36-j
+		JMP		sub_6B3D8
+loc_69267:				; CODE XREF: sub_69225+3D-j
+		BRK
+		.BYTE $4F, $F7		; _syscall0F
+
+; =============== S U B	R O U T	I N E =======================================
+; unused
+sub_6926A:
 		LDA		byte_CE
 		STA		byte_CF
 		TAX
-		LDA		_party_formation,X
-		ORA		#$80
-		STA		_party_formation,X
+		LDA		byte_7C1,X
+		ORA		#$80 
+		STA		byte_7C1,X
 		TXA
 		ASL
 		TAX
 		LDA		#0
-		STA		_players_status,X
-		STA		_players_status+1,X
-loc_69282:
+		STA		byte_73C,X
+		STA		byte_73D,X
+loc_69282:				; CODE XREF: sub_6926A+28-j
 		LDA		byte_CF
 		CMP		#3
 		BEQ		loc_69295
 		CLC
 		ADC		#1
 		STA		byte_D0
-		JSR		_sram_b0_s3B_players_data_swap_in_battle
+		JSR		_sram_bank0_sub3B
 		INC		byte_CF
 		JMP		loc_69282
-loc_69295:
-		DEC		_bs_num_live_players
-		JSR		sub_6AA51
-		JSR		_b4_s6_display_bs_status_wnd
-		LDA		_player_vehicle
+loc_69295:				; CODE XREF: sub_6926A+1C-j
+		DEC		byte_4C
+		JSR		sub_6A927
+		LDA		byte_2C
 		BNE		locret_692B6
 		LDX		#$C
-loc_692A0:
-		LDA		_players_pos_list
-		EOR		_players_pos_list,X
+loc_692A0:				; CODE XREF: sub_6926A+42-j
+		LDA		byte_100
+		EOR		byte_100,X
 		BPL		loc_692AE
 		DEX
 		DEX
 		DEX
 		DEX
 		BNE		loc_692A0
-loc_692AE:
-		LDA		_players_pos_list,X
-		EOR		#$80
-		STA		_players_pos_list,X
-locret_692B6:
+loc_692AE:				; CODE XREF: sub_6926A+3C-j
+		LDA		byte_100,X
+		EOR		#$80 
+		STA		byte_100,X
+locret_692B6:				; CODE XREF: sub_6926A+32-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_2C_chant_bounce:
-		LDA		#SPELL_BOUNCE
-		JSR		_bs_enemy_chant_msg
+sub_692B7:				; DATA XREF: BANK4:BE02-o
+		LDA		#$30 
+		JSR		sub_68FEB
 		JSR		sub_6A35F
-		JSR		_bs_get_current_actor_number
-		STA		_acting_enemy
+		JSR		sub_6B2B3
+		STA		byte_64
 		ASL
 		TAX
-		LDA		byte_530+1,X
+		LDA		byte_531,X
 		ORA		#$F
-		STA		byte_530+1,X
+		STA		byte_531,X
 		JSR		sub_6B5B7
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$48 ; "a wall of light appears before"
+		BRK
+		.BYTE $48, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_2B_zoma_freeze_beam:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$AD ; "a freeze beam shoots out from zoma's fingertip"
-		LDA		#SFX_ZOMA_FREEZE_BEAM
-		FARX	_bB_s3_apu_load
-		FARX	_b2_s8_screen_hit_blink
-		FARX	_b2_s8_screen_hit_blink
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$76 ; "Zoma nullifies the power of all the spells of <hero>'s party"
-
-; stash zoma's HP and some other value
-		LDA		_enemy_HP
-		PHA
-		LDA		_enemy_HP+1
-		PHA
-		LDA		_bs_curr_actor
-		PHA
-		LDA		byte_52
-		PHA
-
-		LDA		byte_566
-		PHA
-		JSR		_b4_s22 ; related to initializing of battle status
-		PLA
-		STA		byte_566
-		AND		#$C0
-		BEQ		loc_69309
+sub_692D4:				; DATA XREF: BANK4:BE00-o
+		LDA		#$AD       ; ind code used at 8000
+		JSR		_b4_s8		; code used at 8000
+		LDA		#$9C       ; code used at 8000
+		BRK
+		.BYTE $A0, 7		; ofs 0x00020006, -> dst _b1_s3_far_apu_load
+		BRK
+		.BYTE $EA, 7		; ofs 0x00038010, -> dst _b2_s8_screen_hit_blink
+		BRK
+		.BYTE $EA, 7		; ofs 0x00038010, -> dst _b2_s8_screen_hit_blink
+		BRK
+		.BYTE $76, $F7		; _syscall0F
+		LDA		byte_500	; code used at 8000
+		PHA				; code used at 8000
+		LDA		byte_501	; code used at 8000
+		PHA				; code used at 8000
+		LDA		byte_51		; code used at 8000
+		PHA				; code used at 8000
+		LDA		byte_52		; code used at 8000
+		PHA				; code used at 8000
+		LDA		byte_566	; code used at 8000
+		PHA				; code used at 8000
+		JSR		_b4_s22		; code used at 8000
+		PLA				; code used at 8000
+		STA		byte_566	; code used at 8000
+		AND		#$C0       ; code used at 8000
+		BEQ		loc_69309	; code used at 8000
 		LDA		#4
 		STA		byte_566
-loc_69309:
-; unstash zoma's HP (and some other value) (it was reset by the above, I guess)
-		PLA
-		STA		byte_52
-		PLA
-		STA		_bs_curr_actor
-		PLA
-		STA		_enemy_HP+1
-		PLA
-		STA		_enemy_HP
-
-; see "reset 3 bytes at byte_6A4B to #$5? Weird."
-		LDA		#5
-		LDX		#3
-loc_6931B:
-		STA		byte_6A4B,X
-		DEX
-		BPL		loc_6931B
-		RTS
+loc_69309:				; CODE XREF: sub_692D4+2E-j
+		PLA				; code used at 8000
+		STA		byte_52		; code used at 8000
+		PLA				; code used at 8000
+		STA		byte_51		; code used at 8000
+		PLA				; code used at 8000
+		STA		byte_501	; code used at 8000
+		PLA				; code used at 8000
+		STA		byte_500	; code used at 8000
+		LDA		#5		; code used at 8000
+		LDX		#3		; code used at 8000
+loc_6931B:				; CODE XREF: sub_692D4+4B-j
+		STA		byte_6A4B,X	; code used at 8000
+		DEX				; code used at 8000
+		BPL		loc_6931B	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_2D_chant_increase:
-		LDA		#SPELL_INCREASE
+sub_69322:				; DATA XREF: BANK4:BE04-o
+		LDA		#$2E 
 		STA		byte_47
-		JSR		_bs_enemy_chant_msg
+		JSR		sub_68FEB
 		JSR		sub_6A35F
-loc_6932C:
-		JSR		_bs_extract_target_from_move
+loc_6932C:				; CODE XREF: sub_69F64:loc_69F7A-j
+		JSR		sub_6B2A3
 		BPL		sub_6933E
-		LDA		#<[_bs_emove_increases_foreach_cb]
+		LDA		off_69344
 		STA		word_40
-		LDA		#>[_bs_emove_increases_foreach_cb]
+		LDA		off_69344+1
 		STA		word_40+1
-		JMP		sub_6A3AB ; TAILCALL
+		JMP		sub_6A3AB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6933E:
+sub_6933E:				; CODE XREF: sub_69322+D-j sub_6934C+D-j
 		JSR		sub_6B32F
-		JMP		_bs_spell_increase
+		JMP		sub_69F64
+off_69344:
+		.WORD sub_69346		; DATA XREF: sub_69322+F-r sub_6934C+F-r
+					; sub_69322+14-r sub_6934C+14-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_increases_foreach_cb:
-		JSR		sub_6A7BC ; 
-		JMP		sub_6A3CB ; TAILCALL
+sub_69346:				; DATA XREF: BANK4:off_69344-o
+		JSR		sub_6A7BC	; ind code used	at 8000
+		JMP		sub_6A3CB	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_2E_chant_increase2:
-		LDA		#SPELL_INCREASE2
-		STA		byte_47
-		JSR		_bs_enemy_chant_msg
-		JSR		sub_6A35F
-
-		JSR		_bs_extract_target_from_move
-		BPL		sub_6933E
-		LDA		#<[_bs_emove_increases_foreach_cb]
-		STA		word_40
-		LDA		#>[_bs_emove_increases_foreach_cb]
-		STA		word_40+1
-		LDA		#0 ; some important flag (not used by regular increase) used by following code
-		JMP		sub_6A3B1 ; TAILCALL
-
-; =============== S U B	R O U T	I N E =======================================
-; Loads special value #$21 and falls through to enemy's revive/vivify handler
-;
-_bs_emove_stage1_30_chant_revive:
-		LDA		#$21
-		BNE		_bs_emove_stage1_vivify_and_revive ; unconditional
+sub_6934C:				; DATA XREF: BANK4:BE06-o
+		LDA		#$2F       ; ind code used at 8000
+		STA		byte_47		; code used at 8000
+		JSR		sub_68FEB	; code used at 8000
+		JSR		sub_6A35F	; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		sub_6933E	; code used at 8000
+		LDA		off_69344	; code used at 8000
+		STA		word_40		; code used at 8000
+		LDA		off_69344+1	; code used at 8000
+		STA		word_40+1	; code used at 8000
+		LDA		#0		; code used at 8000
+		JMP		sub_6A3B1	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Loads special value #$20 and falls through to enemy's revive/vivify handler
-;
-_bs_emove_stage1_2F_chant_vivify:
-		LDA		#$20
-
-;; FALLTHROUGH ;;
+sub_6936A:				; DATA XREF: BANK4:BE0A-o
+		LDA		#$21 
+		BNE		sub_69370
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_vivify_and_revive:
-		STA		byte_49 ; stash argument
-		JSR		_bs_enemy_chant_msg
+sub_6936E:				; DATA XREF: BANK4:BE08-o
+		LDA		#$20 
+
+; =============== S U B	R O U T	I N E =======================================
+sub_69370:				; CODE XREF: sub_6936A+2-j
+		STA		byte_49
+		JSR		sub_68FEB
 		JSR		sub_6A35F
 		JSR		sub_6B30E
-		JSR		_bs_extract_target_from_move
+		JSR		sub_6B2A3
 		BMI		loc_69383
 		JMP		loc_6940A
-loc_69383:
-		STA		_acting_enemy
+loc_69383:				; CODE XREF: sub_69370+E-j
+					; sub_69C0B+54-j
+		STA		byte_64
 		ASL
 		TAX
-		LDA		byte_530+1,X
+		LDA		byte_531,X
 		BMI		loc_693EA
 		LDA		byte_530,X
 		BPL		loc_693EA
 		LDA		byte_49
-		CMP		#$21
+		CMP		#$21 
 		BEQ		loc_6939C
-		JSR		_rand_ex
+		JSR		sub_6ACBE
 		BPL		loc_693ED
-loc_6939C:
+loc_6939C:				; CODE XREF: sub_69370+25-j
 		JSR		sub_6B91D
 		TAX
 		LDA		byte_6A6F,X
-		FARX	_b2_sA
+		BRK
+		.BYTE $69, 7		; ofs 0x00038014, -> dst _b2_sA
 		BCS		loc_693EA
-		LDA		_acting_enemy
+		LDA		byte_64
 		ASL
 		TAX
 		LDA		byte_530,X
-		AND		#$FC
-		ORA		#$40
+		AND		#$FC 
+		ORA		#$40 
 		STA		byte_530,X
-		LDA		byte_530+1,X
-		ORA		#$80
-		STA		byte_530+1,X
-		JSR		_bs_read_enemy_prop_HP
+		LDA		byte_531,X
+		ORA		#$80 
+		STA		byte_531,X
+		JSR		sub_6B6B8
 		LDA		byte_49
-		CMP		#$21
+		CMP		#$21 
 		BEQ		loc_693CB
 		LSR		byte_5A
 		ROR		byte_59
-loc_693CB:
-		LDA		byte_59 ; copy value to heal to u16[65] for the healing function
+loc_693CB:				; CODE XREF: sub_69370+55-j
+		LDA		byte_59
 		STA		byte_65
 		LDA		byte_5A
 		STA		byte_66
-		JSR		_b4_s19_heal_enemy
+		JSR		_b4_s19
 		JSR		sub_6B91D
 		TAX
-		LDA		#$80
+		LDA		#$80 
 		STA		byte_6A77,X
-		INC		_bs_num_live_enemies
+		INC		byte_4D
 		JSR		sub_6B5B7
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$3C ; "comes back to life"
+		BRK
+		.BYTE $3C, $F7		; _syscall0F
 		JMP		sub_6AA34
-loc_693EA:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$40 ; "but nothing happens!"
-loc_693ED:
+loc_693EA:				; CODE XREF: sub_69370+1A-j
+					; sub_69370+1F-j sub_69370+36-j
+		BRK
+		.BYTE $40, $F		; _syscall10
+loc_693ED:				; CODE XREF: sub_69370+2A-j
 		JSR		sub_6B91D
 		LDX		byte_59
 		LDA		byte_6A77,X
 		PHA
 		TXA
 		PHA
-		LDA		#$80
+		LDA		#$80 
 		STA		byte_6A77,X
 		JSR		sub_6B5B7
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$3D ; "does not come back to life"
+		BRK
+		.BYTE $3D, $F7		; _syscall0F
 		PLA
 		TAX
 		PLA
 		STA		byte_6A77,X
 		RTS
-loc_6940A:
+loc_6940A:				; CODE XREF: sub_69370+10-j
 		LDA		byte_49
 		SEC
-		SBC		#$20
+		SBC		#$20 
 		CLC
 		ROL
 		ROL
 		JMP		sub_69C0B
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_heal_various_single:
-		JSR		_bs_sfx_enemy_casting
-		FARX	_b2_s7_screen_spell_blink
-		LDA		#$36
-		STA		word_4
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		CMP		#$36
-		BCS		loc_6942E
-		PHA
-		LDA		#$31
-		STA		word_4
-		PLA
-loc_6942E:
-		SEC
-		SBC		word_4
-		TAX
-		LDA		_bs_heal_single_tbl,X
-		STA		_msg_directobject_param
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$02 ; "chants <spell>"
-		JSR		sub_6A35F
-		JSR		sub_6B30E
-		JSR		_bs_espell_heal_randrange
+sub_69415:				; DATA XREF: BANK4:BE0C-o BANK4:BE0E-o
+					; BANK4:BE10-o BANK4:BE16-o BANK4:BE18-o
+					; BANK4:BE1A-o
+		JSR		sub_6983C	; ind code used	at 8000
+		BRK
+		.BYTE $66, 7		; ofs 0x0003800e, -> dst _b2_s7_screen_spell_blink
+		LDA		#$36       ; code used at 8000
+		STA		word_4		; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		CMP		#$36       ; code used at 8000
+		BCS		loc_6942E	; code used at 8000
+		PHA				; code used at 8000
+		LDA		#$31       ; code used at 8000
+		STA		word_4		; code used at 8000
+		PLA				; code used at 8000
+loc_6942E:				; CODE XREF: sub_69415+11-j
+		SEC				; code used at 8000
+		SBC		word_4		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6B49C,X	; code used at 8000
+		STA		byte_D3		; code used at 8000
+		BRK
+		.BYTE 2, $F7		; _syscall0F
+		JSR		sub_6A35F	; code used at 8000
+		JSR		sub_6B30E	; code used at 8000
+		JSR		sub_6BEF5	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69443:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_69450
-		STA		_acting_enemy
-		JSR		_bs_espell_heal_randrange
-		JMP		sub_6A5D6
-loc_69450:
-		JMP		.bs_spell_heal_single_precomputed
+sub_69443:				; CODE XREF: sub_69BA0:loc_69BD7-j
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		loc_69450	; code used at 8000
+		STA		byte_64		; code used at 8000
+		JSR		sub_6BEF5	; code used at 8000
+		JMP		sub_6A5D6	; code used at 8000
+loc_69450:				; CODE XREF: sub_69443+3-j
+		JMP		loc_69BA3
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_emove_stage1_heal_various_multi:
-		JSR		_bs_sfx_enemy_casting
-		FARX	_b2_s7_screen_spell_blink
-		LDA		#$34
+sub_69453:				; DATA XREF: BANK4:BE12-o BANK4:BE14-o
+					; BANK4:BE1C-o BANK4:BE1E-o
+		JSR		sub_6983C
+		BRK
+		.BYTE $66, 7		; ofs 0x0003800e, -> dst _b2_s7_screen_spell_blink
+		LDA		#$34 
 		STA		word_4
-		LDX		_bs_curr_actor
+		LDX		byte_51
 		LDA		byte_558,X
-		CMP		#$39
+		CMP		#$39 
 		BCC		loc_6946C
 		PHA
-		LDA		#$39
+		LDA		#$39 
 		STA		word_4
 		PLA
-loc_6946C:
+loc_6946C:				; CODE XREF: sub_69453+11-j
 		SEC
 		SBC		word_4
 		TAX
-		LDA		_bs_heal_multiple_tbl,X
-		STA		_msg_directobject_param
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$02 ; "chants <spell>"
+		LDA		byte_6B49F,X
+		STA		byte_D3
+		BRK
+		.BYTE 2, $F7		; _syscall0F
 		JSR		sub_6A35F
 		JSR		sub_6B32F
-loc_6947E:
-		JSR		_bs_extract_target_from_move
+loc_6947E:				; CODE XREF: sub_69C03+3-j
+		JSR		sub_6B2A3
 		BPL		loc_694B5
 		JSR		sub_6A8B3
 		STA		byte_46
 		LDY		#0
-loc_6948A:
+loc_6948A:				; CODE XREF: sub_69453+5F-j
 		TYA
 		PHA
-		STA		_acting_enemy
+		STA		byte_64
 		LSR		byte_46
 		BCS		loc_694AD
 		JSR		sub_68F16
@@ -3238,121 +3399,130 @@ loc_6948A:
 		LDA		byte_566
 		AND		#$10
 		BNE		loc_694A7
-		JSR		_bs_espell_heal_randrange
+		JSR		sub_6BEF5
 		JMP		loc_694AA
-loc_694A7:
-		JSR		_bs_player_heal_randrange
-loc_694AA:
+loc_694A7:				; CODE XREF: sub_69453+4C-j
+		JSR		sub_6BF22
+loc_694AA:				; CODE XREF: sub_69453+51-j
 		JSR		sub_6A5D6
-loc_694AD:
+loc_694AD:				; CODE XREF: sub_69453+3D-j
+					; sub_69453+42-j
 		PLA
 		TAY
 		INY
 		CPY		#8
 		BNE		loc_6948A
 		RTS
-loc_694B5:
-		JMP		_bs_spell_heal_multiple
+loc_694B5:				; CODE XREF: sub_69453+2E-j
+		JMP		sub_69BE0
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_694B8:
-		JSR		_bs_enemy_chant_msg
-		JSR		sub_6A35F
-		JSR		sub_6B32F
+sub_694B8:				; CODE XREF: sub_68FBC+E-j sub_69081+A-j
+					; sub_690A9+11-j sub_690E9+11-j
+					; sub_69111+11-j sub_691C3+11-j
+		JSR		sub_68FEB	; code used at 8000
+		JSR		sub_6A35F	; code used at 8000
+		JSR		sub_6B32F	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; For use during all-party effects
-; For each live player, calls the callback in word_3E
-; The player index will be stored in byte_CE for use by the callback;
-; Moreover, delays are introduced for timing purposes.
-; For some damn reason, we dont actually CALL the callback, we jmp to it,
-; and users must JMP back to the middle of this. WTF.
-;
-_bs_action_foreach_live_player:
-		LDY		#0
-loc_694C3:
-		JSR		_player_idx_to_X_and_status_check
-		BPL		loc_694D4 ; skip dead players
-		STY		byte_CE
-		TYA
-		PHA
-		JSR		_b4_sB
-		JMP		(word_3E)
-.bs_action_foreach_live_player_continue:
-		PLA
-		TAY
-loc_694D4:
-		INY
-		CPY		#4
-		BNE		loc_694C3
-		RTS
+sub_694C1:				; CODE XREF: sub_68DEC+E-j
+					; sub_68E00+10-p sub_68E4B+10-p
+					; sub_69B1B+E-j	sub_69D20+A-j
+					; sub_69F64+13-j sub_6A0C9+19-j
+					; sub_6A13C+19-j sub_6A226+A-j
+					; sub_6AEEF+A-j	sub_6AF34+9-p
+		LDY		#0		; code used at 8000
+loc_694C3:				; CODE XREF: sub_694C1+16-j
+		JSR		sub_68F0C	; code used at 8000
+		BPL		loc_694D4	; code used at 8000
+		STY		byte_CE		; code used at 8000
+		TYA				; code used at 8000
+		PHA				; code used at 8000
+		JSR		_b4_sB		; code used at 8000
+		JMP		(word_3E)	; code used at 8000
+loc_694D2:				; CODE XREF: sub_68E18+3-j sub_68E63+3-j
+					; sub_68FCF+3-j	sub_690A3+3-j
+					; sub_690C7+3-j	sub_69107+7-j
+					; sub_6912F+3-j	sub_691D9+3-j
+					; sub_69B2E+3-j	sub_69D2F+3-j
+					; sub_69F7F+3-j	sub_6A0EF+3-j
+					; sub_6A235+3-j	sub_6AEFE+3-j
+					; sub_6AF53+6-j
+		PLA				; code used at 8000
+		TAY				; code used at 8000
+loc_694D4:				; CODE XREF: sub_694C1+5-j
+		INY				; code used at 8000
+		CPY		#4		; code used at 8000
+		BNE		loc_694C3	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_player_turn:
-		LDA		_curent_battle_type_flags
-		BNE		locret_694FC ; special handling for weird battles (players dont make sense during arena battles
-		JSR		sub_68AC6
-		BEQ		locret_694FC
-		LDA		byte_566
-		AND		#$C4
-		BNE		locret_694FC
-		JSR		_bs_get_current_actor_number
-		STA		byte_D2
-		STA		byte_CE
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		_players_status+1,X
-		BMI		.bs_player_turn_alive
-locret_694FC:
-		RTS
-
-.bs_player_turn_alive:
-		TXA
-		PHA
-		JSR		_b4_sA_clear_chatbox
-		PLA
-		TAX
-		LDA		_players_status+1,X
-		AND		#$40
-		BNE		loc_6957D
-		TXA
-		LSR
-		TAX
-		LDA		_player_battle_order_and_flags,X
-		AND		#8
-		BNE		sub_69589
-		LDA		#ITEM_NOH_MASK ; check for Noh Mask equipped (NOH mask relates to confusion)
-		JSR		_bs_check_inventory
-		CMP		#ITEM_ENOH_MASK
-		BEQ		loc_6952A
-		JSR		_bs_get_current_actor_number
-		ASL
-		TAX
-		LDA		_players_status+1,X
-		AND		#$10
-		BEQ		loc_69536
-loc_6952A:
-		FARX	_bA_sA
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$73 ; "player is confused"?
-		JSR		_b4_sA_clear_chatbox
+sub_694DA:				; CODE XREF: sub_68931+64-j
+		LDA		byte_6A63	; code used at 8000
+		BNE		locret_694FC	; code used at 8000
+		JSR		sub_68AC6	; code used at 8000
+		BEQ		locret_694FC	; code used at 8000
+		LDA		byte_566	; code used at 8000
+		AND		#$C4       ; code used at 8000
+		BNE		locret_694FC	; code used at 8000
+		JSR		sub_6B2B3	; code used at 8000
+		STA		byte_D2		; code used at 8000
+		STA		byte_CE		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		byte_73D,X	; code used at 8000
+		BMI		loc_694FD	; code used at 8000
+locret_694FC:				; CODE XREF: sub_694DA+3-j sub_694DA+8-j
+					; sub_694DA+F-j	sub_694DA+78-j
+		RTS				; code used at 8000
+loc_694FD:				; CODE XREF: sub_694DA+20-j
+		TXA				; code used at 8000
+		PHA				; code used at 8000
+		JSR		_b4_sA		; code used at 8000
+		PLA				; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		#$40       ; code used at 8000
+		BNE		sub_6957D	; code used at 8000
+		TXA				; code used at 8000
+		LSR		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6A9B,X	; code used at 8000
+		AND		#8		; code used at 8000
+		BNE		sub_69589	; code used at 8000
+		LDA		#$44       ; code used at 8000
+		JSR		sub_6B0B9	; code used at 8000
+		CMP		#$C4       ; code used at 8000
+		BEQ		loc_6952A	; code used at 8000
+		JSR		sub_6B2B3	; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		#$10		; code used at 8000
+		BEQ		loc_69536	; code used at 8000
+loc_6952A:				; CODE XREF: sub_694DA+42-j
+		BRK
+		.BYTE $E5, 7		; ofs 0x000f8014, -> dst _bA_sA
+		BRK
+		.BYTE $73, $F7		; _syscall0F
+		JSR		_b4_sA
 		JMP		loc_6953C
-
-; try running goof-off antic instead of selected action and return if we did the antic
-loc_69536:
-		FARX	_b2_sD 
-		BCC		loc_6953C
+loc_69536:				; CODE XREF: sub_694DA+4E-j
+		BRK
+		.BYTE $86, $17		; ofs 0x0003801a, -> dst _b2_sD
+		BCC		loc_6953C	; code used at 8000
 		RTS
-
-loc_6953C:
-		JSR		sub_6B2FE ; do something to byte_567
-		LDA		byte_567
-		AND		#$C
-		BEQ		loc_69562
+loc_6953C:				; CODE XREF: sub_694DA+59-j
+					; sub_694DA+5F-j
+		JSR		sub_6B2FE	; code used at 8000
+		LDA		byte_567	; code used at 8000
+		AND		#$C		; code used at 8000
+		BEQ		loc_69562	; code used at 8000
 		LDA		byte_567
 		AND		#3
 		STA		word_4
-		JSR		_bs_get_current_actor_number
+		JSR		sub_6B2B3
 		CMP		word_4
 		BNE		locret_694FC
 		LDA		byte_567
@@ -3361,647 +3531,699 @@ loc_6953C:
 		STA		byte_567
 		LDA		#4
 		JSR		sub_6B2BB
-loc_69562:
-		JSR		sub_69580
-		LDX		_bs_curr_actor ; reference current actor and his move entry
-		LDA		byte_54C,X
-		AND		#$70
-		LSR
-		LSR
-		LSR ; shift only 3 times because we need to turn it into a pointer offset
-		TAX
-		LDA		_bs_pc_action_fptr_tbl,X
-		STA		word_3C
-		LDA		_bs_pc_action_fptr_tbl+1,X
-		STA		word_3C+1
-		JMP		(word_3C) ; dispatch to main action handler
-loc_6957D:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$38 ; "is numb and unable to move"
-
-;; FALLTHROUGH ;;
+loc_69562:				; CODE XREF: sub_694DA+6A-j
+		JSR		sub_69580	; code used at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_54C,X	; code used at 8000
+		AND		#$70       ; code used at 8000
+		LSR		; code used at 8000
+		LSR		; code used at 8000
+		LSR		; code used at 8000
+		TAX				; code used at 8000
+		LDA		off_6BE2A,X	; code used at 8000
+		STA		word_3C		; code used at 8000
+		LDA		off_6BE2A+1,X	; code used at 8000
+		STA		word_3C+1	; code used at 8000
+		JMP		(word_3C)	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69580:
-		LDA		byte_568
-		AND		#$FC ; %11111100 (remove 'NN' from byte_568)
-		STA		byte_568
-		RTS
+sub_6957D:				; CODE XREF: sub_694DA+2F-j
+		BRK
+		.BYTE $38, $F7		; _syscall0F
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69589:
-		TXA
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#3
-		TAY
-		LDA		byte_6B44A,Y
-		STA		word_4
-		JSR		_rand_ex
-		CMP		word_4
-		BEQ		loc_695B4
-		BCC		loc_695B4
-		DEY
-		STY		word_4
-		LDA		_players_status,X
-		AND		#$FC
-		ORA		word_4
-		STA		_players_status,X
-		LDA		byte_CE
-		STA		byte_D2
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1B ; "is asleep"
-loc_695B4:
-		TXA
-		LSR
-		TAX
-		LDA		_player_battle_order_and_flags,X
-		AND		#$F7
-		STA		_player_battle_order_and_flags,X
-		LDA		byte_CE
-		STA		byte_D2
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1C ; "has awakened!"
+sub_69580:				; CODE XREF: sub_68A52+A-p
+					; sub_694DA:loc_69562-p
+		LDA		byte_568	; code used at 8000
+		AND		#$FC       ; code used at 8000
+		STA		byte_568	; code used as ind data	at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_pcAction_00_attack:
-		JSR		_sram_b0_s16_player_EffATK_calc
-		LDA		byte_CE
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#$40
-		BNE		loc_695DE
-		LDA		word_4
-		STA		_players_rATK,X
-		LDA		word_4+1
-		STA		_players_rATK+1,X
-loc_695DE:
-		JSR		_sram_b0_s1E_player_equipped_item_get
-		LDA		word_4
-		AND		#$7F ; mask off equip bit
-		CMP		#ITEM_FALCON_SWORD
-		BNE		loc_69600 ; branch down if falcon sword is not equipped to do only one attack
+sub_69589:				; CODE XREF: sub_694DA+39-j
+		TXA				; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		#3		; code used at 8000
+		TAY				; code used at 8000
+		LDA		byte_6B44A,Y	; code used at 8000
+		STA		word_4		; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		word_4		; code used at 8000
+		BEQ		loc_695B4	; code used at 8000
+		BCC		loc_695B4	; code used at 8000
+		DEY				; code used at 8000
+		STY		word_4		; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		#$FC       ; code used at 8000
+		ORA		word_4		; code used at 8000
+		STA		byte_73C,X	; code used at 8000
+		LDA		byte_CE		; code used at 8000
+		STA		byte_D2		; code used at 8000
+		BRK
+		.BYTE $1B, $F		; _syscall10
+loc_695B4:				; CODE XREF: sub_69589+13-j
+					; sub_69589+15-j
+		TXA				; code used at 8000
+		LSR		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6A9B,X	; code used at 8000
+		AND		#$F7       ; code used at 8000
+		STA		byte_6A9B,X	; code used at 8000
+		LDA		byte_CE		; code used at 8000
+		STA		byte_D2		; code used at 8000
+		BRK
+		.BYTE $1C, $F		; _syscall10
+
+; =============== S U B	R O U T	I N E =======================================
+sub_695C6:				; CODE XREF: sub_6B0C1+17-j
+					; DATA XREF: BANK4:off_6BE2A-o
+		JSR		_sram_bank0_sub16 ; ind	code used at 8000
+		LDA		byte_CE		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		#$40       ; code used at 8000
+		BNE		loc_695DE	; code used at 8000
+		LDA		word_4		; code used at 8000
+		STA		byte_6AAB,X	; code used at 8000
+		LDA		word_4+1	; code used at 8000
+		STA		byte_6AAC,X	; code used at 8000
+loc_695DE:				; CODE XREF: sub_695C6+C-j
+		JSR		_sram_bank0_sub1E ; code used at 8000
+		LDA		word_4		; code used at 8000
+		AND		#$7F       ; code used at 8000
+		CMP		#$18		; code used at 8000
+		BNE		loc_69600	; code used at 8000
 		LDA		byte_CE
 		PHA
-		JSR		sub_69604 ; process one attack
+		JSR		sub_69604
 		PLA
-
-; do some repair after prior attack?
 		STA		byte_CE
 		JSR		sub_6B3D2
-
-; skip bonus attack if all enemies or players just died
-		LDA		_bs_num_live_players
+		LDA		byte_4C
 		BEQ		locret_69603
-		LDA		_bs_num_live_enemies
+		LDA		byte_4D
 		BEQ		locret_69603
-		JSR		_b4_sA_clear_chatbox
-
-; fall through and do another attack
-loc_69600:
-		JSR		sub_69604
-locret_69603:
-		RTS
+		JSR		_b4_sA
+loc_69600:				; CODE XREF: sub_695C6+21-j
+		JSR		sub_69604	; code used at 8000
+locret_69603:				; CODE XREF: sub_695C6+31-j
+					; sub_695C6+35-j
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Player attacking logic (one attack)
-;
-sub_69604:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_6960C
-		JMP		sub_696E8
-loc_6960C:
-		SYSX	_apu_load,SFX_PLAYER_ATTACKING
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$01 ; "attacks!"
-		JSR		sub_6B0E5 ; study buff/debuffs for equipped items
-		BCC		loc_6961A ; branch if we're not immobilized
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$7C ; "can't move because of a curse!"
-		; BREAK RTS
-
-loc_6961A:
-		LDA		byte_CE
-		PHA
-		JSR		_bs_some_attack_command
-		PLA
-		STA		byte_CE
-		LDA		word_6
-		CMP		#$FF
-		BNE		loc_6962A
-		RTS
-loc_6962A:
-		STA		_acting_enemy
-		LDA		byte_CE
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#$10
-		BEQ		loc_69647
-		JSR		_rand_ex
-		CMP		#$A0
-		BCS		loc_69647
-loc_6963E:
-		SYSX	_apu_load,SFX_PLAYER_ATTACK_MISS
-		JSR		sub_6B5B7
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$22 ; "missed! no damage to name"
-loc_69647:
-		LDA		_attack_buff_flags
-		AND		#8
-		BEQ		loc_69655
-		JSR		_rand_ex
-		CMP		#$20
+sub_69604:				; CODE XREF: sub_695C6+26-p
+					; sub_695C6:loc_69600-p
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_6960C	; code used at 8000
+		JMP		sub_696E8	; code used at 8000
+loc_6960C:				; CODE XREF: sub_69604+3-j
+		BRK
+		.BYTE $89, $2F		; _syscall12
+		BRK
+		.BYTE 1, $F7		; _syscall0F
+		JSR		sub_6B0E5	; code used at 8000
+		BCC		loc_6961A	; code used at 8000
+		BRK
+		.BYTE $7C, $F		; _syscall10
+loc_6961A:				; CODE XREF: sub_69604+11-j
+		LDA		byte_CE		; code used at 8000
+		PHA				; code used at 8000
+		JSR		sub_6AABA	; code used at 8000
+		PLA				; code used as ind data	at 8000
+		STA		byte_CE		; code used as ind data	at 8000
+		LDA		word_6		; code used at 8000
+		CMP		#$FF		; code used at 8000
+		BNE		loc_6962A	; code used at 8000
+		RTS				; code used at 8000
+loc_6962A:				; CODE XREF: sub_69604+23-j
+		STA		byte_64		; code used at 8000
+		LDA		byte_CE		; code used as ind data	at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		#$10		; code used at 8000
+		BEQ		loc_69647	; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		#$A0       ; code used at 8000
+		BCS		loc_69647	; code used at 8000
+loc_6963E:				; CODE XREF: sub_69604+4F-j
+		BRK
+		.BYTE $8C, $2F		; _syscall12
+		JSR		sub_6B5B7	; code used at 8000
+		BRK
+		.BYTE $22, $F		; _syscall10
+loc_69647:				; CODE XREF: sub_69604+31-j
+					; sub_69604+38-j
+		LDA		byte_575	; code used at 8000
+		AND		#8		; code used at 8000
+		BEQ		loc_69655	; code used at 8000
+		JSR		sub_6ACBE
+		CMP		#$20 
 		BCC		loc_6963E
-loc_69655:
-		LDA		_players_status,X
-		AND		#8
-		BEQ		loc_69660
+loc_69655:				; CODE XREF: sub_69604+48-j
+		LDA		byte_73C,X	; code used at 8000
+		AND		#8		; code used at 8000
+		BEQ		loc_69660	; code used as ind data	at 8000
 		ASL		word_4
 		ROL		word_4+1
-loc_69660:
-		LDA		_attack_buff_flags
-		BMI		loc_696C9 ; branch if ATTACK_BUFF_POISON_NEEDLE is present
-; further processing that's avoided for poison needle
-		LDA		byte_567
-		AND		#$20
-		BNE		loc_696B6
-		JSR		sub_6B95A
-		BNE		loc_6968F
-		JSR		sub_6B9D2
-		BEQ		loc_6968F
-		LDA		byte_566
-		AND		#8
-		BNE		loc_6968F
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530+1,X
-		AND		#$20
-		BNE		loc_6968F
-		JSR		_rand_ex
-		CMP		byte_59
-		BCC		loc_696DF
-loc_6968F:
-		LDX		byte_CE
-		LDA		_players_class_gender,X
-		AND		#CLASS_MASK
-		CMP		#CLASS_FIGHTER
-		BNE		loc_696A2
-		JSR		_rand_ex
-		CMP		_players_level,X
-		BCC		loc_696B6 ; BCC->JB - branch if random roll is less than player's level; otherwise get normal odds?
-loc_696A2:
-		LDX		#4 ; normal chance of crit
-		LDA		_attack_buff_flags
-		AND		#ATTACK_BUFF_HIGHER_CRIT
-		BEQ		loc_696AD ; skip replacement odds for demon axe
-		LDX		#$20 ; replacement odds for demon axe
-loc_696AD:
-		STX		word_6+1
-		JSR		_rand_ex
-		CMP		word_6+1
-		BCS		loc_696C9 ; BCS->JAE - branch down to avoid crit if we rolled >= crit odds target (IOW, {0,4})
-loc_696B6:
-		SYSX	_apu_load,SFX_ENEMY_CRIT
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$10 ; "a tremendous hit!"
-		JSR		_sram_b0_s17_player_rATK_read
-		JSR		sub_6ADA4
-		LDX		#word_4
-		LDA		#1
-		JSR		_add8_to_16
-loc_696C9:
-		LDA		_attack_buff_flags
-		AND		#ATTACK_BUFF_FLAG_RACIAL_WEAKNESS
-		BEQ		loc_696DC ; branch of no bonus
-		JSR		_rand_ex
+loc_69660:				; CODE XREF: sub_69604+56-j
+		LDA		byte_575	; code used at 8000
+		BMI		loc_696C9	; code used at 8000
+		LDA		byte_567	; code used at 8000
+		AND		#$20       ; code used at 8000
+		BNE		loc_696B6	; code used at 8000
+		JSR		sub_6B95A	; code used at 8000
+		BNE		loc_6968F	; code used at 8000
+		JSR		sub_6B9D2	; code used at 8000
+		BEQ		loc_6968F	; code used as ind data	at 8000
+		LDA		byte_566	; code used at 8000
+		AND		#8		; code used as ind data	at 8000
+		BNE		loc_6968F	; code used at 8000
+		LDA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_531,X	; code used at 8000
+		AND		#$20       ; code used at 8000
+		BNE		loc_6968F	; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		byte_59		; code used at 8000
+		BCC		loc_696DF	; code used at 8000
+loc_6968F:				; CODE XREF: sub_69604+6B-j
+					; sub_69604+70-j sub_69604+77-j
+					; sub_69604+82-j
+		LDX		byte_CE		; code used at 8000
+		LDA		byte_718,X	; code used at 8000
+		AND		#7		; code used at 8000
+		CMP		#6		; code used at 8000
+		BNE		loc_696A2	; code used at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		byte_700,X	; code used at 8000
+		BCC		loc_696B6	; code used at 8000
+loc_696A2:				; CODE XREF: sub_69604+94-j
+		LDX		#4		; code used at 8000
+		LDA		byte_575	; code used at 8000
+		AND		#2		; code used at 8000
+		BEQ		loc_696AD	; code used at 8000
+		LDX		#$20 
+loc_696AD:				; CODE XREF: sub_69604+A5-j
+		STX		word_6+1	; code used as ind data	at 8000
+		JSR		sub_6ACBE	; code used at 8000
+		CMP		word_6+1	; code used at 8000
+		BCS		loc_696C9	; code used at 8000
+loc_696B6:				; CODE XREF: sub_69604+66-j
+					; sub_69604+9C-j
+		BRK
+		.BYTE $88, $2F		; _syscall12
+		BRK
+		.BYTE $10, $F7		; _syscall0F
+		JSR		_sram_bank0_sub17 ; code used at 8000
+		JSR		sub_6ADA4	; code used at 8000
+		LDX		#word_4		; code used at 8000
+		LDA		#1		; code used at 8000
+		JSR		_add8_to_16	; code used at 8000
+loc_696C9:				; CODE XREF: sub_69604+5F-j
+					; sub_69604+B0-j
+		LDA		byte_575	; code used as ind data	at 8000
+		AND		#$10		; code used at 8000
+		BEQ		loc_696DC	; code used at 8000
+		JSR		sub_6ACBE
 		AND		#$F
-		ADC		#$10 ; result: [0,15] + 16
+		ADC		#$10
 		LDX		#word_4
 		JSR		_add8_to_16	; A = value
-loc_696DC:
-		JMP		loc_6A42E
-loc_696DF:
-		JSR		sub_6B5B7
-		SYSX	_apu_load,SFX_PLAYER_ATTACK_MISS
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$07 ; "dodges nimbly"
+					; X = ram var ofs
+loc_696DC:				; CODE XREF: sub_69604+CA-j
+		JMP		loc_6A42E	; code used at 8000
+loc_696DF:				; CODE XREF: sub_69604+89-j
+		JSR		sub_6B5B7	; code used at 8000
+		BRK
+		.BYTE $8C, $2F		; _syscall12
+		BRK
+		.BYTE 7, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_696E8:
-		JSR		_bs_some_attack_command
-		LDA		word_6
-		CMP		#$FF
-		BNE		loc_696F4
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$01 ; "attacks!"
-loc_696F4:
-		AND		#$18
-		BEQ		loc_69709
+sub_696E8:				; CODE XREF: sub_69604+5-j
+		JSR		sub_6AABA	; code used at 8000
+		LDA		word_6		; code used at 8000
+		CMP		#$FF		; code used at 8000
+		BNE		loc_696F4	; code used at 8000
+		BRK
+		.BYTE 1, $F		; _syscall10
+loc_696F4:				; CODE XREF: sub_696E8+7-j
+		AND		#$18		; code used at 8000
+		BEQ		loc_69709	; code used at 8000
 		CMP		#8
 		BEQ		loc_69736
 		JSR		sub_69777
 		BNE		loc_69709
 		JSR		sub_6975F
 		BCC		locret_69735
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$24 ; "but name is awake!"
-loc_69709:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$01 ; "attacks!"
-		LDA		word_6
-		AND		#3
-		STA		byte_CE
-		STA		byte_D2
-		PHA
-		JSR		loc_6A58C
-		PLA
-		JSR		loc_6977A
-		BEQ		locret_69735
+		BRK
+		.BYTE $24, $F		; _syscall10
+loc_69709:				; CODE XREF: sub_696E8+E-j
+					; sub_696E8+17-j sub_696E8+51-j
+		BRK
+		.BYTE 1, $F7		; _syscall0F
+		LDA		word_6		; code used at 8000
+		AND		#3		; code used at 8000
+		STA		byte_CE		; code used at 8000
+		STA		byte_D2		; code used at 8000
+		PHA				; code used at 8000
+		JSR		loc_6A58C	; code used at 8000
+		PLA				; code used at 8000
+		JSR		loc_6977A	; code used at 8000
+		BEQ		locret_69735	; code used at 8000
 		JSR		sub_68C42
 		BNE		locret_69735
-		JSR		_rand_ex
-		CMP		#$20
+		JSR		sub_6ACBE
+		CMP		#$20 
 		BCS		locret_69735
-		LDA		_players_status+1,X
-		AND		#$EF
-		STA		_players_status+1,X
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$74 ; "X has come to its senses"
-locret_69735:
-		RTS
-loc_69736:
+		LDA		byte_73D,X
+		AND		#$EF 
+		STA		byte_73D,X
+		BRK
+		.BYTE $74, $F7		; _syscall0F
+locret_69735:				; CODE XREF: sub_696E8+1C-j
+					; sub_696E8+34-j sub_696E8+39-j
+					; sub_696E8+40-j sub_696E8+56-j
+		RTS				; code used at 8000
+loc_69736:				; CODE XREF: sub_696E8+12-j
 		JSR		sub_69777
 		BNE		loc_69709
 		JSR		sub_6975F
 		BCC		locret_69735
-		JSR		_rand_ex
+		JSR		sub_6ACBE
 		AND		#7
 		CMP		#7
 		BCC		loc_6974C
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$25 ; "but name is not awake"
-loc_6974C:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$1C ; "has awakened"
+		BRK
+		.BYTE $25, $F		; _syscall10
+loc_6974C:				; CODE XREF: sub_696E8+5F-j
+		BRK
+		.BYTE $1C, $F7		; _syscall0F
 		LDX		byte_CE
-		LDA		_player_battle_order_and_flags,X
-		AND		#$F7
-		STA		_player_battle_order_and_flags,X
-		LDA		#$70
+		LDA		byte_6A9B,X
+		AND		#$F7 
+		STA		byte_6A9B,X
+		LDA		#$70 
 		STA		byte_54C,X
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6975F:
+sub_6975F:				; CODE XREF: sub_696E8+19-p
+					; sub_696E8+53-p
 		LDA		word_6
-		AND		#3 ; make sure player number is safely small
+		AND		#3
 		STA		byte_CE
-		STA		_msg_directobject_param
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$23 ; "name attacks his/her party"
-		LDA		_msg_directobject_param
+		STA		byte_D3
+		BRK
+		.BYTE $23, $F7		; _syscall0F
+		LDA		byte_D3
 		STA		byte_D2
 		JSR		sub_6A4D9
 		PHP
-		JSR		_b4_s21_message_half_delay_or_wait_for_keypress
+		JSR		_b4_s21
 		PLP
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69777:
-		JSR		_bs_get_current_actor_number
-loc_6977A:
-		ASL
-		TAX
-		LDA		_players_status+1,X
-		AND		#$10
-		RTS
+sub_69777:				; CODE XREF: sub_696E8+14-p
+					; sub_696E8:loc_69736-p
+		JSR		sub_6B2B3
+loc_6977A:				; CODE XREF: sub_696E8+31-p
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		#$10		; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_pcAction_01_chant:
-		JSR		sub_6B2F5
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		STA		byte_49
-		STA		_msg_directobject_param
-		TAX
-		LDA		_b4_dD_spells_list,X
-; these entries have two parts, get the bottom 6 bits (must be the MP cost)
-		AND		#$3F
-		FARX	_b0_s67_mysterious_hat_mp_modifier
-		JSR		_sram_b0_sB_player_MP_test
-		BCC		loc_697C5
-		JSR		_sram_b0_s9_player_MP_subtract
-		JSR		_b4_s6_display_bs_status_wnd
-		LDA		_msg_directobject_param
-		JSR		_bs_enemy_chant_msg
-		JSR		sub_6A39F
-.bs_player_item_as_chant
-; the table begins at entry #$12 (or is it #$11?); spells less than that use entry 0
-		LDA		byte_49
-		CMP		#$12
-		BCS		loc_697B4 ; BCS->JAE - branch if the spell was >= $12, which is odd
-		LDA		#0
-		BEQ		loc_697B6 ; unconditional
-loc_697B4:
-		SBC		#$11 ; rebase to table offset
-loc_697B6:
-; shift left for index-to-pointer and reference table
-		ASL
-		TAX
-		LDA		_bs_pc_spell_effect_fptr_tbl,X
-		STA		word_3C
-		LDA		_bs_pc_spell_effect_fptr_tbl+1,X
-		STA		word_3C+1
-		JMP		(word_3C)
-loc_697C5:
-		LDA		_msg_directobject_param
-		JSR		_bs_enemy_chant_msg ; "enemy-N casts <spell>!
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$20 ; "MP is not high enough!"
+sub_69782:				; DATA XREF: BANK4:BE2C-o
+		JSR		sub_6B2F5	; ind code used	at 8000
+		LDX		byte_51		; code used at 8000
+		LDA		byte_558,X	; code used at 8000
+		STA		byte_49		; code used at 8000
+		STA		byte_D3		; code used at 8000
+		TAX				; code used at 8000
+		LDA		_b4_dD_spells_list,X ; code used at 8000
+		AND		#$3F       ; code used at 8000
+		BRK
+		.BYTE $99, $17		; ofs 0x000080ce, -> dst _b0_s67
+		JSR		_sram_bank0_subB ; code	used at	8000
+		BCC		loc_697C5	; code used at 8000
+		JSR		_sram_bank0_sub9 ; code	used at	8000
+		JSR		_b4_s6		; code used at 8000
+		LDA		byte_D3		; code used at 8000
+		JSR		sub_68FEB	; code used at 8000
+		JSR		sub_6A39F	; code used at 8000
+loc_697AA:				; CODE XREF: sub_6AE6C:loc_6AEEC-j
+		LDA		byte_49		; code used at 8000
+		CMP		#$12		; code used at 8000
+		BCS		loc_697B4	; code used at 8000
+		LDA		#0		; code used at 8000
+		BEQ		loc_697B6	; code used at 8000
+loc_697B4:				; CODE XREF: sub_69782+2C-j
+		SBC		#$11		; code used at 8000
+loc_697B6:				; CODE XREF: sub_69782+30-j
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		off_6BE3A,X	; code used at 8000
+		STA		word_3C		; code used at 8000
+		LDA		off_6BE3A+1,X	; code used at 8000
+		STA		word_3C+1	; code used at 8000
+		JMP		(word_3C)	; code used at 8000
+loc_697C5:				; CODE XREF: sub_69782+18-j
+		LDA		byte_D3
+		JSR		sub_68FEB
+		BRK
+		.BYTE $20, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_pcAction_02_parry:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$04 ; "protects itself"
+sub_697CD:				; DATA XREF: BANK4:BE2E-o
+		BRK
+		.BYTE 4, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_697D0:
-		SYSX	_apu_load,SFX_BREATH_ATTACK
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$36 ; "emits gales of flaming breath"
+sub_697D0:				; DATA XREF: BANK4:BE32-o BANK4:BE34-o
+		BRK
+		.BYTE $91, $2F		; _syscall12
+		BRK
+		.BYTE $36, $F7		; _syscall0F
+
+; =============== S U B	R O U T	I N E =======================================
+sub_697D6:
 		LDA		#$14
 		STA		byte_55
-		LDA		#$AA
+		LDA		#$AA 
 		STA		byte_56
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_697DE:
-		LDY		#0
-loc_697E0:
-		STY		_acting_enemy
-		TYA
-		ASL
-		TAX
-		LDA		byte_530,X
-		AND		byte_530+1,X
-		BPL		loc_69831
-		LDA		_curent_battle_type_flags
-		BEQ		loc_697F9
-		JSR		_bs_get_current_actor_number
-		CMP		_acting_enemy
+sub_697DE:				; CODE XREF: sub_68DB1+38-j
+		LDY		#0		; code used at 8000
+loc_697E0:				; CODE XREF: sub_697DE+56-j
+		STY		byte_64		; code used at 8000
+		TYA				; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		AND		byte_531,X	; code used at 8000
+		BPL		loc_69831	; code used at 8000
+		LDA		byte_6A63	; code used at 8000
+		BEQ		loc_697F9	; code used at 8000
+		JSR		sub_6B2B3	; code used at 8000
+		CMP		byte_64		; code used at 8000
+loc_697F7:				; code used at 8000
 		BEQ		loc_69831
-loc_697F9:
-		TYA
-		PHA
-		JSR		_b4_sB
-		LDA		byte_55
-		JSR		_b4_sF_rand_mul_A
-		ADC		byte_56
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
-		LDA		#0
-		STA		byte_65
-		JSR		sub_6B994
-		LDA		byte_69837,X
-		CMP		#$FF
-		BEQ		loc_6982C
-		LDX		#word_4
-		JSR		_mul16_by_8
-		LDA		word_4+1
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
-		LDA		word_4
-		BNE		loc_6982C
+loc_697F9:				; CODE XREF: sub_697DE+12-j
+		TYA				; code used at 8000
+		PHA				; code used at 8000
+		JSR		_b4_sB		; code used at 8000
+		LDA		byte_55		; code used at 8000
+		JSR		_b4_sF		; code used at 8000
+		ADC		byte_56		; code used at 8000
+		STA		word_4		; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		word_4+1	; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		byte_65		; code used at 8000
+		JSR		sub_6B994	; code used at 8000
+		LDA		byte_69837,X	; code used at 8000
+		CMP		#$FF		; code used at 8000
+		BEQ		loc_6982C	; code used at 8000
+		LDX		#word_4		; code used at 8000
+		JSR		_mul16_to_8	; code used at 8000
+		LDA		word_4+1	; code used at 8000
+		STA		word_4		; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		word_4+1	; code used at 8000
+		LDA		word_4		; code used at 8000
+		BNE		loc_6982C	; code used at 8000
 		INC		word_4
-loc_6982C:
-		JSR		loc_6A42E
-		PLA
-		TAY
-loc_69831:
-		INY
-		CPY		#8
-		BNE		loc_697E0
-		RTS
+loc_6982C:				; CODE XREF: sub_697DE+39-j
+					; sub_697DE+4A-j
+		JSR		loc_6A42E	; code used at 8000
+		PLA				; code used at 8000
+		TAY				; code used at 8000
+loc_69831:				; CODE XREF: sub_697DE+D-j
+					; sub_697DE:loc_697F7-j
+		INY				; code used at 8000
+		CPY		#8		; code used at 8000
+		BNE		loc_697E0	; code used at 8000
+		RTS				; code used at 8000
 byte_69837:
-		.BYTE	$FF,$CC,$99,$80
+		.BYTE $FF,$CC,$99,$80	; DATA XREF: sub_697DE+34-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-nullsub_11:
+nullsub_11:				; DATA XREF: BANK4:BE38-o
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_sfx_enemy_casting:
-		SYSX	_apu_load,#SFX_ENEMY_CASTING
-		RTS
+sub_6983C:				; CODE XREF: sub_68E96-p sub_68EC7-p
+					; sub_68FEB+1-p	sub_69415-p sub_69453-p
+		BRK
+		.BYTE $8E, $2F		; _syscall12
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_multiple:
-		LDA		byte_49
-		CMP		#3
-		BCC		loc_69892
-		CMP		#6
-		BCC		loc_698B4
-		CMP		#9
-		BCC		loc_69862
-		CMP		#$A
-		BCC		loc_69892
-		CMP		#$C
-		BCC		loc_698B4
-		CMP		#$D
-		BCC		loc_69862
-		CMP		#$10
-		BCC		loc_698B4
+sub_69840:				; DATA XREF: BANK4:off_6BE3A-o
+					; BANK4:BE76-o
+		LDA		byte_49		; ind code used	at 8000
+		CMP		#3		; code used at 8000
+		BCC		loc_69892	; code used at 8000
+		CMP		#6		; code used at 8000
+		BCC		loc_698B4	; code used at 8000
+		CMP		#9		; code used at 8000
+		BCC		loc_69862	; code used at 8000
+		CMP		#$A		; code used at 8000
+		BCC		loc_69892	; code used at 8000
+		CMP		#$C		; code used at 8000
+		BCC		loc_698B4	; code used at 8000
+		CMP		#$D		; code used at 8000
+		BCC		loc_69862	; code used at 8000
+		CMP		#$10		; code used at 8000
+		BCC		loc_698B4	; code used at 8000
 		CMP		#$11
 		BCC		loc_69892
-loc_69862:
-		JSR		_bs_extract_target_from_move
+loc_69862:				; CODE XREF: sub_69840+C-j
+					; sub_69840+18-j
+		JSR		sub_6B2A3
 		BMI		loc_6986A
 		JMP		loc_698EF
-loc_6986A:
+loc_6986A:				; CODE XREF: sub_69840+25-j
 		LDY		#0
-loc_6986C:
+loc_6986C:				; CODE XREF: sub_69840+49-j
 		TYA
-		STA		_acting_enemy
+		STA		byte_64
 		ASL
 		TAX
 		LDA		byte_530,X
-		AND		byte_530+1,X
+		AND		byte_531,X
 		BPL		loc_69886
 		TYA
 		PHA
 		JSR		_b4_sB
-		JSR		_bs_player_spell_randrange
+		JSR		sub_6BEA4
 		JSR		sub_6A3F8
 		PLA
 		TAY
-loc_69886:
+loc_69886:				; CODE XREF: sub_69840+37-j
 		INY
 		CPY		#8
 		BNE		loc_6986C
 		RTS
-loc_6988C:
-		JSR		_bs_player_spell_randrange
-		JMP		loc_68EB8
-loc_69892:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_6988C
-		JSR		sub_6A8B3
-		JSR		_b4_s14
-		BCC		locret_698B3
-loc_6989F:
-		AND		#7
-		STA		_acting_enemy
+loc_6988C:				; CODE XREF: sub_69840+55-j
+					; sub_69840+AC-j
+		JSR		sub_6BEA4	; code used at 8000
+		JMP		loc_68EB8	; code used at 8000
+loc_69892:				; CODE XREF: sub_69840+4-j
+					; sub_69840+10-j sub_69840+20-j
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		loc_6988C	; code used at 8000
+		JSR		sub_6A8B3	; code used at 8000
+		JSR		_b4_s14		; code used at 8000
+		BCC		locret_698B3	; code used at 8000
+loc_6989F:				; CODE XREF: sub_68E96:loc_68EC4-j
+		AND		#7		; code used at 8000
+		STA		byte_64		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		AND		byte_531,X	; code used at 8000
+		BPL		locret_698B3	; code used at 8000
+		JSR		sub_6BEA4	; code used at 8000
+		JMP		sub_6A3F8	; code used at 8000
+locret_698B3:				; CODE XREF: sub_69840+5D-j
+					; sub_69840+6B-j
+		RTS
+loc_698B4:				; CODE XREF: sub_68EC7:loc_68F09-j
+					; sub_69840+8-j	sub_69840+14-j
+					; sub_69840+1C-j
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		loc_698E0	; code used at 8000
+		STA		byte_47		; code used at 8000
+		LDY		#0		; code used at 8000
+loc_698BD:				; CODE XREF: sub_69840+9D-j
+		TYA				; code used at 8000
+		PHA				; code used at 8000
+		STY		byte_64		; code used at 8000
+		JSR		sub_6B91D	; code used at 8000
+		LDA		byte_59		; code used at 8000
+		CMP		byte_47		; code used at 8000
+		BNE		loc_698D8	; code used at 8000
+		JSR		sub_68F16	; code used at 8000
+		BPL		loc_698D8	; code used at 8000
+		JSR		_b4_sB		; code used at 8000
+		JSR		sub_6BEA4	; code used at 8000
+		JSR		sub_6A3F8	; code used at 8000
+loc_698D8:				; CODE XREF: sub_69840+88-j
+					; sub_69840+8D-j
+		PLA				; code used at 8000
+		TAY				; code used at 8000
+		INY				; code used at 8000
+		CPY		#8		; code used at 8000
+		BNE		loc_698BD	; code used at 8000
+		RTS				; code used at 8000
+loc_698E0:				; CODE XREF: sub_69840+77-j
+		JSR		sub_6B2B3
 		ASL
 		TAX
-		LDA		byte_530,X
-		AND		byte_530+1,X
-		BPL		locret_698B3
-		JSR		_bs_player_spell_randrange
-		JMP		sub_6A3F8
-locret_698B3:
-		RTS
-loc_698B4:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_698E0
-		STA		byte_47
-		LDY		#0
-loc_698BD:
-		TYA
-		PHA
-		STY		_acting_enemy
-		JSR		sub_6B91D
-		LDA		byte_59
-		CMP		byte_47
-		BNE		loc_698D8
-		JSR		sub_68F16
-		BPL		loc_698D8
-		JSR		_b4_sB
-		JSR		_bs_player_spell_randrange
-		JSR		sub_6A3F8
-loc_698D8:
-		PLA
-		TAY
-		INY
-		CPY		#8
-		BNE		loc_698BD
-		RTS
-loc_698E0:
-		JSR		_bs_get_current_actor_number
-		ASL
-		TAX
-		LDA		_players_status+1,X
+		LDA		byte_73D,X
 		AND		#$10
 		BNE		loc_698EF
 		JMP		loc_6988C
-loc_698EF:
+loc_698EF:				; CODE XREF: sub_69840+27-j
+					; sub_69840+AA-j
 		LDY		#0
-loc_698F1:
+loc_698F1:				; CODE XREF: sub_69840+CA-j
 		STY		byte_CE
 		STY		byte_D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		loc_69907
 		TYA
 		PHA
 		JSR		_b4_sB
-		JSR		_bs_player_spell_randrange
+		JSR		sub_6BEA4
 		JSR		sub_6A57F
 		PLA
 		TAY
-loc_69907:
+loc_69907:				; CODE XREF: sub_69840+B8-j
 		INY
 		CPY		#4
 		BNE		loc_698F1
-locret_6990C:
+locret_6990C:				; CODE XREF: sub_6990D+B-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_beat:
-		JSR		_bs_extract_target_from_move
+sub_6990D:				; DATA XREF: BANK4:BE3C-o
+		JSR		sub_6B2A3
 		BPL		sub_69955
 		JSR		sub_6A8B3
 		JSR		_b4_s14
 		BCC		locret_6990C
-loc_6991A:
+loc_6991A:				; CODE XREF: sub_68F21:loc_68F70-j
 		AND		#7
-		STA		_acting_enemy
+		STA		byte_64
 		JSR		sub_68F16
 		BPL		locret_6994E
-		LDA		#$80
+		LDA		#$80 
 		STA		byte_47
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69927:
-		JSR		sub_6B398
-		BCC		sub_69931
+sub_69927:				; CODE XREF: sub_6994F-p
+		JSR		sub_6B398	; code used at 8000
+		BCC		sub_69931	; code used at 8000
 		BNE		sub_69931
 		JMP		loc_68F41
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69931:
-		JSR		sub_6B5B7
-		LDA		#4
-		JSR		sub_6A337
-		BCC		loc_6993E
-loc_6993B:
-		JMP		sub_6A3D3
-loc_6993E:
-		LDA		byte_47
-		CMP		#$80
-		BNE		loc_6994B
+sub_69931:				; CODE XREF: sub_68F21+1D-j
+					; sub_69927+3-j	sub_69927+5-j
+		JSR		sub_6B5B7	; code used at 8000
+		LDA		#4		; code used at 8000
+		JSR		sub_6A337	; code used at 8000
+		BCC		loc_6993E	; code used at 8000
+loc_6993B:				; CODE XREF: sub_69931+18-j
+		JMP		sub_6A3D3	; code used at 8000
+loc_6993E:				; CODE XREF: sub_69931+8-j
+		LDA		byte_47		; code used at 8000
+		CMP		#$80       ; code used at 8000
+		BNE		loc_6994B	; code used at 8000
 		LDA		#4
 		JSR		sub_6A337
 		BCS		loc_6993B
-loc_6994B:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$83 ; "did not die"
-locret_6994E:
+loc_6994B:				; CODE XREF: sub_69931+11-j
+		BRK
+		.BYTE $83, $F		; _syscall10
+locret_6994E:				; CODE XREF: sub_6990D+14-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6994F:
-		JSR		sub_69927
-		JMP		sub_6A3CB
+sub_6994F:				; DATA XREF: BANK4:off_69971-o
+		JSR		sub_69927	; ind code used	at 8000
+		JMP		sub_6A3CB	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69955:
+sub_69955:				; CODE XREF: sub_6990D+3-j sub_6995B+3-j
 		JSR		sub_6B2DB
 		JMP		loc_68F2C
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_defeat:
-		JSR		_bs_extract_target_from_move
-		BPL		sub_69955
-		JSR		sub_69966
-		JMP		sub_6A3AB
+sub_6995B:				; CODE XREF: sub_68FE0+8-j
+					; DATA XREF: BANK4:BE3E-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BPL		sub_69955	; code used at 8000
+		JSR		sub_69966	; code used at 8000
+		JMP		sub_6A3AB	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69966:
-		LDA		#<[sub_6994F]
-		STA		word_40
-		LDA		#>[sub_6994F]
-		STA		word_40+1
-		RTS
+sub_69966:				; CODE XREF: sub_6995B+5-p
+		LDA		off_69971	; code used at 8000
+		STA		word_40		; code used at 8000
+		LDA		off_69971+1	; code used at 8000
+		STA		word_40+1	; code used at 8000
+		RTS				; code used at 8000
+off_69971:
+		.WORD sub_6994F		; DATA XREF: sub_69966-r sub_69966+5-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_sacrifice:
+sub_69973:				; DATA XREF: BANK4:BE40-o
 		LDA		#0
 		JSR		sub_699A0
 		JSR		_b4_sB
-		JSR		_bs_get_current_actor_number
+		JSR		sub_6B2B3
 		PHA
 		STA		byte_D2
 		STA		byte_CE
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$2D ; "power wanes and its life comes to an end"
+		BRK
+		.BYTE $2D, $F7		; _syscall0F
 		LDA		#$FF
 		STA		byte_CF
 		STA		byte_D0
-		JSR		_sram_b0_s5_player_HP_subtract
+		JSR		_sram_bank0_sub5
 		PLA
 		ASL
 		TAX
 		LDA		#0
-		STA		_players_status+1,X
-		JSR		_b4_s1A_status_pal_adjust_and_update
-		JSR		_b4_s6_display_bs_status_wnd
-		DEC		_bs_num_live_players
+		STA		byte_73D,X
+		JSR		_b4_s1A
+		JSR		_b4_s6
+		DEC		byte_4C
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_699A0:
+sub_699A0:				; CODE XREF: sub_69058+23-p
+					; sub_69973+2-p
 		STA		byte_55
 		LDY		#0
-loc_699A4:
+loc_699A4:				; CODE XREF: sub_699A0+4E-j
 		TYA
 		PHA
-		STA		_acting_enemy
+		STA		byte_64
 		JSR		sub_68F16
 		BPL		loc_699E9
 		LDA		#5
@@ -4009,28 +4231,30 @@ loc_699A4:
 		BCS		loc_699C0
 		JSR		_b4_sB
 		JSR		sub_6B5B7
-		JSR		_bs_it_has_no_effect_msg
+		JSR		sub_6B3D8
 		JMP		loc_699E9
-loc_699C0:
+loc_699C0:				; CODE XREF: sub_699A0+12-j
 		LDA		byte_55
 		BEQ		loc_699CB
-		JSR		_bs_get_current_actor_number
-		CMP		_acting_enemy
+		JSR		sub_6B2B3
+		CMP		byte_64
 		BEQ		loc_699E9
-loc_699CB:
+loc_699CB:				; CODE XREF: sub_699A0+22-j
 		JSR		_b4_sB
 		JSR		sub_6B5B7
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$2C ; "shatters into pieces"
+		BRK
+		.BYTE $2C, $F7		; _syscall0F
 		LDA		#$FF
 		STA		byte_65
 		STA		byte_CF
 		STA		byte_66
 		STA		byte_D0
-		LDA		#$40
+		LDA		#$40 
 		JSR		sub_6B307
 		JSR		sub_6B697
 		JSR		sub_6ADBF
-loc_699E9:
+loc_699E9:				; CODE XREF: sub_699A0+B-j
+					; sub_699A0+1D-j sub_699A0+29-j
 		PLA
 		TAY
 		INY
@@ -4039,52 +4263,57 @@ loc_699E9:
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_expel:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_69A03
-		LDA		#<[sub_69A0F]
-		STA		word_40
-		LDA		#>[sub_69A0F]
-		STA		word_40+1
-		JMP		sub_6A3AB
-loc_69A03:
+sub_699F1:				; DATA XREF: BANK4:BE42-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BPL		loc_69A03	; code used at 8000
+		LDA		off_69A0D	; code used at 8000
+		STA		word_40		; code used at 8000
+		LDA		off_69A0D+1	; code used at 8000
+		STA		word_40+1	; code used at 8000
+		JMP		sub_6A3AB	; code used at 8000
+loc_69A03:				; CODE XREF: sub_699F1+3-j
 		STA		byte_CE
 		STA		byte_D2
 		JSR		sub_6B347
-		JMP		_bs_it_has_no_effect_msg
+		JMP		sub_6B3D8
+off_69A0D:
+		.WORD sub_69A0F		; DATA XREF: sub_699F1+5-r sub_699F1+A-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69A0F:
-		JSR		sub_6B398
-		BCC		loc_69A18
+sub_69A0F:				; DATA XREF: BANK4:off_69A0D-o
+		JSR		sub_6B398	; ind code used	at 8000
+		BCC		loc_69A18	; code used at 8000
 		BNE		loc_69A18
 		BEQ		loc_69A28
-loc_69A18:
-		JSR		sub_6B2E6
-		LDA		#$D
-		JSR		sub_6A337
-		BCC		loc_69A28
+loc_69A18:				; CODE XREF: sub_69A0F+3-j sub_69A0F+5-j
+		JSR		sub_6B2E6	; code used at 8000
+		LDA		#$D		; code used at 8000
+		JSR		sub_6A337	; code used at 8000
+		BCC		loc_69A28	; code used at 8000
 		JSR		sub_6A3D3
 		JMP		sub_6A3CB
-loc_69A28:
-		JSR		_bs_it_has_no_effect_msg
-		JMP		sub_6A3CB
+loc_69A28:				; CODE XREF: sub_69A0F+7-j
+					; sub_69A0F+11-j
+		JSR		sub_6B3D8	; code used at 8000
+		JMP		sub_6A3CB	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_limbo:
-		JSR		_bs_extract_target_from_move
+sub_69A2E:				; DATA XREF: BANK4:BE44-o
+		JSR		sub_6B2A3
 		BPL		sub_69A7A
 		JSR		sub_6A8B3
 		JSR		_b4_s14
 		BCC		locret_69A79
-loc_69A3B:
+loc_69A3B:				; CODE XREF: sub_69225+10-j
 		AND		#7
-		STA		_acting_enemy
+		STA		byte_64
 		JSR		sub_6B398
 		BCC		loc_69A49
 		BNE		loc_69A49
 		JMP		loc_69244
-loc_69A49:
+loc_69A49:				; CODE XREF: sub_69225+1C-j
+					; sub_69A2E+14-j sub_69A2E+16-j
 		JSR		sub_68F16
 		BPL		locret_69A79
 		TXA
@@ -4093,14 +4322,14 @@ loc_69A49:
 		LDA		#$C
 		JSR		sub_6A337
 		BCC		loc_69A5E
-		LDA		#$4E
+		LDA		#$4E 
 		BNE		loc_69A63
-loc_69A5E:
-		JSR		_bs_it_has_no_effect_msg
+loc_69A5E:				; CODE XREF: sub_69A2E+2A-j
+		JSR		sub_6B3D8
 		PLA
 		RTS
-loc_69A63:
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress ; a variable text message
+loc_69A63:				; CODE XREF: sub_69A2E+2E-j
+		JSR		_b4_s8
 		LDA		#$FF
 		STA		byte_65
 		STA		byte_66
@@ -4110,36 +4339,38 @@ loc_69A63:
 		TAX
 		LDA		#0
 		STA		byte_530,X
-locret_69A79:
+locret_69A79:				; CODE XREF: sub_69A2E+B-j
+					; sub_69A2E+1E-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69A7A:
+sub_69A7A:				; CODE XREF: sub_69A2E+3-j
 		JSR		sub_6B2DB
 		JMP		loc_69230
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_robmagic:
-		JSR		_bs_extract_target_from_move
+sub_69A80:				; DATA XREF: BANK4:BE46-o
+		JSR		sub_6B2A3
 		BMI		loc_69A99
 		JSR		sub_6A61F
 		BIT		byte_567
 		BVC		loc_69A8E
 		RTS
-loc_69A8E:
-		JSR		_bs_get_current_actor_number
+loc_69A8E:				; CODE XREF: sub_69A80+B-j
+					; sub_69A80+3C-j
+		JSR		sub_6B2B3
 		STA		byte_CE
-		JSR		_sram_b0_s8_player_MP_add
-		JMP		_b4_s6_display_bs_status_wnd
-loc_69A99:
+		JSR		_sram_bank0_sub8
+		JMP		_b4_s6
+loc_69A99:				; CODE XREF: sub_69A80+3-j
 		JSR		sub_6A8B3
 		JSR		_b4_s14
 		BCC		locret_69ABE
 		AND		#7
 		STA		word_4
-		LDX		_bs_curr_actor
+		LDX		byte_51
 		LDA		byte_54C,X
-		AND		#$F8
+		AND		#$F8 
 		ORA		word_4
 		STA		byte_54C,X
 		JSR		sub_6A676
@@ -4148,247 +4379,256 @@ loc_69A99:
 		LDA		#0
 		STA		byte_D0
 		BEQ		loc_69A8E
-locret_69ABE:
+locret_69ABE:				; CODE XREF: sub_69A80+1F-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_slow:
-		JSR		_bs_extract_target_from_move
+sub_69ABF:				; CODE XREF: sub_6921D+5-j
+					; DATA XREF: BANK4:BE48-o
+		JSR		sub_6B2A3
 		BPL		loc_69AD1
-		LDA		#<[sub_69ADB]
+		LDA		off_69AD9
 		STA		word_40
-		LDA		#>[sub_69ADB]
+		LDA		off_69AD9+1
 		STA		word_40+1
 		JMP		sub_6A3AB
-loc_69AD1:
+loc_69AD1:				; CODE XREF: sub_69ABF+3-j
 		STA		byte_CE
 		JSR		sub_6B2DB
-		JMP		sub_691DF	; tailcall
+		JMP		sub_691DF
+off_69AD9:
+		.WORD sub_69ADB		; DATA XREF: sub_69ABF+5-r sub_69ABF+A-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69ADB:
+sub_69ADB:				; DATA XREF: BANK4:off_69AD9-o
 		JSR		sub_69AE1
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69AE1:
+sub_69AE1:				; CODE XREF: sub_69ADB-p
 		JSR		sub_6B398
 		BCC		loc_69AEB
 		BNE		loc_69AEB
 		JMP		loc_691E9
-loc_69AEB:
+loc_69AEB:				; CODE XREF: sub_691DF+7-j sub_69AE1+3-j
+					; sub_69AE1+5-j
 		JSR		sub_6B5B7
 		LDA		#$C
 		JSR		sub_6A337
 		BCC		loc_69B18
-		JSR		_bs_load_enemy_prop_AGI
-		LDX		_acting_enemy
-		LDA		_enemy_AGI,X
+		JSR		sub_6B746
+		LDX		byte_64
+		LDA		byte_518,X
 		CMP		byte_59
 		BCC		loc_69B03
 		LDA		byte_59
-loc_69B03:
+loc_69B03:				; CODE XREF: sub_69AE1+1E-j
 		PHA
-		LDA		_enemy_AGI,X
+		LDA		byte_518,X
 		SEC
 		SBC		byte_59
 		BCS		loc_69B0E
 		LDA		#0
-loc_69B0E:
-		STA		_enemy_AGI,X
+loc_69B0E:				; CODE XREF: sub_69AE1+29-j
+		STA		byte_518,X
 		PLA
-		JSR		_set_msg_number_parameter_F8_equ_A
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$3E ; "'s agility goes down"
-loc_69B18:
-		JMP		_bs_it_has_no_effect_msg
+		JSR		sub_6B2CF
+		BRK
+		.BYTE $3E, $F		; _syscall10
+loc_69B18:				; CODE XREF: sub_69AE1+12-j
+		JMP		sub_6B3D8
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_speedup:
-		JSR		_bs_extract_target_from_move
+sub_69B1B:				; DATA XREF: BANK4:BE4A-o
+		JSR		sub_6B2A3
 		BMI		sub_69B5F
-		LDA		#<[sub_69B2E]
-		LDX		#>[sub_69B2E]
-		JSR		_store_AX_in_3E
-		JMP		_bs_action_foreach_live_player	; TAILCALL
+		LDA		off_69B2C
+		LDX		off_69B2C+1
+		JSR		sub_6BBD0
+		JMP		sub_694C1
+off_69B2C:
+		.WORD sub_69B2E		; DATA XREF: sub_69B1B+5-r sub_69B1B+8-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69B2E:
+sub_69B2E:				; DATA XREF: BANK4:off_69B2C-o
 		JSR		sub_69B34
-		JMP		.bs_action_foreach_live_player_continue
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69B34:
+sub_69B34:				; CODE XREF: sub_69B2E-p
 		JSR		sub_6B347
 		BCC		loc_69B3E
 		BEQ		loc_69B3E
 		JMP		loc_69B7E
-loc_69B3E:
+loc_69B3E:				; CODE XREF: sub_69B34+3-j sub_69B34+5-j
+					; sub_69B74+7-j
 		JSR		sub_6B3D2
-		JSR		_sram_b0_s12_player_EffAGI_calc
-		LDA		_players_rAGI,X
+		JSR		_sram_bank0_sub12
+		LDA		byte_6A9F,X
 		ADC		word_4
 		BCC		loc_69B54
 		LDA		#$FF
-		SBC		_players_rAGI,X
+		SBC		byte_6A9F,X
 		STA		word_4
 		LDA		#$FF
-loc_69B54:
-		STA		_players_rAGI,X
+loc_69B54:				; CODE XREF: sub_69B34+15-j
+		STA		byte_6A9F,X
 		LDA		word_4
-		JSR		_set_msg_number_parameter_F8_equ_A
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$45 ; "'s agility goes up"
+		JSR		sub_6B2CF
+		BRK
+		.BYTE $45, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69B5F:
-		LDA		#<[sub_69B6E]
-		LDX		#>[sub_69B6E]
+sub_69B5F:				; CODE XREF: sub_69B1B+3-j
+		LDA		off_69B6C
+		LDX		off_69B6C+1
 		STA		word_40
 		STX		word_40+1
 		JMP		sub_6A3AB
+off_69B6C:
+		.WORD sub_69B6E		; DATA XREF: sub_69B5F-r sub_69B5F+3-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69B6E:
+sub_69B6E:				; DATA XREF: BANK4:off_69B6C-o
 		JSR		sub_69B74
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69B74:
+sub_69B74:				; CODE XREF: sub_69B6E-p
 		JSR		sub_6B398
 		BCC		loc_69B7E
 		BNE		loc_69B7E
 		JMP		loc_69B3E
-loc_69B7E:
+loc_69B7E:				; CODE XREF: sub_69B34+7-j sub_69B74+3-j
+					; sub_69B74+5-j
 		JSR		sub_6B5B7
-		JSR		_bs_load_enemy_prop_AGI
-		LDX		_acting_enemy
+		JSR		sub_6B746
+		LDX		byte_64
 		CLC
-		ADC		_enemy_AGI,X
+		ADC		byte_518,X
 		BCC		loc_69B95
 		LDA		#$FF
-		SBC		_enemy_AGI,X
+		SBC		byte_518,X
 		STA		byte_59
 		LDA		#$FF
-loc_69B95:
-		STA		_enemy_AGI,X
+loc_69B95:				; CODE XREF: sub_69B74+16-j
+		STA		byte_518,X
 		LDA		byte_59
-		JSR		_set_msg_number_parameter_F8_equ_A
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$45 ; "'s agility goes up"
+		JSR		sub_6B2CF
+		BRK
+		.BYTE $45, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-; Genericalized logic for player casting heal (or using a medicinal herb and probably a shield of strength, etc.) 
-;
-_bs_spell_heal_single:
-		JSR		_bs_player_heal_randrange
-.bs_spell_heal_single_precomputed:
-		JSR		_bs_extract_target_from_move
-		BMI		loc_69BAD ; branch if the target is an enemy
-		STA		byte_CE
-		JMP		sub_6A5F7 ; bypass enemy/zoma handling
-
-loc_69BAD:
-		LDA		byte_6A6F ; read the 1st enemy group type
-		CMP		#ENEMY_ZOMA_WEAKENED
-		BNE		loc_69BD7 ; branch for normal handler
-
-; handle zoma specially, since healing him actually causes damage
-; 
-		JSR		sub_6A8B3
-		JSR		_b4_s14
-		AND		#7
-		STA		_acting_enemy
-		LDA		byte_49				; reload spell number ($41 in case its an herb)
-		SEC
-; subtract #$1A to rebase spells 1A, 1B, 1C down to a 3-entry table
-; Since we've got $41 in case of an herb (resulting in $27), this code is buggy, referencing nearby data which may change during relocation
-		SBC		#$1A					
-		TAY
-		LDA		_zoma_healhurt_multiplier_tbl,Y ; $DB for medical herb
-		JSR		_b4_sF_rand_mul_A
-		CLC
-		ADC		_zoma_healhurt_base_tbl,Y ; $E5 for medical herb
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
-		JMP		loc_6A42E			; TAILCALL
-
-loc_69BD7:
-		JMP		sub_69443			; TAILCALL
-
-_zoma_healhurt_base_tbl:
-		.BYTE	$19,$46,$8C
-_zoma_healhurt_multiplier_tbl:
-		.BYTE	 $A,$14,$28
+sub_69BA0:				; CODE XREF: sub_6A0B4+12-j
+					; DATA XREF: BANK4:BE4C-o BANK4:BE4E-o
+					; BANK4:BE50-o
+		JSR		sub_6BF22	; ind code used	at 8000
+loc_69BA3:				; CODE XREF: sub_69443:loc_69450-j
+					; sub_6AFF7+D-j
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_69BAD	; code used at 8000
+		STA		byte_CE		; code used at 8000
+		JMP		sub_6A5F7	; code used at 8000
+loc_69BAD:				; CODE XREF: sub_69BA0+6-j
+		LDA		byte_6A6F	; code used at 8000
+		CMP		#$86       ; code used at 8000
+		BNE		loc_69BD7	; code used at 8000
+		JSR		sub_6A8B3	; code used at 8000
+		JSR		_b4_s14		; code used at 8000
+		AND		#7		; code used at 8000
+		STA		byte_64		; code used at 8000
+		LDA		byte_49		; code used at 8000
+		SEC				; code used at 8000
+		SBC		#$1A		; code used at 8000
+		TAY				; code used at 8000
+		LDA		byte_69BDD,Y	; code used at 8000
+		JSR		_b4_sF		; code used at 8000
+		CLC				; code used at 8000
+		ADC		byte_69BDA,Y	; code used at 8000
+		STA		word_4		; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		word_4+1	; code used at 8000
+		JMP		loc_6A42E	; code used at 8000
+loc_69BD7:				; CODE XREF: sub_69BA0+12-j
+		JMP		sub_69443
+byte_69BDA:
+		.BYTE $19,$46,$8C	; DATA XREF: sub_69BA0+2B-r
+byte_69BDD:
+		.BYTE  $A,$14,$28	; DATA XREF: sub_69BA0+24-r
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_heal_multiple:
-		JSR		_bs_extract_target_from_move
-		BMI		sub_69C03
+sub_69BE0:				; CODE XREF: sub_69453:loc_694B5-j
+					; DATA XREF: BANK4:BE52-o BANK4:BE54-o
+					; BANK4:BE56-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BMI		sub_69C03	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69BE5:
-		LDY		#0
-loc_69BE7:
-		TYA
-		PHA
-		JSR		_b4_sB
-		JSR		_player_idx_to_X_and_status_check
-		BPL		loc_69BFB
-		JSR		_bs_player_heal_randrange
-		PLA
-		STA		byte_CE
-		PHA
-		JSR		sub_6A5F7
-loc_69BFB:
-		PLA
-		TAY
-		INY
-		CPY		#4
-		BNE		loc_69BE7
-		RTS
+sub_69BE5:				; CODE XREF: sub_6A079+7-j
+		LDY		#0		; code used at 8000
+loc_69BE7:				; CODE XREF: sub_69BE5+1B-j
+		TYA				; code used at 8000
+		PHA				; code used at 8000
+		JSR		_b4_sB		; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		loc_69BFB	; code used at 8000
+		JSR		sub_6BF22	; code used at 8000
+		PLA				; code used at 8000
+		STA		byte_CE		; code used at 8000
+		PHA				; code used at 8000
+		JSR		sub_6A5F7	; code used at 8000
+loc_69BFB:				; CODE XREF: sub_69BE5+A-j
+		PLA				; code used at 8000
+		TAY				; code used at 8000
+		INY				; code used at 8000
+		CPY		#4		; code used at 8000
+		BNE		loc_69BE7	; code used at 8000
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69C03:
+sub_69C03:				; CODE XREF: sub_69BE0+3-j
 		JSR		sub_6B2DB
 		JMP		loc_6947E
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_vivify:
-		LDA		#$80
+sub_69C09:				; DATA XREF: BANK4:BE58-o
+		LDA		#$80 
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69C0B:
-		STA		byte_47
-		JSR		_bs_extract_target_from_move
-		BMI		loc_69C4C
-		STA		byte_D2
-		STA		byte_CE
-		ASL
-		TAX
-		LDA		_players_status+1,X
-		BMI		loc_69C7A
-		LDA		_players_status,X
-		BPL		locret_69C7D
-		LDA		byte_47
-		BEQ		loc_69C2D
-		LDA		#$80
-		JSR		_bs_player_luck_test
+sub_69C0B:				; CODE XREF: sub_69370+A2-j
+					; sub_69C81+2-j
+		STA		byte_47		; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		BMI		loc_69C4C	; code used at 8000
+		STA		byte_D2		; code used at 8000
+		STA		byte_CE		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		BMI		loc_69C7A	; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		BPL		locret_69C7D	; code used at 8000
+		LDA		byte_47		; code used at 8000
+		BEQ		loc_69C2D	; code used at 8000
+		LDA		#$80 
+		JSR		sub_6A84F
 		BCS		loc_69C7E
-loc_69C2D:
-		JSR		sub_69C62
-		JSR		_sram_b0_s3_player_MHP_read
-		LDA		byte_47
-		BPL		loc_69C3B
+loc_69C2D:				; CODE XREF: sub_69C0B+19-j
+		JSR		sub_69C62	; code used at 8000
+		JSR		_sram_bank0_sub3 ; code	used at	8000
+		LDA		byte_47		; code used at 8000
+		BPL		loc_69C3B	; code used at 8000
 		LSR		word_4+1
 		ROR		word_4
-loc_69C3B:
-		LDA		word_4
-		STA		byte_CF
-		LDA		word_4+1
-		STA		byte_D0
-		JSR		_sram_b0_s4_player_HP_add
-		JSR		_b4_s1A_status_pal_adjust_and_update
-		JMP		_b4_s6_display_bs_status_wnd
-loc_69C4C:
+loc_69C3B:				; CODE XREF: sub_69C0B+2A-j
+		LDA		word_4		; code used at 8000
+		STA		byte_CF		; code used at 8000
+		LDA		word_4+1	; code used at 8000
+		STA		byte_D0		; code used at 8000
+		JSR		_sram_bank0_sub4 ; code	used at	8000
+		JSR		_b4_s1A		; code used at 8000
+		JMP		_b4_s6		; code used at 8000
+loc_69C4C:				; CODE XREF: sub_69C0B+5-j
 		JSR		sub_6A900
 		PHA
 		LDA		#0
@@ -4401,321 +4641,369 @@ loc_69C4C:
 		JMP		loc_69383
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69C62:
-		LDA		#$80
-		STA		_players_status,X
-		STA		_players_status+1,X
-		TXA
-		LSR
-		TAX
-		LDA		_player_battle_order_and_flags,X
-		AND		#$F7
-		STA		_player_battle_order_and_flags,X
-		INC		_bs_num_live_players
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$3C ; "comes back to life"
-loc_69C7A:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$40 ; "but nothing happens!"
-loc_69C7E:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$3D ; "does not come back to life"
-locret_69C7D:
+sub_69C62:				; CODE XREF: sub_69C0B:loc_69C2D-p
+		LDA		#$80       ; code used at 8000
+		STA		byte_73C,X	; code used at 8000
+		STA		byte_73D,X	; code used at 8000
+		TXA				; code used at 8000
+		LSR		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_6A9B,X	; code used at 8000
+		AND		#$F7       ; code used at 8000
+		STA		byte_6A9B,X	; code used at 8000
+		INC		byte_4C		; code used at 8000
+		BRK
+		.BYTE $3C, $F		; _syscall10
+loc_69C7A:				; CODE XREF: sub_69C0B+10-j
+					; sub_69C0B+50-j
+		BRK
+		.BYTE $40, $F		; _syscall10
+locret_69C7D:				; CODE XREF: sub_69C0B+15-j
 		RTS
+loc_69C7E:				; CODE XREF: sub_69C0B+20-j
+		BRK
+		.BYTE $3D, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_revive:
-		LDA		#0
-		JMP		sub_69C0B
+sub_69C81:				; CODE XREF: sub_6A083+26-p
+					; DATA XREF: BANK4:BE5A-o
+		LDA		#0		; ind code used	at 8000
+		JMP		sub_69C0B	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_sleep:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_69C98
-		LDA		#<[sub_69CE7]
-		STA		word_40
-		LDA		#>[sub_69CE7]
-		STA		word_40+1
-		JMP		sub_6A3AB
-loc_69C98:
+sub_69C86:				; CODE XREF: sub_68DEC:loc_68DFD-j
+					; sub_69081+12-j
+					; DATA XREF: BANK4:BE5C-o
+		JSR		sub_6B2A3	; ind code used	at 8000
+		BPL		loc_69C98	; code used at 8000
+		LDA		off_69CE5	; code used at 8000
+		STA		word_40		; code used at 8000
+		LDA		off_69CE5+1	; code used at 8000
+		STA		word_40+1	; code used at 8000
+		JMP		sub_6A3AB	; code used at 8000
+loc_69C98:				; CODE XREF: sub_69C86+3-j
 		STA		byte_CE
 		JSR		sub_6B2DB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69C9D:
-		JSR		sub_6B347
-		BCC		sub_69CA7
+sub_69C9D:				; CODE XREF: sub_68BF0+16-p sub_690A3-p
+		JSR		sub_6B347	; code used at 8000
+		BCC		sub_69CA7	; code used at 8000
 		BEQ		sub_69CA7
 		JMP		loc_69CF7
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69CA7:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_69D1C
-		TYA
-		ASL
-		TAX
-		LDA		_players_status+1,X
-		AND		#$40
-		BNE		locret_69D1C
-		LDA		_player_battle_order_and_flags,Y
-		AND		#8
-		BNE		locret_69D1C
-		LDA		#$60
-		JSR		_bs_player_luck_test
-		BCS		loc_69CDD
-		LDA		_player_battle_order_and_flags,Y
-		ORA		#8
-		STA		_player_battle_order_and_flags,Y
-		LDA		_players_status,X
-		ORA		#3
-		STA		_players_status,X
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$19 ; "is put to sleep"
-		JMP		_b4_s6_display_bs_status_wnd
-loc_69CDD:
-		JSR		sub_6B2EF
-		BNE		locret_69D1C
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1A ; "is not asleep!"
+sub_69CA7:				; CODE XREF: sub_69C9D+3-j sub_69C9D+5-j
+					; sub_69CED+7-j
+		JSR		sub_6B3D2	; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		locret_69D1C	; code used at 8000
+		TYA				; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73D,X	; code used at 8000
+		AND		#$40       ; code used at 8000
+		BNE		locret_69D1C	; code used at 8000
+		LDA		byte_6A9B,Y	; code used at 8000
+		AND		#8		; code used at 8000
+		BNE		locret_69D1C	; code used at 8000
+		LDA		#$60       ; code used at 8000
+		JSR		sub_6A84F	; code used at 8000
+		BCS		loc_69CDD	; code used at 8000
+		LDA		byte_6A9B,Y	; code used at 8000
+		ORA		#8		; code used at 8000
+		STA		byte_6A9B,Y	; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		ORA		#3		; code used at 8000
+		STA		byte_73C,X	; code used at 8000
+		BRK
+		.BYTE $19, $F7		; _syscall0F
+		JMP		_b4_s6		; code used at 8000
+loc_69CDD:				; CODE XREF: sub_69CA7+1E-j
+		JSR		sub_6B2EF	; code used at 8000
+		BNE		locret_69D1C	; code used at 8000
+		BRK
+		.BYTE $1A, $F		; _syscall10
+off_69CE5:
+		.WORD sub_69CE7		; DATA XREF: sub_69C86+5-r sub_6A13C-r
+					; sub_69C86+A-r	sub_6A13C+5-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69CE7:
-		JSR		sub_69CED
-		JMP		sub_6A3CB
+sub_69CE7:				; DATA XREF: BANK4:off_69CE5-o
+		JSR		sub_69CED	; ind code used	at 8000
+		JMP		sub_6A3CB	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69CED:
-		JSR		sub_6B398
-		BCC		loc_69CF7
+sub_69CED:				; CODE XREF: sub_69CE7-p
+		JSR		sub_6B398	; code used at 8000
+		BCC		loc_69CF7	; code used at 8000
 		BNE		loc_69CF7
 		JMP		sub_69CA7
-loc_69CF7:
-		JSR		sub_6B5B7
-		JSR		sub_6B95A
-		BNE		locret_69D1C
-		LDA		#6
-		JSR		sub_6A337
-		BCC		loc_69D1D
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$19 ; "is put to sleep"
-		JSR		sub_6A35A
-		LDA		byte_530+1,X
-		ORA		#$20
-		STA		byte_530+1,X
-		LDA		byte_530,X
-		ORA		#3
-		STA		byte_530,X
-locret_69D1C:
-		RTS
-loc_69D1D:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1A ; "is not asleep"
+loc_69CF7:				; CODE XREF: sub_69C9D+7-j sub_69CED+3-j
+					; sub_69CED+5-j
+		JSR		sub_6B5B7	; code used at 8000
+		JSR		sub_6B95A	; code used at 8000
+		BNE		locret_69D1C	; code used at 8000
+		LDA		#6		; code used at 8000
+		JSR		sub_6A337	; code used at 8000
+		BCC		sub_69D1D	; code used at 8000
+		BRK
+		.BYTE $19, $F7		; _syscall0F
+		JSR		sub_6A35A	; code used at 8000
+		LDA		byte_531,X	; code used at 8000
+		ORA		#$20       ; code used at 8000
+		STA		byte_531,X	; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		ORA		#3		; code used at 8000
+		STA		byte_530,X	; code used at 8000
+locret_69D1C:				; CODE XREF: sub_69CA7+6-j
+					; sub_69CA7+10-j sub_69CA7+17-j
+					; sub_69CA7+39-j sub_69CED+10-j
+		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Runs logic for 'awaken' spell
-;
-_bs_spell_awaken:
-		LDA		#<[_bs_spell_awaken_foreach_cb]
+sub_69D1D:				; CODE XREF: sub_69CED+17-j
+		BRK
+		.BYTE $1A, $F		; _syscall10
+
+; =============== S U B	R O U T	I N E =======================================
+sub_69D20:				; DATA XREF: BANK4:BE5E-o
+		LDA		off_69D2D
 		STA		word_3E
-		LDA		#>[_bs_spell_awaken_foreach_cb]
+		LDA		off_69D2D+1
 		STA		word_3E+1
-		JMP		_bs_action_foreach_live_player	; TAILCALL
+		JMP		sub_694C1
+off_69D2D:
+		.WORD sub_69D2F		; DATA XREF: sub_69D20-r sub_69D20+5-r
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_awaken_foreach_cb:
-		JSR		_bs_spell_awaken_one
-		JMP		.bs_action_foreach_live_player_continue ; TAILCALL
+sub_69D2F:				; DATA XREF: BANK4:off_69D2D-o
+		JSR		sub_69D35
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_awaken_one:
+sub_69D35:				; CODE XREF: sub_69D2F-p
 		JSR		sub_6B347
 		BCC		loc_69D3D
 		BEQ		loc_69D3D
 		RTS
-loc_69D3D:
+loc_69D3D:				; CODE XREF: sub_69D35+3-j sub_69D35+5-j
+					; sub_6AEFE-p
 		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_69D5F ; branch if player dead?
-		LDA		_player_battle_order_and_flags,Y
+		JSR		sub_68F0C
+		BPL		locret_69D5F
+		LDA		byte_6A9B,Y
 		AND		#8
-		BEQ		loc_69D5C ; branch down and do nothing if player's sleep flag is clear
-		LDA		_player_battle_order_and_flags,Y
-		AND		#$F7
-		STA		_player_battle_order_and_flags,Y ; store sleep flag cleared
-		LDA		#$70
-		STA		byte_54C,Y ; set special value indicating no move that player (they didnt have a move entered during the round)
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$1C ; "has awakened!"
-loc_69D5C:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$24 ; "but X is awake!"
-locret_69D5F:
+		BEQ		loc_69D5C
+		LDA		byte_6A9B,Y
+		AND		#$F7 
+		STA		byte_6A9B,Y
+		LDA		#$70 
+		STA		byte_54C,Y
+		BRK
+		.BYTE $1C, $F		; _syscall10
+loc_69D5C:				; CODE XREF: sub_69D35+15-j
+		BRK
+		.BYTE $24, $F		; _syscall10
+locret_69D5F:				; CODE XREF: sub_69D35+E-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_stopspell:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_69D72
-		LDA		#<[sub_69DD9]
-		STA		word_40
-		LDA		#>[sub_69DD9]
-		STA		word_40+1
-		JMP		sub_6A3AB
-loc_69D72:
+sub_69D60:				; CODE XREF: sub_690A9+19-j
+					; DATA XREF: BANK4:BE60-o
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		loc_69D72	; code used at 8000
+		LDA		off_69DD7	; code used at 8000
+		STA		word_40		; code used at 8000
+		LDA		off_69DD7+1	; code used at 8000
+		STA		word_40+1	; code used at 8000
+		JMP		sub_6A3AB	; code used at 8000
+loc_69D72:				; CODE XREF: sub_69D60+3-j
 		STA		byte_CE
 		JSR		sub_6B2DB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69D77:
-		JSR		sub_6B347
-		BCC		loc_69D81
+sub_69D77:				; CODE XREF: sub_690C7-p
+		JSR		sub_6B347	; code used at 8000
+		BCC		loc_69D81	; code used at 8000
 		BEQ		loc_69D81
 		JMP		loc_69DB9
-loc_69D81:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_69DAB
-		JSR		_sram_b0_s6_player_MP_read
-		BEQ		loc_69DAC
-		LDA		byte_CE
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#$20
-		BNE		locret_69DAB
-		LDA		#$60
-		JSR		_bs_player_luck_test
-		BCS		loc_69DAC
-		LDA		_players_status,X
-		ORA		#$20
-		STA		_players_status,X
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$41 ; "name's spell is deflected"
-locret_69DAB:
-		RTS
-loc_69DAC:
-		JMP		_bs_it_has_no_effect_msg
+loc_69D81:				; CODE XREF: sub_69D77+3-j sub_69D77+5-j
+					; sub_69DAF+7-j
+		JSR		sub_6B3D2	; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		locret_69DAB	; code used at 8000
+		JSR		_sram_bank0_sub6 ; code	used at	8000
+		BEQ		loc_69DAC	; code used at 8000
+		LDA		byte_CE		; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		#$20       ; code used at 8000
+		BNE		locret_69DAB	; code used at 8000
+		LDA		#$60       ; code used at 8000
+		JSR		sub_6A84F	; code used at 8000
+		BCS		loc_69DAC	; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		ORA		#$20       ; code used at 8000
+		STA		byte_73C,X	; code used at 8000
+		BRK
+		.BYTE $41, $F7		; _syscall0F
+locret_69DAB:				; CODE XREF: sub_69D77+10-j
+					; sub_69D77+20-j sub_69DAF+10-j
+		RTS				; code used at 8000
+loc_69DAC:				; CODE XREF: sub_69D77+15-j
+					; sub_69D77+27-j sub_69DAF+17-j
+		JMP		sub_6B3D8	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69DAF:
-		JSR		sub_6B398
-		BCC		loc_69DB9
+sub_69DAF:				; CODE XREF: sub_69DD9-p
+		JSR		sub_6B398	; code used at 8000
+		BCC		loc_69DB9	; code used at 8000
 		BNE		loc_69DB9
 		JMP		loc_69D81
-loc_69DB9:
-		JSR		sub_6B5B7
-		JSR		sub_6B901
-		BCS		locret_69DAB
-		LDA		#7
-		JSR		sub_6A337
-		BCC		loc_69DAC
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$41 ; "name's spell is deflected"
-		JSR		sub_6A35A
-		LDA		byte_530,X
-		ORA		#$20
-		STA		byte_530,X
-		RTS
+loc_69DB9:				; CODE XREF: sub_69D77+7-j sub_69DAF+3-j
+					; sub_69DAF+5-j
+		JSR		sub_6B5B7	; code used at 8000
+		JSR		sub_6B901	; code used at 8000
+		BCS		locret_69DAB	; code used at 8000
+		LDA		#7		; code used at 8000
+		JSR		sub_6A337	; code used at 8000
+		BCC		loc_69DAC	; code used at 8000
+		BRK
+		.BYTE $41, $F7		; _syscall0F
+		JSR		sub_6A35A	; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		ORA		#$20       ; code used at 8000
+		STA		byte_530,X	; code used at 8000
+		RTS				; code used at 8000
+off_69DD7:
+		.WORD sub_69DD9		; DATA XREF: sub_69D60+5-r sub_69D60+A-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69DD9:
-		JSR		sub_69DAF
-		JMP		sub_6A3CB
+sub_69DD9:				; DATA XREF: BANK4:off_69DD7-o
+		JSR		sub_69DAF	; ind code used	at 8000
+		JMP		sub_6A3CB	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_surround:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_69DF1
-		LDA		#<[sub_69E28]
-		STA		word_40
-		LDA		#>[sub_69E28]
-		STA		word_40+1
-		JMP		sub_6A3AB
-loc_69DF1:
+sub_69DDF:				; CODE XREF: sub_69111+19-j
+					; DATA XREF: BANK4:BE62-o
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		loc_69DF1	; code used at 8000
+		LDA		off_69E59	; code used at 8000
+		STA		word_40		; code used at 8000
+		LDA		off_69E59+1	; code used at 8000
+		STA		word_40+1	; code used at 8000
+		JMP		sub_6A3AB	; code used at 8000
+loc_69DF1:				; CODE XREF: sub_69DDF+3-j
 		STA		byte_CE
 		JSR		sub_6B2DB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69DF6:
-		JSR		sub_6B347
-		BCC		loc_69E00
+sub_69DF6:				; CODE XREF: sub_6912F-p
+		JSR		sub_6B347	; code used at 8000
+		BCC		loc_69E00	; code used at 8000
 		BEQ		loc_69E00
 		JMP		loc_69E38
-loc_69E00:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_69E24
-		TYA
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#$10
-		BNE		locret_69E24
-		LDA		#$A0
-		JSR		_bs_player_luck_test
-		BCS		loc_69E25
-		LDA		_players_status,X
-		ORA		#$10
-		STA		_players_status,X
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$2F ; "is surrounded by a cloud of mirages"
-locret_69E24:
-		RTS
-loc_69E25:
-		JMP		_bs_it_has_no_effect_msg
+loc_69E00:				; CODE XREF: sub_69DF6+3-j sub_69DF6+5-j
+					; sub_69E2E+7-j
+		JSR		sub_6B3D2	; code used at 8000
+		JSR		sub_68F0C	; code used at 8000
+		BPL		locret_69E24	; code used at 8000
+		TYA				; code used at 8000
+		ASL		; code used at 8000
+		TAX				; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		AND		#$10		; code used at 8000
+		BNE		locret_69E24	; code used at 8000
+		LDA		#$A0       ; code used at 8000
+		JSR		sub_6A84F	; code used at 8000
+		BCS		loc_69E25	; code used at 8000
+		LDA		byte_73C,X	; code used at 8000
+		ORA		#$10		; code used at 8000
+		STA		byte_73C,X	; code used at 8000
+		BRK
+		.BYTE $2F, $F7		; _syscall0F
+locret_69E24:				; CODE XREF: sub_69DF6+10-j
+					; sub_69DF6+1A-j
+		RTS				; code used at 8000
+loc_69E25:				; CODE XREF: sub_69DF6+21-j
+		JMP		sub_6B3D8	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69E28:
-		JSR		sub_69E2E
-		JMP		sub_6A3CB
+sub_69E28:				; DATA XREF: BANK4:off_69E59-o
+		JSR		sub_69E2E	; ind code used	at 8000
+		JMP		sub_6A3CB	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69E2E:
-		JSR		sub_6B398
-		BCC		loc_69E38
+sub_69E2E:				; CODE XREF: sub_69E28-p
+		JSR		sub_6B398	; code used at 8000
+		BCC		loc_69E38	; code used at 8000
 		BNE		loc_69E38
 		JMP		loc_69E00
-loc_69E38:
-		JSR		sub_6B5B7
-		JSR		loc_6B90F
-		BCS		locret_69E55
-		LDA		#9
-		JSR		sub_6A337
-		BCC		loc_69E56
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$2F ; "is surrounded by a cloud of mirages"
-		JSR		sub_6A35A
-		LDA		byte_530,X
-		ORA		#$10
-		STA		byte_530,X
-locret_69E55:
-		RTS
-loc_69E56:
-		JMP		_bs_it_has_no_effect_msg
+loc_69E38:				; CODE XREF: sub_69DF6+7-j sub_69E2E+3-j
+					; sub_69E2E+5-j
+		JSR		sub_6B5B7	; code used at 8000
+		JSR		loc_6B90F	; code used at 8000
+		BCS		locret_69E55	; code used at 8000
+		LDA		#9		; code used at 8000
+		JSR		sub_6A337	; code used at 8000
+		BCC		loc_69E56	; code used at 8000
+		BRK
+		.BYTE $2F, $F7		; _syscall0F
+		JSR		sub_6A35A	; code used at 8000
+		LDA		byte_530,X	; code used at 8000
+		ORA		#$10		; code used at 8000
+		STA		byte_530,X	; code used at 8000
+locret_69E55:				; CODE XREF: sub_69E2E+10-j
+		RTS				; code used at 8000
+loc_69E56:				; CODE XREF: sub_69E2E+17-j
+		JMP		sub_6B3D8
+off_69E59:
+		.WORD sub_69E28		; DATA XREF: sub_69DDF+5-r sub_69DDF+A-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_return:
-		LDA		byte_6A6B
-		BNE		loc_69E7C
-		STA		byte_50
-		JSR		_b4_s5_do_message_speed_delay
-		FARX	_b6_s6_spell_return_use
-		BCC		loc_69E7C
-		LDA		_global_flags_array.byte2
-		AND		#$DF
-		STA		_global_flags_array.byte2
-		LDA		#0
-		STA		_spr_force_shuffle_mode
-		LDX		#$FB
-		TXS
-		JMP		loc_174E92
-loc_69E7C:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$40 ; "but nothing happens!"
+sub_69E5B:				; DATA XREF: BANK4:BE64-o
+		LDA		byte_6A6B	; ind code used	at 8000
+		BNE		loc_69E7C	; code used at 8000
+		STA		byte_50		; code used at 8000
+		JSR		_b4_s5		; code used at 8000
+		BRK
+		.BYTE $12, $17		; ofs 0x0009800c, -> dst _b6_s6
+		BCC		loc_69E7C	; code used at 8000
+		LDA		byte_60B7	; code used at 8000
+		AND		#$DF       ; code used at 8000
+		STA		byte_60B7	; code used at 8000
+		LDA		#0		; code used at 8000
+		STA		byte_32		; code used at 8000
+		LDX		#$FB       ; code used at 8000
+		TXS				; code used at 8000
+		JMP		loc_174E92	; code used at 8000
+loc_69E7C:				; CODE XREF: sub_69E5B+3-j sub_69E5B+D-j
+		BRK
+		.BYTE $40, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_chaos:
-		JSR		_bs_extract_target_from_move
+sub_69E7F:				; CODE XREF: sub_691C0-j
+					; DATA XREF: BANK4:BE66-o
+		JSR		sub_6B2A3
 		BPL		sub_69EC5
 		JSR		sub_6A8B3
 		JSR		_b4_s14
 		AND		#7
-		STA		_acting_enemy
+		STA		byte_64
 		JSR		sub_6B398
 		BCC		sub_69E98
 		BNE		sub_69E98
 		JMP		loc_6918F
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69E98:
+sub_69E98:				; CODE XREF: sub_69173+19-j
+					; sub_69E7F+12-j sub_69E7F+14-j
+					; sub_6A0E9-p
 		JSR		sub_6B5B7
 		JSR		sub_68F16
 		BPL		locret_69EC4
@@ -4723,303 +5011,339 @@ sub_69E98:
 		JSR		sub_6A337
 		BCC		loc_69EBE
 		JSR		sub_6A35A
-		LDA		byte_530+1,X
+		LDA		byte_531,X
 		AND		#$10
 		BNE		loc_69EC1
-		LDA		byte_530+1,X
+		LDA		byte_531,X
 		ORA		#$10
-		STA		byte_530+1,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$46 ; "is confused"
-loc_69EBE:
-		JMP		_bs_it_has_no_effect_msg
-loc_69EC1:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$85 ; "becomes even more confused"
-locret_69EC4:
+		STA		byte_531,X
+		LDA		#$46 
+		JMP		_b4_s8
+loc_69EBE:				; CODE XREF: sub_69E98+D-j
+		JMP		sub_6B3D8
+loc_69EC1:				; CODE XREF: sub_69E98+17-j
+		BRK
+		.BYTE $85, $F7		; _syscall0F
+locret_69EC4:				; CODE XREF: sub_69E98+6-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69EC5:
+sub_69EC5:				; CODE XREF: sub_69E7F+3-j
 		JSR		sub_6B2DB
 		JMP		loc_6917E
 
 ; =============== S U B	R O U T	I N E =======================================
-; Stats for bedragon'd players:
-; ATK: #$12C
-; DEF: #$C8
-; AGI: #$64
-;
-_bs_spell_bedragon:
-		JSR		_bs_get_current_actor_number
+sub_69ECB:				; DATA XREF: BANK4:BE6A-o
+		JSR		sub_6B2B3
 		STA		byte_D2
 		TAX
-		LDA		#$64
-		STA		_players_rAGI,X
+		LDA		#$64 
+		STA		byte_6A9F,X
 		TXA
 		ASL
 		TAX
-		LDA		_players_status,X
-		ORA		#$40
-		STA		_players_status,X
-		LDA		#$2C
-		STA		_players_rATK,X
+		LDA		byte_73C,X
+		ORA		#$40 
+		STA		byte_73C,X
+		LDA		#$2C 
+		STA		byte_6AAB,X
 		LDA		#1
-		STA		_players_rATK+1,X
+		STA		byte_6AAC,X
 		LDA		#0
-		STA		_players_rDEF+1,X
-		LDA		#$C8
-		STA		_players_rDEF,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$47 ; "assumes the shape of a huge dragon!"
+		STA		byte_6AA4,X
+		LDA		#$C8 
+		STA		byte_6AA3,X
+		BRK
+		.BYTE $47, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_ironize:
+sub_69EF8:				; DATA XREF: BANK4:BE6C-o
 		LDA		byte_566
-		AND		#$3F
-		ORA		#$C0
+		AND		#$3F 
+		ORA		#$C0 
 		STA		byte_566
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$54 ; "hero's party is ironized!"
+		BRK
+		.BYTE $54, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_sap:
-		LDA		#0
-		STA		byte_47
-		JSR		_bs_extract_target_from_move
-		BPL		loc_69F1D
-		JSR		sub_6A8B3
-		JSR		_b4_s14
-		BCC		locret_69F63
-loc_69F16:
-		AND		#7
-		STA		_acting_enemy
-		JMP		sub_6A74B
-loc_69F1D:
+sub_69F05:				; DATA XREF: BANK4:BE6E-o
+		LDA		#0		; ind code used	at 8000
+		STA		byte_47		; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		loc_69F1D	; code used at 8000
+		JSR		sub_6A8B3	; code used at 8000
+		JSR		_b4_s14		; code used at 8000
+		BCC		locret_69F63	; code used at 8000
+loc_69F16:				; CODE XREF: sub_690D8:loc_690E6-j
+		AND		#7		; code used at 8000
+		STA		byte_64		; code used at 8000
+		JMP		sub_6A74B	; code used at 8000
+loc_69F1D:				; CODE XREF: sub_69F05+7-j
 		JSR		sub_6B2DB
 		JMP		sub_690D8
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_defence:
-		LDA		#$FF
-		STA		byte_47
-		JSR		_bs_extract_target_from_move
-		BPL		loc_69F39
-		LDA		#<[sub_6A78A]
-		STA		word_40
-		LDA		#>[sub_6A78A]
-		STA		word_40+1
-		JMP		sub_6A3AB
-loc_69F39:
+sub_69F23:				; CODE XREF: sub_690E9+19-j
+					; DATA XREF: BANK4:BE70-o
+		LDA		#$FF		; code used at 8000
+		STA		byte_47		; code used at 8000
+		JSR		sub_6B2A3	; code used at 8000
+		BPL		loc_69F39	; code used at 8000
+		LDA		off_69F41	; code used at 8000
+		STA		word_40		; code used at 8000
+		LDA		off_69F41+1	; code used at 8000
+		STA		word_40+1	; code used at 8000
+		JMP		sub_6A3AB	; code used at 8000
+loc_69F39:				; CODE XREF: sub_69F23+7-j
 		STA		byte_CE
 		JSR		sub_6B2DB
 		JMP		sub_6A6DF
+off_69F41:
+		.WORD sub_6A78A		; DATA XREF: sub_69F23+9-r sub_69F23+E-r
+					; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_upper:
+sub_69F43:				; DATA XREF: BANK4:BE72-o
 		LDA		#0
 		STA		byte_47
-		JSR		_bs_extract_target_from_move
+		JSR		sub_6B2A3
 		BMI		loc_69F51
 		STA		byte_CE
 		JMP		sub_6A790
-loc_69F51:
+loc_69F51:				; CODE XREF: sub_69F43+7-j
 		JSR		sub_6A8B3
 		JSR		_b4_s14
 		AND		#7
-		STA		_acting_enemy
+		STA		byte_64
 		JSR		sub_68F16
 		BPL		locret_69F63
 		JMP		sub_6A7BC
-locret_69F63:
+locret_69F63:				; CODE XREF: sub_69F05+F-j
+					; sub_69F43+1B-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_increase:
+sub_69F64:				; CODE XREF: sub_6933E+3-j
+					; DATA XREF: BANK4:BE74-o
 		LDA		#$FF
 		STA		byte_47
-		JSR		_bs_extract_target_from_move
+		JSR		sub_6B2A3
 		BMI		loc_69F7A
-		LDA		#<[sub_69F7F]
+		LDA		off_69F7D
 		STA		word_3E
-		LDA		#>[sub_69F7F]
+		LDA		off_69F7D+1
 		STA		word_3E+1
-		JMP		_bs_action_foreach_live_player ; TAILCALL
-loc_69F7A:
+		JMP		sub_694C1
+loc_69F7A:				; CODE XREF: sub_69F64+7-j
 		JMP		loc_6932C
+off_69F7D:
+		.WORD sub_69F7F		; DATA XREF: sub_69F64+9-r sub_69F64+E-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_69F7F:
+sub_69F7F:				; DATA XREF: BANK4:off_69F7D-o
 		JSR		sub_6A790
-		JMP		.bs_action_foreach_live_player_continue
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_bounce:
-		JSR		_bs_get_current_actor_number
+sub_69F85:				; DATA XREF: BANK4:BE78-o
+		JSR		sub_6B2B3
 		STA		byte_D2
 		ASL
 		TAX
-		LDA		_players_status+1,X
-		ORA		#PLAYER_STATUS_B1_BOUNCE
-		STA		_players_status+1,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$48 ; "a wall of light appears before"
-		; BREAK
+		LDA		byte_73D,X
+		ORA		#$F
+		STA		byte_73D,X
+		BRK
+		.BYTE $48, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_barrier:
+sub_69F97:				; DATA XREF: BANK4:BE7A-o
 		LDA		#0
 		STA		byte_D2
 		JSR		_b4_sB
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$49 ; "a garment of light, like unto silk, surrounds the hero"
-; setup a 4-times loop across players
+		BRK
+		.BYTE $49, $F7		; _syscall0F
+
+; =============== S U B	R O U T	I N E =======================================
+sub_69FA1:
 		LDY		#0
-sub_69FA3:
+
+; =============== S U B	R O U T	I N E =======================================
+sub_69FA3:				; CODE XREF: sub_69FA3+1F-j
 		TYA
 		PHA
 		STA		byte_CE
 		STA		byte_D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		.barrier_skip_player
-; purposelessly test the barrier flag before setting it.
-		LDA		_players_status,X
+		JSR		sub_68F0C
+		BPL		loc_69FBD
+		LDA		byte_73C,X
 		AND		#4
-		BNE		.barrier_skip_player
-		LDA		_players_status,X
+		BNE		loc_69FBD
+		LDA		byte_73C,X
 		ORA		#4
-		STA		_players_status,X
-.barrier_skip_player:
+		STA		byte_73C,X
+loc_69FBD:				; CODE XREF: sub_69FA3+9-j
+					; sub_69FA3+10-j
 		PLA
 		TAY
 		INY
 		CPY		#4
-		BNE		sub_69FA3 ; branch while not done with 4 players
-locret_69FC4:
+		BNE		sub_69FA3
+locret_69FC4:				; CODE XREF: sub_69FC5+14-j
+					; sub_69FC5+38-j sub_69FC5+47-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_bikill:
-		JSR		_bs_extract_target_from_move
+sub_69FC5:				; DATA XREF: BANK4:BE7C-o
+		JSR		sub_6B2A3
 		BMI		loc_69FE6
 		STA		byte_CE
 		JSR		sub_6B347
 		BCC		loc_69FD3
 		BNE		loc_69FF7
-loc_69FD3:
+loc_69FD3:				; CODE XREF: sub_69FC5+A-j
+					; sub_69FC5+30-j
 		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		locret_69FC4
-		LDA		_players_status,X
+		LDA		byte_73C,X
 		ORA		#8
-		STA		_players_status,X
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$4A ; "'s attack power increases!"
-loc_69FE6:
+		STA		byte_73C,X
+		BRK
+		.BYTE $4A, $F		; _syscall10
+loc_69FE6:				; CODE XREF: sub_69FC5+3-j
 		JSR		sub_6A8B3
 		JSR		_b4_s14
 		AND		#7
-		STA		_acting_enemy
+		STA		byte_64
 		JSR		sub_6B398
 		BCC		loc_69FF7
 		BEQ		loc_69FD3
-loc_69FF7:
+loc_69FF7:				; CODE XREF: sub_69FC5+C-j
+					; sub_69FC5+2E-j
 		JSR		sub_6B5B7
 		JSR		sub_68F16
 		BPL		locret_69FC4
-		LDA		#1
-		LDX		_acting_enemy
+		LDA		#1		; data used at 8000
+		LDX		byte_64
 		BEQ		loc_6A009
-loc_6A005:
+loc_6A005:				; CODE XREF: sub_69FC5+42-j
 		ASL
 		DEX
 		BNE		loc_6A005
-loc_6A009:
+loc_6A009:				; CODE XREF: sub_69FC5+3E-j
 		BIT		byte_565
 		BNE		locret_69FC4
 		ORA		byte_565
 		STA		byte_565
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$4A ; "name's attack power increases!"
+		BRK
+		.BYTE $4A, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_chance:
+sub_6A017:				; DATA XREF: BANK4:BE7E-o
 		JSR		sub_6B2FE
 		LDA		#$10
-		JSR		_bs_set_battleflag_567
+		JSR		sub_6B2F7
 		LDA		byte_6A6B
 		BNE		loc_6A038
 		LDA		#$11
-		JSR		_b4_sF_rand_mul_A ; select a random value [0,$10]
+		JSR		_b4_sF
 		ASL
 		TAX
-		LDA		_bs_chance_handler_fptr_tbl,X
+		LDA		off_6A241,X
 		STA		word_3C
-		LDA		_bs_chance_handler_fptr_tbl+1,X
+		LDA		off_6A241+1,X
 		STA		word_3C+1
 		JMP		(word_3C)
-loc_6A038:
-		JSR		_rand_ex
-		AND		#$F ; mask random value to small number
+loc_6A038:				; CODE XREF: sub_6A017+B-j
+		JSR		sub_6ACBE
+		AND		#$F
 		CMP		#$C
-		BCS		sub_6A079 ; BCS->JAE branch down if we rolld a value >= #$C
-		JMP		sub_6A23B ; TAILCALL
+		BCS		sub_6A079
+		JMP		sub_6A23B
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A044:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$57 ; "calls for something unbelievably frightening"
+sub_6A044:				; DATA XREF: BANK4:off_6A241-o
+		BRK
+		.BYTE $57, $F7		; _syscall0F
+
+; =============== S U B	R O U T	I N E =======================================
+; unused
+sub_6A047:
 		LDY		#0
-loc_6A049:
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6A049:				; CODE XREF: sub_6A049+14-j
 		TYA
 		PHA
 		STY		byte_D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		loc_6A058
 		JSR		_b4_sB
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$89 ; "faints"
-loc_6A058:
+		BRK
+		.BYTE $89, $F7		; _syscall0F
+loc_6A058:				; CODE XREF: sub_6A049+7-j
 		PLA
 		TAY
 		INY
 		CPY		#4
-		BNE		loc_6A049
-		LDA		#<[sub_6A070]
+		BNE		sub_6A049
+		LDA		off_6A06E
 		STA		word_40
-		LDA		#>[sub_6A070]
+		LDA		off_6A06E+1
 		STA		word_40+1
 		LDA		#0
 		JMP		sub_6A3B1
+off_6A06E:
+		.WORD sub_6A070		; DATA XREF: sub_6A049+16-r
+					; sub_6A049+1B-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A070:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$50 ; "starts to flee"
+sub_6A070:				; DATA XREF: BANK4:off_6A06E-o
+		BRK
+		.BYTE $50, $F7		; _syscall0F
+
+; =============== S U B	R O U T	I N E =======================================
+; unused
+sub_6A073:
 		JSR		sub_6ADBF
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A079:
+sub_6A079:				; CODE XREF: sub_6A017+28-j
+					; sub_6A083+C-j
+					; DATA XREF: BANK4:A243-o
 		LDA		#$1F
-		LDX		_bs_curr_actor
+		LDX		byte_51
 		STA		byte_558,X
-		JMP		sub_69BE5 ; TAILCALL
+		JMP		sub_69BE5
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A083:
-		JSR		_sram_b0_s33_count_non_dead_party_chars
+sub_6A083:				; DATA XREF: BANK4:A245-o
+		JSR		_sram_bank0_sub33
 		LDA		word_4
 		PHA
-		JSR		_sram_b0_s31_get_party_chars_list
+		JSR		_sram_b0_s31
 		PLA
 		CMP		word_4
 		BEQ		sub_6A079
 		LDY		#0
-loc_6A093:
+loc_6A093:				; CODE XREF: sub_6A083+2E-j
 		STY		word_4
 		TYA
 		PHA
 		ASL
 		TAX
-		LDA		_players_status,X
+		LDA		byte_73C,X
 		BPL		loc_6A0AC
-		LDA		_players_status+1,X
+		LDA		byte_73D,X
 		BMI		loc_6A0AC
-		LDX		_bs_curr_actor
+		LDX		byte_51
 		TYA
 		STA		byte_54C,X
-		JSR		_bs_spell_revive
-loc_6A0AC:
+		JSR		sub_69C81
+loc_6A0AC:				; CODE XREF: sub_6A083+19-j
+					; sub_6A083+1E-j
 		PLA
 		TAY
 		INY
@@ -5028,192 +5352,214 @@ loc_6A0AC:
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A0B4:
+sub_6A0B4:				; DATA XREF: BANK4:A247-o
 		LDA		#$F
 		JSR		_b4_s23
 		JSR		_b4_s13
-		LDX		_bs_curr_actor
+		LDX		byte_51
 		STA		byte_54C,X
 		LDA		#$1F
 		STA		byte_558,X
-		JMP		_bs_spell_heal_single
+		JMP		sub_69BA0
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A0C9:
-		LDA		#<[sub_6A0E9]
+sub_6A0C9:				; DATA XREF: BANK4:A249-o
+		LDA		off_6A0E5
 		STA		word_40
-		LDA		#>[sub_6A0E9]
+		LDA		off_6A0E5+1
 		STA		word_40+1
 		LDA		#0
 		JSR		sub_6A3B1
-		LDA		#<[sub_6A0EF]
+		LDA		off_6A0E7
 		STA		word_3E
-		LDA		#>[sub_6A0EF]
+		LDA		off_6A0E7+1
 		STA		word_3E+1
-		JMP		_bs_action_foreach_live_player ; TAILCALL
+		JMP		sub_694C1
+off_6A0E5:
+		.WORD sub_6A0E9		; DATA XREF: sub_6A0C9-r sub_6A0C9+5-r
+off_6A0E7:
+		.WORD sub_6A0EF		; DATA XREF: sub_6A0C9+F-r
+					; sub_6A0C9+14-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A0E9:
+sub_6A0E9:				; DATA XREF: BANK4:off_6A0E5-o
 		JSR		sub_69E98
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A0EF:
+sub_6A0EF:				; DATA XREF: BANK4:off_6A0E7-o
 		JSR		loc_6918F
-		JMP		.bs_action_foreach_live_player_continue
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A0F5:
-		LDA		#<[sub_6A106]
+sub_6A0F5:				; DATA XREF: BANK4:A24B-o BANK4:A24D-o
+		LDA		off_6A104
 		STA		word_40
-		LDA		#>[sub_6A106]
+		LDA		off_6A104+1
 		STA		word_40+1
 		LDA		#0
 		JMP		sub_6A3B1
+off_6A104:
+		.WORD sub_6A106		; DATA XREF: sub_6A0F5-r sub_6A0F5+5-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A106:
+sub_6A106:				; DATA XREF: BANK4:off_6A104-o
 		JSR		sub_6A10C
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A10C:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$2C ; "shatters into pieces"
+sub_6A10C:				; CODE XREF: sub_6A106-p
+		BRK
+		.BYTE $2C, $F7		; _syscall0F
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6A10F:
 		LDA		#$FF
 		STA		byte_65
 		STA		byte_66
 		JSR		sub_6B697
-		LDA		#$40
+		LDA		#$40 
 		JSR		sub_6B307
 		JSR		sub_6ADB6
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A121:
+sub_6A121:				; DATA XREF: BANK4:A24F-o
 		LDA		byte_568
 		AND		#$10
 		BNE		sub_6A134
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$58 ; "the area is engulfed in a fierce darkness"
+		BRK
+		.BYTE $58, $F7		; _syscall0F
 		LDA		byte_568
 		ORA		#$10
 		STA		byte_568
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A134:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$59 ; "hero's party gains additional attack power" 
-		LDA		#$20
-		JMP		_bs_set_battleflag_567 ; TAILCALL
+sub_6A134:				; CODE XREF: sub_6A121+5-j
+					; DATA XREF: BANK4:A251-o
+		BRK
+		.BYTE $59, $F7		; _syscall0F
+		LDA		#$20 
+		JMP		sub_6B2F7
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A13C:
-		LDA		#<[sub_69CE7]
+sub_6A13C:				; DATA XREF: BANK4:A253-o
+		LDA		off_69CE5
 		STA		word_40
-		LDA		#>[sub_69CE7]
+		LDA		off_69CE5+1
 		STA		word_40+1
 		LDA		#0
 		JSR		sub_6A3B1
-		LDA		#<[sub_690A3]
+		LDA		off_690A1
 		STA		word_3E
-		LDA		#>[sub_690A3]
+		LDA		off_690A1+1
 		STA		word_3E+1
-		JMP		_bs_action_foreach_live_player ; TAILCALL
+		JMP		sub_694C1
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A158:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$5A ; "time ceases!"
-		JSR		_bs_get_current_actor_number
+sub_6A158:				; DATA XREF: BANK4:A255-o
+		BRK
+		.BYTE $5A, $F7		; _syscall0F
+		JSR		sub_6B2B3
 		ORA		#$C
 		STA		word_4
 		LDA		byte_567
-		AND		#$F0
+		AND		#$F0 
 		ORA		word_4
 		STA		byte_567
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A16D:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$8B ; "hero's party changes its formation"
+sub_6A16D:				; DATA XREF: BANK4:A257-o
+		BRK
+		.BYTE $8B, $F7		; _syscall0F
 		LDA		#0
 		STA		byte_42
-loc_6A174:
+loc_6A174:				; CODE XREF: sub_6A16D+1B-j
 		LDX		byte_42
 		STX		byte_CF
 		JSR		sub_6A18E
 		BMI		loc_6A182
 		STX		byte_D0
-		JSR		_sram_b0_s3B_players_data_swap_in_battle
-loc_6A182:
+		JSR		_sram_bank0_sub3B
+loc_6A182:				; CODE XREF: sub_6A16D+E-j
 		INC		byte_42
 		LDA		byte_42
 		CMP		#4
 		BNE		loc_6A174
-		JSR		_b4_s6_display_bs_status_wnd
+		JSR		_b4_s6
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A18E:
+sub_6A18E:				; CODE XREF: sub_6A16D+B-p
 		LDA		#0
 		STA		byte_55
 		STA		byte_56
 		STA		byte_57
 		DEC		byte_57
-loc_6A198:
+loc_6A198:				; CODE XREF: sub_6A18E+1E-j
 		TXA
 		ASL
 		TAY
-		LDA		_players_status,Y
+		LDA		byte_73C,Y
 		BPL		loc_6A1A9
 		LDA		byte_56
-		CMP		_players_HP+1,Y
+		CMP		byte_71D,Y
 		BCC		loc_6A1B1
 		BEQ		loc_6A1C0
-loc_6A1A9:
+loc_6A1A9:				; CODE XREF: sub_6A18E+10-j
+					; sub_6A18E+2F-j sub_6A18E+37-j
 		INX
 		CPX		#4
 		BCC		loc_6A198
 		LDX		byte_57
 		RTS
-loc_6A1B1:
-		LDA		_players_HP,Y
+loc_6A1B1:				; CODE XREF: sub_6A18E+17-j
+					; sub_6A18E+39-j
+		LDA		byte_71C,Y
 		STA		byte_55
-		LDA		_players_HP+1,Y
+		LDA		byte_71D,Y
 		STA		byte_56
 		STX		byte_57
 		JMP		loc_6A1A9
-loc_6A1C0:
+loc_6A1C0:				; CODE XREF: sub_6A18E+19-j
 		LDA		byte_55
-		CMP		_players_HP,Y
+		CMP		byte_71C,Y
 		BCS		loc_6A1A9
 		BCC		loc_6A1B1
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A1C9:
+sub_6A1C9:				; DATA XREF: BANK4:A259-o
 		LDA		byte_568
-		ORA		#$80
+		ORA		#$80 
 		STA		byte_568
-		LDA		#<[sub_6A1E2]
+		LDA		off_6A1E0
 		STA		word_40
-		LDA		#>[sub_6A1E2]
+		LDA		off_6A1E0+1
 		STA		word_40+1
 		LDA		#0
 		JMP		sub_6A3B1
+off_6A1E0:
+		.WORD sub_6A1E2		; DATA XREF: sub_6A1C9+8-r sub_6A1C9+D-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A1E2:
+sub_6A1E2:				; DATA XREF: BANK4:off_6A1E0-o
 		JSR		sub_6A1E8
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A1E8:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$5D ; "departs"
+sub_6A1E8:				; CODE XREF: sub_6A1E2-p
+		BRK
+		.BYTE $5D, $F7		; _syscall0F
 		JMP		sub_6ADC8
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A1EE:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$5B ; "the foe is taken off guard"
+sub_6A1EE:				; DATA XREF: BANK4:A25B-o
+		BRK
+		.BYTE $5B, $F7		; _syscall0F
 		LDA		byte_566
-		AND		#$C3
+		AND		#$C3 
 		ORA		#8
 		STA		byte_566
 		PLA
@@ -5223,157 +5569,160 @@ sub_6A1EE:
 		JMP		loc_68080
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A202:
-		LDA		#<[sub_6A213]
+sub_6A202:				; DATA XREF: BANK4:A25D-o
+		LDA		off_6A211
 		STA		word_40
-		LDA		#>[sub_6A213]
+		LDA		off_6A211+1
 		STA		word_40+1
 		LDA		#0
 		JMP		sub_6A3B1
+off_6A211:
+		.WORD sub_6A213		; DATA XREF: sub_6A202-r sub_6A202+5-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A213:
+sub_6A213:				; DATA XREF: BANK4:off_6A211-o
 		LDA		#$FF
 		JSR		loc_6A693
 		LDA		byte_65
 		STA		byte_CF
 		LDA		#0
 		STA		byte_D0
-		JSR		_sram_b0_s8_player_MP_add
+		JSR		_sram_bank0_sub8
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A226:
-		LDA		#<[sub_6A235]
+sub_6A226:				; DATA XREF: BANK4:A25F-o
+		LDA		off_6A233
 		STA		word_3E
-		LDA		#>[sub_6A235]
+		LDA		off_6A233+1
 		STA		word_3E+1
-		JMP		_bs_action_foreach_live_player
+		JMP		sub_694C1
+off_6A233:
+		.WORD sub_6A235		; DATA XREF: sub_6A226-r sub_6A226+5-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A235:
+sub_6A235:				; DATA XREF: BANK4:off_6A233-o
 		JSR		sub_6A30D
-		JMP		.bs_action_foreach_live_player_continue
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A23B:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$8C ; "...Chance... chance... chance"
-		JMP		_b4_s5_do_message_speed_delay ; TAILCALL
-
-; =============== T A B	L E =================================================
-; handlers for random `chance` spell actions
-;
-_bs_chance_handler_fptr_tbl:
-		.WORD	sub_6A044 ; "calls for something unbelievably frightening"
-		.WORD	sub_6A079
-		.WORD	sub_6A083
-		.WORD	sub_6A0B4
-		.WORD	sub_6A0C9
-		.WORD	sub_6A0F5
-		.WORD	sub_6A0F5
-		.WORD	sub_6A121
-		.WORD	sub_6A134
-		.WORD	sub_6A13C
-		.WORD	sub_6A158 ; "time ceases"
-		.WORD	sub_6A16D
-		.WORD	sub_6A1C9
-		.WORD	sub_6A1EE
-		.WORD	sub_6A202
-		.WORD	sub_6A226
-		.WORD	sub_6A23B
+sub_6A23B:				; CODE XREF: sub_6A017+2A-j
+					; DATA XREF: BANK4:A261-o
+		BRK
+		.BYTE $8C, $F7		; _syscall0F
+		JMP		_b4_s5
+off_6A241:
+		.WORD sub_6A044		; DATA XREF: sub_6A017+14-r
+					; sub_6A017+19-r
+		.WORD sub_6A079
+		.WORD sub_6A083
+		.WORD sub_6A0B4
+		.WORD sub_6A0C9
+		.WORD sub_6A0F5
+		.WORD sub_6A0F5
+		.WORD sub_6A121
+		.WORD sub_6A134
+		.WORD sub_6A13C
+		.WORD sub_6A158
+		.WORD sub_6A16D
+		.WORD sub_6A1C9
+		.WORD sub_6A1EE
+		.WORD sub_6A202
+		.WORD sub_6A226
+		.WORD sub_6A23B
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_transform:
-		JSR		_bs_extract_target_from_move
+sub_6A263:				; DATA XREF: BANK4:BE68-o
+		JSR		sub_6B2A3
 		BMI		loc_6A2C5
-		STA		_msg_directobject_param
+		STA		byte_D3
 		TAY
 		LDX		byte_CE
-		LDA		_player_battle_order_and_flags,X
+		LDA		byte_6A9B,X
 		AND		#3
 		STA		word_4
 		CPY		word_4
 		BEQ		loc_6A2C8
 		CPY		byte_CE
 		BNE		loc_6A280
-		LDA		#$87
+		LDA		#$87 
 		BNE		loc_6A282
-loc_6A280:
-		LDA		#$43
-loc_6A282:
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
-		LDA		_player_battle_order_and_flags,X
-		AND		#$FC
+loc_6A280:				; CODE XREF: sub_6A263+17-j
+		LDA		#$43 
+loc_6A282:				; CODE XREF: sub_6A263+1B-j
+		JSR		_b4_s8
+		LDA		byte_6A9B,X
+		AND		#$FC 
 		STA		word_4
 		TYA
 		ORA		word_4
 		ORA		#$10
-		STA		_player_battle_order_and_flags,X
-		LDA		_players_AGI,Y ; read SOURCE AGI (not EffAGI) (status effects arent carried over, naturally)
-		STA		_players_rAGI,X ; copy to rAGI 
+		STA		byte_6A9B,X
+		LDA		byte_708,Y
+		STA		byte_6A9F,X
 		LDA		#5
 		STA		byte_6A4B,X
 		STY		byte_CE
-
-; calculate EffDEF into rDEF
 		TXA
 		ASL
 		PHA
-		JSR		_sram_b0_s18_player_EffDEF_calc
+		JSR		_sram_bank0_sub18
 		PLA
 		TAX
 		LDA		word_4
-		STA		_players_rDEF,X
+		STA		byte_6AA3,X
 		LDA		word_4+1
-		STA		_players_rDEF+1,X
+		STA		byte_6AA4,X
 		TXA
-
-; calculate EffATK into rATK
 		PHA
-		JSR		_sram_b0_s16_player_EffATK_calc
+		JSR		_sram_bank0_sub16
 		PLA
 		TAX
 		LDA		word_4
-		STA		_players_rATK,X
+		STA		byte_6AAB,X
 		LDA		word_4+1
-		STA		_players_rATK+1,X
+		STA		byte_6AAC,X
 		RTS
-
-loc_6A2C5:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$40 ; "but nothing happens"
-loc_6A2C8:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$86 ; "but alas, it is the same as before"
+loc_6A2C5:				; CODE XREF: sub_6A263+3-j
+		BRK
+		.BYTE $40, $F		; _syscall10
+loc_6A2C8:				; CODE XREF: sub_6A263+13-j
+		BRK
+		.BYTE $86, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_antidote:
-		JSR		_bs_extract_target_from_move
+sub_6A2CB:				; DATA XREF: BANK4:BE80-o
+		JSR		sub_6B2A3
 		BMI		loc_6A2F7
 		STA		byte_CE
 		JSR		sub_6B347
 		BCC		loc_6A2D9
 		BNE		locret_6A2F6
-loc_6A2D9:
+loc_6A2D9:				; CODE XREF: sub_6A2CB+A-j
 		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		locret_6A2F6
-		LDA		_players_status+1,X
-		AND		#$20
+		LDA		byte_73D,X
+		AND		#$20 
 		BEQ		loc_6A333
-		LDA		_players_status+1,X
-		AND		#$DF
-		STA		_players_status+1,X
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$44 ; "the poison leaves name's body"
-		JMP		_b4_s6_display_bs_status_wnd
-locret_6A2F6:
+		LDA		byte_73D,X
+		AND		#$DF 
+		STA		byte_73D,X
+		BRK
+		.BYTE $44, $F7		; _syscall0F
+		JMP		_b4_s6
+locret_6A2F6:				; CODE XREF: sub_6A2CB+C-j
+					; sub_6A2CB+14-j sub_6A2FF+C-j
+					; sub_6A30D+6-j
 		RTS
-loc_6A2F7:
-		STA		_acting_enemy
+loc_6A2F7:				; CODE XREF: sub_6A2CB+3-j
+		STA		byte_64
 		JSR		sub_6B398
 		JMP		loc_6A333
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_spell_numboff:
-		JSR		_bs_extract_target_from_move
+sub_6A2FF:				; DATA XREF: BANK4:BE82-o
+		JSR		sub_6B2A3
 		BMI		loc_6A333
 		STA		byte_CE
 		JSR		sub_6B347
@@ -5381,275 +5730,312 @@ _bs_spell_numboff:
 		BNE		locret_6A2F6
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A30D:
+sub_6A30D:				; CODE XREF: sub_6A235-p sub_6A2FF+A-j
 		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		locret_6A2F6
-		LDA		_players_status+1,X
-		AND		#PLAYER_STATUS_B1_NUMB
+		LDA		byte_73D,X
+		AND		#$40 
 		BEQ		loc_6A333
-		LDA		_players_status+1,X
-		AND		#$BF ; ~PLAYER_STATUS_B1_NUMB
-		STA		_players_status+1,X
+		LDA		byte_73D,X
+		AND		#$BF 
+		STA		byte_73D,X
 		LDX		byte_CE
-		LDA		#$70 ; turn completed marker (un-numbed player can now act next round but can't have a turn this round)
+		LDA		#$70 
 		STA		byte_54C,X
-		LDA		#$42 ; "name's numbness goes away"
-loc_6A32D:
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
-		JMP		_b4_s6_display_bs_status_wnd
-loc_6A333:
-		LDA		#$40
+		LDA		#$42 
+loc_6A32D:				; CODE XREF: sub_6A30D+28-j
+		JSR		_b4_s8
+		JMP		_b4_s6
+loc_6A333:				; CODE XREF: sub_6A2CB+1B-j
+					; sub_6A2CB+31-j sub_6A2FF+3-j
+					; sub_6A30D+D-j
+		LDA		#$40 
 		BNE		loc_6A32D
 
 ; =============== S U B	R O U T	I N E =======================================
-; A: ?
-;
-sub_6A337:
-		STA		byte_65
-		LDA		byte_6A6B
-		BNE		loc_6A345
-		LDA		byte_567
-		AND		#$10
-		BNE		loc_6A358 ; branch if not extra lucky?
-loc_6A345:
-		JSR		sub_6B994
-		BEQ		loc_6A358
-		LDA		byte_59
-		CMP		#$FF
-		BEQ		loc_6A356
-		JSR		_rand_ex
-		CMP		byte_59
-		RTS
-loc_6A356:
-		CLC
-		RTS
-loc_6A358:
-		SEC
-		RTS
+sub_6A337:				; CODE XREF: sub_69931+5-p
+					; sub_69931+15-p sub_699A0+F-p
+					; sub_69A0F+E-p	sub_69A2E+27-p
+					; sub_69AE1+F-p	sub_69CED+14-p
+					; sub_69DAF+14-p sub_69E2E+14-p
+					; sub_69E98+A-p	sub_6A3F8:loc_6A423-p
+					; sub_6A676+11-p sub_6A74B+2A-p
+					; sub_6B04B+1E-p sub_6B0E5+44-p
+					; sub_6B1E8+39-p
+		STA		byte_65		; code used at a000
+		LDA		byte_6A6B	; code used at a000
+		BNE		loc_6A345	; code used at a000
+		LDA		byte_567	; code used at a000
+		AND		#$10		; code used at a000
+		BNE		loc_6A358	; code used at a000
+loc_6A345:				; CODE XREF: sub_6A337+5-j
+		JSR		sub_6B994	; code used at a000
+		BEQ		loc_6A358	; code used at a000
+		LDA		byte_59		; code used at a000
+		CMP		#$FF		; code used at a000
+		BEQ		loc_6A356	; code used at a000
+		JSR		sub_6ACBE	; code used at a000
+		CMP		byte_59		; code used at a000
+		RTS				; code used at a000
+loc_6A356:				; CODE XREF: sub_6A337+17-j
+		CLC				; code used at a000
+		RTS				; code used at a000
+loc_6A358:				; CODE XREF: sub_6A337+C-j
+					; sub_6A337+11-j
+		SEC				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A35A:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		RTS
+sub_6A35A:				; CODE XREF: sub_69CED+1C-p
+					; sub_69DAF+1C-p sub_69E2E+1C-p
+					; sub_69E98+F-p
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; "sub_eAction_UtilTryCast"
-; Checks MP, stopspell, and "spellbroken" status
-sub_6A35F:
-		JSR		_bs_get_current_actor_number
-		STA		_acting_enemy
-; load action
-		LDY		byte_558,X ; moveTable2
-		LDA		_bs_enemy_mp_cost-$13,Y ; tblEnemyAttackCostsAndMisc
-		STA		byte_65 ; actionCost?
-		JSR		_bs_load_acting_enemy_MP
-		LDA		byte_59 ; enemyMiscStats_59
-; check for sufficient MP
-		CMP		byte_65
-		BCS		.sufficientMP
-; print "MP is not high enough" and bail out
-		STA		_acting_enemy
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$20 ; "MP is not high enough"
-		JMP		loc_6A38F
-.sufficientMP: ;ZOOM
-		JSR		_bs_deduct_acting_enemy_MP
-;confused about below
-		JSR		_bs_get_current_actor_number
-		ASL
-		TAX
-		LDA		byte_530,X
-		AND		#$20
+sub_6A35F:				; CODE XREF: sub_68E96+19-p
+					; sub_68EC7+19-p sub_68F21+5-p
+					; sub_68FF8+5-p	sub_690CD+5-p
+					; sub_69135+5-p	sub_69173+5-p
+					; sub_69225+5-p	sub_692B7+5-p
+					; sub_69322+7-p	sub_6934C+7-p
+					; sub_69370+5-p	sub_69415+25-p
+					; sub_69453+25-p sub_694B8+3-p
+		JSR		sub_6B2B3	; code used at a000
+		STA		byte_64		; code used at a000
+		LDY		byte_558,X	; code used at a000
+		LDA		byte_6BD82-$13,Y ; code	used at	a000
+		STA		byte_65		; code used at a000
+		JSR		sub_6B6E3	; code used at a000
+		LDA		byte_59		; code used at a000
+		CMP		byte_65		; code used at a000
+		BCS		loc_6A37D	; code used at a000
+		STA		byte_64		; code used at a000
+		BRK
+		.BYTE $20, $F7		; _syscall0F
+		JMP		loc_6A38F	; code used at a000
+loc_6A37D:				; CODE XREF: sub_6A35F+14-j
+		JSR		sub_6B70B	; code used at a000
+		JSR		sub_6B2B3	; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_530,X	; code used at a000
+		AND		#$20       ; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A38A:
-		BEQ		loc_6A392
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$1E ; "but the spell is contained"
-loc_6A38F:
-		PLA
-		PLA
-		RTS
-loc_6A392:
-		LDA		byte_568
-		AND		#$10
-		BEQ		locret_6A39E
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$81 ; "however, the spell is broken"
-		PLA
-		PLA
-locret_6A39E:
-		RTS
+sub_6A38A:				; CODE XREF: sub_6A39F+A-j
+		BEQ		loc_6A392	; code used at a000
+		BRK
+		.BYTE $1E, $F7		; _syscall0F
+loc_6A38F:				; CODE XREF: sub_6A35F+1B-j
+		PLA				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
+loc_6A392:				; CODE XREF: sub_6A38A-j
+		LDA		byte_568	; code used at a000
+		AND		#$10		; code used at a000
+		BEQ		locret_6A39E	; code used at a000
+		BRK
+		.BYTE $81, $F7		; _syscall0F
+		PLA				; code used at a000
+		PLA				; code used at a000
+locret_6A39E:				; CODE XREF: sub_6A38A+D-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A39F:
-		JSR		_bs_get_current_actor_number
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#$20
-		BPL		sub_6A38A
+sub_6A39F:				; CODE XREF: sub_69782+25-p
+		JSR		sub_6B2B3	; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_73C,X	; code used at a000
+		AND		#$20       ; code used at a000
+		BPL		sub_6A38A	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A3AB:
-		JSR		_bs_extract_target_from_move
-		JSR		sub_6A8B3
-
-;; FALLTHROUGH ;;;
-
-; =============== S U B	R O U T	I N E =======================================
-; While it seems this receives A as a parameter, the parameter is always 0
-; So sometimes A must be set by the subroutine above
-;
-sub_6A3B1:
-		STA		byte_47
-		LDY		#0
-
-;; FALLTHROUGH ;;
+sub_6A3AB:				; CODE XREF: sub_69322+19-j
+					; sub_6995B+8-j	sub_699F1+F-j
+					; sub_69ABF+F-j	sub_69B5F+A-j
+					; sub_69C86+F-j	sub_69D60+F-j
+					; sub_69DDF+F-j	sub_69F23+13-j
+		JSR		sub_6B2A3	; code used at a000
+		JSR		sub_6A8B3	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A3B5:
-		TYA
-		PHA
-		LSR		byte_47
-		BCS		sub_6A3CB
-		STY		_acting_enemy
-		JSR		sub_68F16
-		BPL		sub_6A3CB
-		JSR		sub_6B5B7
-		JSR		_b4_sB
-		JMP		(word_40)
+sub_6A3B1:				; CODE XREF: sub_6934C+1B-j
+					; sub_6A049+22-j sub_6A0C9+C-p
+					; sub_6A0F5+C-j	sub_6A13C+C-p
+					; sub_6A1C9+14-j sub_6A202+C-j
+					; sub_6AF34+18-j sub_6B008+11-j
+		STA		byte_47		; code used at a000
+		LDY		#0		; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A3CB:
-		PLA
-		TAY
-		INY
-		CPY		#8
-		BNE		sub_6A3B5
-		RTS
+sub_6A3B5:				; CODE XREF: sub_6A3CB+5-j
+		TYA				; code used at a000
+		PHA				; code used at a000
+		LSR		byte_47		; code used at a000
+		BCS		sub_6A3CB	; code used at a000
+		STY		byte_64		; code used at a000
+		JSR		sub_68F16	; code used at a000
+		BPL		sub_6A3CB	; code used at a000
+		JSR		sub_6B5B7	; code used at a000
+		JSR		_b4_sB		; code used at a000
+		JMP		(word_40)	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A3D3:
-		LDA		#$FF
-		STA		byte_65
-		STA		byte_66
-		JSR		sub_6B697
-		JSR		sub_6B5B7
-		LDA		#$40
-		JSR		sub_6B307
-		LDA		byte_568
-		AND		#1
-		BEQ		loc_6A3F1
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$88 ; "name disappears into the light"
+sub_6A3CB:				; CODE XREF: sub_69346+3-j sub_6994F+3-j
+					; sub_69A0F+16-j sub_69A0F+1C-j
+					; sub_69ADB+3-j	sub_69B6E+3-j
+					; sub_69CE7+3-j	sub_69DD9+3-j
+					; sub_69E28+3-j	sub_6A073+3-j
+					; sub_6A0E9+3-j	sub_6A106+3-j
+					; sub_6A1E2+3-j	sub_6A213+10-j
+					; sub_6A3B5+4-j	sub_6A3B5+B-j
+					; sub_6A78A+3-j	sub_6AF5C+6-j
+					; sub_6B01E+6-j
+		PLA				; code used at a000
+		TAY				; code used at a000
+		INY				; code used at a000
+		CPY		#8		; code used at a000
+		BNE		sub_6A3B5	; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6A3D3:				; CODE XREF: sub_69931:loc_6993B-j
+					; sub_69A0F+13-p
+		LDA		#$FF		; code used at a000
+		STA		byte_65		; code used at a000
+		STA		byte_66		; code used at a000
+		JSR		sub_6B697	; code used at a000
+		JSR		sub_6B5B7	; code used at a000
+		LDA		#$40       ; code used at a000
+		JSR		sub_6B307	; code used at a000
+		LDA		byte_568	; code used at a000
+		AND		#1		; code used at a000
+		BEQ		loc_6A3F1	; code used at a000
+		BRK
+		.BYTE $88, $F7		; _syscall0F
 		JMP		sub_6ADBF
-loc_6A3F1:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$3F ; "name's life is snuffed out"
-		JSR		sub_6ADB6
-locret_6A3F7:
-		RTS
+loc_6A3F1:				; CODE XREF: sub_6A3D3+16-j
+		BRK
+		.BYTE $3F, $F7		; _syscall0F
+		JSR		sub_6ADB6	; code used at a000
+locret_6A3F7:				; CODE XREF: sub_6A3F8+D-j
+					; sub_6A3F8+3D-j sub_6A3F8+42-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A3F8:
-		JSR		sub_6B398
-		BCC		loc_6A402
+sub_6A3F8:				; CODE XREF: sub_69840+41-p
+					; sub_69840+70-j sub_69840+95-p
+		JSR		sub_6B398	; code used at a000
+		BCC		loc_6A402	; code used at a000
 		BNE		loc_6A402
 		JMP		loc_6A58C
-loc_6A402:
-		JSR		sub_68F16
-		BPL		locret_6A3F7
-		LDA		byte_49
-		CMP		#9
-		BCC		loc_6A419
-		CMP		#$D
-		BCC		loc_6A41D
-		CMP		#$10
-		BCC		loc_6A421
+loc_6A402:				; CODE XREF: sub_6A3F8+3-j sub_6A3F8+5-j
+					; sub_6A57F+A-j
+		JSR		sub_68F16	; code used at a000
+		BPL		locret_6A3F7	; code used at a000
+		LDA		byte_49		; code used at a000
+		CMP		#9		; code used at a000
+		BCC		loc_6A419	; code used at a000
+		CMP		#$D		; code used at a000
+		BCC		loc_6A41D	; code used at a000
+		CMP		#$10		; code used at a000
+		BCC		loc_6A421	; code used at a000
 		LDA		#3
 		BNE		loc_6A423
-loc_6A419:
-		LDA		#0
-		BEQ		loc_6A423
-loc_6A41D:
-		LDA		#1
-		BNE		loc_6A423
-loc_6A421:
-		LDA		#2
-loc_6A423:
-		JSR		sub_6A337
-		BCS		loc_6A42E
-		JSR		sub_6B5B7
-		JMP		_bs_it_has_no_effect_msg
-loc_6A42E:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530+1,X
-		BPL		locret_6A3F7
-		JSR		sub_68F16
-		BPL		locret_6A3F7
-		JSR		sub_6B5B7
-		LDA		_attack_buff_flags
-		BPL		loc_6A467 ; branch if poison needle isn't being wielded in an attack
-; special processing for poison needle:
-		JSR		_rand_ex
-		CMP		#$20
-		BCS		loc_6A45F ; BCS->JAE branch down if rolled >= $20
-		LDA		byte_6A6B
-		BNE		loc_6A45F ; skip poison needle under some conditions? boss battles I would assume
-		SYSX	_apu_load,SFX_POISON_NEEDLE
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$7D ; "The Poison Needle penetrates..."
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$0E ; "You have defeated..."
-		JSR		sub_6ADB6 ; probably prints enemy name...
-		JMP		_b4_s5_do_message_speed_delay ; TAILCALL
-
-loc_6A45F:
-		LDA		#1
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
-loc_6A467:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530+1,X
-		AND		#ENEMY_FLAG_PARRY
-		BEQ		loc_6A478 ; branch if not parrying
-		LSR		word_4+1
-		ROR		word_4
-		INC		word_4
-loc_6A478:
-		LDA		word_4
-		STA		byte_65
-		STA		_msg_number_parameter_F8
-		LDA		word_4+1
-		STA		byte_66
-		STA		_msg_number_parameter_F8+1
-		LDA		#0
-		STA		_msg_number_parameter_F8+2
-		LDA		word_4
-		ORA		word_4+1
-		BEQ		loc_6A4C9
-		LDA		word_4
-		PHA
-		LDA		word_4+1
-		PHA
-		JSR		sub_6B697
-		SYSX	_apu_load,SFX_SWEEPING_DOWN_HIT_87
-		LDA		#$C
-; printing damage for counterattack
-		JSR		_wrap_bE_s6_msg_mFF_arg0_safe
-; blinking enemy effect?
-		JSR		sub_6AA3C
-		JSR		_b4_s21_message_half_delay_or_wait_for_keypress
-		JSR		sub_6ADD1
-		PLA
-		STA		word_4+1
-		PLA
-		STA		word_4
-		LDA		_attack_buff_flags
-		AND		#4
-		BEQ		locret_6A4C8
+loc_6A419:				; CODE XREF: sub_6A3F8+13-j
+		LDA		#0		; code used at a000
+		BEQ		loc_6A423	; code used at a000
+loc_6A41D:				; CODE XREF: sub_6A3F8+17-j
+		LDA		#1		; code used at a000
+		BNE		loc_6A423	; code used at a000
+loc_6A421:				; CODE XREF: sub_6A3F8+1B-j
+		LDA		#2		; code used at a000
+loc_6A423:				; CODE XREF: sub_6A3F8+1F-j
+					; sub_6A3F8+23-j sub_6A3F8+27-j
+		JSR		sub_6A337	; code used at a000
+		BCS		loc_6A42E	; code used at a000
+		JSR		sub_6B5B7	; code used at a000
+		JMP		sub_6B3D8	; code used at a000
+loc_6A42E:				; CODE XREF: sub_68B3B+72-j
+					; sub_69604:loc_696DC-j
+					; sub_697DE:loc_6982C-p	sub_69BA0+34-j
+					; sub_6A3F8+2E-j sub_6A4E4+5B-j
+					; sub_6B04B+23-j
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_531,X	; code used at a000
+		BPL		locret_6A3F7	; code used at a000
+		JSR		sub_68F16	; code used at a000
+		BPL		locret_6A3F7	; code used at a000
+		JSR		sub_6B5B7	; code used at a000
+		LDA		byte_575	; code used at a000
+		BPL		loc_6A467	; code used at a000
+		JSR		sub_6ACBE	; code used at a000
+		CMP		#$20       ; code used at a000
+		BCS		loc_6A45F	; code used at a000
+		LDA		byte_6A6B	; code used at a000
+		BNE		loc_6A45F	; code used at a000
+		BRK
+		.BYTE $99, $2F		; _syscall12
+		BRK
+		.BYTE $7D, $F7		; _syscall0F
+		BRK
+		.BYTE $E, $F7		; _syscall0F
+		JSR		sub_6ADB6	; code used at a000
+		JMP		_b4_s5		; code used at a000
+loc_6A45F:				; CODE XREF: sub_6A3F8+51-j
+					; sub_6A3F8+56-j
+		LDA		#1		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#0		; code used at a000
+		STA		word_4+1	; code used at a000
+loc_6A467:				; CODE XREF: sub_6A3F8+4A-j
+		LDA		byte_64		; code used at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used at a000
+		LDA		byte_531,X	; code used at a000
+		AND		#$40       ; code used at a000
+		BEQ		loc_6A478	; code used at a000
+		LSR		word_4+1	; code used at a000
+		ROR		word_4		; code used at a000
+		INC		word_4		; code used at a000
+loc_6A478:				; CODE XREF: sub_6A3F8+78-j
+		LDA		word_4		; code used as ind data	at a000
+		STA		byte_65		; code used at a000
+		STA		byte_63F	; code used as ind data	at a000
+		LDA		word_4+1	; code used as ind data	at a000
+		STA		byte_66		; code used as ind data	at a000
+		STA		byte_640	; code used as ind data	at a000
+		LDA		#0		; code used at a000
+		STA		byte_641	; code used at a000
+		LDA		word_4		; code used as ind data	at a000
+		ORA		word_4+1	; code used as ind data	at a000
+		BEQ		loc_6A4C9	; code used at a000
+		LDA		word_4		; code used at a000
+		PHA				; code used at a000
+		LDA		word_4+1	; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6B697	; code used at a000
+		BRK
+		.BYTE $87, $2F		; _syscall12
+		LDA		#$C		; code used as ind data	at a000
+		JSR		sub_6A96F	; code used at a000
+		JSR		sub_6AA3C	; code used at a000
+		JSR		_b4_s21		; code used at a000
+		JSR		sub_6ADD1	; code used at a000
+		PLA				; code used at a000
+		STA		word_4+1	; code used at a000
+		PLA				; code used at a000
+		STA		word_4		; code used at a000
+		LDA		byte_575	; code used at a000
+		AND		#4		; code used at a000
+		BEQ		locret_6A4C8	; code used at a000
 		LSR		word_4+1
 		ROR		word_4
 		LSR		word_4+1
@@ -5657,47 +6043,48 @@ loc_6A478:
 		INC		word_4
 		JSR		_b4_sB
 		JMP		loc_6A58C
-locret_6A4C8:
-		RTS
-loc_6A4C9:
-		SYSX	_apu_load,SFX_PLAYER_ATTACK_MISS
-		LDY		#$22 ; "Missed! No damage to <name><-N>!"
-		JSR		_bs_get_current_actor_number
-		BPL		loc_6A4D5
-		LDY		#$7A ; "Missed! <name><-N> is unhurt."
-loc_6A4D5:
-		TYA
-		JMP		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
+locret_6A4C8:				; CODE XREF: sub_6A3F8+BE-j
+		RTS				; code used at a000
+loc_6A4C9:				; CODE XREF: sub_6A3F8+97-j
+					; sub_6A560+6-j
+		BRK
+		.BYTE $8C, $2F		; _syscall12
+		LDY		#$22       ; code used at a000
+		JSR		sub_6B2B3	; code used at a000
+		BPL		loc_6A4D5	; code used at a000
+		LDY		#$7A       ; code used at a000
+loc_6A4D5:				; CODE XREF: sub_6A3F8+D9-j
+		TYA				; code used at a000
+		JMP		_b4_s8		; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A4D9:
+sub_6A4D9:				; CODE XREF: sub_6975F+F-p
 		LDA		word_4
 		ORA		word_4+1
 		BNE		loc_6A4E1
 		INC		word_4
-loc_6A4E1:
-		JSR		_bs_run_PC_Damage
+loc_6A4E1:				; CODE XREF: sub_6A4D9+4-j
+		JSR		sub_6A5B8
 
 ; =============== S U B	R O U T	I N E =======================================
-; "btl_someDamageResolution"
-sub_6A4E4:
-; "should we be doing some counter-attacking here?"
-		JSR		_sram_b0_s2_player_HP_read
-		ORA		word_4
-		BEQ		loc_6A4EE
-		JSR		_b4_s1A_status_pal_adjust_and_update
-loc_6A4EE:
-		JSR		_b4_s6_display_bs_status_wnd
-		JSR		_sram_b0_s2_player_HP_read
-		LDA		word_4
-		ORA		word_4+1
-		BEQ		sub_6A544 ; branch if HP 0
-		LDA		_attack_buff_flags
-		AND		#1
-		BNE		loc_6A529
-		LDA		_attack_buff_flags
-		AND		#$20
-		BEQ		loc_6A542
+sub_6A4E4:				; CODE XREF: sub_68F86+3-p
+					; sub_6A57F+36-j
+		JSR		_sram_bank0_sub2 ; code	used at	a000
+		ORA		word_4		; code used at a000
+		BEQ		loc_6A4EE	; code used at a000
+		JSR		_b4_s1A		; code used at a000
+loc_6A4EE:				; CODE XREF: sub_6A4E4+5-j
+		JSR		_b4_s6		; code used at a000
+		JSR		_sram_bank0_sub2 ; code	used at	a000
+		LDA		word_4		; code used at a000
+		ORA		word_4+1	; code used at a000
+		BEQ		sub_6A544	; code used at a000
+		LDA		byte_575	; code used at a000
+		AND		#1		; code used at a000
+		BNE		loc_6A529	; code used at a000
+		LDA		byte_575	; code used at a000
+		AND		#$20       ; code used at a000
+		BEQ		loc_6A542	; code used at a000
 		JSR		sub_686F4
 		PHA
 		LDA		byte_CE
@@ -5708,302 +6095,323 @@ loc_6A4EE:
 		PHA
 		JSR		sub_6A56E
 		LDA		#0
-		STA		_attack_buff_flags
+		STA		byte_575
 		PLA
 		STA		byte_CE
 		JSR		_b4_sB
 		JMP		loc_6A58C
-loc_6A529:
-		JSR		_bs_get_current_actor_number
-		STA		_acting_enemy
+loc_6A529:				; CODE XREF: sub_6A4E4+1B-j
+		JSR		sub_6B2B3
+		STA		byte_64
 		JSR		sub_6A56E
 		LSR		word_4+1
 		ROR		word_4
 		INC		word_4
 		LDA		#0
-		STA		_attack_buff_flags
-; after this, before counterattack, a line of text was erased
+		STA		byte_575
 		JSR		_b4_sB
 		JMP		loc_6A42E
-loc_6A542:
-		SEC
-		RTS
+loc_6A542:				; CODE XREF: sub_6A4E4+22-j
+		SEC				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A544:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$27 ; "name is dead"
-		LDA		byte_CE
-		ASL
-		TAX
-		LDA		#$1F
-		AND		_players_status+1,X
-		STA		_players_status+1,X
-		JSR		_b4_s1A_status_pal_adjust_and_update
-		JSR		_b4_s6_display_bs_status_wnd
-		DEC		_bs_num_live_players
-		JSR		sub_6A569
-		CLC
-		RTS
+sub_6A544:				; CODE XREF: sub_6A4E4+14-j
+		BRK
+		.BYTE $27, $F7		; _syscall0F
+		LDA		byte_CE		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		#$1F		; code used at a000
+		AND		byte_73D,X	; code used at a000
+		STA		byte_73D,X	; code used at a000
+		JSR		_b4_s1A		; code used at a000
+		JSR		_b4_s6		; code used at a000
+		DEC		byte_4C		; code used at a000
+		JSR		sub_6A569	; code used at a000
+		CLC				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A560:
-		SYSX	_apu_load,SFX_ENEMY_ATTACK_MISS
-		JSR		sub_6A569
-		JMP		loc_6A4C9
+sub_6A560:				; CODE XREF: sub_6A57F+2B-j
+		BRK
+		.BYTE $8D, $2F		; _syscall12
+		JSR		sub_6A569	; code used at a000
+		JMP		loc_6A4C9	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A569:
-		LDA		#$20
-		JMP		sub_6B2BB
+sub_6A569:				; CODE XREF: sub_6A544+17-p
+					; sub_6A560+3-p
+		LDA		#$20       ; code used at a000
+		JMP		sub_6B2BB	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A56E:
-		LDA		_msg_number_parameter_F8
+sub_6A56E:				; CODE XREF: sub_6A4E4+34-p
+					; sub_6A4E4+4A-p
+		LDA		byte_63F
 		STA		word_4
-		LDA		_msg_number_parameter_F8+1
+		LDA		byte_640
 		STA		word_4+1
-locret_6A578:
+locret_6A578:				; CODE XREF: sub_6A57F+13-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A579:
-		JSR		sub_6B170 ; "sub_Calc_eSpell_PlayerDef"
-		JMP		loc_6A582
+sub_6A579:				; CODE XREF: sub_68E96+2B-j
+					; sub_68EC7+37-p
+		JSR		sub_6B170	; code used at a000
+		JMP		loc_6A582	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A57F:
+sub_6A57F:				; CODE XREF: sub_69840+C2-p
 		JSR		sub_6B1E4
-loc_6A582:
-		JSR		sub_6B347
-		BCC		loc_6A58C
+loc_6A582:				; CODE XREF: sub_68F98+21-j
+					; sub_6A579+3-j
+		JSR		sub_6B347	; code used at a000
+		BCC		loc_6A58C	; code used at a000
 		BEQ		loc_6A58C
 		JMP		loc_6A402
-loc_6A58C:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_6A578
-; removes $20 from flags at $566
-		LDA		#$20
-		JSR		sub_6B2C4
-; load a PC status flag and check & $20
-		LDX		byte_CE ; "targetplayer"
-		LDA		_player_battle_order_and_flags,X
-		AND		#$20
-		BEQ		.checkForDamage0 ; skip parry reduction if not parrying
-; ..make damage smaller /2 ..?parrying?
-		LSR		word_4+1
-		ROR		word_4
-.checkForDamage0:
-; do something special ("misses!") if damage was 0
-		LDA		word_4
-		ORA		word_4+1
-		BEQ		sub_6A560
-; causes "9 damage points for zero!" and other things
-		JSR		_bs_run_PC_Damage
-		FARX	_b2_s6_screen_damage_shake
-		JSR		_b4_s21_message_half_delay_or_wait_for_keypress
-		JMP		sub_6A4E4 ; "_btl_someDamageResolution"
+loc_6A58C:				; CODE XREF: sub_68B3B:loc_68BA8-j
+					; sub_696E8+2D-p sub_6A3F8+7-j
+					; sub_6A3F8+CD-j sub_6A4E4+42-j
+					; sub_6A57F+6-j	sub_6A57F+8-j
+		JSR		sub_6B3D2	; code used at a000
+		JSR		sub_68F0C	; code used at a000
+		BPL		locret_6A578	; code used at a000
+		LDA		#$20       ; code used at a000
+		JSR		sub_6B2C4	; code used at a000
+		LDX		byte_CE		; code used at a000
+		LDA		byte_6A9B,X	; code used at a000
+		AND		#$20       ; code used at a000
+		BEQ		loc_6A5A6	; code used at a000
+		LSR		word_4+1	; code used at a000
+		ROR		word_4		; code used at a000
+loc_6A5A6:				; CODE XREF: sub_6A57F+21-j
+		LDA		word_4		; code used at a000
+		ORA		word_4+1	; code used at a000
+		BEQ		sub_6A560	; code used at a000
+		JSR		sub_6A5B8	; code used at a000
+		BRK
+		.BYTE $65, 7		; ofs 0x0003800c, -> dst _b2_s6_screen_damage_shake
+		JSR		_b4_s21		; code used at a000
+		JMP		sub_6A4E4	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; applies damage to PC. plays a SFX. branches far away to do other related processing
-;
-_bs_run_PC_Damage:
-		LDA		word_4							; copy word_4 to u16[CF] and u24[63F]
-		STA		byte_CF
-		STA		_msg_number_parameter_F8
-		LDA		word_4+1
-		STA		byte_D0
-		STA		_msg_number_parameter_F8+1
-		LDA		#0								; make sure MSB is cleared
-		STA		_msg_number_parameter_F8+2
-		JSR		_sram_b0_s5_player_HP_subtract	; reduce HP
-		SYSX	_apu_load,SFX_PLAYER_GETS_HIT
-		LDA		#$13 ; "<number> damage point<s> for <name>."
-		JMP		_wrap_bE_s6_msg_mFF_arg0_safe
+sub_6A5B8:				; CODE XREF: sub_6A4D9:loc_6A4E1-p
+					; sub_6A57F+2D-p
+		LDA		word_4		; code used at a000
+		STA		byte_CF		; code used at a000
+		STA		byte_63F	; code used at a000
+		LDA		word_4+1	; code used at a000
+		STA		byte_D0		; code used at a000
+		STA		byte_640	; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_641	; code used at a000
+		JSR		_sram_bank0_sub5 ; code	used at	a000
+		BRK
+		.BYTE $8A, $2F		; _syscall12
+		LDA		#$13		; code used at a000
+		JMP		sub_6A96F	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A5D6:
-		JSR		sub_6B398
-		BCC		loc_6A5E0
+sub_6A5D6:				; CODE XREF: sub_69443+A-j
+					; sub_69453:loc_694AA-p
+		JSR		sub_6B398	; code used at a000
+		BCC		loc_6A5E0	; code used at a000
 		BNE		loc_6A5E0
 		JMP		loc_6A604
-loc_6A5E0:
-		JSR		sub_68F16
-		BPL		locret_6A5F6
-		LDA		word_4 ; copy value to heal to byte_65 for healing function
-		STA		byte_65
-		LDA		word_4+1
-		STA		byte_66
-		JSR		_b4_s19_heal_enemy
-		JSR		sub_6B5B7
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$14 ; "name has recovered"
-locret_6A5F6:
+loc_6A5E0:				; CODE XREF: sub_6A5D6+3-j sub_6A5D6+5-j
+					; sub_6A5F7+A-j
+		JSR		sub_68F16	; code used at a000
+		BPL		locret_6A5F6	; code used at a000
+		LDA		word_4		; code used at a000
+		STA		byte_65		; code used at a000
+		LDA		word_4+1	; code used at a000
+		STA		byte_66		; code used at a000
+		JSR		_b4_s19		; code used at a000
+		JSR		sub_6B5B7	; code used at a000
+		BRK
+		.BYTE $14, $F		; _syscall10
+locret_6A5F6:				; CODE XREF: sub_6A5D6+D-j
+					; sub_6A5F7+12-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A5F7:
-		JSR		sub_6B3D2
-		JSR		sub_6B347
-		BCC		loc_6A604
+sub_6A5F7:				; CODE XREF: sub_69BA0+A-j
+					; sub_69BE5+13-p
+		JSR		sub_6B3D2	; code used at a000
+		JSR		sub_6B347	; code used at a000
+		BCC		loc_6A604	; code used at a000
 		BEQ		loc_6A604
 		JMP		loc_6A5E0
-loc_6A604:
-		LDY		byte_CE
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_6A5F6
-		LDA		word_4
-		STA		byte_CF
-		LDA		word_4+1
-		STA		byte_D0
-		JSR		_sram_b0_s4_player_HP_add
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$14 ; "name has recovered"
-		JSR		_b4_s1A_status_pal_adjust_and_update
-		JMP		_b4_s6_display_bs_status_wnd
+loc_6A604:				; CODE XREF: sub_6A5D6+7-j sub_6A5F7+6-j
+					; sub_6A5F7+8-j
+		LDY		byte_CE		; code used at a000
+		JSR		sub_68F0C	; code used at a000
+		BPL		locret_6A5F6	; code used at a000
+		LDA		word_4		; code used at a000
+		STA		byte_CF		; code used at a000
+		LDA		word_4+1	; code used at a000
+		STA		byte_D0		; code used at a000
+		JSR		_sram_bank0_sub4 ; code	used at	a000
+		BRK
+		.BYTE $14, $F7		; _syscall0F
+		JSR		_b4_s1A		; code used at a000
+		JMP		_b4_s6		; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A61F:
-		JSR		_bs_extract_target_from_move
-		STA		byte_CE
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		loc_6A66F
-		JSR		sub_6B347
-		BCC		loc_6A633
+sub_6A61F:				; CODE XREF: sub_68D8D+18-j
+					; sub_69135+18-p sub_69A80+5-p
+		JSR		sub_6B2A3	; code used at a000
+		STA		byte_CE		; code used at a000
+		JSR		sub_6B3D2	; code used at a000
+		JSR		sub_68F0C	; code used at a000
+		BPL		loc_6A66F	; code used at a000
+		JSR		sub_6B347	; code used at a000
+		BCC		loc_6A633	; code used at a000
 		BNE		loc_6A685
-loc_6A633:
-		LDA		#6
-		JSR		_b4_sF_rand_mul_A
-		ADC		#5
-		STA		byte_CF
-		JSR		_set_msg_number_parameter_F8_equ_A
-		STA		byte_D0
-		JSR		_sram_b0_sB_player_MP_test
-		BCS		loc_6A650
-		JSR		_sram_b0_s6_player_MP_read
+loc_6A633:				; CODE XREF: sub_6A61F+10-j
+					; sub_6A676+D-j
+		LDA		#6		; code used at a000
+		JSR		_b4_sF		; code used at a000
+		ADC		#5		; code used at a000
+		STA		byte_CF		; code used at a000
+		JSR		sub_6B2CF	; code used at a000
+		STA		byte_D0		; code used at a000
+		JSR		_sram_bank0_subB ; code	used at	a000
+		BCS		loc_6A650	; code used at a000
+		JSR		_sram_bank0_sub6
 		LDA		word_4
 		STA		byte_CF
-		STA		_msg_number_parameter_F8
-loc_6A650:
-		JSR		_sram_b0_s9_player_MP_subtract
-		JSR		_b4_s6_display_bs_status_wnd
-		JMP		loc_6A659
-loc_6A659:
-		LDY		#$75
-		LDA		byte_568
-		AND		#3
-		BEQ		loc_6A66B
-		LDY		#$39
-		JSR		_bs_get_current_actor_number
-		BMI		loc_6A66B
-		LDY		#$84
-loc_6A66B:
-		TYA
-		JMP		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
-loc_6A66F:
+		STA		byte_63F
+loc_6A650:				; CODE XREF: sub_6A61F+25-j
+		JSR		_sram_bank0_sub9 ; code	used at	a000
+		JSR		_b4_s6		; code used at a000
+		JMP		loc_6A659	; code used at a000
+loc_6A659:				; CODE XREF: sub_6A676+44-j
+		LDY		#$75       ; code used at a000
+		LDA		byte_568	; code used at a000
+		AND		#3		; code used at a000
+		BEQ		loc_6A66B	; code used at a000
+		LDY		#$39       ; code used at a000
+		JSR		sub_6B2B3	; code used at a000
+		BMI		loc_6A66B	; code used at a000
+		LDY		#$84 
+loc_6A66B:				; CODE XREF: sub_6A61F+41-j
+					; sub_6A61F+48-j
+		TYA				; code used at a000
+		JMP		_b4_s8		; code used at a000
+loc_6A66F:				; CODE XREF: sub_6A61F+B-j
 		LDA		#0
 		STA		byte_CF
 		STA		byte_D0
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A676:
+sub_6A676:				; CODE XREF: sub_69135+38-p
+					; sub_69A80+31-p
 		JSR		sub_6A6C7
 		JSR		sub_68F16
 		BPL		loc_6A6C0
 		JSR		sub_6B398
 		BCC		loc_6A685
 		BEQ		loc_6A633
-loc_6A685:
+loc_6A685:				; CODE XREF: sub_6A61F+12-j
+					; sub_6A676+B-j
 		LDA		#$A
 		JSR		sub_6A337
 		BCC		loc_6A6BD
-loc_6A68C:
+loc_6A68C:				; CODE XREF: sub_6A6D9+3-j
 		LDA		#6
-		JSR		_b4_sF_rand_mul_A
+		JSR		_b4_sF
 		ADC		#5
-loc_6A693:
+loc_6A693:				; CODE XREF: sub_6A213+2-p
 		STA		byte_65
-		JSR		_bs_load_acting_enemy_MP
+		JSR		sub_6B6E3
 		LDA		byte_59
-		STA		_msg_number_parameter_F8
+		STA		byte_63F
 		LDA		#0
-		STA		_msg_number_parameter_F8+1
-		STA		_msg_number_parameter_F8+2
-		JSR		_bs_deduct_acting_enemy_MP
+		STA		byte_640
+		STA		byte_641
+		JSR		sub_6B70B
 		BEQ		loc_6A6B2
 		LDA		byte_65
-		STA		_msg_number_parameter_F8
+		STA		byte_63F
 		JMP		loc_6A6B5
-loc_6A6B2:
+loc_6A6B2:				; CODE XREF: sub_6A676+32-j
 		JSR		sub_6B725
-loc_6A6B5:
-		LDA		_msg_number_parameter_F8
+loc_6A6B5:				; CODE XREF: sub_6A676+39-j
+		LDA		byte_63F
 		STA		byte_65
 		JMP		loc_6A659
-loc_6A6BD:
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$12 ; "it has no effect on name"
-loc_6A6C0:
+loc_6A6BD:				; CODE XREF: sub_6A676+14-j
+		BRK
+		.BYTE $12, $F7		; _syscall0F
+loc_6A6C0:				; CODE XREF: sub_6A676+6-j
 		LDA		#0
 		STA		byte_65
 		STA		byte_66
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A6C7:
+sub_6A6C7:				; CODE XREF: sub_6A676-p sub_6A6D9-p
 		LDA		#0
 		STA		byte_66
-		STA		_msg_number_parameter_F8+1
-		STA		_msg_number_parameter_F8+2
-		JSR		_bs_extract_target_from_move
-		STA		_acting_enemy
+		STA		byte_640
+		STA		byte_641
+		JSR		sub_6B2A3
+		STA		byte_64
 		JMP		sub_6B5B7
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A6D9:
+sub_6A6D9:				; CODE XREF: sub_68D8D+20-j
 		JSR		sub_6A6C7
 		JMP		loc_6A68C
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A6DF:
-		JSR		sub_6B347
-		BCC		loc_6A6E9
+sub_6A6DF:				; CODE XREF: sub_690D8+B-j sub_69107+4-p
+					; sub_69F23+1B-j
+		JSR		sub_6B347	; code used at a000
+		BCC		loc_6A6E9	; code used at a000
 		BEQ		loc_6A6E9
 		JMP		loc_6A755
-loc_6A6E9:
-		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
-		BPL		locret_6A747
-		JSR		_sram_b0_s18_player_EffDEF_calc
-		LDA		byte_CE
-		ASL
-		TAX
-		LDA		byte_47
-		BEQ		loc_6A708
-		LDA		_players_rDEF+1,X
-		LSR
-		STA		word_4+1
-		LDA		_players_rDEF,X
-		ROR
-		STA		word_4
-loc_6A708:
-		LDA		#$BE
-		JSR		_bs_player_luck_test
-		BCS		sub_6A748
-		JSR		sub_6A823
-		JSR		sub_6A71B
-		JSR		sub_6A82E
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$16 ; "name's defense power has gone down"
+loc_6A6E9:				; CODE XREF: sub_6A6DF+3-j sub_6A6DF+5-j
+					; sub_6A74B+7-j
+		JSR		sub_6B3D2	; code used at a000
+		JSR		sub_68F0C	; code used at a000
+		BPL		locret_6A747	; code used at a000
+		JSR		_sram_bank0_sub18 ; code used at a000
+		LDA		byte_CE		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_47		; code used at a000
+		BEQ		loc_6A708	; code used at a000
+		LDA		byte_6AA4,X	; code used at a000
+		LSR		; code used at a000
+		STA		word_4+1	; code used at a000
+		LDA		byte_6AA3,X	; code used at a000
+		ROR		; code used at a000
+		STA		word_4		; code used at a000
+loc_6A708:				; CODE XREF: sub_6A6DF+1B-j
+		LDA		#$BE       ; code used at a000
+		JSR		sub_6A84F	; code used at a000
+		BCS		sub_6A748	; code used at a000
+		JSR		sub_6A823	; code used at a000
+		JSR		sub_6A71B	; code used at a000
+		JSR		sub_6A82E	; code used at a000
+		BRK
+		.BYTE $16, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A71B:
-		SEC
-		LDA		word_6
-		SBC		word_4
-		STA		byte_8
-		LDA		word_6+1
-		SBC		word_4+1
-		STA		byte_9
-		BCS		loc_6A738
+sub_6A71B:				; CODE XREF: sub_6A6DF+33-p
+					; sub_6A74B+36-p
+		SEC				; code used at a000
+		LDA		word_6		; code used at a000
+		SBC		word_4		; code used at a000
+		STA		byte_8		; code used at a000
+		LDA		word_6+1	; code used at a000
+		SBC		word_4+1	; code used at a000
+		STA		byte_9		; code used at a000
+		BCS		loc_6A738	; code used at a000
 		LDA		#0
 		STA		byte_8
 		STA		byte_9
@@ -6011,72 +6419,76 @@ sub_6A71B:
 		STA		word_4
 		LDA		word_6+1
 		STA		word_4+1
-loc_6A738:
-		LDA		word_4
-		STA		_msg_number_parameter_F8
-		LDA		word_4+1
-		STA		_msg_number_parameter_F8+1
-		LDA		#0
-		STA		_msg_number_parameter_F8+2
-locret_6A747:
-		RTS
+loc_6A738:				; CODE XREF: sub_6A71B+D-j
+		LDA		word_4		; code used at a000
+		STA		byte_63F	; code used at a000
+		LDA		word_4+1	; code used at a000
+		STA		byte_640	; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_641	; code used at a000
+locret_6A747:				; CODE XREF: sub_6A6DF+10-j
+					; sub_6A74B+10-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A748:
-		JMP		_bs_it_has_no_effect_msg
+sub_6A748:				; CODE XREF: sub_6A6DF+2E-j
+					; sub_6A74B+2D-j
+		JMP		sub_6B3D8
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A74B:
-		JSR		sub_6B398
-		BCC		loc_6A755
+sub_6A74B:				; CODE XREF: sub_69F05+15-j sub_6A78A-p
+		JSR		sub_6B398	; code used at a000
+		BCC		loc_6A755	; code used at a000
 		BNE		loc_6A755
 		JMP		loc_6A6E9
-loc_6A755:
-		JSR		sub_6B5B7
-		JSR		sub_68F16
-		BPL		locret_6A747
-		JSR		_bs_load_enemy_prop_DEF
-		LDA		byte_47
-		BEQ		loc_6A76B
-		JSR		sub_6B777
-		LSR		byte_5A
-		ROR		byte_59
-loc_6A76B:
-		LDA		byte_59
-		STA		word_4
-		LDA		byte_5A
-		STA		word_4+1
-		LDA		#8
-		JSR		sub_6A337
-		BCC		sub_6A748
-		LDA		_acting_enemy
-		ASL
-		TAX
-		JSR		sub_6A839
-		JSR		sub_6A71B
-		JSR		sub_6A844
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$15 ; "defense power is lowered N points"
+loc_6A755:				; CODE XREF: sub_6A6DF+7-j sub_6A74B+3-j
+					; sub_6A74B+5-j
+		JSR		sub_6B5B7	; code used at a000
+		JSR		sub_68F16	; code used at a000
+		BPL		locret_6A747	; code used at a000
+		JSR		sub_6B786	; code used at a000
+		LDA		byte_47		; code used at a000
+		BEQ		loc_6A76B	; code used at a000
+		JSR		sub_6B777	; code used at a000
+		LSR		byte_5A		; code used at a000
+		ROR		byte_59		; code used at a000
+loc_6A76B:				; CODE XREF: sub_6A74B+17-j
+		LDA		byte_59		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		word_4+1	; code used at a000
+		LDA		#8		; code used at a000
+		JSR		sub_6A337	; code used at a000
+		BCC		sub_6A748	; code used at a000
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		JSR		sub_6A839	; code used at a000
+		JSR		sub_6A71B	; code used at a000
+		JSR		sub_6A844	; code used at a000
+		BRK
+		.BYTE $15, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A78A:
-		JSR		sub_6A74B
-		JMP		sub_6A3CB
+sub_6A78A:				; DATA XREF: BANK4:off_69F41-o
+		JSR		sub_6A74B	; ind code used	at a000
+		JMP		sub_6A3CB	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A790:
+sub_6A790:				; CODE XREF: sub_69F43+B-j sub_69F7F-p
 		JSR		sub_6B347
 		BCC		loc_6A797
 		BNE		loc_6A7C3
-loc_6A797:
+loc_6A797:				; CODE XREF: sub_6A790+3-j sub_6A7BC+5-j
 		JSR		sub_6B3D2
-		JSR		_player_idx_to_X_and_status_check
+		JSR		sub_68F0C
 		BPL		locret_6A7BB
-		JSR		_sram_b0_s18_player_EffDEF_calc
+		JSR		_sram_bank0_sub18
 		LDA		byte_47
 		BEQ		loc_6A7AA
 		LSR		word_4+1
 		ROR		word_4
-loc_6A7AA:
+loc_6A7AA:				; CODE XREF: sub_6A790+14-j
 		LDA		byte_CE
 		ASL
 		TAX
@@ -6084,519 +6496,584 @@ loc_6A7AA:
 		JSR		sub_6A823
 		JSR		sub_6A7E9
 		JSR		sub_6A82E
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$3B ; "defense power goes up N points"
-locret_6A7BB:
+		BRK
+		.BYTE $3B, $F		; _syscall10
+locret_6A7BB:				; CODE XREF: sub_6A790+D-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-;
-sub_6A7BC:
-		JSR		sub_6B398
-		BCC		loc_6A7C3
+sub_6A7BC:				; CODE XREF: sub_69346-p sub_69F43+1D-j
+		JSR		sub_6B398	; code used at a000
+		BCC		loc_6A7C3	; code used at a000
 		BEQ		loc_6A797
-loc_6A7C3:
-		JSR		sub_6B5B7
-
-; load enemy's DEF into u16[4]
-		JSR		_bs_load_enemy_prop_DEF
-		LDA		byte_59
-		STA		word_4
-		LDA		byte_5A
-		STA		word_4+1
-
-		LDA		byte_47
-		BEQ		.dont_divide_by_2 ; maybe divide by 2
-		LSR		word_4+1 ; multiple precision divide by 2
+loc_6A7C3:				; CODE XREF: sub_6A790+5-j sub_6A7BC+3-j
+		JSR		sub_6B5B7	; code used at a000
+		JSR		sub_6B786	; code used at a000
+		LDA		byte_59		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		word_4+1	; code used at a000
+		LDA		byte_47		; code used at a000
+		BEQ		loc_6A7D9	; code used at a000
+		LSR		word_4+1
 		ROR		word_4
-.dont_divide_by_2:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		JSR		sub_6A839
-		JSR		sub_6A7E9
-		JSR		sub_6A844
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$3B ; "defense power goes up N points"
+loc_6A7D9:				; CODE XREF: sub_6A7BC+17-j
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		JSR		sub_6A839	; code used at a000
+		JSR		sub_6A7E9	; code used at a000
+		JSR		sub_6A844	; code used at a000
+		BRK
+		.BYTE $3B, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A7E9:
-		CLC
-		LDA		word_6
-		ADC		word_4
-		STA		byte_8
-		LDA		word_6+1
-		ADC		word_4+1
-		STA		byte_9
-		CMP		#3
-		BCC		loc_6A813
-		BNE		loc_6A802
-		LDA		byte_8
-		CMP		#$E7
-		BCC		loc_6A813
-loc_6A802:
-		SEC
-		LDA		#$E7
-		STA		byte_8
-		SBC		word_6
-		STA		word_4
-		LDA		#3
-		STA		byte_9
-		SBC		word_6+1
-		STA		word_4+1
-loc_6A813:
-		LDA		word_4
-		STA		_msg_number_parameter_F8
-		LDA		word_4+1
-		STA		_msg_number_parameter_F8+1
-		LDA		#0
-		STA		_msg_number_parameter_F8+2
-		RTS
+sub_6A7E9:				; CODE XREF: sub_6A790+22-p
+					; sub_6A7BC+24-p
+		CLC				; code used at a000
+		LDA		word_6		; code used at a000
+		ADC		word_4		; code used at a000
+		STA		byte_8		; code used at a000
+		LDA		word_6+1	; code used at a000
+		ADC		word_4+1	; code used at a000
+		STA		byte_9		; code used at a000
+		CMP		#3		; code used at a000
+		BCC		loc_6A813	; code used at a000
+		BNE		loc_6A802	; code used at a000
+		LDA		byte_8		; code used at a000
+		CMP		#$E7       ; code used at a000
+		BCC		loc_6A813	; code used at a000
+loc_6A802:				; CODE XREF: sub_6A7E9+11-j
+		SEC				; code used at a000
+		LDA		#$E7       ; code used at a000
+		STA		byte_8		; code used at a000
+		SBC		word_6		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#3		; code used at a000
+		STA		byte_9		; code used at a000
+		SBC		word_6+1	; code used at a000
+		STA		word_4+1	; code used at a000
+loc_6A813:				; CODE XREF: sub_6A7E9+F-j
+					; sub_6A7E9+17-j
+		LDA		word_4		; code used at a000
+		STA		byte_63F	; code used at a000
+		LDA		word_4+1	; code used at a000
+		STA		byte_640	; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_641	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A823:
-		LDA		_players_rDEF,X
-		STA		word_6
-		LDA		_players_rDEF+1,X
-		STA		word_6+1
-		RTS
+sub_6A823:				; CODE XREF: sub_6A6DF+30-p
+					; sub_6A790+1F-p
+		LDA		byte_6AA3,X	; code used at a000
+		STA		word_6		; code used at a000
+		LDA		byte_6AA4,X	; code used at a000
+		STA		word_6+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A82E:
-		LDA		byte_8
-		STA		_players_rDEF,X
-		LDA		byte_9
-		STA		_players_rDEF+1,X
-		RTS
+sub_6A82E:				; CODE XREF: sub_6A6DF+36-p
+					; sub_6A790+25-p
+		LDA		byte_8		; code used at a000
+		STA		byte_6AA3,X	; code used at a000
+		LDA		byte_9		; code used at a000
+		STA		byte_6AA4,X	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A839:
-		LDA		_enemy_DEF,X
-		STA		word_6
-		LDA		byte_530+1,X
-		STA		word_6+1
-		RTS
+sub_6A839:				; CODE XREF: sub_6A74B+33-p
+					; sub_6A7BC+21-p
+		LDA		byte_520,X	; code used at a000
+		STA		word_6		; code used at a000
+		LDA		byte_521,X	; code used at a000
+		STA		word_6+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A844:
-		LDA		byte_8
-		STA		_enemy_DEF,X
-		LDA		byte_9
-		STA		byte_530+1,X
-		RTS
+sub_6A844:				; CODE XREF: sub_6A74B+39-p
+					; sub_6A7BC+27-p
+		LDA		byte_8		; code used at a000
+		STA		byte_520,X	; code used at a000
+		LDA		byte_9		; code used at a000
+		STA		byte_521,X	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Does a probability test controlled by luck
-; A: basic probability argument. an extremely low value is extremely lucky.
-; CF: set if the result for lucky people is chosen
-; after calling this, youll always see BCS label, to be read as "if player was lucky, branch"
-;
-_bs_player_luck_test:
-		STA		byte_10 ; stash argument for later restoring
-		TXA
-		PHA
-		TYA
-		PHA
-		LDA		word_4 ; save u16[4] because _bs_player_luck_test_work clobbers it
-		PHA
-		LDA		word_4+1
-		PHA
-		LDA		byte_10
-		JSR		_bs_player_luck_test_work
-		PLA
-		STA		word_4+1
-		PLA
-		STA		word_4
-		PLA
-		TAY
-		PLA
-		TAX
-		RTS
+sub_6A84F:				; CODE XREF: sub_68E1E+14-p
+					; sub_68E69+14-p sub_68F21+3A-p
+					; sub_69173+2D-p sub_691DF+14-p
+					; sub_69225+2E-p sub_69C0B+1D-p
+					; sub_69CA7+1B-p sub_69D77+24-p
+					; sub_69DF6+1E-p sub_6A6DF+2B-p
+		STA		byte_10		; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		LDA		word_4		; code used at a000
+		PHA				; code used at a000
+		LDA		word_4+1	; code used at a000
+		PHA				; code used at a000
+		LDA		byte_10		; code used at a000
+		JSR		sub_6A86B	; code used at a000
+		PLA				; code used at a000
+		STA		word_4+1	; code used at a000
+		PLA				; code used at a000
+		STA		word_4		; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; does the work for _bs_player_luck_test
-;
-_bs_player_luck_test_work:
-		CMP		#$FF
-		BEQ		loc_6A8B1 ; return false if the probability was at maximum (player is guaranteed to be unlucky). not really sensible; is it ever used?
-		PHA ; stash A
-		JSR		_sram_b0_s15_player_EffLUCK_calc
-		LDA		word_4 ; load result of effective luck calculation (its really only 1 byte)
-		PHA ; stash for later
-		LDA		#$80 ; begin putting $180 in u16[4]
-		STA		word_4
-		LDA		#1
-		STA		word_4+1
-		LDX		#word_4
-		PLA ; unstash EffLUCK
-		JSR		_sub8_from_16 ; u16[4] = $180 - EffLuck
-		LDA		#2
-		JSR		_div16_by_8 ; u16[4] = ($180 - EffLuck)/2
-		PLA ; unstash probability argument
-		JSR		_mul16_by_8 ; u16[4] = (($180 - EffLuck)/2) * ProbabilityArg
-		LDA		#$80
-		JSR		_div16_by_8 ; u16[4] = ((($180 - EffLuck)/2) * ProbabilityArg) / $80
-		LDA		word_4+1 ; load MSB of result
-		BNE		loc_6A8B1 ; if it's set, return false (did that mean, > 100% chance?)
-		LDA		byte_567
-		AND		#$10
-		BNE		loc_6A8B1 ; test battle flags for an extra-luck bit
-		LDA		byte_567
-		AND		#$40
-		BNE		loc_6A8AB ; test battle flags for another extra-luck bit.... ?? but isnt this for BOUNCE?
-		LDA		byte_566
-		AND		#$10
-		BNE		loc_6A8B1 ; test battle flags for another extra-luck bit...
-loc_6A8AB:
-		JSR		_rand_ex ; random roll
-		CMP		word_4 ; compare to computed luck-based probability from earlier
-		RTS ; CF=0 if our roll exceeded the computed probability (in keeping with >100% returning false)
-loc_6A8B1:
-		CLC ; return false
-		RTS
+sub_6A86B:				; CODE XREF: sub_6A84F+E-p
+		CMP		#$FF		; code used at a000
+		BEQ		loc_6A8B1	; code used at a000
+		PHA				; code used at a000
+		JSR		_sram_bank0_sub15 ; code used at a000
+		LDA		word_4		; code used at a000
+		PHA				; code used at a000
+		LDA		#$80       ; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#1		; code used at a000
+		STA		word_4+1	; code used at a000
+		LDX		#word_4		; code used at a000
+		PLA				; code used at a000
+		JSR		_add_8_to_neg16	; code used at a000
+		LDA		#2		; code used at a000
+		JSR		_div16_to_8	; code used at a000
+		PLA				; code used at a000
+		JSR		_mul16_to_8	; code used at a000
+		LDA		#$80       ; code used at a000
+		JSR		_div16_to_8	; code used at a000
+		LDA		word_4+1	; code used at a000
+		BNE		loc_6A8B1	; code used at a000
+		LDA		byte_567	; code used at a000
+		AND		#$10		; code used at a000
+		BNE		loc_6A8B1	; code used at a000
+		LDA		byte_567	; code used at a000
+		AND		#$40       ; code used at a000
+		BNE		loc_6A8AB	; code used at a000
+		LDA		byte_566	; code used at a000
+		AND		#$10		; code used at a000
+		BNE		loc_6A8B1	; code used at a000
+loc_6A8AB:				; CODE XREF: sub_6A86B+37-j
+		JSR		sub_6ACBE	; code used at a000
+		CMP		word_4		; code used at a000
+		RTS				; code used at a000
+loc_6A8B1:				; CODE XREF: sub_6A86B+2-j
+					; sub_6A86B+29-j sub_6A86B+30-j
+					; sub_6A86B+3E-j
+		CLC				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A900:
+sub_6A8B3:				; CODE XREF: sub_68808+5-p
+					; sub_69453+30-p sub_69840+57-p
+					; sub_6990D+5-p	sub_69A2E+5-p
+					; sub_69A80:loc_69A99-p	sub_69BA0+14-p
+					; sub_69E7F+5-p	sub_69F05+9-p
+					; sub_69F43:loc_69F51-p
+					; sub_69FC5:loc_69FE6-p	sub_6A3AB+3-p
+					; sub_6BCDE+A-p
+		STA		byte_42		; code used as ind data	at a000
+		LDA		#0		; code used at a000
+loc_6A8B7:				; CODE XREF: sub_6A900+4-j
+		STA		byte_10		; code used as ind data	at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		LDA		byte_64		; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		LDA		#1		; code used at a000
+		STA		byte_43		; code used at a000
+		LDX		#0		; code used as ind data	at a000
+		STX		byte_44		; code used at a000
+loc_6A8C8:				; CODE XREF: sub_6A8B3+41-j
+		STX		byte_64		; code used as ind data	at a000
+		TXA				; code used at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		LDA		byte_10		; code used at a000
+		BNE		loc_6A8D9	; code used at a000
+		LDA		byte_530,X	; code used at a000
+		AND		byte_531,X	; code used as ind data	at a000
+		BPL		loc_6A8E7	; code used at a000
+loc_6A8D9:				; CODE XREF: sub_6A8B3+1C-j
+		LDA		byte_530,X	; code used at a000
+		BPL		loc_6A8E7	; code used at a000
+		JSR		sub_6B91D	; code used as ind data	at a000
+		LDA		byte_59		; code used at a000
+		CMP		byte_42		; code used as ind data	at a000
+		BEQ		loc_6A8ED	; code used as ind data	at a000
+loc_6A8E7:				; CODE XREF: sub_6A8B3+24-j
+					; sub_6A8B3+29-j
+		LDA		byte_43		; code used as ind data	at a000
+		ORA		byte_44		; code used at a000
+		STA		byte_44		; code used as ind data	at a000
+loc_6A8ED:				; CODE XREF: sub_6A8B3+32-j
+		LDX		byte_64		; code used as ind data	at a000
+		ASL		byte_43		; code used at a000
+		INX				; code used at a000
+		CPX		#8		; code used as ind data	at a000
+		BNE		loc_6A8C8	; code used as ind data	at a000
+		PLA				; code used at a000
+		STA		byte_64		; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		LDA		byte_44		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6A900:				; CODE XREF: sub_69C0B:loc_69C4C-p
 		STA		byte_42
 		LDA		#$FF
-		BNE		sub_6A8B7
+		BNE		loc_6A8B7
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6A8B3:
-		STA		byte_42
-		LDA		#0
-
-;; FALLTHROUGH ;;
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6A8B7:
-		STA		byte_10
-		TXA
-		PHA
-		TYA
-		PHA
-		LDA		_acting_enemy
-		PHA
-		LDA		#1
-		STA		byte_43
-		LDX		#0
-		STX		byte_44
-loc_6A8C8:
-		STX		_acting_enemy
-		TXA
-		ASL
-		TAX
-		LDA		byte_10
-		BNE		loc_6A8D9
-		LDA		byte_530,X
-		AND		byte_530+1,X
-		BPL		loc_6A8E7
-loc_6A8D9:
-		LDA		byte_530,X
-		BPL		loc_6A8E7
-		JSR		sub_6B91D
-		LDA		byte_59
-		CMP		byte_42
-		BEQ		loc_6A8ED
-loc_6A8E7:
-		LDA		byte_43
-		ORA		byte_44
-		STA		byte_44
-loc_6A8ED:
-		LDX		_acting_enemy
-		ASL		byte_43
-		INX
-		CPX		#8
-		BNE		loc_6A8C8
-		PLA
-		STA		_acting_enemy
-		PLA
-		TAY
-		PLA
-		TAX
-		LDA		byte_44
-		RTS
+_b4_s6:					; CODE XREF: _b2_sB:loc_3A355-P
+					; sub_68C0A+19-j sub_68C26+19-j
+					; sub_68E00+13-j sub_68E4B+13-j
+					; sub_69053-p sub_691B7-j sub_69782+1D-p
+					; sub_69973+27-p sub_69A80+16-j
+					; sub_69C0B+3E-j sub_69CA7+33-j
+					; sub_6A16D+1D-p sub_6A2CB+28-j
+					; sub_6A30D+23-j sub_6A4E4:loc_6A4EE-p
+					; sub_6A544+12-p sub_6A5F7+25-j
+					; sub_6A61F+34-p sub_6A927+3-j
+					; sub_6AF0E+10-p sub_6B0E5+2D-p
+					; _bA_s12+39-P
+					; DATA XREF: BANK4:800C-o
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		LDA		byte_6A63	; code used at a000
+		BNE		loc_6A921	; code used at a000
+		LDA		byte_CE		; code used at a000
+		PHA				; code used at a000
+		JSR		_sram_b0_s31	; code used at a000
+		LDA		word_4		; code used at a000
+		CLC				; code used at a000
+		ADC		#3		; code used at a000
+		JSR		_b4_s7		; code used at a000
+		PLA				; code used at a000
+		STA		byte_CE		; code used at a000
+loc_6A921:				; CODE XREF: _b4_s6+8-j
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Sets the status window based on the current number of characters in the party.
-; Possibly needed in order to refresh status/dead state?
-;
-_b4_s6_display_bs_status_wnd:
-;		PHA					; more pointless registers savings, since this
-;		TXA					; function used as FARX routine and no code
-;		PHA					; calling it relays on the XY registers to be safe
-;		TYA					; recheck and remove
-;		PHA
-		LDA		_curent_battle_type_flags
-		BNE		loc_6A921
-		LDA		byte_CE
-		PHA
-		JSR		_sram_b0_s31_get_party_chars_list
-		LDA		word_4
-		CLC
-		ADC		#3	; 3 + [1..4] _wnd04_btl_stat_ply[1..4]
-		FARX	_bE_s0_display_window_ex
-		PLA
-		STA		byte_CE
-loc_6A921:
-;		PLA
-;		TAY
-;		PLA
-;		TAX
-;		PLA
-		RTS
+sub_6A927:				; CODE XREF: sub_6926A+2D-p
+		JSR		sub_6AA51
+		JMP		_b4_s6
 
 ; =============== S U B	R O U T	I N E =======================================
-; just message output wrapper with paranoid set of saved variables, maybe
-; it worth it
-;
-_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress:
-		STA		_tmp12+1	; store result to temp var
-		TXA
-		PHA					; start for paranoid saves, X, Y regs
-		TYA
-		PHA
-		LDA		word_4		; byte_4/5/6/64/CE
-		PHA
-		LDA		word_4+1
-		PHA
-		LDA		word_6
-		PHA
-		LDA		_acting_enemy
-		PHA
-		LDA		byte_CE
-		PHA
-		LDX		#0			; base idx $000
-		LDA		_tmp12+1	; restore arg
-		FARX	_bE_s6_msg_mFF	; do battle message
-		JSR		_message_delay_or_wait_for_keypress
-		PLA
-		STA		byte_CE		; restore all vars and regs back
-		PLA
-		STA		_acting_enemy
-		PLA
-		STA		word_6
-		PLA
-		STA		word_4+1
-		PLA
-		STA		word_4
-		PLA
-		TAY
-		PLA
-		TAX					; nothing is changed here to be sure the battle programm will be safe
-		RTS
+_b4_s8:					; CODE XREF: _b1_sA+2A-P _b1_s9+60-P
+					; _b1_s9+91-P _b2_sB:loc_3A6A8-P
+					; _b2_sB+38A-P sub_3A93C-P
+					; sub_68DB1+16-p sub_692D4+2-p
+					; sub_69A2E:loc_69A63-p	sub_69E98+23-j
+					; sub_6A263:loc_6A282-p
+					; sub_6A30D:loc_6A32D-p	sub_6A3F8+DE-j
+					; sub_6A61F+4D-j __syscall10+3-p
+					; __syscall0F+3-j sub_6AE6C+57-p
+					; sub_6AE6C+61-p sub_6AFB3+1A-p
+					; sub_6B324+5-p
+					; DATA XREF: BANK4:8010-o
+		STA		_tmp12+1	; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		LDA		word_4		; code used at a000
+		PHA				; code used at a000
+		LDA		word_4+1	; code used at a000
+		PHA				; code used at a000
+		LDA		word_6		; code used at a000
+		PHA				; code used as ind data	at a000
+		LDA		byte_64		; code used at a000
+		PHA				; code used at a000
+		LDA		byte_CE		; code used at a000
+		PHA				; code used at a000
+		LDX		#0		; code used as ind data	at a000
+		LDA		_tmp12+1	; code used at a000
+		BRK
+		.BYTE 6, 7		; ofs 0x0015800c, -> dst _bE_s6_msg_mFF
+		JSR		sub_6A9E0	; code used at a000
+		PLA				; code used at a000
+		STA		byte_CE		; code used at a000
+		PLA				; code used at a000
+		STA		byte_64		; code used at a000
+		PLA				; code used at a000
+		STA		word_6		; code used at a000
+		PLA				; code used at a000
+		STA		word_4+1	; code used at a000
+		PLA				; code used at a000
+		STA		word_4		; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; similar to previous, but used in system BRK call and nothing is saved
-; additionally returns back to the previous caller, so this is the last
-; routine in code flow
-;
-_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break:
-		TYA
-		LDY		_irq_y_saved
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
-		PLA
-		PLA
-		RTS
+__syscall10:				; CODE XREF: _syscall10-j
+		TYA				; code used at a000
+		LDY		_irq_y_saved	; code used at a000
+		JSR		_b4_s8		; code used at a000
+		PLA				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; the same as previous, but with normal return
-;
-_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress:
-		TYA
-		LDY		_irq_y_saved
-		JMP		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
+__syscall0F:				; CODE XREF: _syscall0F-j
+		TYA				; code used at a000
+		LDY		_irq_y_saved	; code used at a000
+		JMP		_b4_s8		; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_wrap_bE_s6_msg_mFF_arg0_safe:
-		STA		_tmp12+1
-		LDA		word_4
-		PHA
-		LDA		word_4+1
-		PHA
-		LDA		word_6
-		PHA
-		LDA		_acting_enemy
-		PHA
-		LDX		#0
-		LDA		_tmp12+1
-		FARX	_bE_s6_msg_mFF
-		PLA
-		STA		_acting_enemy
-		PLA
-		STA		word_6
-		PLA
-		STA		word_4+1
-		PLA
-		STA		word_4
-		RTS
+sub_6A96F:				; CODE XREF: sub_68C48+A-p
+					; sub_6A3F8+A7-p sub_6A5B8+1B-j
+		STA		_tmp12+1	; code used as ind data	at a000
+		LDA		word_4		; code used at a000
+		PHA				; code used at a000
+		LDA		word_4+1	; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		LDA		word_6		; code used at a000
+		PHA				; code used as ind data	at a000
+		LDA		byte_64		; code used at a000
+		PHA				; code used at a000
+		LDX		#0		; code used at a000
+		LDA		_tmp12+1	; code used at a000
+		BRK
+		.BYTE 6, 7		; ofs 0x0015800c, -> dst _bE_s6_msg_mFF
+		PLA				; code used at a000
+		STA		byte_64		; code used at a000
+		PLA				; code used at a000
+		STA		word_6		; code used at a000
+		PLA				; code used at a000
+		STA		word_4+1	; code used at a000
+		PLA				; code used at a000
+		STA		word_4		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; prints "you have vanquished all of your foes. <hero>
-; thereby gains 23 experience points. you obtain 10 pieces of gold"
-;
-_b4_s9_wrap_bE_s4_msg_m00_arg0:
-		LDX		#0
-		FARX	_bE_s4_msg_m00
-		RTS
+_b4_s9:					; CODE XREF: _b1_sD+19-P _b1_sD+2A-P
+					; _b1_sD+3B-P _b1_sD+A4-P _b1_sD+F5-P
+					; _b1_sD+102-P _b1_sD+120-P _b1_sD+131-P
+					; _b1_sD+14D-P _b1_sD+157-P _b1_sD+15F-P
+					; _b1_sD+171-P _b1_sD+1A1-P _b1_sD+200-P
+					; _b1_sD+242-P _b1_sD+268-P _b1_sD+26D-P
+					; _b1_sD+27A-P _b2_sB+208-P _b2_sB+26F-P
+					; _b2_sB+2C3-P sub_68931+29-p
+					; sub_68931+3B-p sub_68931+45-p
+					; _bA_s12+A-P
+					; DATA XREF: BANK4:8012-o
+		LDX		#0		; code used at a000
+		BRK
+		.BYTE 8, 7		; ofs 0x00158010, -> dst _bE_s4_msg_m00
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_sB:
-		TXA
-		PHA
-		TYA
-		PHA
-		FARX	_bE_s3
-		LDX		#4
-		JSR		_sleep_X_sync
-		PLA
-		TAY
-		PLA
-		TAX
-		RTS
+_b4_sB:					; CODE XREF: sub_68EC7+31-p
+					; sub_68FF8+1D-p sub_69058:loc_6905D-p
+					; sub_69453+44-p sub_694C1+B-p
+					; sub_697DE+1D-p sub_69840+3B-p
+					; sub_69840+8F-p sub_69840+BC-p
+					; sub_69973+5-p	sub_699A0+14-p
+					; sub_699A0:loc_699CB-p	sub_69BE5+4-p
+					; sub_69F97+4-p	sub_6A049+9-p
+					; sub_6A3B5+10-p sub_6A3F8+CA-p
+					; sub_6A4E4+3F-p sub_6A4E4+58-p
+					; sub_6AE6C+68-p sub_6B027+D-p
+					; sub_6B347+38-p
+					; DATA XREF: BANK4:8016-o
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		BRK
+		.BYTE 3, 7		; ofs 0x00158006, -> dst _bE_s3
+		LDX		#4		; code used at a000
+		JSR		_vblank_count	; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Clears the chatbox inbetween turns (and other times) in a battle
-;
-_b4_sA_clear_chatbox:
-		PHA
-		TXA
-		PHA
-		TYA
-		PHA
-		FARX	_bE_s2
-		FARX	_bE_s5
-		JSR		_delay1sec
-		JSR		_delay1sec
-		JSR		_delay1sec
-		PLA
-		TAY
-		PLA
-		TAX
-		PLA
-		RTS
+_b4_sA:					; CODE XREF: _b1_sA-P _b1_s9+A-P
+					; _b1_s9:loc_208AB-P _b1_s9:loc_208DC-P
+					; _b1_s9:loc_208F6-P _b1_sC+D-P	_b1_sD-P
+					; _b2_sB+33F-P sub_68A52+1A-p
+					; sub_68A52+3A-p sub_694DA+25-p
+					; sub_694DA+56-p sub_695C6+37-p
+					; sub_6B0C1+14-p
+					; DATA XREF: BANK4:8014-o
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		BRK
+		.BYTE 2, 7		; ofs 0x00158004, -> dst _bE_s2
+		BRK
+		.BYTE 5, 7		; ofs 0x0015800a, -> dst _bE_s5
+		JSR		_delay_n	; code used at a000
+		JSR		_delay_n	; code used at a000
+		JSR		_delay_n	; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-;_b4_s7_display_window_ex_safe:
-;		STA		word_4
-;		TXA						; FARX calls doesn't save X after exit, just passed it as
-;		PHA						; arg to the functions, SYSX doesn't keep it at all
-;		TYA						; syscalls are keep Y for some functions, but not keep it
-;		PHA						; after exit, so any function that need Y to be saved, should
-;								; keep it by its own
-;		LDA		word_4
-;		FARX	_bE_s0_display_window_ex
-;		STA		word_4
-;		PLA
-;		TAY
-;		PLA						; as a result, we have a redundant function for some reason
-;		TAX						; that may be replaced with regular FARX/SYSX window_display_ex
-;		LDA		word_4
-;		RTS
+_b4_s7:					; CODE XREF: _b1_s9+7-P	_b1_sC+A-P
+					; _b1_sD+164-P _b1_sD+176-P _b1_sD+25B-P
+					; _b2_sB+85-P _b2_sB+92-P
+					; _b2_sB:loc_3A459-P _b2_sB+14F-P
+					; _b2_sB+203-P _b2_sB+236-P _b2_sB+266-P
+					; _b2_sB+27C-P _b2_sB+2B4-P _b2_sB+2D8-P
+					; _b2_sB+33C-P sub_6889C+2-p _b4_s6+15-p
+					; DATA XREF: BANK4:800E-o
+		STA		word_4		; code used at a000
+		TXA				; code used as ind data	at a000
+		PHA				; code used at a000
+		TYA				; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		LDA		word_4		; code used at a000
+		BRK
+		.BYTE 0, 7		; ofs 0x00158000, -> dst _bE_s0
+		STA		word_4		; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		LDA		word_4		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; progresses text at 2x speed
-_b4_s21_message_half_delay_or_wait_for_keypress:
-		LDA		_cur_message_speed
-		CMP		#7
-		BCS		_message_speed_delay_until_keypress
-		JMP		_b4_s16_do_half_message_speed_delay
+_b4_s21:				; CODE XREF: _b1_s9+27-P sub_68C48+19-j
+					; sub_6975F+13-p sub_6A3F8+AD-p
+					; sub_6A57F+33-p
+					; DATA XREF: BANK4:8042-o
+		LDA		byte_6DD	; code used at a000
+		CMP		#7		; code used at a000
+		BCS		loc_6A9EA	; code used at a000
+		JMP		_b4_s16		; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; progresses text at 1x speed
-_message_delay_or_wait_for_keypress:
-		LDA		_cur_message_speed
-		CMP		#7
-		BCS		_message_speed_delay_until_keypress
-		JMP		_b4_s5_do_message_speed_delay
+sub_6A9E0:				; CODE XREF: _b4_s8+1C-p
+		LDA		byte_6DD	; code used at a000
+		CMP		#7		; code used at a000
+		BCS		loc_6A9EA	; code used at a000
+		JMP		_b4_s5		; code used at a000
+loc_6A9EA:				; CODE XREF: _b4_s21+5-j sub_6A9E0+5-j
+					; sub_6A9E0+1C-j
+		LDA		#$74       ; code used at a000
+		JSR		sub_6A9FF	; code used at a000
+		JSR		sub_6AA0D	; code used at a000
+		BNE		locret_6A9FE	; code used at a000
+		LDA		#0		; code used at a000
+loc_6A9F6:				; code used at a000
+		JSR		sub_6A9FF
+		JSR		sub_6AA0D	; code used at a000
+		BEQ		loc_6A9EA	; code used at a000
+locret_6A9FE:				; CODE XREF: sub_6A9E0+12-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; for use by speed=7 delay mode, blink arrow every #$C frames waiting for pad press
-_message_speed_delay_until_keypress:
-		LDA		#_downarrow
-		JSR		_message_set_blink_arrow_tile
-		JSR		_test_for_keypress
-		BNE		locret_6A9FE
-		LDA		#_nulltile
-		JSR		_message_set_blink_arrow_tile
-		JSR		_test_for_keypress
-		BEQ		_message_speed_delay_until_keypress
-locret_6A9FE:
-		RTS
+sub_6A9FF:				; CODE XREF: sub_6A9E0+C-p
+					; sub_6A9E0:loc_6A9F6-p
+		PHA				; code used at a000
+		LDA		#$1A		; code used at a000
+		STA		word_4		; code used at a000
+		STA		word_4+1	; code used at a000
+		PLA				; code used at a000
+		JSR		sub_1742C7	; code used at a000
+		JMP		sub_1742BA	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; stores the blinking down arrow tile in the bottom right of the messagebox
-; input: a tile to write at X=26,Y=26
-_message_set_blink_arrow_tile:
-		PHA
-		LDA		#26
-		STA		word_4
-		STA		word_4+1
-		PLA
-		JSR		_print_char
-		JMP		_ppu_set_dequeue_flag
-
-; =============== S U B	R O U T	I N E =======================================
-; actually this should be called a "wait" or a "sleep" function, as it's suspending the game until the button is pressed
-_test_for_keypress:
-		LDX		#$C
-loc_6AA0F:
-		TXA
-		PHA
-		JSR		_wait_for_nmi_is_over_sync
-		JSR		_calc_pads
-		LDA		_prev_pads
-		BNE		loc_6AA21
-		JSR		_pads_copy_to_tmp
-		BNE		loc_6AA2A
-loc_6AA21:
-		JSR		_pads_copy_to_tmp
-		PLA
-		TAX
-		DEX
+sub_6AA0D:				; CODE XREF: sub_6A9E0+F-p
+					; sub_6A9E0+19-p
+		LDX		#$C		; code used at a000
+loc_6AA0F:				; CODE XREF: sub_6AA0D:loc_6AA27-j
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		_vblank		; code used at a000
+		JSR		_calc_pads	; code used at a000
+		LDA		byte_577	; code used at a000
+		BNE		loc_6AA21	; code used at a000
+		JSR		sub_6AA2E	; code used at a000
+		BNE		loc_6AA2A	; code used at a000
+loc_6AA21:				; CODE XREF: sub_6AA0D+D-j
+		JSR		sub_6AA2E	; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		DEX				; code used at a000
+loc_6AA27:				; code used at a000
 		BNE		loc_6AA0F
-		RTS
-loc_6AA2A:
-		PLA
-		LDA		#$FF
-		RTS
+		RTS				; code used at a000
+loc_6AA2A:				; CODE XREF: sub_6AA0D+12-j
+		PLA				; code used at a000
+		LDA		#$FF		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_pads_copy_to_tmp:
-		LDA		_pads
-		STA		_prev_pads
-		RTS
+sub_6AA2E:				; CODE XREF: sub_6AA0D+F-p
+					; sub_6AA0D:loc_6AA21-p
+		LDA		_pads		; code used at a000
+		STA		byte_577	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AA34:
-		LDA		#_b2_s3_fidx
-		BNE		sub_6AA3E ; UNCONDITIONAL
+sub_6AA34:				; CODE XREF: sub_68C64+D2-j
+					; sub_69370+77-j
+		LDA		#$62       ; code used at a000
+		BNE		sub_6AA3E	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AA38:
-		LDA		#_b2_s4_fidx
-		BNE		sub_6AA3E ; UNCONDITIONAL
+sub_6AA38:				; CODE XREF: sub_6ADB6-p sub_6ADBF-p
+					; sub_6ADC8-p sub_6ADD1:loc_6ADDB-p
+		LDA		#$63       ; code used at a000
+		BNE		sub_6AA3E	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AA3C:
-		LDA		#_b2_s5_fidx
+sub_6AA3C:				; CODE XREF: sub_6A3F8+AA-p
+		LDA		#$64       ; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AA3E:
-		STA		byte_42
-		TXA
-		PHA
-		TYA
-		PHA
-		JSR		sub_6B595
-		LDY		byte_42
-		JSR		_sys0_safe	; "definitely makes bad guy blink"
-		PLA
-		TAY
-		PLA
-		TAX
-		RTS
+sub_6AA3E:				; CODE XREF: sub_6AA34+2-j sub_6AA38+2-j
+		STA		byte_42		; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6B595	; code used at a000
+		LDY		byte_42		; code used at a000
+		JSR		_syscall00_safe	; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AA51:
+sub_6AA51:				; CODE XREF: sub_68931+33-p sub_6A927-p
 		PHA
 		TXA
 		PHA
@@ -6604,7 +7081,7 @@ sub_6AA51:
 		PHA
 		JSR		sub_6AAA5
 		LDX		#4
-loc_6AA5B:
+loc_6AA5B:				; CODE XREF: sub_6AA51+21-j
 		TXA
 		ASL
 		ASL
@@ -6629,266 +7106,278 @@ loc_6AA5B:
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_sC:
-		PHA
-		TXA
-		PHA
-		TYA
-		PHA
-		JSR		sub_6AAA5
-		LDX		#$D
-loc_6AA84:
-		TXA
-		ASL
-		ASL
-		ASL
-		ASL
-		ORA		#2
-		STA		byte_470
-		LDA		#$1C
-		STA		byte_471
-		TXA
-		PHA
-		JSR		sub_17474C
-		PLA
-		TAX
-		DEX
-		CPX		#8
-		BNE		loc_6AA84
-		PLA
-		TAY
-		PLA
-		TAX
-		PLA
-		RTS
+_b4_sC:					; CODE XREF: _b2_sB:loc_3A3CF-P
+					; DATA XREF: BANK4:8018-o
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6AAA5	; code used at a000
+		LDX		#$D		; code used at a000
+loc_6AA84:				; CODE XREF: _b4_sC+23-j
+		TXA				; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ORA		#2		; code used at a000
+		STA		byte_470	; code used at a000
+		LDA		#$1C		; code used at a000
+		STA		byte_471	; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_17474C	; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		DEX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6AA84	; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AAA5:
-		LDA		#0
-		TAX
-loc_6AAA8:
-		STA		_window_draw_buf,X
-		INX
-		CPX		#$40
-		BNE		loc_6AAA8
-		TAX
-loc_6AAB1:
-		STA		_window_draw_buf+$60,X
-		INX
-		CPX		#$10
-		BNE		loc_6AAB1
-		RTS
+sub_6AAA5:				; CODE XREF: sub_6AA51+5-p _b4_sC+5-p
+		LDA		#0		; code used at a000
+		TAX				; code used at a000
+loc_6AAA8:				; CODE XREF: sub_6AAA5+9-j
+		STA		byte_400,X	; code used at a000
+		INX				; code used at a000
+		CPX		#$40       ; code used at a000
+		BNE		loc_6AAA8	; code used at a000
+		TAX				; code used at a000
+loc_6AAB1:				; CODE XREF: sub_6AAA5+12-j
+		STA		byte_460,X	; code used at a000
+		INX				; code used at a000
+		CPX		#$10		; code used at a000
+		BNE		loc_6AAB1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_some_attack_command:
+sub_6AABA:				; CODE XREF: sub_69604+19-p sub_696E8-p
+					; sub_6B04B:loc_6B050-p
+		LDX		#0		; code used at a000
+		LDA		#$FF		; code used at a000
+loc_6AABE:				; CODE XREF: sub_6AABA+A-j
+		STA		byte_677,X	; code used at a000
+		INX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6AABE	; code used at a000
+		LDX		byte_51		; code used at a000
+		LDA		byte_54C,X	; code used at a000
+		BMI		loc_6AAD0	; code used at a000
+		JMP		loc_6ABAE	; code used at a000
+loc_6AAD0:				; CODE XREF: sub_6AABA+11-j
+		AND		#3		; code used at a000
+		TAX				; code used at a000
+		STA		byte_43		; code used at a000
+		LDA		byte_6A77,X	; code used at a000
+		BPL		loc_6AB15	; code used at a000
+		TXA				; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		#8		; code used at a000
+		STA		byte_47		; code used at a000
+loc_6AAE3:				; CODE XREF: sub_6AABA+4B-j
+		LDA		byte_6A7B,Y	; code used at a000
+		BPL		loc_6AB02	; code used at a000
+		AND		#7		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_531,X	; code used at a000
+		AND		byte_530,X	; code used at a000
+		BPL		loc_6AB02	; code used at a000
+		LDA		byte_530,X	; code used at a000
+		AND		#$C		; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		CMP		byte_43		; code used at a000
+		BNE		loc_6AB02	; code used at a000
+		JSR		sub_6AC36	; code used at a000
+loc_6AB02:				; CODE XREF: sub_6AABA+2C-j
+					; sub_6AABA+38-j sub_6AABA+43-j
+		INY				; code used at a000
+		DEC		byte_47		; code used as ind data	at a000
+		BNE		loc_6AAE3	; code used at a000
+		LDX		#0		; code used at a000
+loc_6AB09:				; CODE XREF: sub_6AABA+59-j
+		LDA		byte_677,X	; code used at a000
+		CMP		#$FF		; code used at a000
+		BNE		loc_6AB1A	; code used at a000
+		INX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6AB09	; code used at a000
+loc_6AB15:				; CODE XREF: sub_6AABA+1E-j
+					; sub_6AABA+106-j
+		LDA		#$FF		; code used at a000
+		STA		word_6		; code used at a000
+		RTS				; code used at a000
+loc_6AB1A:				; CODE XREF: sub_6AABA+54-j
+		LDA		#0		; code used at a000
+		STA		word_4		; code used at a000
+		STA		word_4+1	; code used at a000
+loc_6AB20:				; code used at a000
 		LDX		#0
-		LDA		#$FF
-loc_6AABE:
-		STA		byte_677,X
-		INX
-		CPX		#8
-		BNE		loc_6AABE
-		LDX		_bs_curr_actor
-		LDA		byte_54C,X
-		BMI		loc_6AAD0
-		JMP		loc_6ABAE
-loc_6AAD0:
-		AND		#3
-		TAX
-		STA		byte_43
-		LDA		byte_6A77,X
-		BPL		loc_6AB15
-		TXA
-		ASL
-		ASL
-		ASL
-		TAY
-		LDA		#8
-		STA		byte_47
-loc_6AAE3:
-		LDA		byte_6A7B,Y
-		BPL		loc_6AB02
-		AND		#7
-		ASL
-		TAX
-		LDA		byte_530+1,X
-		AND		byte_530,X
-		BPL		loc_6AB02
-		LDA		byte_530,X
-		AND		#$C
-		LSR
-		LSR
-		CMP		byte_43
-		BNE		loc_6AB02
-		JSR		sub_6AC36
-loc_6AB02:
-		INY
-		DEC		byte_47
-		BNE		loc_6AAE3
-		LDX		#0
-loc_6AB09:
-		LDA		byte_677,X
-		CMP		#$FF
-		BNE		loc_6AB1A
-		INX
-		CPX		#8
-		BNE		loc_6AB09
-loc_6AB15:
-		LDA		#$FF
-		STA		word_6
-		RTS
-loc_6AB1A:
-		LDA		#0
-		STA		word_4
-		STA		word_4+1
-		LDX		#0
-loc_6AB22:
-		LDA		byte_677,X
-		CMP		#$FF
-		BEQ		loc_6AB33
-		CMP		#$FE
-		BNE		loc_6AB31
-		INC		word_4
-		BNE		loc_6AB33
-loc_6AB31:
-		INC		word_4+1
-loc_6AB33:
-		INX
-		CPX		#8
-		BNE		loc_6AB22
-		LDA		word_4
-		BNE		loc_6AB3F
-		JMP		loc_6AB94
-loc_6AB3F:
-		LDX		#0
-loc_6AB41:
-		LDA		byte_677,X
-		CMP		#$FE
-		BEQ		loc_6AB4D
-		LDA		#$FF
-		STA		byte_677,X
-loc_6AB4D:
-		INX
-		CPX		#8
-		BNE		loc_6AB41
-		LDX		#0
-		STX		word_3C
-		STX		word_3C+1
-loc_6AB58:
-		LDA		byte_677,X
-		CMP		#$FE
-		BNE		loc_6AB80
-		TXA
-		PHA
-		STA		_acting_enemy
-		JSR		_bs_read_acting_enemy_hp
-		PLA
-		TAX
-		LDA		byte_5A
-		CMP		word_3C+1
-		BCC		loc_6AB80
-		BNE		loc_6AB76
-		LDA		byte_59
-		CMP		word_3C
-		BCC		loc_6AB80
-loc_6AB76:
-		LDA		byte_59
-		STA		word_3C
-		LDA		byte_5A
-		STA		word_3C+1
-		STX		word_6
-loc_6AB80:
-		INX
-		CPX		#8
-		BNE		loc_6AB58
-loc_6AB85:
-		LDA		word_6
-		ASL
-		TAX
-		LDA		byte_667,X
-		STA		word_4
-		LDA		byte_668,X
-		STA		word_4+1
-		RTS
-loc_6AB94:
-		LDX		#0
-		STX		byte_42
-loc_6AB98:
-		LDA		byte_677,X
-		CMP		#$FF
-		BEQ		loc_6ABA7
-		CMP		byte_42
-		BCC		loc_6ABA7
-		STA		byte_42
-		STX		word_6
-loc_6ABA7:
-		INX
-		CPX		#8
-		BNE		loc_6AB98
-		BEQ		loc_6AB85
-loc_6ABAE:
-		LDX		_bs_curr_actor
-		LDA		byte_54C,X
-		AND		#3
-		STA		byte_CE
-		JSR		_sram_b0_sE_player_STATUS_read
-		LDA		word_4
-		AND		word_4+1
-		BMI		loc_6ABC3
+loc_6AB22:				; CODE XREF: sub_6AABA+7C-j
+		LDA		byte_677,X	; code used at a000
+		CMP		#$FF		; code used as ind data	at a000
+		BEQ		loc_6AB33	; code used as ind data	at a000
+		CMP		#$FE       ; code used at a000
+		BNE		loc_6AB31	; code used at a000
+		INC		word_4		; code used at a000
+		BNE		loc_6AB33	; code used at a000
+loc_6AB31:				; CODE XREF: sub_6AABA+71-j
+		INC		word_4+1	; code used at a000
+loc_6AB33:				; CODE XREF: sub_6AABA+6D-j
+					; sub_6AABA+75-j
+		INX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6AB22	; code used at a000
+		LDA		word_4		; code used at a000
+		BNE		loc_6AB3F	; code used at a000
+		JMP		loc_6AB94	; code used at a000
+loc_6AB3F:				; CODE XREF: sub_6AABA+80-j
+		LDX		#0		; code used at a000
+loc_6AB41:				; CODE XREF: sub_6AABA+96-j
+		LDA		byte_677,X	; code used at a000
+		CMP		#$FE       ; code used at a000
+		BEQ		loc_6AB4D	; code used at a000
+		LDA		#$FF		; code used as ind data	at a000
+		STA		byte_677,X	; code used at a000
+loc_6AB4D:				; CODE XREF: sub_6AABA+8C-j
+		INX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6AB41	; code used at a000
+		LDX		#0		; code used at a000
+		STX		word_3C		; code used at a000
+		STX		word_3C+1	; code used as ind data	at a000
+loc_6AB58:				; CODE XREF: sub_6AABA+C9-j
+		LDA		byte_677,X	; code used at a000
+		CMP		#$FE       ; code used at a000
+		BNE		loc_6AB80	; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		STA		byte_64		; code used at a000
+		JSR		sub_6B645	; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		LDA		byte_5A		; code used at a000
+		CMP		word_3C+1	; code used at a000
+		BCC		loc_6AB80	; code used at a000
+		BNE		loc_6AB76	; code used at a000
+		LDA		byte_59		; code used at a000
+		CMP		word_3C		; code used as ind data	at a000
+		BCC		loc_6AB80	; code used as ind data	at a000
+loc_6AB76:				; CODE XREF: sub_6AABA+B4-j
+		LDA		byte_59		; code used at a000
+		STA		word_3C		; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		word_3C+1	; code used at a000
+		STX		word_6		; code used at a000
+loc_6AB80:				; CODE XREF: sub_6AABA+A3-j
+					; sub_6AABA+B2-j sub_6AABA+BA-j
+		INX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6AB58	; code used at a000
+loc_6AB85:				; CODE XREF: sub_6AABA+F2-j
+		LDA		word_6		; code used as ind data	at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_667,X	; code used at a000
+		STA		word_4		; code used at a000
+		LDA		byte_668,X	; code used at a000
+		STA		word_4+1	; code used at a000
+		RTS				; code used at a000
+loc_6AB94:				; CODE XREF: sub_6AABA+82-j
+		LDX		#0		; code used at a000
+		STX		byte_42		; code used at a000
+loc_6AB98:				; CODE XREF: sub_6AABA+F0-j
+		LDA		byte_677,X	; code used at a000
+		CMP		#$FF		; code used at a000
+		BEQ		loc_6ABA7	; code used at a000
+		CMP		byte_42		; code used as ind data	at a000
+		BCC		loc_6ABA7	; code used at a000
+		STA		byte_42		; code used at a000
+		STX		word_6		; code used at a000
+loc_6ABA7:				; CODE XREF: sub_6AABA+E3-j
+					; sub_6AABA+E7-j
+		INX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6AB98	; code used at a000
+		BEQ		loc_6AB85	; code used at a000
+loc_6ABAE:				; CODE XREF: sub_6AABA+13-j
+		LDX		byte_51		; code used at a000
+		LDA		byte_54C,X	; code used at a000
+		AND		#3		; code used at a000
+		STA		byte_CE		; code used at a000
+		JSR		_sram_b0_sE	; code used at a000
+		LDA		word_4		; code used at a000
+		AND		word_4+1	; code used at a000
+		BMI		loc_6ABC3	; code used at a000
 		JMP		loc_6AB15
-loc_6ABC3:
-		LDA		byte_CE
-		ASL
-		LDA		_players_rDEF,X
+loc_6ABC3:				; CODE XREF: sub_6AABA+104-j
+		LDA		byte_CE		; code used at a000
+		ASL		; code used at a000
+		LDA		byte_6AA3,X	; code used at a000
+		STA		byte_59		; code used at a000
+		LDA		byte_6AA4,X	; code used at a000
+		STA		byte_5A		; code used at a000
+		LDA		byte_CE		; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6ACD9	; code used at a000
+		PLA				; code used at a000
+		STA		byte_CE		; code used at a000
+		LDA		word_4		; code used at a000
+loc_6ABDB:				; code used at a000
 		STA		byte_59
-		LDA		_players_rDEF+1,X
-		STA		byte_5A
-		LDA		byte_CE
-		PHA
-		JSR		sub_6ACD9
-		PLA
-		STA		byte_CE
-		LDA		word_4
-		STA		byte_59
-		LDA		word_4+1
-		STA		byte_5A
-		LDX		byte_CE
-		LDA		_player_battle_order_and_flags,X
-		AND		#8
-		BNE		loc_6AC05
-		LDX		byte_CE
-		LDA		_player_battle_order_and_flags,X
-		AND		#4
-		BNE		loc_6AC0D
-		LDA		byte_59
-		STA		word_4
-		LDA		byte_5A
+		LDA		word_4+1	; code used at a000
+		STA		byte_5A		; code used at a000
+		LDX		byte_CE		; code used at a000
+loc_6ABE3:				; code used at a000
+		LDA		byte_6A9B,X
+		AND		#8		; code used at a000
+		BNE		loc_6AC05	; code used at a000
+		LDX		byte_CE		; code used at a000
+		LDA		byte_6A9B,X	; code used at a000
+		AND		#4		; code used at a000
+		BNE		loc_6AC0D	; code used at a000
+		LDA		byte_59		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		byte_5A		; code used at a000
+loc_6ABF9:				; code used at a000
 		STA		word_4+1
-		LDX		_bs_curr_actor
-		LDA		byte_54C,X
-		AND		#3
-		STA		word_6
-		RTS
-loc_6AC05:
+		LDX		byte_51		; code used at a000
+		LDA		byte_54C,X	; code used at a000
+		AND		#3		; code used at a000
+		STA		word_6		; code used at a000
+		RTS				; code used at a000
+loc_6AC05:				; CODE XREF: sub_6AABA+12E-j
 		JSR		sub_6AC15
 		ORA		#8
 		STA		word_6
 		RTS
-loc_6AC0D:
+loc_6AC0D:				; CODE XREF: sub_6AABA+137-j
 		JSR		sub_6AC15
 		ORA		#$10
 		STA		word_6
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AC15:
+sub_6AC15:				; CODE XREF: sub_6AABA:loc_6AC05-p
+					; sub_6AABA:loc_6AC0D-p
 		LDX		#3
-loc_6AC17:
+loc_6AC17:				; CODE XREF: sub_6AC15+7-j
 		LSR		byte_5A
 		ROR		byte_59
 		DEX
 		BNE		loc_6AC17
-		JSR		_rand_ex
+		JSR		sub_6ACBE
 		AND		#3
 		CLC
 		ADC		byte_59
@@ -6896,1200 +7385,1170 @@ loc_6AC17:
 		LDA		byte_5A
 		ADC		#0
 		STA		word_4+1
-		LDX		_bs_curr_actor
+		LDX		byte_51
 		LDA		byte_54C,X
 		AND		#3
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AC36:
-		LDA		byte_6A7B,Y
-		AND		#7
-		STA		_acting_enemy
-		TYA
-		PHA
-		JSR		sub_6ACD6
-		PLA
-		TAY
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		word_4
-		STA		byte_667,X
-		LDA		word_4+1
-		STA		byte_668,X
-		JSR		_bs_get_current_actor_number
-		LDA		#$FF
-		SEC
-		SBC		_players_INT,X
-		JSR		_b4_sF_rand_mul_A
-		LSR
-		LSR
-		LDX		#word_4
-		JSR		_mul16_by_8
-		LDA		_acting_enemy
-		ASL
-		TAX
-		CLC
-		LDA		word_4+1
-		ADC		byte_667,X
-		STA		word_3C
-		LDA		byte_668,X
-		ADC		#0
-		STA		word_3C+1
-		SEC
-		LDA		_enemy_HP,X
-		SBC		word_3C
-		STA		word_3C
-		LDA		_enemy_HP+1,X
-		SBC		word_3C+1
-		STA		word_3C+1
-		BCS		loc_6AC8F
-		LDA		#$FE
-		STA		word_3C
-		BNE		loc_6AC97
-loc_6AC8F:
-		LSR		word_3C+1
-		ROR		word_3C
-		LSR		word_3C+1
-		ROR		word_3C
-loc_6AC97:
-		LDA		byte_6A7B,Y
-		AND		#7
-		TAX
-		LDA		word_3C
-		STA		byte_677,X
-		RTS
+sub_6AC36:				; CODE XREF: sub_6AABA+45-p
+		LDA		byte_6A7B,Y	; code used at a000
+		AND		#7		; code used at a000
+		STA		byte_64		; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6ACD6	; code used at a000
+		PLA				; code used as ind data	at a000
+		TAY				; code used as ind data	at a000
+		LDA		byte_64		; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		LDA		word_4		; code used as ind data	at a000
+		STA		byte_667,X	; code used as ind data	at a000
+		LDA		word_4+1	; code used as ind data	at a000
+		STA		byte_668,X	; code used as ind data	at a000
+		JSR		sub_6B2B3	; code used as ind data	at a000
+		LDA		#$FF		; code used as ind data	at a000
+		SEC				; code used as ind data	at a000
+		SBC		byte_70C,X	; code used as ind data	at a000
+		JSR		_b4_sF		; code used as ind data	at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		LDX		#word_4		; code used at a000
+		JSR		_mul16_to_8	; code used at a000
+		LDA		byte_64		; code used at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used at a000
+		CLC				; code used at a000
+		LDA		word_4+1	; code used at a000
+		ADC		byte_667,X	; code used at a000
+		STA		word_3C		; code used at a000
+		LDA		byte_668,X	; code used at a000
+		ADC		#0		; code used at a000
+		STA		word_3C+1	; code used at a000
+		SEC				; code used at a000
+		LDA		byte_500,X	; code used at a000
+		SBC		word_3C		; code used at a000
+		STA		word_3C		; code used as ind data	at a000
+		LDA		byte_501,X	; code used at a000
+		SBC		word_3C+1	; code used at a000
+		STA		word_3C+1	; code used at a000
+		BCS		loc_6AC8F	; code used at a000
+		LDA		#$FE       ; code used at a000
+		STA		word_3C		; code used at a000
+		BNE		loc_6AC97	; code used at a000
+loc_6AC8F:				; CODE XREF: sub_6AC36+51-j
+		LSR		word_3C+1	; code used at a000
+		ROR		word_3C		; code used at a000
+		LSR		word_3C+1	; code used at a000
+		ROR		word_3C		; code used at a000
+loc_6AC97:				; CODE XREF: sub_6AC36+57-j
+		LDA		byte_6A7B,Y	; code used as ind data	at a000
+		AND		#7		; code used at a000
+		TAX				; code used at a000
+		LDA		word_3C		; code used at a000
+		STA		byte_677,X	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; get a random number, muls it with argument and returns the higher byte
-; (stored in word_3C with high byte cleared also)
-; in other word, randomizes the argument completely from [0,arg-1]
-;
-_b4_sF_rand_mul_A:
-		PHA
-		JSR		_rand_ex
-		STA		word_3C
-		LDA		#0
-		STA		word_3C+1
-		LDX		#word_3C
-		PLA
-		JSR		_mul16_by_8
-		LDA		word_3C+1
-		STA		word_3C
-		LDA		#0
-		STA		word_3C+1
-		LDA		word_3C
-		RTS
+_b4_sF:					; CODE XREF: sub_9FF8+1A-P
+					; sub_A3FB+105-P sub_A3FB+166-P
+					; sub_B16B+6-P sub_B21E+8-P
+					; sub_207B6+1F-P sub_68201+B-p
+					; sub_68931+B9-p sub_697DE+22-p
+					; sub_69BA0+27-p sub_6A017+F-p
+					; sub_6A61F+16-p sub_6A676+18-p
+					; sub_6AC36+25-p sub_6AD2B+56-p
+					; sub_6ADA4+2-p	sub_6AF0E+2-p
+					; sub_6AFF7+2-p	sub_6B04B+A-p
+					; sub_6BACB+2A-p sub_6BEA4+7-p
+					; sub_6BEB9+13-p _b4_s1E+C-p
+					; sub_B2DBE+A8-P sub_B2DBE+B2-P
+					; _bD_s29+2B-P _b1B_s0+1C-P
+					; sub_294028:loc_294068-P
+					; sub_2940D5+17-P sub_2940D5+4E-P
+					; sub_2940D5+90-P sub_2940D5+B9-P
+					; sub_2940D5+F0-P sub_2941FA+2-P
+					; DATA XREF: BANK4:801E-o
+		PHA				; code used as ind data	at a000
+		JSR		sub_6ACBE	; code used as ind data	at a000
+		STA		word_3C		; code used as ind data	at a000
+		LDA		#0		; code used as ind data	at a000
+		STA		word_3C+1	; code used as ind data	at a000
+		LDX		#word_3C	; code used as ind data	at a000
+		PLA				; code used as ind data	at a000
+		JSR		_mul16_to_8	; code used as ind data	at a000
+		LDA		word_3C+1	; code used as ind data	at a000
+		STA		word_3C		; code used as ind data	at a000
+		LDA		#0		; code used as ind data	at a000
+		STA		word_3C+1	; code used at a000
+		LDA		word_3C		; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Saves registers and gets the random number after some more additional generating
-; seems used for making the number more random?
-;
-_rand_ex:
-		TXA
-		PHA
-		TYA
-		PHA
-		LDA		_tmp_rand_adjust
-		AND		#$F
-		TAX
-		INX
-loc_6ACC9:
-		JSR		_rand
-		DEX
-		BNE		loc_6ACC9
-		PLA
-		TAY
-		PLA
-		TAX
-		JMP		_rand ; TAILCALL
+sub_6ACBE:				; CODE XREF: _b4_s27+23-p
+					; _b4_s2B:loc_68550-p sub_68864+18-p
+					; sub_68931+84-p sub_68B00+B-p
+					; sub_68B3B+1B-p sub_68B3B+2D-p
+					; sub_68BC9-p sub_68FF8:loc_69032-p
+					; sub_69370+27-p sub_69589+E-p
+					; sub_69604+33-p sub_69604+4A-p
+					; sub_69604+84-p sub_69604+96-p
+					; sub_69604+AB-p sub_69604+CC-p
+					; sub_696E8+3B-p sub_696E8+58-p
+					; sub_6A017:loc_6A038-p	sub_6A337+19-p
+					; sub_6A3F8+4C-p sub_6A86B:loc_6A8AB-p
+					; sub_6AC15+9-p	_b4_sF+1-p
+					; sub_6ACD9:loc_6AD1F-p
+					; sub_6AD2B:loc_6AD87-p
+		TXA				; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		TYA				; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		LDA		byte_6A68	; code used as ind data	at a000
+		AND		#$F		; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		INX				; code used as ind data	at a000
+loc_6ACC9:				; CODE XREF: sub_6ACBE+F-j
+		JSR		sub_1743B8	; code used as ind data	at a000
+		DEX				; code used as ind data	at a000
+		BNE		loc_6ACC9	; code used as ind data	at a000
+		PLA				; code used as ind data	at a000
+		TAY				; code used as ind data	at a000
+		PLA				; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		JMP		sub_1743B8	; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ACD6:
-		JSR		sub_6B777
+sub_6ACD6:				; CODE XREF: sub_6AC36+9-p
+		JSR		sub_6B777	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ACD9:
-		LDX		_bs_curr_actor
-		LDA		byte_540,X ; investigate actor order table
-		AND		#3
-		STA		byte_CE
-		JSR		_sram_b0_s17_player_rATK_read
-		LSR		byte_5A
-		ROR		byte_59
-		LDA		word_4
-		SEC
-		SBC		byte_59
-		STA		word_4
-		LDA		word_4+1
-		SBC		byte_5A
-		BCC		loc_6AD1F
-		STA		word_4+1
-		BNE		._bs_atkadv_gt_atkreduced
-		LDA		word_4
-		CMP		#2
-		BCC		loc_6AD1F
-._bs_atkadv_gt_atkreduced:
-		JSR		sub_6BA64 ; get a random value, seemingly completely in [0,255]
-; clamp(randval,0x66,0x99) - IOW clamps to [40%,60%]
-		LDA		word_3C
-		CMP		#$66
-		BCS		loc_6AD0D
-		LDA		#$66
-		BNE		loc_6AD13
-loc_6AD0D:
-		CMP		#$99
-		BCC		loc_6AD13
-		LDA		#$99
-loc_6AD13:
-; "currently this contains AtkAdv"
-; "divide clamped rand by 4"
-		LDX		#word_4
-		LSR
-		LSR
-; _AtkAdv*=roll/4:
-		JSR		_mul16_by_8
-		LDA		#$40
-; tailcall. after this, something like a damage is left in $4
-		JMP		_div16_by_8
-
-loc_6AD1F:
-		JSR		_rand_ex
-		AND		#1
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
-		RTS
+sub_6ACD9:				; CODE XREF: sub_6AABA+119-p
+		LDX		byte_51		; code used at a000
+		LDA		byte_540,X	; code used at a000
+		AND		#3		; code used at a000
+		STA		byte_CE		; code used at a000
+		JSR		_sram_bank0_sub17 ; code used at a000
+		LSR		byte_5A		; code used at a000
+		ROR		byte_59		; code used at a000
+		LDA		word_4		; code used at a000
+		SEC				; code used at a000
+		SBC		byte_59		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		word_4+1	; code used at a000
+		SBC		byte_5A		; code used at a000
+		BCC		loc_6AD1F	; code used at a000
+		STA		word_4+1	; code used at a000
+		BNE		loc_6AD00	; code used at a000
+		LDA		word_4		; code used at a000
+		CMP		#2		; code used at a000
+		BCC		loc_6AD1F	; code used at a000
+loc_6AD00:				; CODE XREF: sub_6ACD9+1F-j
+					; sub_6AD2B+2F-j sub_6AD2B+43-j
+					; sub_6AD2B+4B-j
+		JSR		sub_6BA64	; code used as ind data	at a000
+		LDA		word_3C		; code used as ind data	at a000
+		CMP		#$66       ; code used at a000
+		BCS		loc_6AD0D	; code used as ind data	at a000
+		LDA		#$66       ; code used at a000
+		BNE		loc_6AD13	; code used as ind data	at a000
+loc_6AD0D:				; CODE XREF: sub_6ACD9+2E-j
+		CMP		#$99       ; code used as ind data at a000
+		BCC		loc_6AD13	; code used as ind data	at a000
+		LDA		#$99       ; code used at a000
+loc_6AD13:				; CODE XREF: sub_6ACD9+32-j
+					; sub_6ACD9+36-j
+		LDX		#word_4		; code used as ind data	at a000
+		LSR		; code used as ind data	at a000
+		LSR		; code used as ind data	at a000
+		JSR		_mul16_to_8	; code used as ind data	at a000
+		LDA		#$40       ; code used as ind data at a000
+		JMP		_div16_to_8	; code used as ind data	at a000
+loc_6AD1F:				; CODE XREF: sub_6ACD9+1B-j
+					; sub_6ACD9+25-j
+		JSR		sub_6ACBE	; code used at a000
+		AND		#1		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#0		; code used at a000
+		STA		word_4+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; "sub_CalcEattackDmg"
-sub_6AD2B:
-; movetable must contain the PC target as bottom 2 bits of entry from movetable
-		LDX		_bs_curr_actor ; "curractor"
-		LDA		byte_54C,X ; "movetable"
-		AND		#3
-		PHA
-		JSR		_bs_load_enemy_prop_ATK
-		PLA
-; build offset into array and load PC defence
-		ASL
-		TAX
-		LDA		_players_rDEF,X
-		STA		word_4
-		LDA		_players_rDEF+1,X
-loc_6AD41:
-		STA		word_4+1
-; divide pDEF by 2
-		LSR		word_4+1
-		ROR		word_4
-		SEC
-; subtract eATK from pDEF/2
-		LDA		byte_59
-		SBC		word_4
-		STA		word_4
-		LDA		byte_5A
-		SBC		word_4+1
-; clamp at 0
-		BCS		.difference_nonnegative
-		LDA		#0
-		STA		word_4
-.difference_nonnegative:
-		STA		word_4+1
-		BNE		._bs_atkadv_gt_atkreduced
-; divide eATK by 8 (multiple precision SHR 3 over 5A and 59)
-		LSR		byte_5A
-		ROR		byte_59
-		LSR		byte_5A
-		ROR		byte_59
-		LSR		byte_5A
-		ROR		byte_59
-; compare eATK/8 to pDEF/2-eATK
-		LDA		word_4+1
-		CMP		byte_5A
-		BCC		loc_6AD79
-		BNE		._bs_atkadv_gt_atkreduced
-		LDA		byte_59
-		CMP		word_4
-		BCS		loc_6AD79
-		JMP		._bs_atkadv_gt_atkreduced
-loc_6AD79:
-		LDA		byte_59
-		BEQ		loc_6AD87
-		CMP		#1
-		BEQ		loc_6AD87
-		JSR		_b4_sF_rand_mul_A
-		STA		word_4
-		RTS
-loc_6AD87:
-		JSR		_rand_ex
-		AND		#1
-		STA		word_4
-		RTS
+sub_6AD2B:				; CODE XREF: sub_68B3B-p
+		LDX		byte_51		; code used at a000
+		LDA		byte_54C,X	; code used at a000
+		AND		#3		; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6B763	; code used at a000
+		PLA				; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_6AA3,X	; code used at a000
+		STA		word_4		; code used at a000
+		LDA		byte_6AA4,X	; code used at a000
+loc_6AD41:				; CODE XREF: sub_6AD8F+12-j
+		STA		word_4+1	; code used at a000
+		LSR		word_4+1	; code used as ind data	at a000
+		ROR		word_4		; code used as ind data	at a000
+		SEC				; code used as ind data	at a000
+		LDA		byte_59		; code used at a000
+		SBC		word_4		; code used as ind data	at a000
+		STA		word_4		; code used at a000
+		LDA		byte_5A		; code used as ind data	at a000
+		SBC		word_4+1	; code used at a000
+		BCS		loc_6AD58	; code used as ind data	at a000
+		LDA		#0		; code used at a000
+		STA		word_4		; code used at a000
+loc_6AD58:				; CODE XREF: sub_6AD2B+27-j
+		STA		word_4+1	; code used as ind data	at a000
+		BNE		loc_6AD00	; code used as ind data	at a000
+		LSR		byte_5A		; code used as ind data	at a000
+		ROR		byte_59		; code used as ind data	at a000
+		LSR		byte_5A		; code used as ind data	at a000
+		ROR		byte_59		; code used as ind data	at a000
+		LSR		byte_5A		; code used as ind data	at a000
+		ROR		byte_59		; code used as ind data	at a000
+		LDA		word_4+1	; code used as ind data	at a000
+		CMP		byte_5A		; code used at a000
+		BCC		loc_6AD79	; code used as ind data	at a000
+		BNE		loc_6AD00	; code used as ind data	at a000
+		LDA		byte_59		; code used at a000
+		CMP		word_4		; code used at a000
+		BCS		loc_6AD79	; code used at a000
+		JMP		loc_6AD00	; code used as ind data	at a000
+loc_6AD79:				; CODE XREF: sub_6AD2B+41-j
+					; sub_6AD2B+49-j
+		LDA		byte_59		; code used at a000
+		BEQ		loc_6AD87	; code used at a000
+		CMP		#1		; code used at a000
+		BEQ		loc_6AD87	; code used at a000
+		JSR		_b4_sF		; code used at a000
+		STA		word_4		; code used at a000
+		RTS				; code used at a000
+loc_6AD87:				; CODE XREF: sub_6AD2B+50-j
+					; sub_6AD2B+54-j
+		JSR		sub_6ACBE	; code used at a000
+		AND		#1		; code used at a000
+		STA		word_4		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AD8F:
-		JSR		_bs_extract_target_from_move
-		PHA
-		JSR		_bs_load_enemy_prop_ATK
-		PLA
-		ASL
-		TAX
-		LDA		_enemy_DEF,X
-		STA		word_4
-		LDA		byte_530+1,X
-		JMP		loc_6AD41
+sub_6AD8F:				; CODE XREF: sub_68B3B+8-p
+		JSR		sub_6B2A3	; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6B763	; code used at a000
+		PLA				; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		LDA		byte_520,X	; code used at a000
+		STA		word_4		; code used as ind data	at a000
+		LDA		byte_521,X	; code used as ind data	at a000
+		JMP		loc_6AD41	; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Random logic involving attack power / attack damage
-;
-sub_6ADA4:
-		LDA		#$B
-		JSR		_b4_sF_rand_mul_A
-		CLC
-		ADC		#$36
-		LDX		#word_4
-		JSR		_mul16_by_8
-		LDA		#$40
-		JMP		_div16_by_8 ; TAILCALL
+sub_6ADA4:				; CODE XREF: sub_68BC9+21-p
+					; sub_69604+BB-p
+		LDA		#$B		; code used at a000
+		JSR		_b4_sF		; code used at a000
+		CLC				; code used at a000
+		ADC		#$36       ; code used at a000
+		LDX		#word_4		; code used at a000
+		JSR		_mul16_to_8	; code used at a000
+		LDA		#$40       ; code used at a000
+		JMP		_div16_to_8	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ADB6:
+sub_6ADB6:				; CODE XREF: sub_6A10F+E-p
+					; sub_6A3D3+21-p sub_6A3F8+61-p
+		JSR		sub_6AA38	; code used at a000
+		LDA		byte_64		; code used at a000
+		PHA				; code used at a000
+		JMP		sub_6ADE4	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6ADBF:				; CODE XREF: sub_68C48+D-p
+					; sub_69058+1A-p sub_699A0+46-p
+					; sub_69A2E+41-p sub_6A073-p
+					; sub_6A3D3+1B-j
+		JSR		sub_6AA38	; code used at a000
+		LDA		byte_64		; code used at a000
+		PHA				; code used at a000
+		JMP		sub_6ADF9	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6ADC8:				; CODE XREF: sub_6A1E8+3-j
 		JSR		sub_6AA38
-		LDA		_acting_enemy
+		LDA		byte_64
 		PHA
-		JMP		sub_6ADE4 ; TAILCALL
+		JMP		sub_6ADEC
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ADBF:
-		JSR		sub_6AA38
-		LDA		_acting_enemy
-		PHA
-		JMP		sub_6ADF9 ; TAILCALL
+sub_6ADD1:				; CODE XREF: sub_6A3F8+B0-p
+		JSR		sub_6B645	; code used at a000
+		LDA		byte_59		; code used at a000
+		ORA		byte_5A		; code used at a000
+		BEQ		loc_6ADDB	; code used at a000
+		RTS				; code used at a000
+loc_6ADDB:				; CODE XREF: sub_6ADD1+7-j
+		JSR		sub_6AA38	; code used at a000
+		LDA		byte_64		; code used at a000
+		PHA				; code used at a000
+		BRK
+		.BYTE $D, $F7		; _syscall0F
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ADC8:
-		JSR		sub_6AA38
-		LDA		_acting_enemy
-		PHA
-		JMP		sub_6ADEC ; TAILCALL
+sub_6ADE4:				; CODE XREF: sub_6ADB6+6-j
+		LDA		#$40       ; code used at a000
+		JSR		sub_6B307	; code used at a000
+		JSR		sub_6B7F2	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ADD1:
-		JSR		_bs_read_acting_enemy_hp
-		LDA		byte_59
-		ORA		byte_5A
-		BEQ		loc_6ADDB
-		RTS
-
-loc_6ADDB:
-		JSR		sub_6AA38
-		LDA		_acting_enemy
-		PHA
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$0D ; "is defeated"
+sub_6ADEC:				; CODE XREF: sub_6ADC8+6-j
+		JSR		sub_6B81D	; code used at a000
+		JSR		sub_6B91D	; code used at a000
+		LDX		byte_59		; code used at a000
+		LDA		byte_6A73,X	; code used at a000
+		STA		byte_62		; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ADE4:
-		LDA		#$40
-		JSR		sub_6B307
-		JSR		sub_6B7F2
+sub_6ADF9:				; CODE XREF: sub_6ADBF+6-j
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_531,X	; code used at a000
+		DEC		byte_4D		; code used at a000
+		BEQ		loc_6AE31	; code used at a000
+		LDA		byte_530,X	; code used at a000
+		AND		#$C		; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		STA		byte_59		; code used at a000
+		JSR		sub_6B927	; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		byte_64		; code used at a000
+		JSR		_b4_s2		; code used at a000
+		LDA		byte_5A		; code used at a000
+		BEQ		loc_6AE20	; code used at a000
+		SEC				; code used at a000
+		BCS		loc_6AE32	; code used at a000
+loc_6AE20:				; CODE XREF: sub_6ADF9+22-j
+		LDA		byte_64		; code used at a000
+		STA		byte_59		; code used at a000
+		JSR		_b4_s3		; code used at a000
+		LDX		byte_5A		; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_6A77,X	; code used at a000
+		SEC				; code used at a000
+		BCS		loc_6AE32	; code used at a000
+loc_6AE31:				; CODE XREF: sub_6ADF9+B-j
+		CLC				; code used at a000
+loc_6AE32:				; CODE XREF: sub_6ADF9+25-j
+					; sub_6ADF9+36-j
+		PLA				; code used at a000
+		STA		byte_64		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6ADEC:
-		JSR		sub_6B81D
-		JSR		sub_6B91D
-		LDX		byte_59
-		LDA		byte_6A73,X
-		STA		_battle_type_fight
-
-;; FALLTHROUGH ;;
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6ADF9:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		#0
-		STA		byte_530+1,X
-		DEC		_bs_num_live_enemies
-		BEQ		loc_6AE31
-		LDA		byte_530,X
-		AND		#$C
-		LSR
-		LSR
-		STA		byte_59
-		JSR		sub_6B927
-		LDA		byte_5A
-		STA		_acting_enemy
-		JSR		_b4_s2
-		LDA		byte_5A
-		BEQ		loc_6AE20
-		SEC
-		BCS		loc_6AE32
-loc_6AE20:
-		LDA		_acting_enemy
-		STA		byte_59
-		JSR		_b4_s3
-		LDX		byte_5A
-		LDA		#0
-		STA		byte_6A77,X
-		SEC
-		BCS		loc_6AE32
-loc_6AE31:
-		CLC
-loc_6AE32:
-		PLA
-		STA		_acting_enemy
-		RTS
+sub_6AE36:				; CODE XREF: _b4_s0+37-p
+		LDY		#0		; code used at a000
+loc_6AE38:				; CODE XREF: sub_6AE36+18-j
+		TYA				; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_73C,X	; code used as ind data	at a000
+		AND		byte_73D,X	; code used as ind data	at a000
+		BMI		loc_6AE4B	; code used as ind data	at a000
+		LDA		byte_54C,Y	; code used at a000
+		ORA		#$70       ; code used at a000
+		STA		byte_54C,Y	; code used at a000
+loc_6AE4B:				; CODE XREF: sub_6AE36+B-j
+		INY				; code used at a000
+		CPY		#4		; code used at a000
+		BNE		loc_6AE38	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AE36:
-		LDY		#0
-loc_6AE38:
-		TYA
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		_players_status+1,X
-		BMI		loc_6AE4B ; branch if player is ALIVE?
-		LDA		byte_54C,Y ; set the no-action flag
-		ORA		#$70
-		STA		byte_54C,Y
-loc_6AE4B:
-		INY
-		CPY		#4
-		BNE		loc_6AE38
-		RTS
+sub_6AE51:				; CODE XREF: _b4_s0+3A-p
+		LDY		#0		; code used at a000
+loc_6AE53:				; CODE XREF: sub_6AE51+18-j
+		TYA				; code used as ind data	at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_530,X	; code used as ind data	at a000
+		AND		byte_531,X	; code used as ind data	at a000
+		BMI		loc_6AE66	; code used as ind data	at a000
+		LDA		byte_550,Y	; code used as ind data	at a000
+		ORA		#$70       ; code used at a000
+		STA		byte_550,Y	; code used at a000
+loc_6AE66:				; CODE XREF: sub_6AE51+B-j
+		INY				; code used as ind data	at a000
+		CPY		#8		; code used as ind data	at a000
+		BNE		loc_6AE53	; code used as ind data	at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AE51:
-		LDY		#0
-loc_6AE53:
-		TYA
-		ASL
-		TAX
-		LDA		byte_530,X
-		AND		byte_530+1,X
-		BMI		loc_6AE66
-		LDA		byte_54C+4,Y
-		ORA		#$70
-		STA		byte_54C+4,Y
-loc_6AE66:
-		INY
-		CPY		#8
-		BNE		loc_6AE53
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; Uhhh I dont understand somethings as well as I might let on
-; DING
-;
-_bs_pcAction_03_item:
-		JSR		sub_6B2FE
-		JSR		_bs_extract_target_from_move
-		STA		byte_D4
-		BPL		loc_6AE7D
-		STA		_acting_enemy
-		JSR		_b4_s12
-		STA		byte_D4
-loc_6AE7D:
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		STA		_msg_directobject_param
-		STA		word_4
-		CMP		#ITEM_FAIRY_FLUTE ; special handling for fairy flute?
-		BEQ		loc_6AE97
-		CMP		#ITEM_DREAM_RUBY ; special handling for dream ruby?
-		BEQ		loc_6AE92
-		CMP		#ITEM_SPIDERS_WEB ; special handling for spiders web?
-		BNE		loc_6AEA2 ; branch if not spiders web
-; must be spiders web ?
-loc_6AE92:
+sub_6AE6C:				; DATA XREF: BANK4:BE30-o
+		JSR		sub_6B2FE	; ind code used	at a000
+		JSR		sub_6B2A3	; code used at a000
+		STA		byte_D4		; code used at a000
+		BPL		loc_6AE7D	; code used at a000
+		STA		byte_64		; code used at a000
+		JSR		_b4_s12		; code used at a000
+		STA		byte_D4		; code used at a000
+loc_6AE7D:				; CODE XREF: sub_6AE6C+8-j
+		LDX		byte_51		; code used at a000
+		LDA		byte_558,X	; code used at a000
+		STA		byte_D3		; code used at a000
+		STA		word_4		; code used at a000
+		CMP		#$70       ; code used at a000
+		BEQ		loc_6AE97	; code used at a000
+		CMP		#$5B       ; code used at a000
+		BEQ		loc_6AE92	; code used at a000
+		CMP		#$74       ; code used at a000
+		BNE		loc_6AEA2	; code used at a000
+loc_6AE92:				; CODE XREF: sub_6AE6C+20-j
 		LDA		#$10
-		JSR		_bs_set_battleflag_567
-loc_6AE97:
+		JSR		sub_6B2F7
+loc_6AE97:				; CODE XREF: sub_6AE6C+1C-j
 		LDA		word_4
-		CMP		#ITEM_FAIRY_FLUTE ; test again for fairy flute?
-		BNE		loc_6AEA2 ; standard handling
-; must be fairy flute (puts enemy to sleep)
-		LDA		#BGM_JINGLE_FAIRY_FLUTE
-		JSR		_bs_play_jingle
-
-; this is some really weird logic
-; Y will be the current index in a table of 'battle item effects'
-; X will be the current index looping through all possible items
-; as we loop through X, each time we find an item useful in battle, we 
-; 1. increment Y
-; 2. check if X == the item we were looking for
-; if it was the item we were looking for, then execute its special effect
-; otherwise keep going, and eventually run out of items and fail (we'll never find our item again once we pass it with X)
-; whats the purpose of all this? to compress 128 byte item tables down to the size of the number of items usable in battle. saves a few hundred bytes I guess.
-loc_6AEA2:
-		LDX		#0
-		LDY		#0
-loc_6AEA6:
-		LDA		#_b0_d42_item_use_effects_list_fidx
-		JSR		_sys0_byte_read_x
-		AND		#$80
-		BMI		loc_6AEBA
-loc_6AEAF:
-		INX
-		CPX		#$7F ; some kind of sanity check to stop at the end of the possible items
-		BNE		loc_6AEA6 ; loop back up..
-; the only way "nothing happens" is if we made it through the list completely??
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$03 ; "name uses the item"
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$40 ; "but nothing happens" BREAK
-
-loc_6AEBA:
-		INY
-		CPX		word_4 ; did Y = the target item?
-		BNE		loc_6AEAF ; nope, branch up
-; done with loop
-
-		DEY
-		LDA		_bs_item_use_msg_tbl,Y ; get a basic message to be displayed for how you wield the item
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
-		CPY		#$B
-		BCS		loc_6AED0 ; BCS->JAE - branch if we're >= #$B (the length of _bs_weapon_effect_msg_tbl)
-		LDA		_bs_weapon_effect_msg_tbl,Y
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
-loc_6AED0:
-		CPY		#4
-		BNE		loc_6AED7
+		CMP		#$70 
+		BNE		loc_6AEA2
+		LDA		#$1C
+		JSR		sub_6B0DB
+loc_6AEA2:				; CODE XREF: sub_6AE6C+24-j
+					; sub_6AE6C+2F-j
+		LDX		#0		; code used at a000
+		LDY		#0		; code used at a000
+loc_6AEA6:				; CODE XREF: sub_6AE6C+46-j
+		LDA		#$90       ; code used at a000
+		JSR		_get_syscall0_data_byte_X ; code used at a000
+		AND		#$80       ; code used at a000
+		BMI		loc_6AEBA	; code used at a000
+loc_6AEAF:				; CODE XREF: sub_6AE6C+51-j
+		INX				; code used at a000
+		CPX		#$7F       ; code used at a000
+		BNE		loc_6AEA6	; code used at a000
+		BRK
+		.BYTE 3, $F7		; _syscall0F
+		BRK
+		.BYTE $40, $F		; _syscall10
+loc_6AEBA:				; CODE XREF: sub_6AE6C+41-j
+		INY				; code used at a000
+		CPX		word_4		; code used at a000
+		BNE		loc_6AEAF	; code used at a000
+		DEY				; code used at a000
+		LDA		byte_6B23D,Y	; code used at a000
+		JSR		_b4_s8		; code used at a000
+		CPY		#$B		; code used at a000
+		BCS		loc_6AED0	; code used at a000
+		LDA		byte_6B265,Y	; code used at a000
+		JSR		_b4_s8		; code used at a000
+loc_6AED0:				; CODE XREF: sub_6AE6C+5C-j
+		CPY		#4		; code used at a000
+		BNE		loc_6AED7	; code used at a000
 		JSR		_b4_sB
-loc_6AED7:
-		LDA		_bs_item_effect_tbl,Y
-		STA		byte_49 ; patch the effect as if it were a fake spell (41 for medical herb)
-		LDA		#_b0_d42_item_use_effects_list_fidx ; load info about the item - is it consumable?
-		JSR		_sys0_byte_read_x
-		AND		#4
-		BEQ		loc_6AEEC
-		TXA
-		JSR		_b4_s20
-		JSR		_sram_b0_s2A_player_inventory_item_remove
-loc_6AEEC:
-		JMP		.bs_player_item_as_chant ; TAILCALL
+loc_6AED7:				; CODE XREF: sub_6AE6C+66-j
+		LDA		byte_6B270,Y	; code used at a000
+		STA		byte_49		; code used at a000
+		LDA		#$90       ; code used at a000
+		JSR		_get_syscall0_data_byte_X ; code used at a000
+		AND		#4		; code used at a000
+		BEQ		loc_6AEEC	; code used at a000
+		TXA				; code used at a000
+		JSR		_b4_s20		; code used at a000
+		JSR		_sram_bank0_sub2A ; code used at a000
+loc_6AEEC:				; CODE XREF: sub_6AE6C+77-j
+		JMP		loc_697AA	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_36:
-		LDA		#<[sub_6AEFE]
+sub_6AEEF:				; DATA XREF: BANK4:BE84-o
+		LDA		off_6AEFC
 		STA		word_3E
-		LDA		#>[sub_6AEFE]
+		LDA		off_6AEFC+1
 		STA		word_3E+1
-		JMP		_bs_action_foreach_live_player
+		JMP		sub_694C1
+off_6AEFC:
+		.WORD sub_6AEFE		; DATA XREF: sub_6AEEF-r sub_6AEEF+5-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AEFE:
+sub_6AEFE:				; DATA XREF: BANK4:off_6AEFC-o
 		JSR		loc_69D3D
-		JMP		.bs_action_foreach_live_player_continue
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_various:
-		LDX		_bs_curr_actor
+sub_6AF04:				; DATA XREF: BANK4:BE86-o
+		LDX		byte_51
 		LDA		byte_558,X
 		STA		byte_42
 		JMP		sub_6B076
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_wizards_ring:
-		LDA		#$19
-		JSR		_b4_sF_rand_mul_A
-		ADC		#$A
-		STA		byte_CF
-		LDA		#0
-		STA		byte_D0
-		JSR		_sram_b0_s8_player_MP_add
-		JSR		_b4_s6_display_bs_status_wnd
-		JSR		_rand
+sub_6AF0E:				; DATA XREF: BANK4:BE88-o
+		LDA		#$19		; ind code used	at a000
+		JSR		_b4_sF		; code used at a000
+		ADC		#$A		; code used at a000
+		STA		byte_CF		; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_D0		; code used at a000
+		JSR		_sram_bank0_sub8 ; code	used at	a000
+		JSR		_b4_s6		; code used at a000
+		JSR		sub_1743B8	; code used at a000
+loc_6AF24:				; code used at a000
 		CMP		#$19
-		BCS		locret_6AF33
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$A6 ; "the ring silently crumbles into pieces"
-		LDA		#ITEM_WIZARDS_RING
+		BCS		locret_6AF33	; code used at a000
+		BRK
+		.BYTE $A6, $F7		; _syscall0F
+		LDA		#$4E 
 		JSR		_b4_s20
-		JMP		_sram_b0_s2A_player_inventory_item_remove
-locret_6AF33:
-		RTS
+		JMP		_sram_bank0_sub2A
+locret_6AF33:				; CODE XREF: sub_6AF0E+18-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_black_pepper:
-		LDA		#<[sub_6AF53]
-		LDX		#>[sub_6AF53]
-		JSR		_store_AX_in_3E
-		JSR		_bs_action_foreach_live_player
-		LDA		#<[sub_6AF5C]
+sub_6AF34:				; DATA XREF: BANK4:BE8A-o
+		LDA		off_6AF4F
+		LDX		off_6AF4F+1
+		JSR		sub_6BBD0
+		JSR		sub_694C1
+		LDA		off_6AF51
 		STA		word_40
-		LDA		#>[sub_6AF5C]
+		LDA		off_6AF51+1
 		STA		word_40+1
 		LDA		#0
 		JMP		sub_6A3B1
+off_6AF4F:
+		.WORD sub_6AF53		; DATA XREF: sub_6AF34-r sub_6AF34+3-r
+off_6AF51:
+		.WORD sub_6AF5C		; DATA XREF: sub_6AF34+C-r
+					; sub_6AF34+11-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AF53:
+sub_6AF53:				; DATA XREF: BANK4:off_6AF4F-o
 		JSR		sub_6B3D2
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$9C ; "name sneezes!"
-		JMP		.bs_action_foreach_live_player_continue
+		BRK
+		.BYTE $9C, $F7		; _syscall0F
+		JMP		loc_694D2
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AF5C:
+sub_6AF5C:				; DATA XREF: BANK4:off_6AF51-o
 		JSR		sub_6B5B7
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$9C ; "name sneezes!"
+		BRK
+		.BYTE $9C, $F7		; _syscall0F
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_dream_ruby:
-		JSR		_bs_extract_target_from_move
+sub_6AF65:				; DATA XREF: BANK4:BE8C-o
+		JSR		sub_6B2A3
 		STA		byte_CE
-		JMP		_bs_emove_scorchingbreath_foreach_cb
+		JMP		sub_68E69
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_strength_seed:
-		JSR		_bs_get_current_actor_number
+sub_6AF6D:				; DATA XREF: BANK4:BE8E-o
+		JSR		sub_6B2B3
 		TAX
-		LDA		_players_STR,X
+		LDA		byte_704,X
 		JSR		sub_6AFB3
-		STA		_players_STR,X
+		STA		byte_704,X
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_agility_seed:
-		JSR		_bs_get_current_actor_number
+sub_6AF7B:				; DATA XREF: BANK4:BE90-o
+		JSR		sub_6B2B3
 		TAX
-		LDA		_players_AGI,X
+		LDA		byte_708,X
 		JSR		sub_6AFB3
-		STA		_players_AGI,X
+		STA		byte_708,X
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_intelligence_seed:
-		JSR		_bs_get_current_actor_number
+sub_6AF89:				; DATA XREF: BANK4:BE96-o
+		JSR		sub_6B2B3
 		TAX
-		LDA		_players_INT,X
+		LDA		byte_70C,X
 		JSR		sub_6AFB3
-		STA		_players_INT,X
+		STA		byte_70C,X
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_luck_seed:
-		JSR		_bs_get_current_actor_number
+sub_6AF97:				; DATA XREF: BANK4:BE94-o
+		JSR		sub_6B2B3
 		TAX
-		LDA		_players_LUCK,X
+		LDA		byte_710,X
 		JSR		sub_6AFB3
-		STA		_players_LUCK,X
+		STA		byte_710,X
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_vitality_seed:
-		JSR		_bs_get_current_actor_number
+sub_6AFA5:				; DATA XREF: BANK4:BE92-o
+		JSR		sub_6B2B3
 		TAX
-		LDA		_players_VIT,X
+		LDA		byte_714,X
 		JSR		sub_6AFB3
-		STA		_players_VIT,X
+		STA		byte_714,X
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AFB3:
+sub_6AFB3:				; CODE XREF: sub_6AF6D+7-p sub_6AF7B+7-p
+					; sub_6AF89+7-p	sub_6AF97+7-p
+					; sub_6AFA5+7-p
 		PHA
-		JSR		_rand
+		JSR		sub_1743B8
 		AND		#1
 		ADC		#1
-		JSR		_set_msg_number_parameter_F8_equ_A
+		JSR		sub_6B2CF
 		PLA
 		CLC
-		ADC		_msg_number_parameter_F8
+		ADC		byte_63F
 		BCC		loc_6AFC7
-		LDA		#$FF ; clamp at #$FF
-loc_6AFC7:
+		LDA		#$FF
+loc_6AFC7:				; CODE XREF: sub_6AFB3+10-j
 		PHA
 		LDA		byte_49
 		CLC
-		ADC		#$65
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
+		ADC		#$65 
+		JSR		_b4_s8
 		PLA
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_acorns_of_life:
-		JSR		_rand
+sub_6AFD2:				; DATA XREF: BANK4:BE98-o
+		JSR		sub_1743B8
 		AND		#3
 		CLC
 		ADC		#2
 		STA		word_4
-		JSR		_bs_get_current_actor_number
+		JSR		sub_6B2B3
 		ASL
 		TAX
 		CLC
-		LDA		_players_MHP,X
+		LDA		byte_724,X
 		ADC		word_4
-		STA		_players_MHP,X
+		STA		byte_724,X
 		BCC		loc_6AFEF
-		INC		_players_MHP+1,X
-loc_6AFEF:
+		INC		byte_725,X
+loc_6AFEF:				; CODE XREF: sub_6AFD2+18-j
 		LDA		word_4
-		JSR		_set_msg_number_parameter_F8_equ_A
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$A8 ; "the maximum HP goes up # points"
+		JSR		sub_6B2CF
+		BRK
+		.BYTE $A8, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_medical_herb:
-		LDA		#$F
-		JSR		_b4_sF_rand_mul_A
-		ADC		#$23
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
-		JMP		.bs_spell_heal_single_precomputed
+sub_6AFF7:				; DATA XREF: BANK4:BE9A-o
+		LDA		#$F		; ind code used	at a000
+		JSR		_b4_sF		; code used at a000
+		ADC		#$23       ; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#0		; code used at a000
+		STA		word_4+1	; code used at a000
+		JMP		loc_69BA3	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-nullsub_12:
+nullsub_12:				; DATA XREF: BANK4:BE9C-o
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_silver_harp:
-		LDA		#BGM_JINGLE_SILVER_HARP
-		JSR		_bs_play_jingle
-		LDA		#<[sub_6B01E]
+sub_6B008:				; DATA XREF: BANK4:BE9E-o
+		LDA		#$1B
+		JSR		sub_6B0DB
+		LDA		off_6B01C
 		STA		word_40
-		LDA		#>[sub_6B01E]
+		LDA		off_6B01C+1
 		STA		word_40+1
 		LDA		#0
 		JMP		sub_6A3B1
+off_6B01C:
+		.WORD sub_6B01E		; DATA XREF: sub_6B008+5-r sub_6B008+A-r
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B01E:
+sub_6B01E:				; DATA XREF: BANK4:off_6B01C-o
 		JSR		sub_6B5B7
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$B0 ; "<name><-N> is delighted."
+		BRK
+		.BYTE $B0, $F7		; _syscall0F
 		JMP		sub_6A3CB
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_fake_spell_sphere_of_light:
-		LDA		byte_6A6F
-		CMP		#$85
-		BNE		loc_6B048
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$B1 ; "The ball glows even more brightly."
-		FARX	_bA_s8_ball_of_light_fx
-		JSR		_b4_sB
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$B2 ; "The thread of light twines around the Archfiend and removes his robe of darkness."
-		JSR		_b4_s5_do_message_speed_delay
-		JSR		_b4_s5_do_message_speed_delay
-		LDA		#$86
-		STA		_enemy_roster_index_list
-		JMP		_b4_s26
-loc_6B048:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$40 ; "But nothing happens!"
+sub_6B027:				; DATA XREF: BANK4:BEA0-o
+		LDA		byte_6A6F	; ind code used	at a000
+		CMP		#$85       ; code used at a000
+		BNE		loc_6B048	; code used at a000
+		BRK
+		.BYTE $B1, $F7		; _syscall0F
+		BRK
+		.BYTE $78, $17		; ofs 0x000f8010, -> dst _bA_s8
+		JSR		_b4_sB		; code used at a000
+		BRK
+		.BYTE $B2, $F7		; _syscall0F
+		JSR		_b4_s5		; code used at a000
+		JSR		_b4_s5		; code used at a000
+		LDA		#$86       ; code used at a000
+		STA		_enemy_roster_index_list ; code	used at	a000
+		JMP		_b4_s26		; code used at a000
+loc_6B048:				; CODE XREF: sub_6B027+5-j
+		BRK
+		.BYTE $40, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-; Dude, this is amazingly complicated for such a silly thing
-; Ultimately it reads some traits of the target enemy to determine how likely it is to work
-;
-_bs_fake_spell_fairy_water:
-		JSR		_bs_extract_target_from_move
-		BPL		loc_6B071 ; branch if the target is a player (nothing happens)
-		JSR		_bs_some_attack_command
+sub_6B04B:				; DATA XREF: BANK4:BEA2-o
+		JSR		sub_6B2A3
+		BPL		loc_6B071
+		JSR		sub_6AABA
 		LDA		#$14
-		JSR		_b4_sF_rand_mul_A
-		ADC		#$E ; effectively, [0,19] + 14
+		JSR		_b4_sF
+		ADC		#$E
 		STA		word_4
 		LDA		#0
 		STA		word_4+1
 		LDA		word_6
-		STA		_acting_enemy
+		STA		byte_64
 		JSR		sub_6B5B7
-		LDA		#$D ; seems to be a probability (maybe?)
-		JSR		sub_6A337 ; determines whether it has any effect...
-		BCC		loc_6B073 ; BCC->JB - branch down if we failed the random chance
-		JMP		loc_6A42E
-loc_6B071:
-		STA		byte_D2
-loc_6B073:
-		JMP		_bs_it_has_no_effect_msg
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B076:
-		LDA		byte_42
-		STA		_msg_directobject_param
-		JSR		_bs_get_current_actor_number
-
-;; FALLTHROUGH ;;
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s1F:
-		ASL
-		ASL
-		ASL
-		TAX
-		LDA		#8
-		STA		word_4
-loc_6B085:
-		LDA		_players_inventory_list,X
-		CMP		#$FF
-		BEQ		loc_6B092
-		AND		#$7F
-		CMP		byte_42
-		BEQ		loc_6B098
-loc_6B092:
-		INX
-		DEC		word_4
-		BNE		loc_6B085
-		RTS
-loc_6B098:
-		LDA		_players_inventory_list,X
-		ORA		#$80 ; equip it?
-		STA		_players_inventory_list,X
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s20:
-		STA		word_4
-		LDA		byte_CE
-		ASL
-		ASL
-		ASL
-		TAX
-		LDY		#0
-loc_6B0AB:
-		LDA		_players_inventory_list,X
-		CMP		word_4
-		BEQ		loc_6B0B6
-		INX
-		INY
-		BNE		loc_6B0AB
-loc_6B0B6:
-		STY		byte_CF
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; A: item to check for
-;
-_bs_check_inventory:
-		STA		byte_CF
-		FARX	_b0_s45_check_if_item_equipped
-		LDA		word_4
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-_bs_pcAction_06_equip_attack:
-		LDA		#0
-		STA		byte_42
-		FARX	_b0_s63_player_unequip_all_type_items
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		STA		byte_42
-		JSR		sub_6B076
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$06 ; "name grabs the item"
-		JSR		_b4_sA_clear_chatbox
-		JMP		_bs_pcAction_00_attack
-
-; =============== S U B	R O U T	I N E =======================================
-_bs_play_jingle
-		FARX	_bB_s3_apu_load
-		FARX	_bB_s7_apu_wait
-		SYSX	_apu_load,BGM_BATTLE
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; seems to return CF=1 if the player is immobilized by a curse debuff
-;
-sub_6B0E5:
-		JSR		_sram_b0_s1E_player_equipped_item_get
-		LDY		#7 ; test for ~7 equipped items?
-loc_6B0EA:
-		DEY
-		BMI		.bs_test_armor_of_hades ; bail if we underflowed
-		LDA		word_4 ; load equipped weapon
-		CMP		byte_6B156,Y
-		BNE		loc_6B0EA ; loop again
-; found matching weapon:
-		LDA		byte_6B15D,Y ; load buff/debuff flags for that weapon
-		STY		byte_CF
-		DEY
-		STY		byte_D0
-		BPL		loc_6B109 ; branch if we were positive - IOW, matching weapon was not SWORD_OF_DESTRUCTION
-		JSR		loc_6B142 ; store buff/debuff flags and test armor of hades
-		BCS		locret_6B108 ; branch if we were struck by immobilization (and return true for immobilization)
-		JSR		_rand
-		CMP		#$C0 ; try a 75% chance for further immobilization ? ?
-locret_6B108:
-		RTS
-
-loc_6B109:
-		BNE		loc_6B118
-		LDA		#3
-		STA		byte_CF
-		JSR		_sram_b0_s9_player_MP_subtract
-		JSR		_b4_s6_display_bs_status_wnd
-		JMP		.bs_test_armor_of_hades
-
-loc_6B118:
-		CPY		#4
-		BCC		loc_6B142
-		JSR		_bs_extract_target_from_move
-		BPL		.bs_test_armor_of_hades
-		CPY		#4
-		BNE		loc_6B132
-		STA		_acting_enemy
 		LDA		#$D
 		JSR		sub_6A337
-		CMP		#$4E
-		BCS		.bs_test_armor_of_hades
-		BCC		loc_6B140 ; UNCONDITIONAL
-
-loc_6B132:
-		TAX
-		LDA		byte_6A73,X ; loads.. what? the enemy type?
-
-; setup a ~6 times loop checking to see if the target enemy is a dragon
-		LDY		#6
-loc_6B138:
-		DEY
-		BMI		.bs_test_armor_of_hades ; branch if Y underflowed
-		CMP		_bs_dragon_types_tbl,Y 
-		BNE		loc_6B138
-loc_6B140:
-		LDA		#ATTACK_BUFF_FLAG_RACIAL_WEAKNESS ; prepare to set flag for bonus damage, I think
-
-loc_6B142: ; <--- subroutine call target!
-		JSR		_bs_incorporate_attackbuff
-.bs_test_armor_of_hades:
-		JSR		_sram_b0_s1E_player_equipped_item_get
-		LDA		word_4+1 ; fetch equipped armor
-		CMP		#ITEM_EARMOR_OF_HADES
-		BNE		loc_6B154
-		JSR		_rand
-		CMP		#$AA ; random chance for curse debuff immobilization?
-		RTS
-
-loc_6B154:
-		CLC
-		RTS
-
-byte_6B156:
-		.BYTE	#ITEM_ESWORD_OF_DESTRUCTION
-		.BYTE	#ITEM_ESTAFF_OF_FORCE
-		.BYTE	#ITEM_EPOISON_NEEDLE
-		.BYTE	#ITEM_EDEMON_AXE
-		.BYTE	#ITEM_EMULTIEDGE_SWORD
-		.BYTE	#ITEM_EZOMBIE_SLASHER
-		.BYTE	#ITEM_EDRAGON_KILLER
-
-; attack passive buff/debuff flags for each (but not all?) of the above
-byte_6B15D:
-		.BYTE	 #ATTACK_BUFF_HIGHER_CRIT
-		.BYTE	 #ATTACK_BUFF_NONE
-		.BYTE	 #ATTACK_BUFF_POISON_NEEDLE
-		.BYTE	 (#ATTACK_BUFF_DEMON_AXE | #ATTACK_BUFF_HIGHER_CRIT)
-		.BYTE	 #ATTACK_BUFF_MULTI_EDGE
-    ; zombie slasher? apparently theres other logic to make sure these dont get used. why are they in the buffed weapon list anyway? is it because of monster racial bonuses?
-    ; dragon killer?
-
-_bs_dragon_types_tbl:
-		.BYTE	#ENEMY_SNOW_DRAGON
-		.BYTE	#ENEMY_SALAMANDER
-		.BYTE	#ENEMY_GREEN_DRAGON
-		.BYTE	#ENEMY_SKY_DRAGON
-		.BYTE	#ENEMY_SCALGON
-		.BYTE	#ENEMY_PUTREGON
+		BCC		loc_6B073
+		JMP		loc_6A42E
+loc_6B071:				; CODE XREF: sub_6B04B+3-j
+		STA		byte_D2
+loc_6B073:				; CODE XREF: sub_6B04B+21-j
+		JMP		sub_6B3D8
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_incorporate_attackbuff:
-		ORA		_attack_buff_flags
-		STA		_attack_buff_flags
-		CLC
+sub_6B076:				; CODE XREF: sub_6AF04+7-j sub_6B0C1+E-p
+		LDA		byte_42		; code used at a000
+		STA		byte_D3		; code used at a000
+		JSR		sub_6B2B3	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s1F:				; CODE XREF: sub_B143+1B-P
+					; DATA XREF: BANK4:803E-o
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		#8		; code used at a000
+		STA		word_4		; code used at a000
+loc_6B085:				; CODE XREF: _b4_s1F+18-j
+		LDA		byte_77C,X	; code used at a000
+		CMP		#$FF		; code used at a000
+		BEQ		loc_6B092	; code used at a000
+		AND		#$7F       ; code used at a000
+		CMP		byte_42		; code used at a000
+		BEQ		loc_6B098	; code used at a000
+loc_6B092:				; CODE XREF: _b4_s1F+D-j
+		INX				; code used at a000
+		DEC		word_4		; code used at a000
+		BNE		loc_6B085	; code used at a000
+		RTS
+loc_6B098:				; CODE XREF: _b4_s1F+13-j
+		LDA		byte_77C,X	; code used at a000
+		ORA		#$80       ; code used at a000
+		STA		byte_77C,X	; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s20:				; CODE XREF: sub_B16B+20-P sub_68F73+5-p
+					; sub_6AE6C+7A-p sub_6AF0E+1F-p
+					; DATA XREF: BANK4:8040-o
+		STA		word_4		; code used at a000
+		LDA		byte_CE		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDY		#0		; code used at a000
+loc_6B0AB:				; CODE XREF: _b4_s20+13-j
+		LDA		byte_77C,X	; code used at a000
+		CMP		word_4		; code used at a000
+		BEQ		loc_6B0B6	; code used at a000
+		INX				; code used at a000
+		INY				; code used at a000
+		BNE		loc_6B0AB	; code used at a000
+loc_6B0B6:				; CODE XREF: _b4_s20+F-j
+		STY		byte_CF		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B0B9:				; CODE XREF: sub_68F21+2F-p
+					; sub_68F21+41-p sub_68F7E+2-p
+					; sub_68FF8+27-p sub_694DA+3D-p
+		STA		byte_CF		; code used at a000
+		BRK
+		.BYTE $9C, 7		; ofs 0x0000808a, -> dst _b0_s45
+		LDA		word_4		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B0C1:				; DATA XREF: BANK4:BE36-o
+		LDA		#0		; ind code used	at a000
+		STA		byte_42		; code used at a000
+		BRK
+		.BYTE $30, $17		; ofs 0x000080c6, -> dst _b0_s63
+		LDX		byte_51		; code used at a000
+		LDA		byte_558,X	; code used at a000
+		STA		byte_42		; code used at a000
+		JSR		sub_6B076	; code used at a000
+		BRK
+		.BYTE 6, $F7		; _syscall0F
+		JSR		_b4_sA		; code used at a000
+		JMP		sub_695C6	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B0DB:				; CODE XREF: sub_6AE6C+33-p
+					; sub_6B008+2-p
+		BRK
+		.BYTE $A0, 7		; ofs 0x00020006, -> dst _b1_s3_far_apu_load
+		BRK
+		.BYTE $F0, 7		; ofs 0x00020020, -> dst _b1_s10
+		BRK
+		.BYTE $10, $2F		; _syscall12
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B170:
-		LDX		_bs_curr_actor
-		LDY		byte_558,X
-loc_6B175:
-		LDA		word_4
-		STA		byte_59
-		LDA		word_4+1
-		STA		byte_5A
-		TYA
-		PHA
-		JSR		_sram_b0_s1E_player_equipped_item_get
-		PLA
-		TAY
-		LDA		word_4+1 ; load equipped armor
-		CPY		#$13
-		BCC		loc_6B18E
-		CMP		#ITEM_EARMOR_OF_HADES
-		BEQ		loc_6B1D2
-loc_6B18E:
-		CMP		#ITEM_EWATER_FLYING_CLOTH
-		BEQ		loc_6B1B2
-		CMP		#ITEM_EARMOR_OF_RADIANCE
-		BEQ		loc_6B1B2
-		CPY		#$13 ; huh?
-		BCC		loc_6B1A4
-		CMP		#ITEM_EMAGIC_ARMOR
-		BEQ		loc_6B1B2
-		CMP		#ITEM_ESACRED_ROBE
-		BEQ		loc_6B1B2
-		BNE		loc_6B1DB
-loc_6B1A4:
-		LDX		word_6 ; load equipped shield
-		CPX		#ITEM_ESHIELD_OF_HEROES
-		BEQ		loc_6B1B2
-		CPY		#$D
-		BCS		loc_6B1DB
-		CMP		#ITEM_EDRAGON_MAIL
-		BNE		loc_6B1DB
-loc_6B1B2:
-		CPY		#$13
-		BCS		loc_6B1C1
-		LDA		byte_CE
-		ASL
-		TAX
-		LDA		_players_status,X
-		AND		#4
-		BNE		loc_6B1DB
-loc_6B1C1:
-		LDX		#byte_59
-		LDA		#2
-		JSR		_mul16_by_8
+sub_6B0E5:				; CODE XREF: sub_69604+E-p
+		JSR		_sram_bank0_sub1E ; code used at a000
+		LDY		#7		; code used at a000
+loc_6B0EA:				; CODE XREF: sub_6B0E5+D-j
+		DEY				; code used at a000
+		BMI		loc_6B145	; code used at a000
+		LDA		word_4		; code used at a000
+		CMP		byte_6B156,Y	; code used at a000
+		BNE		loc_6B0EA	; code used at a000
+		LDA		byte_6B15D,Y	; code used at a000
+		STY		byte_CF		; code used at a000
+		DEY				; code used at a000
+		STY		byte_D0		; code used at a000
+loc_6B0FC:				; code used at a000
+		BPL		loc_6B109
+		JSR		loc_6B142
+		BCS		locret_6B108
+		JSR		sub_1743B8
+		CMP		#$C0 
+locret_6B108:				; CODE XREF: sub_6B0E5+1C-j
+		RTS
+loc_6B109:				; CODE XREF: sub_6B0E5:loc_6B0FC-j
+		BNE		loc_6B118	; code used at a000
 		LDA		#3
-		JSR		_div16_by_8
-		INC		byte_59
-		JMP		loc_6B1DB
-loc_6B1D2:
+		STA		byte_CF
+		JSR		_sram_bank0_sub9
+		JSR		_b4_s6
+		JMP		loc_6B145
+loc_6B118:				; CODE XREF: sub_6B0E5:loc_6B109-j
+		CPY		#4		; code used at a000
+		BCC		loc_6B142	; code used at a000
+		JSR		sub_6B2A3
+		BPL		loc_6B145
+		CPY		#4
+		BNE		loc_6B132
+		STA		byte_64
+		LDA		#$D
+		JSR		sub_6A337
+		CMP		#$4E 
+		BCS		loc_6B145
+		BCC		loc_6B140
+loc_6B132:				; CODE XREF: sub_6B0E5+3E-j
+		TAX
+		LDA		byte_6A73,X
+		LDY		#6
+loc_6B138:				; CODE XREF: sub_6B0E5+59-j
+		DEY
+		BMI		loc_6B145
+		CMP		byte_6B162,Y
+		BNE		loc_6B138
+loc_6B140:				; CODE XREF: sub_6B0E5+4B-j
+		LDA		#$10
+loc_6B142:				; CODE XREF: sub_6B0E5+19-p
+					; sub_6B0E5+35-j
+		JSR		sub_6B168	; code used at a000
+loc_6B145:				; CODE XREF: sub_6B0E5+6-j
+					; sub_6B0E5+30-j sub_6B0E5+3A-j
+					; sub_6B0E5+49-j sub_6B0E5+54-j
+		JSR		_sram_bank0_sub1E ; code used at a000
+		LDA		word_4+1	; code used at a000
+		CMP		#$AD       ; code used at a000
+		BNE		loc_6B154	; code used at a000
+		JSR		sub_1743B8
+		CMP		#$AA 
+		RTS
+loc_6B154:				; CODE XREF: sub_6B0E5+67-j
+		CLC				; code used at a000
+		RTS				; code used at a000
+byte_6B156:
+		.BYTE $93,$95,$88,$8F,$94,$97,$9E ; DATA XREF: sub_6B0E5+A-r
+					; data used at a000
+byte_6B15D:
+		.BYTE	2,  0,$80, $A,	4 ; DATA XREF: sub_6B0E5+F-r
+byte_6B162:
+		.BYTE $5B,$67,$7C,$3A,$71,$7E ;	DATA XREF: sub_6B0E5+56-r
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B168:				; CODE XREF: sub_6B0E5:loc_6B142-p
+					; sub_6B1E8+47-p sub_6B1E8+4F-p
+		ORA		byte_575	; code used at a000
+		STA		byte_575	; code used at a000
+		CLC				; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B170:				; CODE XREF: sub_6A579-p
+		LDX		byte_51		; code used at a000
+		LDY		byte_558,X	; code used at a000
+loc_6B175:				; CODE XREF: sub_6B1E4+2-j
+		LDA		word_4		; code used at a000
+		STA		byte_59		; code used at a000
+		LDA		word_4+1	; code used at a000
+		STA		byte_5A		; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		_sram_bank0_sub1E ; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		LDA		word_4+1	; code used at a000
+		CPY		#$13		; code used at a000
+		BCC		loc_6B18E	; code used at a000
+		CMP		#$AD       ; code used at a000
+		BEQ		loc_6B1D2	; code used at a000
+loc_6B18E:				; CODE XREF: sub_6B170+18-j
+		CMP		#$AE       ; code used at a000
+		BEQ		loc_6B1B2	; code used at a000
+		CMP		#$A8       ; code used at a000
+		BEQ		loc_6B1B2	; code used at a000
+		CPY		#$13		; code used at a000
+		BCC		loc_6B1A4	; code used at a000
+		CMP		#$A6       ; code used at a000
+		BEQ		loc_6B1B2	; code used at a000
+		CMP		#$AC       ; code used at a000
+		BEQ		loc_6B1B2	; code used at a000
+		BNE		loc_6B1DB	; code used at a000
+loc_6B1A4:				; CODE XREF: sub_6B170+28-j
+		LDX		word_6		; code used at a000
+		CPX		#$BB       ; code used at a000
+		BEQ		loc_6B1B2	; code used at a000
+		CPY		#$D		; code used at a000
+		BCS		loc_6B1DB	; code used at a000
+		CMP		#$B5       ; code used at a000
+		BNE		loc_6B1DB	; code used at a000
+loc_6B1B2:				; CODE XREF: sub_6B170+20-j
+					; sub_6B170+24-j sub_6B170+2C-j
+					; sub_6B170+30-j sub_6B170+38-j
+		CPY		#$13		; code used at a000
+		BCS		loc_6B1C1	; code used at a000
+		LDA		byte_CE		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_73C,X	; code used at a000
+		AND		#4		; code used at a000
+		BNE		loc_6B1DB	; code used at a000
+loc_6B1C1:				; CODE XREF: sub_6B170+44-j
+		LDX		#byte_59	; code used at a000
+		LDA		#2		; code used at a000
+		JSR		_mul16_to_8	; code used at a000
+		LDA		#3		; code used at a000
+		JSR		_div16_to_8	; code used at a000
+		INC		byte_59		; code used at a000
+		JMP		loc_6B1DB	; code used at a000
+loc_6B1D2:				; CODE XREF: sub_6B170+1C-j
 		LDX		#byte_59
 		LDA		#4
-		JSR		_div16_by_8
+		JSR		_div16_to_8
 		INC		byte_59
-loc_6B1DB:
-		LDA		byte_59
-		STA		word_4
-		LDA		byte_5A
-		STA		word_4+1
-		RTS
+loc_6B1DB:				; CODE XREF: sub_6B170+32-j
+					; sub_6B170+3C-j sub_6B170+40-j
+					; sub_6B170+4F-j sub_6B170+5F-j
+		LDA		byte_59		; code used at a000
+		STA		word_4		; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		word_4+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B1E4:
+sub_6B1E4:				; CODE XREF: sub_6A57F-p
 		LDY		#$13
 		BNE		loc_6B175
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B1E8:
-		LDA		word_4
-		PHA
-		LDA		word_4+1
-		PHA
-		JSR		_sram_b0_s1E_player_equipped_item_get
-		LDA		word_4+1
-		CMP		#ITEM_ECLOAK_OF_EVASION
-		BEQ		loc_6B209
-		CMP		#ITEM_ESWORDEDGE_ARMOR
-		BEQ		loc_6B211
-		LDA		word_6
-		CMP		#ITEM_ESHIELD_OF_SORROW
-		BEQ		loc_6B235
-loc_6B201:
-		CLC
-loc_6B202:
-		PLA
-		STA		word_4+1
-		PLA
-		STA		word_4
-		RTS
-loc_6B209:
-		JSR		_rand
-		CMP		#$CC ; ~80% chance
-		JMP		loc_6B202
-loc_6B211:
-		JSR		_bs_get_current_actor_number
+sub_6B1E8:				; CODE XREF: sub_68B3B+16-p
+		LDA		word_4		; code used at a000
+		PHA				; code used at a000
+		LDA		word_4+1	; code used at a000
+		PHA				; code used at a000
+		JSR		_sram_bank0_sub1E ; code used at a000
+		LDA		word_4+1	; code used as ind data	at a000
+		CMP		#$A7       ; code used as ind data at a000
+		BEQ		loc_6B209	; code used as ind data	at a000
+		CMP		#$B6       ; code used as ind data at a000
+		BEQ		loc_6B211	; code used as ind data	at a000
+		LDA		word_6		; code used as ind data	at a000
+		CMP		#$BC       ; code used as ind data at a000
+		BEQ		loc_6B235	; code used as ind data	at a000
+loc_6B201:				; CODE XREF: sub_6B1E8+2C-j
+					; sub_6B1E8+43-j sub_6B1E8+4A-j
+					; sub_6B1E8+52-j
+		CLC				; code used as ind data	at a000
+loc_6B202:				; CODE XREF: sub_6B1E8+26-j
+		PLA				; code used at a000
+		STA		word_4+1	; code used as ind data	at a000
+		PLA				; code used as ind data	at a000
+		STA		word_4		; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
+loc_6B209:				; CODE XREF: sub_6B1E8+D-j
+		JSR		sub_1743B8	; code used at a000
+		CMP		#$CC       ; code used at a000
+		JMP		loc_6B202	; code used at a000
+loc_6B211:				; CODE XREF: sub_6B1E8+11-j
+		JSR		sub_6B2B3
 		BPL		loc_6B201
 		STA		byte_10
-		LDA		_acting_enemy
+		LDA		byte_64
 		PHA
 		LDA		byte_10
-		STA		_acting_enemy
+		STA		byte_64
 		LDA		#$D
 		JSR		sub_6A337
 		PLA
-		STA		_acting_enemy
+		STA		byte_64
 		LDA		byte_59
 		CMP		#$FF
 		BEQ		loc_6B201
 		LDA		#1
-		JSR		_bs_incorporate_attackbuff
+		JSR		sub_6B168
 		JMP		loc_6B201
-loc_6B235:
-		LDA		#$20
-		JSR		_bs_incorporate_attackbuff
+loc_6B235:				; CODE XREF: sub_6B1E8+17-j
+		LDA		#$20 
+		JSR		sub_6B168
 		JMP		loc_6B201
-
-; =============== T A B	L E =================================================
-; first pass messages for using items in battle
-; $8E - "<name> raises the <item> overhead.", etc.
-;
-_bs_item_use_msg_tbl:
-		.BYTE	$8E ; ITEM_WIZARDS_WAND
-		.BYTE	$8E ; ITEM_THORS_SWORD
-		.BYTE	$8E ; ITEM_SNOWBLAST_SWORD
-		.BYTE	$8E ; ITEM_STAFF_OF_RAIN
-		.BYTE	$8E ; ITEM_STAFF_OF_REFLECTION
-		.BYTE	$8E ; ITEM_SWORD_OF_ILLUSION
-		.BYTE	$8E ; ITEM_THUNDER_SWORD
-		.BYTE	$8E ; ITEM_STAFF_OF_THUNDER
-		.BYTE	$8E ; ITEM_SWORD_OF_KINGS
-		.BYTE	$94 ; ITEM_OROCHI_SWORD
-		.BYTE	$8E ; ITEM_STAFF_OF_JUDGEMENT
-		.BYTE	$9A ; ITEM_SHIELD_OF_STRENGTH
-		.BYTE	$9F ; ITEM_SACRED_AMULET
-		.BYTE	$9F ; ITEM_RING_OF_LIFE
-		.BYTE	$9F ; ITEM_SHOES_OF_HAPPINESS
-		.BYTE	$9F ; ITEM_GOLDEN_CLAW
-		.BYTE	$9F ; ITEM_METEORITE_ARMBAND
-		.BYTE	$A5 ; ITEM_WIZARDS_RING
-		.BYTE	$9B ; ITEM_BLACK_PEPPER
-		.BYTE	$9A ; ITEM_SAGES_STONE
-		.BYTE	$9E ; ITEM_DREAM_RUBY
-		.BYTE	$03 ; ITEM_STRENGTH_SEED
-		.BYTE	$03 ; ITEM_AGILITY_SEED
-		.BYTE	$03 ; ITEM_VITALITY_SEED
-		.BYTE	$03 ; ITEM_LUCK_SEED
-		.BYTE	$03 ; ITEM_INTELLIGENCE_SEED
-		.BYTE	$A7 ; ITEM_ACORNS_OF_LIFE
-		.BYTE	$03 ; ITEM_MEDICAL_HERB
-		.BYTE	$03 ; ITEM_ANTIDOTE_HERB
-		.BYTE	$9B ; ITEM_FAIRY_WATER
-		.BYTE	$AA ; ITEM_WING_OF_WYVERN
-		.BYTE	$AB ; ITEM_LEAF_OF_WORLD_TREE
-		.BYTE	$AC ; ITEM_BLANK_6A (message dummied out)
-		.BYTE	$03 ; ITEM_FULL_MOON_HERB
-		.BYTE	$AE ; ITEM_FAIRY_FLUTE
-		.BYTE	$AF ; ITEM_SILVER_HARP
-		.BYTE	$03 ; ITEM_SPHERE_OF_LIGHT
-		.BYTE	$9B ; ITEM_POISON_MOTH_POWDER
-		.BYTE	$B3 ; ITEM_SPIDERS_WEB
-		.BYTE	$9A ; ITEM_STONES_OF_SUNLIGHT
-
-; =============== T A B	L E =================================================
-; for some reason we display these messages specially
-;
-_bs_weapon_effect_msg_tbl:
-		.BYTE	$8F ; "Fireballs burst forth from the staff." ITEM_WIZARDS_WAND
-		.BYTE	$90 ; "A deafening thunderclap rips through the air." ITEM_THORS_SWORD
-		.BYTE	$91 ; "A blast of snow storms out from the sword." ITEM_SNOWBLAST_SWORD
-		.BYTE	$97 ; "Black rain clouds engulf your foe." ITEM_STAFF_OF_RAIN
-		.BYTE	$98 ; "Ripples of light form a shining wall." ITEM_STAFF_OF_REFLECTION
-		.BYTE	$99 ; "A pink fog flows out from the sword." ITEM_SWORD_OF_ILLUSION
-		.BYTE	$92 ; "A lightning bolt bursts from the sword." ITEM_THUNDER_SWORD
-		.BYTE	$93 ; "A thunderclap peals from the staff." ITEM_STAFF_OF_THUNDER
-		.BYTE	$90 ; "A deafening thunderclap rips through the air." ITEM_SWORD_OF_KINGS
-		.BYTE	$95 ; "A blue light dances across the ground." ITEM_OROCHI_SWORD
-		.BYTE	$96 ; "The fireballs burst forth and split into pieces." ; ITEM_STAFF_OF_JUDGEMENT
-
-; =============== T A B	L E =================================================
-; for each item usable in battle, an index in the spell effect table, which includes fake spells for this purpose
-;
-_bs_item_effect_tbl:
-		.BYTE	#SPELL_BLAZE ; ITEM_WIZARDS_WAND
-  	.BYTE	#SPELL_FIREVOLT ; ITEM_THORS_SWORD
-		.BYTE	#SPELL_SNOWBLAST ; ITEM_SNOWBLAST_SWORD
-		.BYTE	#SPELL_STOPSPELL ; ITEM_STAFF_OF_RAIN
-		.BYTE	#SPELL_BOUNCE ; ITEM_STAFF_OF_REFLECTION
-		.BYTE	#SPELL_CHAOS ; ITEM_SWORD_OF_ILLUSION
-		.BYTE	#SPELL_BOOM ; ITEM_THUNDER_SWORD
-		.BYTE	#SPELL_FIREBANE ; ITEM_STAFF_OF_THUNDER
-		.BYTE	#SPELL_INFERMOST ; ITEM_SWORD_OF_KINGS
-		.BYTE	#SPELL_DEFENCE ; ITEM_OROCHI_SWORD
-		.BYTE #SPELL_INFERNOS ; ITEM_STAFF_OF_JUDGEMENT
-		.BYTE #SPELL_HEALMORE ; ITEM_SHIELD_OF_STRENGTH
-		.BYTE #ITEM_BATTLE_EFFECT_VARIOUS ; ITEM_SACRED_AMULET
-		.BYTE #ITEM_BATTLE_EFFECT_VARIOUS ; ITEM_RING_OF_LIFE
-		.BYTE #ITEM_BATTLE_EFFECT_VARIOUS ; ITEM_SHOES_OF_HAPPINESS
-		.BYTE #ITEM_BATTLE_EFFECT_VARIOUS ; ITEM_GOLDEN_CLAW
-		.BYTE	#ITEM_BATTLE_EFFECT_VARIOUS ; ITEM_METEORITE_ARMBAND
-		.BYTE	#ITEM_BATTLE_EFFECT_WIZARDS_RING ; ITEM_WIZARDS_RING
-		.BYTE	#ITEM_BATTLE_EFFECT_BLACK_PEPPER ; ITEM_BLACK_PEPPER
-		.BYTE	#SPELL_HEALUS ; ITEM_SAGES_STONE
-		.BYTE	#ITEM_BATTLE_EFFECT_DREAM_RUBY ; ITEM_DREAM_RUBY
-		.BYTE	#ITEM_BATTLE_EFFECT_STRENGTH_SEED ; ITEM_STRENGTH_SEED
-		.BYTE	#ITEM_BATTLE_EFFECT_AGILITY_SEED ; ITEM_AGILITY_SEED
-		.BYTE	#ITEM_BATTLE_EFFECT_VITALITY_SEED ; ITEM_VITALITY_SEED
-		.BYTE	#ITEM_BATTLE_EFFECT_LUCK_SEED ; ITEM_LUCK_SEED
-		.BYTE	#ITEM_BATTLE_EFFECT_INTELLIGENCE_SEED ; ITEM_INTELLIGENCE_SEED
-		.BYTE	#ITEM_BATTLE_EFFECT_ACORNS_OF_LIFE ; ITEM_ACORNS_OF_LIFE
-		.BYTE	#ITEM_BATTLE_EFFECT_MEDICAL_HERB ; ITEM_MEDICAL_HERB
-		.BYTE	#SPELL_ANTIDOTE ; ITEM_ANTIDOTE_HERB
-		.BYTE	#ITEM_BATTLE_EFFECT_FAIRY_WATER ; ITEM_FAIRY_WATER
-		.BYTE	#SPELL_RETURN ; ITEM_WING_OF_WYVERN
-		.BYTE	#SPELL_REVIVE ; ITEM_LEAF_OF_WORLD_TREE
-		.BYTE	#ITEM_BATTLE_EFFECT_DUMMY_42 ; ITEM_BLANK_6A
-		.BYTE	#SPELL_NUMBOFF ; ITEM_FULL_MOON_HERB
-		.BYTE	#SPELL_SLEEP ; ITEM_FAIRY_FLUTE
-		.BYTE	#ITEM_BATTLE_EFFECT_SILVER_HARP ; ITEM_SILVER_HARP
-		.BYTE	#ITEM_BATTLE_EFFECT_SPHERE_OF_LIGHT ; ITEM_SPHERE_OF_LIGHT
-		.BYTE	#SPELL_CHAOS ; ITEM_POISON_MOTH_POWDER
-		.BYTE	#SPELL_SLOW ; ITEM_SPIDERS_WEB
-		.BYTE	#SPELL_CURSEOFF ; ITEM_STONES_OF_SUNLIGHT
+byte_6B23D:
+		.BYTE $8E,$8E,$8E,$8E,$8E,$8E,$8E,$8E,$8E,$94,$8E,$9A,$9F,$9F,$9F,$9F
+					; DATA XREF: sub_6AE6C+54-r
+		.BYTE $9F,$A5,$9B,$9A,$9E,  3,	3,  3,	3,  3,$A7,  3,	3,$9B,$AA,$AB
+		.BYTE $AC,  3,$AE,$AF,	3,$9B,$B3,$9A
+byte_6B265:
+		.BYTE $8F,$90,$91,$97,$98,$99,$92,$93,$90,$95,$96 ; DATA XREF: sub_6AE6C+5E-r
+byte_6B270:
+		.BYTE	0,  5, $A,$24,$30,$27,	7,  4, $F,$2C, $D,$1B,$37,$37,$37,$37
+					; DATA XREF: sub_6AE6C:loc_6AED7-r
+		.BYTE $37,$38,$39,$1E,$3A,$3B,$3C,$3D,$3E,$3F,$40,$41,$34,$45,$26,$21
+		.BYTE $42,$35,$22,$43,$44,$27,$18,$36
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s1A_status_pal_adjust_and_update:
-		FARX	_bD_s28_frame_palette_by_status_adjust
-		LDX		#0
-		JSR		_pal_set_no_fade
-		JMP		_wait_for_nmi_is_over_sync
+_b4_s1A:				; CODE XREF: sub_A172+3-P _b4_s0+5-p
+					; sub_68FF8+4D-p sub_69973+24-p
+					; sub_69C0B+3B-p sub_6A4E4+7-p
+					; sub_6A544+F-p	sub_6A5F7+22-p
+					; _b7_s19+91-P _bA_s8+1B-P _bA_s12+36-P
+					; sub_12B7C8+15-P sub_142589+193-P
+					; sub_142CE7+A0-P sub_142CE7+138-P
+					; sub_15B288+8-P sub_15B288+1B-P
+					; DATA XREF: BANK4:8034-o
+		BRK
+		.BYTE $2F, $17		; ofs 0x00140050, -> dst _bD_s28
+		LDX		#0		; code used at a000
+		JSR		sub_17435B	; code used at a000
+		JMP		_vblank		; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; I don't remember 100% what this does, but it gets used a lot
-_bs_extract_target_from_move:
-		LDX		_bs_curr_actor
-		LDA		byte_54C,X
-
-;; FALLTHROUGH ;;
-
-; =============== S U B	R O U T	I N E =======================================
-; A: An entry from the turn order table. the #$80 enemy bit is inspected and then the bottom 2 or 3 bits are read to determine 
-; The player or enemy actor number
-;
-_bs_get_actor_number:
-		PHP
-		AND		#$87
-		BMI		loc_6B2AF
-		AND		#3
-loc_6B2AF:
-		AND		#7
-		PLP
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; read the current actor's entry from the turn order table and return the 'actor' number
-;
-_bs_get_current_actor_number:
-		LDX		_bs_curr_actor
-		LDA		byte_540,X
-		JMP		_bs_get_actor_number ; TAILCALL
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B2BB:
-		PHA
-		ORA		byte_566
-		STA		byte_566
-		PLA
-		RTS
+sub_6B2A3:				; CODE XREF: sub_68B3B+3-p
+					; sub_68B3B:loc_68B94-p	sub_68BB6+8-p
+					; sub_68BF0+E-p	sub_68C0A+11-p
+					; sub_68C26+E-p	sub_68D8D+B-p
+					; sub_68DB1+1C-p sub_68DEC+6-p
+					; sub_68E96:loc_68EB8-p
+					; sub_68EC7:loc_68EE6-p
+					; sub_68F21:loc_68F2C-p	sub_68FBC-p
+					; sub_68FE0+5-p	sub_68FF8+B-p
+					; sub_69081-p sub_690A9-p sub_690D8-p
+					; sub_690E9-p sub_69111-p sub_69135+B-p
+					; sub_69173:loc_6917E-p	sub_691C3-p
+					; sub_69225:loc_69230-p
+					; sub_69322:loc_6932C-p	sub_6934C+A-p
+					; sub_69370+B-p	sub_69443-p
+					; sub_69453:loc_6947E-p	sub_69604-p
+					; sub_69840:loc_69862-p
+					; sub_69840:loc_69892-p
+					; sub_69840:loc_698B4-p	sub_6990D-p
+					; sub_6995B-p sub_699F1-p sub_69A2E-p
+					; sub_69A80-p sub_69ABF-p sub_69B1B-p
+					; sub_69BA0:loc_69BA3-p	sub_69BE0-p
+					; sub_69C0B+2-p	sub_69C86-p sub_69D60-p
+					; sub_69DDF-p sub_69E7F-p sub_69F05+4-p
+					; sub_69F23+4-p	sub_69F43+4-p
+					; sub_69F64+4-p	sub_69FC5-p sub_6A263-p
+					; sub_6A2CB-p sub_6A2FF-p sub_6A3AB-p
+					; sub_6A61F-p sub_6A6C7+A-p sub_6AD8F-p
+					; sub_6AE6C+3-p	sub_6AF65-p sub_6B04B-p
+					; sub_6B0E5+37-p sub_6B310+2-p
+		LDX		byte_51		; code used as ind data	at a000
+		LDA		byte_54C,X	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B2C4:
-		PHA
-		EOR		#$FF
-		AND		byte_566
-		STA		byte_566
-		PLA
-		RTS
+sub_6B2A8:				; CODE XREF: sub_6B2B3+5-j
+		PHP				; code used as ind data	at a000
+		AND		#$87       ; code used as ind data at a000
+		BMI		loc_6B2AF	; code used as ind data	at a000
+		AND		#3		; code used at a000
+loc_6B2AF:				; CODE XREF: sub_6B2A8+3-j
+		AND		#7		; code used as ind data	at a000
+		PLP				; code used at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Stores A into _msg_number_parameter_F8 and clears out the more significant bytes
-_set_msg_number_parameter_F8_equ_A:
-		STA		_msg_number_parameter_F8
-		LDA		#0
-		STA		_msg_number_parameter_F8+1
-		STA		_msg_number_parameter_F8+2
-		RTS
+sub_6B2B3:				; CODE XREF: sub_68931+7-p
+					; sub_68931+94-p sub_68C48-p
+					; sub_68C64+3-p	sub_69058+8-p
+					; sub_69135:loc_6915E-p	sub_692B7+8-p
+					; sub_694DA+11-p sub_694DA+44-p
+					; sub_694DA+73-p sub_69777-p
+					; sub_697DE+14-p sub_69840:loc_698E0-p
+					; sub_69973+8-p	sub_699A0+24-p
+					; sub_69A80:loc_69A8E-p	sub_69ECB-p
+					; sub_69F85-p sub_6A158+3-p sub_6A35F-p
+					; sub_6A35F+21-p sub_6A39F-p
+					; sub_6A3F8+D6-p sub_6A4E4:loc_6A529-p
+					; sub_6A61F+45-p sub_6AC36+1C-p
+					; sub_6AF6D-p sub_6AF7B-p sub_6AF89-p
+					; sub_6AF97-p sub_6AFA5-p sub_6AFD2+A-p
+					; sub_6B076+4-p	sub_6B1E8:loc_6B211-p
+					; sub_6B347+E-p	sub_6B347+3B-p
+					; sub_6B398+11-p sub_6B3C7-p
+		LDX		byte_51		; code used as ind data	at a000
+		LDA		byte_540,X	; code used as ind data	at a000
+		JMP		sub_6B2A8	; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B2DB:
+sub_6B2BB:				; CODE XREF: sub_68BB6+2-p
+					; sub_694DA+85-p sub_6A569+2-j
+		PHA				; code used at a000
+		ORA		byte_566	; code used at a000
+		STA		byte_566	; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B2C4:				; CODE XREF: sub_68931+50-p
+					; sub_6A57F+17-p
+		PHA				; code used as ind data	at a000
+		EOR		#$FF		; code used at a000
+		AND		byte_566	; code used at a000
+		STA		byte_566	; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B2CF:				; CODE XREF: sub_691DF+34-p
+					; sub_69AE1+31-p sub_69B34+25-p
+					; sub_69B74+26-p sub_6A61F+1D-p
+					; sub_6AFB3+8-p	sub_6AFD2+1F-p
+		STA		byte_63F	; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_640	; code used at a000
+		STA		byte_641	; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B2DB:				; CODE XREF: sub_69955-p sub_69A7A-p
+					; sub_69ABF+14-p sub_69C03-p
+					; sub_69C86+14-p sub_69D60+14-p
+					; sub_69DDF+14-p sub_69EC5-p
+					; sub_69F05:loc_69F1D-p	sub_69F23+18-p
 		PHA
 		LDA		byte_566
 		ORA		#$10
@@ -8098,686 +8557,912 @@ sub_6B2DB:
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B2E6:
-		LDA		#1
-		ORA		byte_568
-		STA		byte_568
-		RTS
+sub_6B2E6:				; CODE XREF: sub_68BF0+13-p
+					; sub_68C0A+E-p	sub_68C26+13-p
+					; sub_69A0F:loc_69A18-p
+		LDA		#1		; code used at a000
+		ORA		byte_568	; code used at a000
+		STA		byte_568	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B2EF:
-		LDA		byte_568
-		AND		#3
-		RTS
+sub_6B2EF:				; CODE XREF: sub_68E1E:loc_68E43-p
+					; sub_68E69:loc_68E8E-p
+					; sub_69CA7:loc_69CDD-p
+		LDA		byte_568	; code used at a000
+		AND		#3		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B2F5:
-		LDA		#$80
+sub_6B2F5:				; CODE XREF: sub_68A52:loc_68A92-p
+					; sub_69782-p
+		LDA		#$80       ; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Incorporates A into battle flags
-;
-_bs_set_battleflag_567:
-		ORA		byte_567
-		STA		byte_567
-		RTS
+sub_6B2F7:				; CODE XREF: sub_6A017+5-p sub_6A134+5-j
+					; sub_6AE6C+28-p sub_6B347+2D-p
+		ORA		byte_567	; code used at a000
+		STA		byte_567	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B2FE:
-		LDA		#$7F
-
-;; FALLTHROUGH ;;
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B300:
-		AND		byte_567
-		STA		byte_567
-		RTS
+sub_6B2FE:				; CODE XREF: sub_68A52+4C-p
+					; sub_68A52+56-p sub_694DA:loc_6953C-p
+					; sub_6A017-p sub_6AE6C-p
+		LDA		#$7F       ; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B307:
-		ORA		byte_568
-		STA		byte_568
-		RTS
+sub_6B300:				; CODE XREF: sub_68931+55-p
+					; sub_6B347+2-p	sub_6B398+2-p
+		AND		byte_567	; code used at a000
+		STA		byte_567	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B30E:
-		LDA		#0
+sub_6B307:				; CODE XREF: sub_68D8D+5-p
+					; sub_699A0+40-p sub_6A10F+B-p
+					; sub_6A3D3+E-p	sub_6ADE4+2-p
+					; sub_6B3DB+23-j
+		ORA		byte_568	; code used at a000
+		STA		byte_568	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B310:
-		STA		word_4
-		JSR		_bs_extract_target_from_move
-		BMI		locret_6B32E
-		STA		byte_D2
-		LDA		byte_566
-		AND		#$C0
-		BEQ		locret_6B32E
+sub_6B30E:				; CODE XREF: sub_68B35+3-p sub_68BC9+D-p
+					; sub_68BF0+3-p	sub_68C0A+3-p
+					; sub_68C26+3-p	sub_68D8D+8-p
+					; sub_68E96+1C-p sub_68F21+8-p
+					; sub_690CD+8-p	sub_69135+8-p
+					; sub_69173+8-p	sub_69225+8-p
+					; sub_69370+8-p	sub_69415+28-p
+		LDA		#0		; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B310:				; CODE XREF: sub_6B32F+2-j
+		STA		word_4		; code used at a000
+		JSR		sub_6B2A3	; code used at a000
+		BMI		locret_6B32E	; code used at a000
+		STA		byte_D2		; code used at a000
+		LDA		byte_566	; code used at a000
+		AND		#$C0       ; code used at a000
+		BEQ		locret_6B32E	; code used at a000
 		LDA		word_4
 		BNE		sub_6B333
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B324:
-		JSR		_sram_b0_s31_get_party_chars_list
-		LDA		#$52	; "<name> is ironized"
-		DEC		word_4
-		BEQ		loc_6B420
-		LDA		#$53	; "<hero>'s party is ironized"
-loc_6B420:
-		JSR		_b4_s8_msg_mFF_arg0_and_delay_or_wait_for_keypress
+sub_6B324:				; CODE XREF: sub_6B333+7-j
+		LDX		#$52 
+		JSR		_b4_s1D
+		JSR		_b4_s8
 		PLA
 		PLA
-locret_6B32E:
-		RTS
+locret_6B32E:				; CODE XREF: sub_6B310+5-j sub_6B310+E-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B32F:
-		LDA		#$80
-		BNE		sub_6B310
+sub_6B32F:				; CODE XREF: sub_68DB1+19-p
+					; sub_68DEC+3-p	sub_68E00+3-p
+					; sub_68E4B+3-p	sub_68EC7+1C-p
+					; sub_68FF8+8-p	sub_6933E-p
+					; sub_69453+28-p sub_694B8+6-p
+		LDA		#$80       ; code used at a000
+		BNE		sub_6B310	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B333:
+sub_6B333:				; CODE XREF: sub_6B310+12-j
 		JSR		_b4_s1B
 		STY		byte_D2
-		LDA		#$53
+		LDA		#$53 
 		BNE		sub_6B324
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s1B:
-		LDY		#0
-loc_6B33E:
-		JSR		_player_idx_to_X_and_status_check
-		BMI		locret_6B346
-		INY
-		BNE		loc_6B33E
-locret_6B346:
-		RTS
+_b4_s1B:				; CODE XREF: _b1_sC+10-P sub_6B333-p
+					; DATA XREF: BANK4:8036-o
+		LDY		#0		; code used at a000
+loc_6B33E:				; CODE XREF: _b4_s1B+8-j
+		JSR		sub_68F0C	; code used at a000
+		BMI		locret_6B346	; code used at a000
+		INY				; code used at a000
+		BNE		loc_6B33E	; code used at a000
+locret_6B346:				; CODE XREF: _b4_s1B+5-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B347:
-		LDA		#$BF
-		JSR		sub_6B300
-		LDA		byte_567
+sub_6B347:				; CODE XREF: sub_68F21:loc_68F37-p
+					; sub_69173+12-p sub_691DF-p
+					; sub_69225+15-p sub_699F1+16-p
+					; sub_69B34-p sub_69C9D-p sub_69D35-p
+					; sub_69D77-p sub_69DF6-p sub_69FC5+7-p
+					; sub_6A2CB+7-p	sub_6A2FF+7-p
+					; sub_6A57F:loc_6A582-p	sub_6A5F7+3-p
+					; sub_6A61F+D-p	sub_6A6DF-p sub_6A790-p
+		LDA		#$BF       ; code used at a000
+		JSR		sub_6B300	; code used at a000
+		LDA		byte_567	; code used at a000
+		BPL		loc_6B3C5	; code used at a000
+		LDA		byte_CE		; code used at a000
+		STA		byte_42		; code used at a000
+		JSR		sub_6B2B3	; code used at a000
+		BMI		loc_6B35E	; code used at a000
+		CMP		byte_42		; code used at a000
+		BEQ		loc_6B3C5	; code used at a000
+loc_6B35E:				; CODE XREF: sub_6B347+11-j
+		JSR		sub_6B3D2	; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_73D,X	; code used at a000
+		AND		#$F		; code used at a000
+		BEQ		loc_6B3C5	; code used at a000
+		LDA		byte_73C,X
+		AND		byte_73D,X
 		BPL		loc_6B3C5
-		LDA		byte_CE
-		STA		byte_42
-		JSR		_bs_get_current_actor_number
-		BMI		loc_6B35E
-		CMP		byte_42
-		BEQ		loc_6B3C5
-loc_6B35E:
-		JSR		sub_6B3D2
-		ASL
-		TAX
-		LDA		_players_status+1,X
-		AND		#$F
-		BEQ		loc_6B3C5
-		LDA		_players_status,X
-		AND		_players_status+1,X
-		BPL		loc_6B3C5
-loc_6B372:
-		LDA		#$40 ; set Bounce flag on battle flags
-		JSR		_bs_set_battleflag_567
-		LDA		#SFX_BOUNCE
-		FARX	_bB_s3_apu_load
-		SYSX	_sys0F_msg_mFF_arg0_and_delay_or_wait_for_keypress,$56 ; "The wall of light reflects the spell back"
+loc_6B372:				; CODE XREF: sub_6B398+2B-j
+		LDA		#$40 
+		JSR		sub_6B2F7
+		LDA		#$9A 
+		BRK
+		.BYTE $A0, 7		; ofs 0x00020006, -> dst _b1_s3_far_apu_load
+		BRK
+		.BYTE $56, $F7		; _syscall0F
 		JSR		_b4_sB
-		JSR		_bs_get_current_actor_number
+		JSR		sub_6B2B3
 		BMI		loc_6B38F
 		STA		byte_CE
 		STA		byte_D2
 		SEC
 		LDA		#0
 		RTS
-loc_6B38F:
-		STA		_acting_enemy
+loc_6B38F:				; CODE XREF: sub_6B347+3E-j
+		STA		byte_64
 		JSR		sub_6B5B7
 		SEC
 		LDA		#1
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B398:
-		LDA		#$BF
-		JSR		sub_6B300
-		LDA		byte_567
+sub_6B398:				; CODE XREF: sub_69927-p sub_69A0F-p
+					; sub_69A2E+11-p sub_69AE1-p sub_69B74-p
+					; sub_69CED-p sub_69DAF-p sub_69E2E-p
+					; sub_69E7F+F-p	sub_69FC5+2B-p
+					; sub_6A2CB+2E-p sub_6A3F8-p sub_6A5D6-p
+					; sub_6A676+8-p	sub_6A74B-p sub_6A7BC-p
+		LDA		#$BF       ; code used at a000
+		JSR		sub_6B300	; code used at a000
+		LDA		byte_567	; code used at a000
+loc_6B3A0:				; code used at a000
 		BPL		loc_6B3C5
-		JSR		sub_6B5B7
-		LDA		_acting_enemy
-		STA		byte_42
-		JSR		_bs_get_current_actor_number
-		BPL		loc_6B3B2
-		CMP		byte_42
-		BEQ		loc_6B3C5
-loc_6B3B2:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530+1,X
-		AND		#$F
+		JSR		sub_6B5B7	; code used at a000
+		LDA		byte_64		; code used at a000
+		STA		byte_42		; code used at a000
+		JSR		sub_6B2B3	; code used at a000
+		BPL		loc_6B3B2	; code used at a000
+		CMP		byte_42		; code used at a000
+		BEQ		loc_6B3C5	; code used at a000
+loc_6B3B2:				; CODE XREF: sub_6B398+14-j
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_531,X	; code used at a000
+		AND		#$F		; code used at a000
+loc_6B3BB:				; code used at a000
 		BEQ		loc_6B3C5
 		LDA		byte_530,X
-		AND		byte_530+1,X
+		AND		byte_531,X
 		BMI		loc_6B372
-loc_6B3C5:
-		CLC
-		RTS
+loc_6B3C5:				; CODE XREF: sub_6B347+8-j
+					; sub_6B347+15-j sub_6B347+21-j
+					; sub_6B347+29-j sub_6B398:loc_6B3A0-j
+					; sub_6B398+18-j sub_6B398:loc_6B3BB-j
+		CLC				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B3C7:
-		JSR		_bs_get_current_actor_number
-		PHA
-		STA		_acting_enemy
-		JSR		sub_6B5B7
-		PLA
-		RTS
+sub_6B3C7:				; CODE XREF: sub_68931+D9-p
+					; sub_68931+F0-p sub_68A52+D-p
+		JSR		sub_6B2B3	; code used at a000
+		PHA				; code used at a000
+		STA		byte_64		; code used at a000
+		JSR		sub_6B5B7	; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B3D2:
-		LDA		byte_CE
-		STA		byte_D2
-		TAY
-		RTS
+sub_6B3D2:				; CODE XREF: sub_68BB6+D-j sub_68E1E-p
+					; sub_68E69-p sub_68F21:loc_68F41-p
+					; sub_69173:loc_6918F-p
+					; sub_691DF:loc_691E9-p	sub_695C6+2C-p
+					; sub_69B34:loc_69B3E-p	sub_69CA7-p
+					; sub_69D35:loc_69D3D-p
+					; sub_69D77:loc_69D81-p
+					; sub_69DF6:loc_69E00-p
+					; sub_69FC5:loc_69FD3-p
+					; sub_6A2CB:loc_6A2D9-p	sub_6A30D-p
+					; sub_6A57F:loc_6A58C-p	sub_6A5F7-p
+					; sub_6A61F+5-p	sub_6A6DF:loc_6A6E9-p
+					; sub_6A790:loc_6A797-p	sub_6AF53-p
+					; sub_6B347:loc_6B35E-p
+		LDA		byte_CE		; code used at a000
+		STA		byte_D2		; code used at a000
+		TAY				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bs_it_has_no_effect_msg:
-		SYSX	_sys10_msg_mFF_arg0_and_delay_or_wait_for_keypress_break,$12 ; "it has no effect on name"
+sub_6B3D8:				; CODE XREF: sub_68FF8:loc_6902C-p
+					; sub_691BA-j sub_691DF:loc_6921A-j
+					; sub_69225:loc_69264-j	sub_699A0+1A-p
+					; sub_699F1+19-j sub_69A0F:loc_69A28-p
+					; sub_69A2E:loc_69A5E-p
+					; sub_69AE1:loc_69B18-j
+					; sub_69D77:loc_69DAC-j
+					; sub_69DF6:loc_69E25-j
+					; sub_69E2E:loc_69E56-j
+					; sub_69E98:loc_69EBE-j	sub_6A3F8+33-j
+					; sub_6A748-j sub_6B04B:loc_6B073-j
+		BRK
+		.BYTE $12, $F		; _syscall10
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B3DB:
-		LDX		#3
-loc_6B3DD:
-		LDA		byte_6A77,X
-		BPL		loc_6B3E7
-		LDA		byte_6A73,X
-		STA		word_4
-loc_6B3E7:
-		DEX
-		BPL		loc_6B3DD
-		INX
-loc_6B3EB:
-		LDA		byte_6A77,X
-		BPL		loc_6B3F7
-		LDA		byte_6A73,X
-		CMP		word_4
-		BNE		loc_6B401
-loc_6B3F7:
-		INX
-		CPX		#4
-		BNE		loc_6B3EB
-		LDA		#$20
-		JMP		sub_6B307
-loc_6B401:
-		LDA		#$DF
-		AND		byte_568
-		STA		byte_568
-		RTS
+sub_6B3DB:				; CODE XREF: _b4_s26+57-p sub_68D39+3-j
+		LDX		#3		; code used at a000
+loc_6B3DD:				; CODE XREF: sub_6B3DB+D-j
+		LDA		byte_6A77,X	; code used at a000
+		BPL		loc_6B3E7	; code used as ind data	at a000
+		LDA		byte_6A73,X	; code used at a000
+		STA		word_4		; code used at a000
+loc_6B3E7:				; CODE XREF: sub_6B3DB+5-j
+		DEX				; code used as ind data	at a000
+		BPL		loc_6B3DD	; code used as ind data	at a000
+		INX				; code used at a000
+loc_6B3EB:				; CODE XREF: sub_6B3DB+1F-j
+		LDA		byte_6A77,X	; code used at a000
+		BPL		loc_6B3F7	; code used at a000
+		LDA		byte_6A73,X	; code used at a000
+		CMP		word_4		; code used at a000
+		BNE		loc_6B401	; code used at a000
+loc_6B3F7:				; CODE XREF: sub_6B3DB+13-j
+		INX				; code used at a000
+		CPX		#4		; code used at a000
+		BNE		loc_6B3EB	; code used at a000
+		LDA		#$20       ; code used at a000
+		JMP		sub_6B307	; code used at a000
+loc_6B401:				; CODE XREF: sub_6B3DB+1A-j
+		LDA		#$DF       ; code used at a000
+		AND		byte_568	; code used at a000
+		STA		byte_568	; code used at a000
+		RTS				; code used at a000
 
+; =============== S U B	R O U T	I N E =======================================
+_b4_s1C:				; CODE XREF: _b1_s9+5D-P _b1_s9+8E-P
+					; _b1_sD+16-P _b1_sD+27-P _b1_sD+38-P
+					; _b1_sD+F2-P
+					; DATA XREF: BANK4:8038-o
+		LDA		byte_568	; code used at a000
+		AND		#$20       ; code used at a000
+		BNE		loc_6B412	; code used at a000
+		INX				; code used at a000
+loc_6B412:				; CODE XREF: _b4_s1C+5-j
+		TXA				; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s1D:				; CODE XREF: _b1_sC+19-P _b1_sD+12E-P
+					; _b2_sB+350-P sub_6B324+2-p
+					; DATA XREF: BANK4:803A-o
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		_sram_b0_s31	; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		DEC		word_4		; code used at a000
+		BEQ		loc_6B420	; code used at a000
+		INX				; code used at a000
+loc_6B420:				; CODE XREF: _b4_s1D+9-j
+		TXA				; code used at a000
+		RTS				; code used at a000
 byte_6B422:
-		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20
+		.BYTE $20,$20,$20,$20,$20,$20,$20,$20 ;	DATA XREF: BANK4:off_68406-o
+					; ind data used	at a000
 byte_6B42A:
-		.BYTE	$12,$16,$1A,$1E,$22,$26,$2A,$2E
+		.BYTE $12,$16,$1A,$1E,$22,$26,$2A,$2E ;	DATA XREF: BANK4:8408-o
+					; ind data used	at a000
 byte_6B432:
-		.BYTE	  2,  4,  6,  8, $A, $C, $E,$C8
+		.BYTE	2,  4,	6,  8, $A, $C, $E,$C8 ;	DATA XREF: BANK4:840A-o
+					; ind data used	at a000
 byte_6B43A:
-		.BYTE	$FF,$FF,$FF,$FF
+		.BYTE $FF,$FF,$FF,$FF	; DATA XREF: BANK4:off_6855F-o
+					; ind data used	at a000
 byte_6B43E:
-		.BYTE	$91,$FF,$FF,$FF
+		.BYTE $91,$FF,$FF,$FF	; DATA XREF: BANK4:8561-o
+					; ind data used	at a000
 byte_6B442:
-		.BYTE	$71,$C6,$FF,$FF
+		.BYTE $71,$C6,$FF,$FF	; DATA XREF: BANK4:8563-o
+					; ind data used	at a000
 byte_6B446:
-		.BYTE	$70,$B3,$EA,$FF
+		.BYTE $70,$B3,$EA,$FF	; DATA XREF: BANK4:8565-o
+					; ind data used	at a000
 byte_6B44A:
-		.BYTE	$FF,$80,$55,$20
+		.BYTE $FF,$80,$55,$20	; DATA XREF: sub_69589+9-r
+					; data used at a000
 byte_6B44E:
-		.BYTE	$FF,$C0,$80,$40
-
-; =============== T A B	L E =================================================
-; Some information about spells
-; EEmmmmmm
-; E - elemental data
-;    %01 - Ice
-;    %11 - Fire
-; m - MP cost
-;
-_SPELL_FLAGS_00 = $00
-_SPELL_FLAGS_40 = $40
-_SPELL_FLAGS_50 = $50
-_SPELL_FLAGS_80 = $80
-_SPELL_FLAGS_C0 = $C0
+		.BYTE $FF,$C0,$80,$40	; DATA XREF: sub_68B00+6-r
+					; data used at a000
 _b4_dD_spells_list:
-		.BYTE	(_SPELL_FLAGS_C0|2)  ; SPELL_BLAZE
-		.BYTE	(_SPELL_FLAGS_C0|6)  ; SPELL_BLAZEMORE
-		.BYTE	(_SPELL_FLAGS_C0|12) ; SPELL_BLAZEMOST
-		.BYTE	(_SPELL_FLAGS_C0|4)  ; SPELL_FIREBAL
-		.BYTE	(_SPELL_FLAGS_C0|6)  ; SPELL_FIREBANE
-		.BYTE (_SPELL_FLAGS_C0|12) ; SPELL_FIREVOLT
-		.BYTE (_SPELL_FLAGS_40|5)  ; SPELL_BANG
-		.BYTE (_SPELL_FLAGS_40|9)  ; SPELL_BOOM
-		.BYTE (_SPELL_FLAGS_40|18) ; SPELL_EXPLODET
-		.BYTE (_SPELL_FLAGS_C0|3)  ; SPELL_ICEBOLT
-		.BYTE (_SPELL_FLAGS_C0|6)  ; SPELL_SNOWBLAST
-		.BYTE (_SPELL_FLAGS_C0|12) ; SPELL_SNOWSTORM
-		.BYTE (_SPELL_FLAGS_40|9)  ; SPELL_ICESPEARS
-		.BYTE (_SPELL_FLAGS_C0|4)  ; SPELL_INFERNOS
-		.BYTE (_SPELL_FLAGS_C0|6)  ; SPELL_INFERMORE
-		.BYTE (_SPELL_FLAGS_C0|9)  ; SPELL_INFERMOST
-		.BYTE	(_SPELL_FLAGS_C0|8)  ; SPELL_ZAP
-		.BYTE	(_SPELL_FLAGS_40|30) ; SPELL_LIGHTNING
-		.BYTE	(_SPELL_FLAGS_C0|7)  ; SPELL_BEAT
-		.BYTE	(_SPELL_FLAGS_C0|7)  ; SPELL_DEFEAT
-		.BYTE	(_SPELL_FLAGS_40|1)  ; SPELL_SACRIFICE
-		.BYTE	(_SPELL_FLAGS_C0|2)  ; SPELL_EXPEL
-		.BYTE	(_SPELL_FLAGS_C0|7)  ; SPELL_LIMBO
-		.BYTE	(_SPELL_FLAGS_C0|0)  ; SPELL_ROBMAGIC
-		.BYTE	(_SPELL_FLAGS_C0|3)  ; SPELL_SLOW
-		.BYTE	(_SPELL_FLAGS_00|3)  ; SPELL_SPEEDUP
-		.BYTE	(_SPELL_FLAGS_80|3)  ; SPELL_HEAL
-		.BYTE	(_SPELL_FLAGS_80|5)  ; SPELL_HEALMORE
-		.BYTE	(_SPELL_FLAGS_80|7)  ; SPELL_HEALALL
-		.BYTE	$00                  ; SPELL_DUMMY_1D
-		.BYTE	(_SPELL_FLAGS_00|18) ; SPELL_HEALUS
-		.BYTE	(_SPELL_FLAGS_00|62) ; SPELL_HEALUSALL
-		.BYTE	(_SPELL_FLAGS_80|10) ; SPELL_VIVIFY
-		.BYTE	(_SPELL_FLAGS_80|20) ; SPELL_REVIVE
-		.BYTE	(_SPELL_FLAGS_C0|3)  ; SPELL_SLEEP
-		.BYTE	(_SPELL_FLAGS_00|3)  ; SPELL_AWAKE
-		.BYTE	(_SPELL_FLAGS_C0|3)  ; SPELL_STOPSPELL
-		.BYTE	(_SPELL_FLAGS_C0|4)  ; SPELL_SURROUND
-		.BYTE	(_SPELL_FLAGS_00|8)  ; SPELL_RETURN
-		.BYTE	(_SPELL_FLAGS_C0|5)  ; SPELL_CHAOS
-		.BYTE	(_SPELL_FLAGS_80|12) ; SPELL_TRANSFORM
-		.BYTE	(_SPELL_FLAGS_00|24) ; SPELL_BEDRAGON
-		.BYTE	(_SPELL_FLAGS_00|6)  ; SPELL_IRONIZE
-		.BYTE	(_SPELL_FLAGS_C0|3)  ; SPELL_SAP
-		.BYTE	(_SPELL_FLAGS_C0|4)  ; SPELL_DEFENCE
-		.BYTE	(_SPELL_FLAGS_80|3)  ; SPELL_UPPER
-		.BYTE	(_SPELL_FLAGS_00|4)  ; SPELL_INCREASE
-		.BYTE	(_SPELL_FLAGS_00|4)  ; SPELL_INCREASE2
-		.BYTE	(_SPELL_FLAGS_00|8)  ; SPELL_BOUNCE
-		.BYTE	(_SPELL_FLAGS_00|6)  ; SPELL_BARRIER
-		.BYTE	(_SPELL_FLAGS_80|6)  ; SPELL_BIKILL
-		.BYTE	(_SPELL_FLAGS_00|20) ; SPELL_CHANCE
-		.BYTE	(_SPELL_FLAGS_80|2)  ; SPELL_ANTIDOTE
-		.BYTE	(_SPELL_FLAGS_80|6)  ; SPELL_NUMBOFF
-		.BYTE	(_SPELL_FLAGS_C0|18) ; SPELL_CURSEOFF
-		.BYTE	(_SPELL_FLAGS_00|4)  ; SPELL_REPEL
-		.BYTE	(_SPELL_FLAGS_00|12) ; SPELL_DAYNIGHT
-		.BYTE	(_SPELL_FLAGS_00|0)  ; SPELL_OPEN
-		.BYTE	(_SPELL_FLAGS_00|3)  ; SPELL_XRAY
-		.BYTE	(_SPELL_FLAGS_00|8)  ; SPELL_OUTSIDE
-		.BYTE	(_SPELL_FLAGS_00|15) ; SPELL_INVISIBLE
-		.BYTE	(_SPELL_FLAGS_00|2)  ; SPELL_STEPGUARD		
-
-; =============== T A B	L E =================================================
-; spell operands for common spell handling
-;
-_bs_attackspell_single_tbl:
-		.BYTE	 #SPELL_BLAZE, #SPELL_BLAZEMORE, #SPELL_BLAZEMOST, #SPELL_ICEBOLT
-_bs_attackspell_multiple_tbl:
-		.BYTE	 #SPELL_FIREBAL, #SPELL_FIREBANE, #SPELL_EXPLODET
-		.BYTE	 #SPELL_SNOWBLAST, #SPELL_SNOWSTORM
-		.BYTE	 #SPELL_INFERNOS, #SPELL_INFERMORE, #SPELL_INFERMOST
-_bs_heal_single_tbl:
-		.BYTE	 #SPELL_HEAL, #SPELL_HEALMORE, #SPELL_HEALALL
-_bs_heal_multiple_tbl:
-		.BYTE	 #SPELL_HEALUS, #SPELL_HEALUSALL
-
-; =============== T A B	L E S =================================================
-; struct randrange { u8 base; u8 delta; };
-; delta is sent into the randomizer, and base is added to the result
-;
-_bs_player_spell_randrange_tbl:
-		.BYTE	 $08,$06 ; blaze
-		.BYTE	 $46,$14 ; blazemore
-		.BYTE	 $A0,$28 ; blazemost
-		.BYTE	 $10,$08 ; firebal
-		.BYTE	 $1E,$0C ; firebane
-		.BYTE	 $58,$18 ; firevolt
-		.BYTE	 $10,$08 ; bang
-		.BYTE	 $34,$10 ; boom
-		.BYTE	 $78,$28 ; explodet
-		.BYTE	 $19,$0A ; icebolt
-		.BYTE	 $2A,$10 ; snowblast
-		.BYTE	 $58,$18 ; snowstorm 
-		.BYTE	 $3C,$14 ; icespears
-		.BYTE	 $08,$10 ; infernos
-		.BYTE	 $19,$1E ; infermore
-		.BYTE	 $3C,$3C ; infermost
- 		.BYTE	 $46,$14 ; zap
-		.BYTE	 $AF,$32 ; lightning
-
-; uhhh something similar, for enemy spells
+		.BYTE $C2,$C6,$CC,$C4,$C6,$CC,$45,$49,$52,$C3,$C6,$CC,$49,$C4,$C6,$C9
+					; DATA XREF: BANK4:801A-o sub_69782+D-r
+		.BYTE $C8,$5E,$C7,$C7,$41,$C2,$C7,$C0,$C3,  3,$83,$85,$87,  0,$12,$3E ;	ind data used at a000
+		.BYTE $8A,$94,$C3,  3,$C3,$C4,	8,$C5,$8C,$18,	6,$C3,$C4,$83,	4,  4
+		.BYTE	8,  6,$86,$14,$82,$86,$D2,  4, $C,  0,	3,  8, $F,  2
+byte_6B490:
+		.BYTE	0,  1,	2,  9	; DATA XREF: sub_68E96+F-r
+					; data used at a000
+byte_6B494:
+		.BYTE	3,  4,	8, $A, $B, $D, $E, $F ;	DATA XREF: sub_68EC7+F-r
+					; data used at a000
+byte_6B49C:
+		.BYTE $1A,$1B,$1C	; DATA XREF: sub_69415+1D-r
+					; data used at a000
+byte_6B49F:
+		.BYTE $1E,$1F		; DATA XREF: sub_69453+1D-r
+word_6B4A1:
+		.WORD  $608,$1446,$28A0, $810, $C1E,$1858, $810,$1034
+					; DATA XREF: sub_6BEA4+B-r sub_6BEA4+4-r
+		.WORD $2878, $A19,$102A,$1858,$143C,$1008,$1E19,$3C3C ;	data used at a000
+		.WORD $1446,$32AF
 word_6B4C5:
-		.BYTE	 $07,$05
-		.BYTE	 $34,$0A
-		.BYTE	 $5C,$24
-		.BYTE	 $10,$08
-		.BYTE	 $0A,$08
-		.BYTE	 $16,$0C
-		.BYTE	 $3C,$14
-		.BYTE	 $20,$0A
-		.BYTE	 $37,$0C
-		.BYTE	 $06,$0C
-		.BYTE	 $0E,$14
-		.BYTE	 $1E,$20
-		.BYTE	 $06,$04
-		.BYTE	 $1E,$0A
-		.BYTE	 $50,$14
-		.BYTE	 $09,$0C
-		.BYTE	 $28,$14
-		.BYTE	 $64,$28
-
-; something similar for heal spells?
-_bs_healing_randrange_tbl:
-		.BYTE	 $1E,$0A ; heal
-		.BYTE	 $4B,$14 ; healmore
-		.BYTE	 $FF,$00 ; healall
-		.BYTE	 $1E,$0A ; dummy_1d
-		.BYTE	 $3E,$10 ; healus
-		.BYTE	 $FF,$FF ; healusall
-
-; it looks like this is used for remapping enemy moves (starting at $31, emove_heal_various_single) to healing power randranges
-_bs_espell_heal_lookup_tbl:
-		.BYTE	  0 ; heal $31
-		.BYTE	  1 ; healmore $32
-		.BYTE	  2 ; healall $33
-		.BYTE	  4 ; healus $34
-		.BYTE	  5 ; healusall $35
-; theres a second batch of enemy moves
-		.BYTE	  0 ; heal $36
-		.BYTE	  1 ; healmore $37
-		.BYTE	  2 ; healall $38
-		.BYTE	  4 ; healus $39
-		.BYTE	  5 ; healusall $3A
+		.WORD  $507, $A34,$245C, $810, $80A, $C16,$143C, $A20
+					; DATA XREF: sub_68DB1+2E-r
+					; sub_6BEB9+17-r sub_68DB1+33-r
+					; sub_6BEB9+10-r
+		.WORD  $C37, $C06,$140E,$201E, $406, $A1E,$1450, $C09 ;	data used at a000
+		.WORD $1428,$2864
+_b4_d15:
+		.WORD  $A1E,$144B,  $FF, $A1E,$103E,$FFFF ; DATA XREF: BANK4:802A-o
+					; _b4_s1E+2-r _b4_s1E+10-r _b4_s1E+9-r
+					; data used at a000
+byte_6B4F5:
+		.BYTE	0,  1,	2,  4,	5,  0,	1,  2,	4,  5 ;	DATA XREF: sub_6BEF5+9-r
+					; data used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s1:
-		LDX		#0
-		STX		byte_59
-loc_6B503:
-		LDA		byte_6A77,X
-		BPL		loc_6B52C
-		TXA
-		PHA
-		ASL
-		ASL
-		ASL
-		TAX
-		LDA		#8
-		STA		byte_5A
-loc_6B512:
-		LDA		byte_6A7B,X
-		AND		#7
-		ASL
-		TAY
-		LDA		byte_530,Y
-		AND		byte_530+1,Y
-		BMI		loc_6B528
-		INX
-		DEC		byte_5A
-		BNE		loc_6B512
+_b4_s1:					; CODE XREF: sub_158D3C:loc_158D68-P
+					; DATA XREF: BANK4:8002-o
+		LDX		#0		; code used at a000
+		STX		byte_59		; code used at a000
+loc_6B503:				; CODE XREF: _b4_s1+30-j
+		LDA		byte_6A77,X	; code used at a000
+		BPL		loc_6B52C	; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		#8		; code used at a000
+		STA		byte_5A		; code used at a000
+loc_6B512:				; CODE XREF: _b4_s1+25-j
+		LDA		byte_6A7B,X	; code used at a000
+		AND		#7		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		byte_530,Y	; code used at a000
+		AND		byte_531,Y	; code used at a000
+		BMI		loc_6B528	; code used at a000
+		INX				; code used at a000
+		DEC		byte_5A		; code used at a000
+		BNE		loc_6B512	; code used at a000
 		BEQ		loc_6B52A
-loc_6B528:
-		INC		byte_59
-loc_6B52A:
-		PLA
-		TAX
-loc_6B52C:
-		INX
+loc_6B528:				; CODE XREF: _b4_s1+20-j
+		INC		byte_59		; code used at a000
+loc_6B52A:				; CODE XREF: _b4_s1+27-j
+		PLA				; code used at a000
+		TAX				; code used at a000
+loc_6B52C:				; CODE XREF: _b4_s1+7-j
+		INX				; code used at a000
+		CPX		#4		; code used at a000
+		BNE		loc_6B503	; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s2:					; CODE XREF: sub_6ADF9+1D-p sub_6B58D-p
+					; sub_158AA6+1F-P sub_15A7B5+9D-P
+					; DATA XREF: BANK4:8004-o
+		LDY		byte_64		; code used at a000
+		INY				; code used as ind data	at a000
+		LDX		#0		; code used at a000
+loc_6B537:				; CODE XREF: _b4_s2+D-j	_b4_s2+12-j
+		LDA		byte_6A77,X	; code used at a000
+		BMI		loc_6B542	; code used at a000
+		INX				; code used at a000
+loc_6B53D:				; code used at a000
 		CPX		#4
-		BNE		loc_6B503
-		RTS
+		BCC		loc_6B537	; code used at a000
+		RTS				; code used at a000
+loc_6B542:				; CODE XREF: _b4_s2+8-j
+		INX				; code used as ind data	at a000
+		DEY				; code used at a000
+		BNE		loc_6B537	; code used at a000
+		DEX				; code used at a000
+		STX		byte_42		; code used at a000
+		STX		byte_5A		; code used at a000
+		LDX		byte_42		; code used at a000
+		LDA		byte_6A6F,X	; code used at a000
+		STA		byte_59		; code used at a000
+		TXA				; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDY		#0		; code used at a000
+		LDA		#8		; code used as ind data	at a000
+		STA		byte_42		; code used at a000
+loc_6B55D:				; CODE XREF: _b4_s2+56-j
+		LDA		byte_6A7B,X	; code used as ind data	at a000
+		BPL		loc_6B585	; code used as ind data	at a000
+		TXA				; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		LDA		byte_6A7B,X	; code used as ind data	at a000
+		AND		#7		; code used as ind data	at a000
+		ASL		; code used at a000
+		TAX				; code used as ind data	at a000
+		LDA		byte_530,X	; code used at a000
+		LSR		; code used as ind data	at a000
+		LSR		; code used at a000
+		AND		#3		; code used at a000
+		CMP		byte_5A		; code used as ind data	at a000
+		BEQ		loc_6B579	; code used at a000
+		CLC				; code used at a000
+		BCC		loc_6B580	; code used at a000
+loc_6B579:				; CODE XREF: _b4_s2+42-j
+		LDA		byte_531,X	; code used as ind data	at a000
+		AND		byte_530,X	; code used as ind data	at a000
+		ROL		; code used as ind data	at a000
+loc_6B580:				; CODE XREF: _b4_s2+45-j
+		PLA				; code used at a000
+		TAX				; code used as ind data	at a000
+		BCC		loc_6B585	; code used at a000
+		INY				; code used at a000
+loc_6B585:				; CODE XREF: _b4_s2+2E-j _b4_s2+50-j
+		INX				; code used as ind data	at a000
+		DEC		byte_42		; code used as ind data	at a000
+		BNE		loc_6B55D	; code used as ind data	at a000
+		STY		byte_5A		; code used at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s2:
-		LDY		_acting_enemy
-		INY
-		LDX		#0
-loc_6B537:
-		LDA		byte_6A77,X
-		BMI		loc_6B542
-		INX
-		CPX		#4
-		BCC		loc_6B537
-		RTS
-loc_6B542:
-		INX
-		DEY
-		BNE		loc_6B537
-		DEX
-		STX		byte_42
-		STX		byte_5A
-		LDX		byte_42
-		LDA		byte_6A6F,X
-		STA		byte_59
-		TXA
-		ASL
-		ASL
-		ASL
-		TAX
-		LDY		#0
-		LDA		#8
-		STA		byte_42
-loc_6B55D:
-		LDA		byte_6A7B,X
-		BPL		loc_6B585
-		TXA
-		PHA
-		LDA		byte_6A7B,X
-		AND		#7
-		ASL
-		TAX
-		LDA		byte_530,X
-		LSR
-		LSR
-		AND		#3
-		CMP		byte_5A
-		BEQ		loc_6B579
-		CLC
-		BCC		loc_6B580
-loc_6B579:
-		LDA		byte_530+1,X
-		AND		byte_530,X
-		ROL
-loc_6B580:
-		PLA
-		TAX
-		BCC		loc_6B585
-		INY
-loc_6B585:
-		INX
-		DEC		byte_42
-		BNE		loc_6B55D
-		STY		byte_5A
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; unreferenced code
-;sub_6B58D:
-;		JSR		_b4_s2
-;		LDA		byte_5A
-;		STA		byte_59
-;		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B595:
-		JSR		sub_6B91D
-		LDA		byte_59
-		ASL
-		ASL
-		ASL
-		TAX
-		LDY		#0
-loc_6B5A0:
-		LDA		byte_6A7B,X
-		BPL		loc_6B5AC
-		AND		#7
-		CMP		_acting_enemy
-		BEQ		loc_6B5B0
-		INY
-loc_6B5AC:
-		INX
-		JMP		loc_6B5A0
-loc_6B5B0:
-		STY		byte_B9
-		LDA		byte_59
-		STA		word_B7+1
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B5B7:
-		JSR		_b4_s12
-		STA		byte_D2
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s12:
-		JSR		sub_6B91D
-		LDX		byte_59
-		LDA		byte_6A6F,X
-		STA		byte_5A
-		LDY		#0
-		LDX		#0
-loc_6B5CB:
-		LDA		byte_6A6F,X
-		CMP		byte_5A
-		BNE		loc_6B5F9
-		STX		byte_5B
-		TXA
-		ASL
-		ASL
-		ASL
-		TAX
-		LDA		#8
-		STA		byte_5C
-loc_6B5DD:
-		LDA		byte_6A7B,X
-		BPL		loc_6B5F2
-		LDA		byte_59
-		CMP		byte_5B
-		BNE		loc_6B5F1
-		LDA		byte_6A7B,X
-		AND		#7
-		CMP		_acting_enemy
-		BEQ		loc_6B5FE
-loc_6B5F1:
-		INY
-loc_6B5F2:
-		INX
-		DEC		byte_5C
-		BNE		loc_6B5DD
-		LDX		byte_5B
-loc_6B5F9:
-		INX
-		CPX		#4
-		BNE		loc_6B5CB
-loc_6B5FE:
-		JSR		sub_6B927
-		TYA
-		AND		#7
-		ASL
-		ASL
-		ORA		#$80
-		ORA		byte_5A
-		PHA
-		JSR		sub_6B91D
-		TAX
-		LDA		byte_6A6F,X
-		LDX		#3
-		LDY		#0
-loc_6B616:
-		CMP		byte_6A6F,X
-		BNE		loc_6B61C
-		INY
-loc_6B61C:
-		DEX
-		BPL		loc_6B616
-		DEY
-		BNE		loc_6B641
-		LDA		byte_59
-		ASL
-		ASL
-		ASL
-		TAX
-		LDY		#0
-		STY		byte_5A
-loc_6B62C:
-		LDA		byte_6A7B,X
-		BPL		loc_6B633
-		INC		byte_5A
-loc_6B633:
-		INX
-		INY
-		CPY		#8
-		BNE		loc_6B62C
-		DEC		byte_5A
-		BNE		loc_6B641
-		PLA
-		ORA		#$20
-		PHA
-loc_6B641:
-		PLA
-		STA		byte_59
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; reads _acting_enemy's HP into u16[59]
-;
-_bs_read_acting_enemy_hp:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		_enemy_HP,X
-		STA		byte_59
-		LDA		_enemy_HP+1,X
-		STA		byte_5A
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; Heals an enemy (which one?) by u16[65]
-;
-_b4_s19_heal_enemy:
-		JSR		_bs_read_enemy_prop_HP ; load enemy's MHP into u16[5B]
-		LDA		byte_59
-		STA		byte_5B
+sub_6B58D:
+		JSR		_b4_s2
 		LDA		byte_5A
-		STA		byte_5C
-		JSR		_bs_read_acting_enemy_hp
+		STA		byte_59
+		RTS
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B595:				; CODE XREF: sub_6AA3E+6-p
+		JSR		sub_6B91D	; code used at a000
+		LDA		byte_59		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDY		#0		; code used at a000
+loc_6B5A0:				; CODE XREF: sub_6B595+18-j
+		LDA		byte_6A7B,X	; code used at a000
+		BPL		loc_6B5AC	; code used at a000
+		AND		#7		; code used at a000
+		CMP		byte_64		; code used at a000
+		BEQ		loc_6B5B0	; code used at a000
+		INY				; code used at a000
+loc_6B5AC:				; CODE XREF: sub_6B595+E-j
+		INX				; code used at a000
+		JMP		loc_6B5A0	; code used at a000
+loc_6B5B0:				; CODE XREF: sub_6B595+14-j
+		STY		byte_B9		; code used at a000
+		LDA		byte_59		; code used at a000
+		STA		word_B7+1	; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B5B7:				; CODE XREF: sub_68BB6:loc_68BC6-j
+					; sub_68C64+CA-p sub_69058+14-p
+					; sub_692B7+17-p sub_69370+71-p
+					; sub_69370+8D-p sub_69604+3D-p
+					; sub_69604:loc_696DF-p	sub_69931-p
+					; sub_699A0+17-p sub_699A0+2E-p
+					; sub_69A2E+22-p sub_69AE1:loc_69AEB-p
+					; sub_69B74:loc_69B7E-p
+					; sub_69CED:loc_69CF7-p
+					; sub_69DAF:loc_69DB9-p
+					; sub_69E2E:loc_69E38-p	sub_69E98-p
+					; sub_69FC5:loc_69FF7-p	sub_6A3B5+D-p
+					; sub_6A3D3+9-p	sub_6A3F8+30-p
+					; sub_6A3F8+44-p sub_6A5D6+1A-p
+					; sub_6A6C7+F-j	sub_6A74B:loc_6A755-p
+					; sub_6A7BC:loc_6A7C3-p	sub_6AF5C-p
+					; sub_6B01E-p sub_6B04B+19-p
+					; sub_6B347+4A-p sub_6B398+A-p
+					; sub_6B3C7+6-p
+		JSR		_b4_s12		; code used as ind data	at a000
+		STA		byte_D2		; code used as ind data	at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s12:				; CODE XREF: sub_3A7E9+43-P
+					; sub_3A7E9+50-P sub_6AE6C+C-p
+					; sub_6B5B7-p _bD_sF+48-P _bD_sC+1C-P
+					; _bD_s20_npc_hndl33+1F-P
+					; DATA XREF: BANK4:8024-o
+		JSR		sub_6B91D	; code used as ind data	at a000
+		LDX		byte_59		; code used as ind data	at a000
+		LDA		byte_6A6F,X	; code used as ind data	at a000
+		STA		byte_5A		; code used as ind data	at a000
+		LDY		#0		; code used as ind data	at a000
+		LDX		#0		; code used at a000
+loc_6B5CB:				; CODE XREF: _b4_s12+3F-j
+		LDA		byte_6A6F,X	; code used as ind data	at a000
+		CMP		byte_5A		; code used at a000
+		BNE		loc_6B5F9	; code used at a000
+		STX		byte_5B		; code used as ind data	at a000
+		TXA				; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		#8		; code used at a000
+		STA		byte_5C		; code used at a000
+loc_6B5DD:				; CODE XREF: _b4_s12+38-j
+		LDA		byte_6A7B,X	; code used as ind data	at a000
+		BPL		loc_6B5F2	; code used at a000
+		LDA		byte_59		; code used at a000
+		CMP		byte_5B		; code used as ind data	at a000
+		BNE		loc_6B5F1	; code used as ind data	at a000
+		LDA		byte_6A7B,X	; code used at a000
+		AND		#7		; code used at a000
+		CMP		byte_64		; code used at a000
+		BEQ		loc_6B5FE	; code used as ind data	at a000
+loc_6B5F1:				; CODE XREF: _b4_s12+29-j
+		INY				; code used at a000
+loc_6B5F2:				; CODE XREF: _b4_s12+23-j
+		INX				; code used as ind data	at a000
+		DEC		byte_5C		; code used at a000
+		BNE		loc_6B5DD	; code used as ind data	at a000
+		LDX		byte_5B		; code used at a000
+loc_6B5F9:				; CODE XREF: _b4_s12+13-j
+		INX				; code used at a000
+		CPX		#4		; code used as ind data	at a000
+		BNE		loc_6B5CB	; code used at a000
+loc_6B5FE:				; CODE XREF: _b4_s12+32-j
+		JSR		sub_6B927	; code used at a000
+		TYA				; code used as ind data	at a000
+		AND		#7		; code used at a000
+		ASL		; code used at a000
+		ASL		; code used as ind data	at a000
+		ORA		#$80       ; code used at a000
+		ORA		byte_5A		; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6B91D	; code used at a000
+		TAX				; code used at a000
+		LDA		byte_6A6F,X	; code used at a000
+		LDX		#3		; code used as ind data	at a000
+		LDY		#0		; code used at a000
+loc_6B616:				; CODE XREF: _b4_s12:loc_6B61D-j
+		CMP		byte_6A6F,X	; code used as ind data	at a000
+		BNE		loc_6B61C	; code used as ind data	at a000
+		INY				; code used at a000
+loc_6B61C:				; CODE XREF: _b4_s12+5C-j
+		DEX				; code used as ind data	at a000
+loc_6B61D:				; code used at a000
+		BPL		loc_6B616
+		DEY				; code used as ind data	at a000
+		BNE		loc_6B641	; code used as ind data	at a000
+		LDA		byte_59		; code used at a000
+		ASL		; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used at a000
+		LDY		#0		; code used at a000
+		STY		byte_5A		; code used at a000
+loc_6B62C:				; CODE XREF: _b4_s12+7A-j
+		LDA		byte_6A7B,X	; code used as ind data	at a000
+		BPL		loc_6B633	; code used as ind data	at a000
+		INC		byte_5A		; code used at a000
+loc_6B633:				; CODE XREF: _b4_s12+72-j
+		INX				; code used as ind data	at a000
+		INY				; code used as ind data	at a000
+		CPY		#8		; code used as ind data	at a000
+		BNE		loc_6B62C	; code used as ind data	at a000
+		DEC		byte_5A		; code used at a000
+		BNE		loc_6B641	; code used as ind data	at a000
+		PLA				; code used at a000
+		ORA		#$20       ; code used at a000
+		PHA				; code used at a000
+loc_6B641:				; CODE XREF: _b4_s12+63-j _b4_s12+7E-j
+		PLA				; code used at a000
+		STA		byte_59		; code used as ind data	at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B645:				; CODE XREF: sub_6AABA+A9-p sub_6ADD1-p
+					; _b4_s19+B-p sub_6B697-p
+		LDA		byte_64		; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used at a000
+		LDA		byte_500,X	; code used at a000
+		STA		byte_59		; code used at a000
+		LDA		byte_501,X	; code used at a000
+		STA		byte_5A		; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s19:				; CODE XREF: sub_207B6+2E-P
+					; sub_69370+63-p sub_6A5D6+17-p
+					; DATA XREF: BANK4:8032-o
+		JSR		sub_6B6B8	; code used at a000
+		LDA		byte_59		; code used at a000
+		STA		byte_5B		; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		byte_5C		; code used at a000
+		JSR		sub_6B645	; code used at a000
+		CLC				; code used at a000
+		LDA		byte_65		; code used at a000
+		ADC		byte_59		; code used at a000
+		STA		byte_59		; code used at a000
+		LDA		byte_66		; code used at a000
+		ADC		byte_5A		; code used at a000
+		STA		byte_5A		; code used at a000
+		BCS		loc_6B68C	; code used at a000
+		CMP		byte_5C		; code used at a000
+		BEQ		loc_6B679	; code used at a000
+		BCS		loc_6B68C	; code used at a000
+		BCC		loc_6B681	; code used at a000
+loc_6B679:				; CODE XREF: _b4_s19+1F-j
+		LDA		byte_59		; code used at a000
+		CMP		byte_5B		; code used at a000
+		BEQ		loc_6B681	; code used at a000
+		BCS		loc_6B68C	; code used at a000
+loc_6B681:				; CODE XREF: _b4_s19+23-j _b4_s19+29-j
+					; _b4_s19+40-j sub_6B697+16-j
+					; sub_6B697+1E-j
+		LDA		byte_59		; code used as ind data	at a000
+		STA		byte_500,X	; code used at a000
+		LDA		byte_5A		; code used as ind data	at a000
+		STA		byte_501,X	; code used at a000
+		RTS				; code used at a000
+loc_6B68C:				; CODE XREF: _b4_s19+1B-j _b4_s19+21-j
+					; _b4_s19+2B-j
+		LDA		byte_5B		; code used at a000
+		STA		byte_59		; code used at a000
+		LDA		byte_5C		; code used at a000
+		STA		byte_5A		; code used at a000
+		JMP		loc_6B681	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B697:				; CODE XREF: sub_699A0+43-p
+					; sub_69A2E+3E-p sub_6A10F+6-p
+					; sub_6A3D3+6-p	sub_6A3F8+9F-p
+		JSR		sub_6B645	; code used as ind data	at a000
+		SEC				; code used as ind data	at a000
+		LDA		byte_59		; code used as ind data	at a000
+		SBC		byte_65		; code used at a000
+		STA		byte_59		; code used as ind data	at a000
+		LDA		byte_5A		; code used as ind data	at a000
+		SBC		byte_66		; code used as ind data	at a000
+		STA		byte_5A		; code used at a000
+		BCC		loc_6B6AF	; code used as ind data	at a000
+		ORA		byte_59		; code used at a000
+		BEQ		loc_6B6AF	; code used at a000
+		BNE		loc_6B681	; code used at a000
+loc_6B6AF:				; CODE XREF: sub_6B697+10-j
+					; sub_6B697+14-j
+		LDA		#0		; code used at a000
+		STA		byte_59		; code used at a000
+		STA		byte_5A		; code used at a000
+		JMP		loc_6B681	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B6B8:				; CODE XREF: sub_68C64+94-p
+					; sub_69370+4E-p _b4_s19-p
+					; sub_6BACB+13-p sub_6BC67-p sub_6BC86-p
+		JSR		sub_6B888	; code used at a000
+		LDY		#7		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		STA		byte_59		; code used at a000
+		LDY		#$15		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#3		; code used as ind data	at a000
+		STA		byte_5A		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s4:					; CODE XREF: sub_68567-p
+					; DATA XREF: BANK4:8008-o
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6B888	; code used at a000
+		LDY		#0		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#$3F       ; code used at a000
+		STA		byte_59		; code used at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B6E3:				; CODE XREF: _b4_s28+51-p sub_6A35F+D-p
+					; sub_6A676+1F-p sub_6B6EB+7-p
+					; sub_6B70B-p
+		LDX		byte_64		; code used at a000
+		LDA		byte_510,X	; code used at a000
+		STA		byte_59		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B6EB:				; CODE XREF: sub_69135+2E-j
+		JSR		sub_6B72F
+		LDA		byte_59
+		STA		byte_5A
+		JSR		sub_6B6E3
 		CLC
-; add byte_65 (HP restoration) to current HP
+		LDA		byte_65
+		ADC		byte_59
+		BCS		loc_6B704
+		CMP		byte_5A
+		BCS		loc_6B704
+loc_6B700:				; CODE XREF: sub_6B6EB+1D-j
+		STA		byte_510,X
+locret_6B703:
+		RTS
+loc_6B704:				; CODE XREF: sub_6B6EB+F-j
+					; sub_6B6EB+13-j
+		LDA		byte_5A
+		STA		byte_59
+		JMP		loc_6B700
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B70B:				; CODE XREF: sub_6A35F:loc_6A37D-p
+					; sub_6A676+2F-p
+		JSR		sub_6B6E3	; code used at a000
+		CMP		#$FF		; code used at a000
+		BEQ		loc_6B71F	; code used at a000
+		SEC				; code used at a000
+		SBC		byte_65		; code used at a000
+		BCC		loc_6B722	; code used at a000
+		LDX		byte_64		; code used at a000
+		STA		byte_510,X	; code used at a000
+		PHA				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
+loc_6B71F:				; CODE XREF: sub_6B70B+5-j
+		LDA		#$FF		; code used at a000
+		RTS				; code used at a000
+loc_6B722:				; CODE XREF: sub_6B70B+A-j
+		LDA		#0
+		RTS
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B725:				; CODE XREF: sub_6A676:loc_6A6B2-p
+		LDX		byte_64
+		LDA		#0
+		STA		byte_510,X
+		STA		byte_59
+		RTS
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B72F:				; CODE XREF: sub_68C64+A1-p sub_6B6EB-p
+					; sub_6BACB+40-p
+		JSR		sub_6B888	; code used as ind data	at a000
+		LDY		#8		; code used as ind data	at a000
+		JSR		sub_6BB36	; code used at a000
+		STA		byte_59		; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_5A		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B73E:				; CODE XREF: sub_68183+24-p sub_6B751-p
+		LDX		byte_64		; code used as ind data	at a000
+		LDA		byte_518,X	; code used at a000
+		STA		byte_59		; code used as ind data	at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B746:				; CODE XREF: sub_68C64+B8-p
+					; sub_69AE1+14-p sub_69B74+D-p
+					; sub_6BACB+4A-p
+		JSR		sub_6B888	; code used at a000
+		LDY		#3		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		STA		byte_59		; code used at a000
+		RTS				; code used as ind data	at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B751:
+		JSR		sub_6B73E
+		CLC
+		LDA		byte_65
+		ADC		byte_59
+		BCC		loc_6B75D
+		LDA		#$FF
+loc_6B75D:				; CODE XREF: sub_6B751+8-j
+		STA		byte_59
+		STA		byte_518,X
+		RTS
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B763:				; CODE XREF: sub_68BC9+16-p
+					; sub_6AD2B+8-p	sub_6AD8F+4-p
+		JSR		sub_6B888	; code used at a000
+		LDY		#5		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		STA		byte_59		; code used as ind data	at a000
+		LDY		#$13		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#3		; code used as ind data	at a000
+		STA		byte_5A		; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B777:				; CODE XREF: sub_6A74B+19-p sub_6ACD6-p
+					; sub_6B79A-p sub_6B79A+33-p
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		LDA		byte_520,X	; code used at a000
+		STA		byte_59		; code used at a000
+		LDA		byte_521,X	; code used at a000
+		STA		byte_5A		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B786:				; CODE XREF: sub_68C64+AB-p
+					; sub_6A74B+12-p sub_6A7BC+A-p
+					; sub_6BACB+54-p
+		JSR		sub_6B888	; code used at a000
+		LDY		#6		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		STA		byte_59		; code used at a000
+		LDY		#$14		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#3		; code used as ind data	at a000
+		STA		byte_5A		; code used as ind data	at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B79A:
+		JSR		sub_6B777
+		CLC
 		LDA		byte_65
 		ADC		byte_59
 		STA		byte_59
 		LDA		byte_66
+		AND		#3
 		ADC		byte_5A
 		STA		byte_5A
-		BCS		loc_6B68C
-		CMP		byte_5C
-		BEQ		loc_6B679
-		BCS		loc_6B68C
-		BCC		loc_6B681
-loc_6B679:
-		LDA		byte_59
-		CMP		byte_5B
-		BEQ		loc_6B681
-		BCS		loc_6B68C
-loc_6B681:
-		LDA		byte_59
-		STA		_enemy_HP,X
-		LDA		byte_5A
-		STA		_enemy_HP+1,X
-		RTS
-loc_6B68C:
-		LDA		byte_5B
-		STA		byte_59
-		LDA		byte_5C
+		CMP		#3
+		BEQ		loc_6B7C5
+		BCC		loc_6B7BA
+loc_6B7B2:				; CODE XREF: sub_6B79A+2F-j
+		LDA		#3
 		STA		byte_5A
-		JMP		loc_6B681
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B697:
-		JSR		_bs_read_acting_enemy_hp
+		LDA		#$E7 
+		STA		byte_59
+loc_6B7BA:				; CODE XREF: sub_6B79A+16-j
+					; sub_6B79A+31-j
+		LDA		byte_59
+		STA		byte_520,X
+		LDA		byte_5A
+		STA		byte_521,X
+		RTS
+loc_6B7C5:				; CODE XREF: sub_6B79A+14-j
+		LDA		byte_59
+		CMP		#$E7 
+		BCS		loc_6B7B2
+		BCC		loc_6B7BA
+		JSR		sub_6B777
 		SEC
 		LDA		byte_59
 		SBC		byte_65
@@ -8785,1651 +9470,1424 @@ sub_6B697:
 		LDA		byte_5A
 		SBC		byte_66
 		STA		byte_5A
-		BCC		loc_6B6AF
-		ORA		byte_59
-		BEQ		loc_6B6AF
-		BNE		loc_6B681
-loc_6B6AF:
-		LDA		#0
-		STA		byte_59
-		STA		byte_5A
-		JMP		loc_6B681
-
-; =============== S U B	R O U T	I N E =======================================
-; u16[59] = enemy prop HP (requires reading 2 prop bytes)
-; 
-_bs_read_enemy_prop_HP:
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#7
-		JSR		_bs_prepare_read_enemy_prop_byte
-		STA		byte_59
-		LDY		#$15
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#3
-		STA		byte_5A
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; u8[59] = enemy prop level, preserving registers (i guess because it's called externally)
-;
-_bs_read_enemy_prop_LV:
-		PHA
-		TXA
-		PHA
-		TYA
-		PHA
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#0
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#$3F
-		STA		byte_59
-		PLA
-		TAY
-		PLA
-		TAX
-		PLA
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-_bs_load_acting_enemy_MP:
-		LDX		_acting_enemy ; actingEnemy
-		LDA		_enemy_MP,X ; must be an enemy table here
-		STA		byte_59 ; enemyMiscStats_59
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B6EB:
-		JSR		_bs_load_enemy_prop_MP
+		BCC		loc_6B7EA
+loc_6B7DF:				; CODE XREF: sub_6B79A+56-j
 		LDA		byte_59
-		STA		byte_5A
-		JSR		_bs_load_acting_enemy_MP
-		CLC
-		LDA		byte_65
-		ADC		byte_59
-		BCS		loc_6B704
-		CMP		byte_5A
-		BCS		loc_6B704
-loc_6B700:
-		STA		_enemy_MP,X
-locret_6B703:
-		RTS
-loc_6B704:
+		STA		byte_520,X
 		LDA		byte_5A
-		STA		byte_59
-		JMP		loc_6B700
-
-; =============== S U B	R O U T	I N E =======================================
-; deducts actionCost from the ActingEnemy's MP.
-_bs_deduct_acting_enemy_MP:
-		JSR		_bs_load_acting_enemy_MP
-; special handling for $FF infinite
-		CMP		#$FF
-		BEQ		.enemyMPWasInfinite
-; subtract action cost from MP
-		SEC
-		SBC		byte_65 ; actionCost
-		BCC		.mpclamp0
-		LDX		_acting_enemy ; actingEnemy
-; store remaining MP to stats
-		STA		_enemy_MP,X
-		PHA
-		PLA
+		STA		byte_521,X
 		RTS
-.enemyMPWasInfinite:
-; return the remaining MP as 255
-		LDA		#$FF
-		RTS
-.mpclamp0:
-; the enemy MP isn't stored back out, and 0 is returned
+loc_6B7EA:				; CODE XREF: sub_6B79A+43-j
 		LDA		#0
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B725:
-		LDX		_acting_enemy
-		LDA		#0
-		STA		_enemy_MP,X
 		STA		byte_59
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; u16[59] = enemy prop MP, MSB safely cleared even though MP is only one byte
-;
-_bs_load_enemy_prop_MP:
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#8
-		JSR		_bs_prepare_read_enemy_prop_byte
-		STA		byte_59
-		LDA		#0
 		STA		byte_5A
-		RTS
+		BEQ		loc_6B7DF
 
 ; =============== S U B	R O U T	I N E =======================================
-; fetches an enemy's (realtime?) agility into u8[59]
-;
-sub_6B73E:
-		LDX		_acting_enemy
-		LDA		_enemy_AGI,X
-		STA		byte_59
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; u8[59] = enemy prop AGI
-;
-_bs_load_enemy_prop_AGI:
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#3
-		JSR		_bs_prepare_read_enemy_prop_byte
-		STA		byte_59
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; unreferenced code
-;sub_6B751:
-;		JSR		sub_6B73E
-;		CLC
-;		LDA		byte_65
-;		ADC		byte_59
-;		BCC		loc_6B75D
-;		LDA		#$FF
-;loc_6B75D:
-;		STA		byte_59
-;		STA		_enemy_AGI,X
-;		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; u16[59] = enemy prop ATK (requires reading 2 prop bytes)
-_bs_load_enemy_prop_ATK:
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#5
-		JSR		_bs_prepare_read_enemy_prop_byte
-		STA		byte_59
-		LDY		#$13
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#3
-		STA		byte_5A
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B777:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		_enemy_DEF,X
-		STA		byte_59
-		LDA		byte_530+1,X
-		STA		byte_5A
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; u16[59] = enemy prop DEF (requires reading 2 prop bytes)
-; but uhhh is byte #$14 really def?
-;
-_bs_load_enemy_prop_DEF:
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#6
-		JSR		_bs_prepare_read_enemy_prop_byte
-		STA		byte_59
-		LDY		#$14
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#3
-		STA		byte_5A
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; unreferenced code
-;sub_6B79A:
-;		JSR		sub_6B777
-;		CLC
-;		LDA		byte_65
-;		ADC		byte_59
-;		STA		byte_59
-;		LDA		byte_66
-;		AND		#3
-;		ADC		byte_5A
-;		STA		byte_5A
-;		CMP		#3
-;		BEQ		loc_6B7C5
-;		BCC		loc_6B7BA
-;loc_6B7B2:
-;		LDA		#3
-;		STA		byte_5A
-;		LDA		#$E7
-;		STA		byte_59
-;loc_6B7BA:
-;		LDA		byte_59
-;		STA		_enemy_DEF,X
-;		LDA		byte_5A
-;		STA		byte_530+1,X
-;		RTS
-;loc_6B7C5:
-;		LDA		byte_59
-;		CMP		#$E7
-;		BCS		loc_6B7B2
-;		BCC		loc_6B7BA
-;		JSR		sub_6B777
-;		SEC
-;		LDA		byte_59
-;		SBC		byte_65
-;		STA		byte_59
-;		LDA		byte_5A
-;		SBC		byte_66
-;		STA		byte_5A
-;		BCC		loc_6B7EA
-;loc_6B7DF:
-;		LDA		byte_59
-;		STA		_enemy_DEF,X
-;		LDA		byte_5A
-;		STA		byte_530+1,X
-;		RTS
-;loc_6B7EA:
-;		LDA		#0
-;		STA		byte_59
-;		STA		byte_5A
-;		BEQ		loc_6B7DF
-
-; =============== S U B	R O U T	I N E =======================================
-; accumulate the enemy's XP and GP into _bs_reward_XP and _bs_reward_GP
-;
-sub_6B7F2:
-; first, accumulate enemy GP
-		JSR		sub_6B8F3
-		BCS		locret_6B81C ; if carry set (overflow adding GP?) then abort ?!
-; reading XP
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#1
-		JSR		_bs_prepare_read_enemy_prop_byte
-; accumulate into u24 _bs_reward_XP
-		CLC
-		ADC		byte_5D
-		STA		byte_5D
-		INY ; next enemy prop byte
-		PHP
-; read next byte of enemy prop (MSB of XP)
-		JSR		_bs_prepare_read_enemy_prop_byte
-		PLP
-; continue accumulation
-		ADC		word_5E
-		STA		word_5E
-		BCC		locret_6B81C
-; multiple precision to 3rd byte
+sub_6B7F2:				; CODE XREF: sub_6ADE4+5-p
+		JSR		sub_6B8F3	; code used at a000
+		BCS		locret_6B81C	; code used at a000
+		JSR		sub_6B888	; code used at a000
+		LDY		#1		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		CLC				; code used at a000
+		ADC		byte_5D		; code used at a000
+		STA		byte_5D		; code used at a000
+		INY				; code used at a000
+		PHP				; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		PLP				; code used at a000
+		ADC		word_5E		; code used at a000
+		STA		word_5E		; code used at a000
+		BCC		locret_6B81C	; code used at a000
 		INC		word_5E+1
-		BNE		locret_6B81C ; return if u24's MSB didn't overflow
-; saturate _bs_reward_XP at FFFFFF
+		BNE		locret_6B81C
 		LDA		#$FF
 		STA		byte_5D
 		STA		word_5E
 		STA		word_5E+1
-locret_6B81C:
+locret_6B81C:				; CODE XREF: sub_6B7F2+3-j
+					; sub_6B7F2+1C-j sub_6B7F2+20-j
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B81D:				; CODE XREF: sub_6ADEC-p
+		JSR		sub_6B8F3	; code used at a000
+		BCS		locret_6B83C	; code used at a000
+		JSR		sub_6B888	; code used at a000
+		LDY		#4		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		CLC				; code used at a000
+		ADC		word_60		; code used at a000
+		STA		word_60		; code used at a000
+		LDY		#$12		; code used at a000
+		PHP				; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#3		; code used at a000
+		PLP				; code used at a000
+		ADC		word_60+1	; code used at a000
+		STA		word_60+1	; code used at a000
+locret_6B83C:				; CODE XREF: sub_6B81D+3-j
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s17:				; CODE XREF: _b1_sD+CE-P
+					; DATA XREF: BANK4:802E-o
+		LDY		byte_64		; code used at a000
+		JSR		loc_6B892	; code used at a000
+		LDY		#9		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#$7F       ; code used at a000
+		CMP		#$7F       ; code used at a000
+		BEQ		loc_6B874	; code used at a000
+		STA		byte_59		; code used at a000
+		LDY		#$16		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#7		; code used at a000
+		BEQ		locret_6B873	; code used at a000
+		CMP		#7		; code used at a000
+		BEQ		loc_6B879	; code used at a000
+		STA		byte_5A		; code used at a000
+		LDA		#7		; code used at a000
+		SEC				; code used at a000
+		SBC		byte_5A		; code used at a000
+		TAY				; code used at a000
+		LDA		#0		; code used at a000
+loc_6B866:				; CODE XREF: _b4_s17+2B-j
+		ROL		; code used at a000
+		DEY				; code used at a000
+		BNE		loc_6B866	; code used at a000
+		STA		byte_5A		; code used at a000
+		JSR		sub_1743B8	; code used at a000
+		CMP		byte_5A		; code used at a000
+		BCS		loc_6B874	; code used at a000
+locret_6B873:				; CODE XREF: _b4_s17+19-j
+		RTS				; code used at a000
+loc_6B874:				; CODE XREF: _b4_s17+E-j _b4_s17+34-j
+					; _b4_s17+41-j _b4_s17+48-j
+		LDA		#$FF		; code used at a000
+		STA		byte_59		; code used at a000
+		RTS				; code used at a000
+loc_6B879:				; CODE XREF: _b4_s17+1D-j
+		JSR		sub_1743B8	; code used at a000
+		STA		byte_5A		; code used at a000
+		BNE		loc_6B874	; code used at a000
+		JSR		sub_1743B8
+		CMP		#$20 
+		BCS		loc_6B874
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-; _bs_reward_GP += enemy prop GP note the accumulation
-;
-sub_6B81D:
-		JSR		sub_6B8F3
-		BCS		locret_6B83C
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#4
-		JSR		_bs_prepare_read_enemy_prop_byte
-		CLC
-		ADC		word_60
-		STA		word_60
-		LDY		#$12
-		PHP
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#3
-		PLP
-		ADC		word_60+1
-		STA		word_60+1
-locret_6B83C:
-		RTS
+sub_6B888:				; CODE XREF: sub_6B6B8-p _b4_s4+5-p
+					; sub_6B72F-p sub_6B746-p sub_6B763-p
+					; sub_6B786-p sub_6B7F2+5-p
+					; sub_6B81D+5-p	sub_6B974+2-p
+					; sub_6B994-p sub_6B9D2-p sub_6B9F2+5-p
+					; sub_6BA04-p
+		JSR		sub_6B91D	; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		LDY		byte_6A73,X	; code used as ind data	at a000
+		JMP		loc_6B892	; code used as ind data	at a000
+loc_6B892:				; CODE XREF: _b4_s17+2-p
+		LDA		#$17		; code used as ind data	at a000
+		STA		word_4A		; code used at a000
+		LDA		#0		; code used as ind data	at a000
+		STA		word_4A+1	; code used as ind data	at a000
+		LDX		#word_4A	; code used as ind data	at a000
+		TYA				; code used as ind data	at a000
+		JSR		_mul16_to_8	; code used as ind data	at a000
+		LDA		#$6A       ; code used as ind data at a000
+		LDX		#byte_5B	; code used as ind data	at a000
+		JSR		_get_syscall0_bank_ptr_no_prg_change ; code used as ind	data at	a000
+		CLC				; code used as ind data	at a000
+		LDA		byte_5B		; code used at a000
+		ADC		word_4A		; code used as ind data	at a000
+		STA		word_4A		; code used as ind data	at a000
+		LDA		byte_5C		; code used at a000
+		ADC		word_4A+1	; code used as ind data	at a000
+		STA		word_4A+1	; code used as ind data	at a000
+		LDX		#word_4A	; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; FYI - theres only one loot drop chance per enemy group. it isn't per enemy
-; u8[59] = enemy prop item_dropped
-; u8[5A] = ememy prop drop_odds (actually, the user doesnt care about this, it's just used as temp)
-; some related stuff here but its about the GBC version: http://www.gamefaqs.com/boards/450388-dragon-warrior-iii/67292816
-;
-_b4_s17:
-		LDY		_acting_enemy
-		JSR		loc_6B892
-		LDY		#9
-		JSR		_bs_prepare_read_enemy_prop_byte
-; ignore the equip bit, why would this even be set in the first place?
-		AND		#ITEM_TYPE_MASK
-; if it was this, it was really meant to mean no item
-		CMP		#ITEM_SWORD_HORNED
-		BEQ		.drop_no_item
-; OK, the item passes. store it in u8[59]
-		STA		byte_59
-		LDY		#$16
-		JSR		_bs_prepare_read_enemy_prop_byte
-; only use bottom 3 bits of drop odds. interesting
-		AND		#7
-; drop odds 0 causes an immediate return, without storing or clearing the drop odds. that means always drop
-		BEQ		locret_6B873
-; if drop odds are 7, then run some special logic to get an exactly rare drop chance. seems to be used only for big bosses (at the end of the enemy list)
-		CMP		#7
-		BEQ		loc_6B879
-; otherwise calculate Y = 7 - odds (so we can have Y=6,5,4,3,2,1)
-		STA		byte_5A
-		LDA		#7
-		SEC
-		SBC		byte_5A
-		TAY
-		LDA		#0
-
-; now we go into the thing that uses the odds
-; note that from the subtraction above C=1, and A=0, so first perform a multi bit shift, resulting in
-; A = 1<<(Y-1) or therefore A=1,2,4,8,16,32
-.multishift:
-		ROL
-		DEY
-		BNE		.multishift
-; now if(rand() >= A) drop no item.
-; that means, "drop_odds" of 1 turned into 6 and therefore drop no item if we roll >= 32. therefore it's 1 in 8 odds
-; so:
-; drop_odds = 1 -> 1/8 (>=32)
-; drop_odds = 2 -> 1/16 (>=16)
-; drop_odds = 3 -> 1/32 (>=8)
-; drop_odds = 4 -> 1/64 (>=4)
-; drop_odds = 5 -> 1/128 (>=2)
-; drop_odds = 6 -> 1/256 (>=1)
-		STA		byte_5A
-		JSR		_rand
-		CMP		byte_5A
-		BCS		.drop_no_item
-; ok, we drop the item
-locret_6B873:
-		RTS
-.drop_no_item:
-		LDA		#$FF
-		STA		byte_59
-		RTS
-loc_6B879:
-; select a random drop odds for u8[5A]
-		JSR		_rand
-		STA		byte_5A
-; now, if we got a nonzero value (255 in 256 chance) branch up and select no item
-		BNE		.drop_no_item
-; roll again
-		JSR		_rand
-		CMP		#$20
-		BCS		.drop_no_item ; rand() >= #$20 -> drop no item
-; that was a 7 in 8 chance.
-; if we make it here, we get to keep the drop
-; that means we have a (1/256)*(1/8) chance of getting the drop = 1/2048. geeze.
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; prepares pointers for reading from enemies_lib
-; X: enemy to read
-; Y: byte to read
-; sets up pointer in X (and has X pointing at that pointer [in zp?]) for use by _far_byte_read_by_ptr
-;
-_bs_prepare_read_enemies_lib:
-		JSR		sub_6B91D
-		TAX
-		LDY		byte_6A73,X ; value to multiply by 17
-		JMP		loc_6B892 ; TODO - redundant jmp, remove during a non-neutral edit
-loc_6B892:
-;multiply by #$17 to get an offset into the enemies lib, and leave pointer parked in word_4A and
-		LDA		#$17
-		STA		word_4A
-		LDA		#0
-		STA		word_4A+1
-		LDX		#word_4A ; target of _mul16_by_8
-		TYA ; restore multiplication factor
-		JSR		_mul16_by_8
-		LDA		#<[_b0_d43_enemies_lib]
-		CLC
-		ADC		word_4A
-		STA		word_4A
-		LDA		#>[_b0_d43_enemies_lib]
-		ADC		word_4A+1
-		STA		word_4A+1
-		LDX		#word_4A ; leave X pointing at the correct pointer
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; unreferenced code
-;sub_6B8B7:
-;		PHA
-;		TXA
-;		PHA
-;		TYA
-;		PHA
-;		JSR		sub_6BA20
-;		BPL		sub_6B8C4
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B8C1:
-		SEC
-		BCS		sub_6B8C5
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B8C4:
-		CLC
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B8C5:
-		PLA
-		TAY
-		PLA
-		TAX
-		PLA
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; unreferenced code
-;sub_6B8CB:
-;		PHA
-;		TXA
-;		PHA
-;		TYA
-;		PHA
-;		JSR		sub_6BA20
-;		AND		#$10
-;		BEQ		sub_6B8C4
-;		BNE		sub_6B8C1
-;		PHA
-;		TXA
-;		PHA
-;		TYA
-;		PHA
-;		JSR		sub_6BA20
-;		AND		#$F
-;		BEQ		sub_6B8C4
-;		BNE		sub_6B8C1
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B8E7:
+sub_6B8B7:
 		PHA
 		TXA
 		PHA
 		TYA
 		PHA
-		JSR		sub_6BA26
-		BPL		sub_6B8C4
-		BMI		sub_6B8C1
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B8F3:
-		PHA
-		TXA
-		PHA
-		TYA
-		PHA
-		JSR		sub_6BA26
-		AND		#$40
-		BEQ		sub_6B8C4
-		BNE		sub_6B8C1
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B901:
-		PHA
-		TXA
-		PHA
-		TYA
-		PHA
-		JSR		sub_6BA26
-		AND		#$20
-		BEQ		sub_6B8C4
-		BNE		sub_6B8C1
-loc_6B90F:
-		PHA
-		TXA
-		PHA
-		TYA
-		PHA
-		JSR		sub_6BA26
-		AND		#$10
-		BEQ		sub_6B8C4
-		BNE		sub_6B8C1
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B91D:
-		JSR		sub_6BA26
-		AND		#$C
-		LSR
-		LSR
-		STA		byte_59
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B927:
-		TYA
-		PHA
-		LDY		byte_59
-		INY
-		LDA		#$FF
-		STA		byte_5A
-		LDX		#0
-loc_6B932:
-		LDA		byte_6A77,X
-		BPL		loc_6B939
-		INC		byte_5A
-loc_6B939:
-		INX
-		DEY
-		BNE		loc_6B932
-		BEQ		loc_6B957
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s3:
-		TYA
-		PHA
-		LDY		byte_59
-		INY
-		LDA		#0
-		STA		byte_5A
-loc_6B948:
-		LDX		byte_5A
-		LDA		byte_6A77,X
-		BPL		loc_6B952
-		DEY
-		BEQ		loc_6B957
-loc_6B952:
-		INC		byte_5A
-		JMP		loc_6B948
-loc_6B957:
-		PLA
-		TAY
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-sub_6B95A:
 		JSR		sub_6BA20
-		AND		#$20
-		RTS
+		BPL		loc_6B8C4
+loc_6B8C1:				; CODE XREF: sub_6B8CB+C-j
+					; sub_6B8CB+1A-j sub_6B8E7+A-j
+					; sub_6B8F3+C-j	sub_6B901+C-j
+					; sub_6B901+1A-j
+		SEC				; code used at a000
+		BCS		loc_6B8C5	; code used at a000
+loc_6B8C4:				; CODE XREF: sub_6B8B7+8-j sub_6B8CB+A-j
+					; sub_6B8CB+18-j sub_6B8E7+8-j
+					; sub_6B8F3+A-j	sub_6B901+A-j
+					; sub_6B901+18-j
+		CLC				; code used at a000
+loc_6B8C5:				; CODE XREF: sub_6B8B7+B-j
+		PLA				; code used at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B960:
-		LDY		#$C
-		JMP		sub_6B974 ; TAILCALL
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s29:
-		LDY		#$A
-		JMP		sub_6B974 ; TAILCALL
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s2A:
-		LDY		#$E
-		JMP		sub_6B974 ; TAILCALL
-
-; =============== S U B	R O U T	I N E =======================================
-_b4_s18:
-		LDY		#$10
-		JMP		sub_6B974 ; TAILCALL
-
-; =============== S U B	R O U T	I N E =======================================
-; Y - this takes one of several arguments #$C, #$A, #$E, #$10
-; Reading from the moveset. Analyzes and stores in byte_59
-;
-sub_6B974:
+sub_6B8CB:
+		PHA
+		TXA
+		PHA
 		TYA
 		PHA
-		JSR		_bs_prepare_read_enemies_lib
-		PLA
-		TAY
-		JSR		_bs_prepare_read_enemy_prop_byte ; actually read from enemies lib
-		AND		#$80 ; test for MSB, store as LSB in byte_59
-		ROL
-		ROL
-		STA		byte_59
-		INY
-		JSR		_bs_prepare_read_enemy_prop_byte ; read next byte
-		AND		#$80 ; test for MSB, OR into byte_59.1
-		ROL
-		ROL
-		ROL
-		ORA		byte_59
-		AND		#3 ; ensure result has no garbage
-		STA		byte_59
-		RTS
+		JSR		sub_6BA20
+		AND		#$10
+		BEQ		loc_6B8C4
+		BNE		loc_6B8C1
+		PHA
+		TXA
+		PHA
+		TYA
+		PHA
+		JSR		sub_6BA20
+		AND		#$F
+		BEQ		loc_6B8C4
+		BNE		loc_6B8C1
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B994:
-		JSR		_bs_prepare_read_enemies_lib
-		LDA		byte_65
-		LDY		#$12
-loc_6B99B:
-		INY
-		SEC
-		SBC		#3
-		BCS		loc_6B99B
-		ADC		#3
-		TAX
-		STX		byte_59
-		DEY
-		LDA		byte_6B9CB,X
-		PHA
-		LDX		#word_4A
-		JSR		_bs_prepare_read_enemy_prop_byte
-		STA		byte_5A
-		PLA
-		AND		byte_5A
-		PHA
-		LDA		#3
-		SEC
-		SBC		byte_59
-		ASL
-		TAX
-		PLA
-loc_6B9C0:
-		LSR
-		DEX
-		BNE		loc_6B9C0
-		TAX
-		LDA		byte_6B9CE,X
-		STA		byte_59
-		RTS
+sub_6B8E7:				; CODE XREF: _b4_s26+6D-p
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BA26	; code used at a000
+		BPL		loc_6B8C4	; code used at a000
+		BMI		loc_6B8C1	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B8F3:				; CODE XREF: sub_6B7F2-p sub_6B81D-p
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BA26	; code used at a000
+		AND		#$40       ; code used at a000
+		BEQ		loc_6B8C4	; code used at a000
+		BNE		loc_6B8C1
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B901:				; CODE XREF: _b4_s28+7D-p sub_69DAF+D-p
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used as ind data	at a000
+		JSR		sub_6BA26	; code used at a000
+		AND		#$20       ; code used as ind data at a000
+		BEQ		loc_6B8C4	; code used at a000
+		BNE		loc_6B8C1	; code used at a000
+loc_6B90F:				; CODE XREF: sub_69E2E+D-p
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BA26	; code used at a000
+		AND		#$10		; code used at a000
+		BEQ		loc_6B8C4	; code used at a000
+		BNE		loc_6B8C1	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B91D:				; CODE XREF: sub_6843E-p sub_68453+C-p
+					; _b4_s2B+8-p sub_68576+6-p
+					; sub_6868C+4-p	sub_686BB+2-p
+					; sub_686BB:loc_686CB-p
+					; sub_6870D:loc_687CC-p	sub_687E3-p
+					; sub_687E3+20-p sub_68C64+8-p
+					; sub_69370:loc_6939C-p	sub_69370+66-p
+					; sub_69370:loc_693ED-p	sub_69840+81-p
+					; sub_6A8B3+2B-p sub_6ADEC+3-p
+					; sub_6B595-p _b4_s12-p	_b4_s12+4E-p
+					; sub_6B888-p
+		JSR		sub_6BA26	; code used as ind data	at a000
+		AND		#$C		; code used as ind data	at a000
+		LSR		; code used as ind data	at a000
+		LSR		; code used as ind data	at a000
+		STA		byte_59		; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B927:				; CODE XREF: sub_6ADF9+16-p
+					; _b4_s12:loc_6B5FE-p
+		TYA				; code used at a000
+		PHA				; code used at a000
+		LDY		byte_59		; code used as ind data	at a000
+		INY				; code used as ind data	at a000
+		LDA		#$FF		; code used as ind data	at a000
+		STA		byte_5A		; code used at a000
+		LDX		#0		; code used at a000
+loc_6B932:				; CODE XREF: sub_6B927+14-j
+		LDA		byte_6A77,X	; code used at a000
+		BPL		loc_6B939	; code used as ind data	at a000
+		INC		byte_5A		; code used as ind data	at a000
+loc_6B939:				; CODE XREF: sub_6B927+E-j
+		INX				; code used as ind data	at a000
+		DEY				; code used at a000
+		BNE		loc_6B932	; code used at a000
+		BEQ		loc_6B957	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s3:					; CODE XREF: _b2_sB+119-P _b2_sB+245-P
+					; sub_6ADF9+2B-p
+					; DATA XREF: BANK4:8006-o
+		TYA				; code used at a000
+		PHA				; code used at a000
+		LDY		byte_59		; code used at a000
+		INY				; code used at a000
+		LDA		#0		; code used at a000
+		STA		byte_5A		; code used at a000
+loc_6B948:				; CODE XREF: _b4_s3+15-j
+		LDX		byte_5A		; code used at a000
+		LDA		byte_6A77,X	; code used at a000
+		BPL		loc_6B952	; code used at a000
+		DEY				; code used at a000
+		BEQ		loc_6B957	; code used at a000
+loc_6B952:				; CODE XREF: _b4_s3+E-j
+		INC		byte_5A		; code used at a000
+		JMP		loc_6B948	; code used at a000
+loc_6B957:				; CODE XREF: sub_6B927+16-j _b4_s3+11-j
+		PLA				; code used at a000
+		TAY				; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B95A:				; CODE XREF: sub_68931+F3-p
+					; sub_69604+68-p sub_69CED+D-p
+		JSR		sub_6BA20	; code used at a000
+		AND		#$20       ; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B960:				; CODE XREF: _b4_s27-p
+		LDY		#$C		; code used as ind data	at a000
+		JMP		sub_6B974	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s29:				; CODE XREF: _b4_s28-p sub_686E1-p
+					; sub_68931+A0-p sub_F824D:loc_F825C-P
+					; DATA XREF: BANK4:8052-o
+		LDY		#$A		; code used as ind data	at a000
+		JMP		sub_6B974	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s2A:				; CODE XREF: sub_68931+A9-p
+					; sub_F824D+16-P
+					; DATA XREF: BANK4:8054-o
+		LDY		#$E		; code used at a000
+		JMP		sub_6B974	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+_b4_s18:				; CODE XREF: sub_207B6+10-P
+					; DATA XREF: BANK4:8030-o
+		LDY		#$10		; code used at a000
+		JMP		sub_6B974	; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B974:				; CODE XREF: sub_6B960+2-j _b4_s29+2-j
+					; _b4_s2A+2-j
+		TYA				; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		JSR		sub_6B888	; code used as ind data	at a000
+		PLA				; code used at a000
+		TAY				; code used as ind data	at a000
+		JSR		sub_6BB36	; code used as ind data	at a000
+		AND		#$80       ; code used as ind data at a000
+		ROL		; code used as ind data	at a000
+		ROL		; code used at a000
+		STA		byte_59		; code used as ind data	at a000
+		INY				; code used as ind data	at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#$80       ; code used as ind data at a000
+		ROL		; code used at a000
+		ROL		; code used as ind data	at a000
+		ROL		; code used as ind data	at a000
+		ORA		byte_59		; code used as ind data	at a000
+		AND		#3		; code used as ind data	at a000
+		STA		byte_59		; code used at a000
+		RTS				; code used as ind data	at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6B994:				; CODE XREF: sub_697DE+31-p
+					; sub_6A337:loc_6A345-p
+		JSR		sub_6B888	; code used at a000
+		LDA		byte_65		; code used at a000
+		LDY		#$12		; code used at a000
+loc_6B99B:				; CODE XREF: sub_6B994+B-j
+		INY				; code used at a000
+		SEC				; code used at a000
+		SBC		#3		; code used at a000
+		BCS		loc_6B99B	; code used at a000
+		ADC		#3		; code used at a000
+		TAX				; code used at a000
+		STX		byte_59		; code used at a000
+		DEY				; code used at a000
+		LDA		byte_6B9CB,X	; code used at a000
+		PHA				; code used at a000
+		LDX		#word_4A	; code used at a000
+		LDA		#0		; code used at a000
+		JSR		_get_far_ptr_byte_safe ; code used at a000
+		STA		byte_5A		; code used at a000
+		PLA				; code used at a000
+		AND		byte_5A		; code used at a000
+		PHA				; code used at a000
+		LDA		#3		; code used at a000
+		SEC				; code used at a000
+		SBC		byte_59		; code used at a000
+		ASL		; code used at a000
+		TAX				; code used at a000
+		PLA				; code used at a000
+loc_6B9C0:				; CODE XREF: sub_6B994+2E-j
+		LSR		; code used at a000
+		DEX				; code used at a000
+		BNE		loc_6B9C0	; code used at a000
+		TAX				; code used at a000
+		LDA		byte_6B9CE,X	; code used at a000
+		STA		byte_59		; code used at a000
+		RTS				; code used at a000
 byte_6B9CB:
-		.BYTE	$C0,$30, $C ; flags to search for in enemy lib
+		.BYTE $C0,$30, $C	; DATA XREF: sub_6B994+13-r
+					; data used at a000
 byte_6B9CE:
-		.BYTE	  0,$4D,$B3,$FF
+		.BYTE	0,$4D,$B3,$FF	; DATA XREF: sub_6B994+31-r
+					; data used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B9D2:
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#0
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#$C0
-		LSR
-		LSR
-		LSR
-		STA		byte_59
-		LDY		#9
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#$80
-		LSR
-		LSR
-		LSR
-		LSR
-		LSR
-		ORA		byte_59
-		STA		byte_59
-		RTS
+sub_6B9D2:				; CODE XREF: sub_69604+6D-p
+		JSR		sub_6B888	; code used at a000
+		LDY		#0		; code used at a000
+		JSR		sub_6BB36	; code used as ind data	at a000
+		AND		#$C0       ; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		STA		byte_59		; code used at a000
+		LDY		#9		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#$80       ; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		LSR		; code used at a000
+		ORA		byte_59		; code used at a000
+		STA		byte_59		; code used as ind data	at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6B9F2:
-		TYA
-		CLC
-		ADC		#$A
-		PHA
-		JSR		_bs_prepare_read_enemies_lib
-		PLA
-		TAY
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#$7F
-		STA		byte_59
-		RTS
+sub_6B9F2:				; CODE XREF: _b4_s27+54-p
+		TYA				; code used as ind data	at a000
+		CLC				; code used at a000
+		ADC		#$A		; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6B888	; code used as ind data	at a000
+		PLA				; code used at a000
+		TAY				; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#$7F       ; code used as ind data at a000
+		STA		byte_59		; code used at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BA04:
-		JSR		_bs_prepare_read_enemies_lib
-		LDY		#$16
-		JSR		_bs_prepare_read_enemy_prop_byte
-		AND		#8
-		STA		byte_59
-		RTS
+sub_6BA04:				; CODE XREF: _b4_s2B-p
+		JSR		sub_6B888	; code used at a000
+		LDY		#$16		; code used at a000
+		JSR		sub_6BB36	; code used at a000
+		AND		#8		; code used at a000
+		STA		byte_59		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BA11:
-		LDA		_acting_enemy
-		ASL
-		TAX
-		LDA		byte_530,X
-		STA		byte_5B
-		LDA		byte_530+1,X
-		STA		byte_5C
-		RTS
+sub_6BA11:				; CODE XREF: sub_6BA20-p sub_6BA26-p
+		LDA		byte_64		; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+		TAX				; code used as ind data	at a000
+		LDA		byte_530,X	; code used as ind data	at a000
+		STA		byte_5B		; code used as ind data	at a000
+		LDA		byte_531,X	; code used as ind data	at a000
+		STA		byte_5C		; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BA20:
-		JSR		sub_6BA11
-		LDA		byte_5C
-		RTS
+sub_6BA20:				; CODE XREF: sub_6B8B7+5-p sub_6B8CB+5-p
+					; sub_6B8CB+13-p sub_6B95A-p
+		JSR		sub_6BA11	; code used as ind data	at a000
+		LDA		byte_5C		; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BA26:
-		JSR		sub_6BA11
-		LDA		byte_5B
-		RTS
+sub_6BA26:				; CODE XREF: sub_6B8E7+5-p sub_6B8F3+5-p
+					; sub_6B901+5-p	sub_6B901+13-p
+					; sub_6B91D-p
+		JSR		sub_6BA11	; code used as ind data	at a000
+		LDA		byte_5B		; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s16_do_half_message_speed_delay:
-		PHA
-		TXA
-		PHA
-		JSR		_get_cur_message_speed_delay
-		TXA
-		LSR
-		TAX
-		INX
-		JMP		loc_6BA3F
+_b4_s16:				; CODE XREF: sub_3A93C+3-P _b4_s21+7-j
+					; DATA XREF: BANK4:802C-o
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BA46	; code used at a000
+		TXA				; code used at a000
+		LSR		; code used at a000
+		TAX				; code used at a000
+		INX				; code used at a000
+		JMP		loc_6BA3F	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s5_do_message_speed_delay:
-		PHA
-		TXA
-		PHA
-		JSR		_get_cur_message_speed_delay
-loc_6BA3F:
-		JSR		_sleep_X_sync
-		PLA
-		TAX
-		PLA
-		RTS
+_b4_s5:					; CODE XREF: _b1_s9+2A-P _b1_s9+63-P
+					; _b1_s9+94-P _b1_sD+1C-P _b2_sB+20B-P
+					; _b2_sB+20E-P _b2_sB+211-P _b2_sB+214-P
+					; _b2_sB+380-P sub_69058+1D-p
+					; sub_69E5B+7-p	sub_6A23B+3-j
+					; sub_6A3F8+64-j sub_6A9E0+7-j
+					; sub_6B027+13-p sub_6B027+16-p
+					; DATA XREF: BANK4:800A-o
+		PHA				; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BA46	; code used at a000
+loc_6BA3F:				; CODE XREF: _b4_s16+A-j
+		JSR		_vblank_count	; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		PLA				; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; message speed delay for battle messages, for some reason, for 7th (slowest)
-; it takes value 1. for _b4_s16_do_half_message_speed_delay this is slowest
-; value (1 >> 1 or 255 frames), but for _b4_s5_do_message_speed_delay will be
-; fastest - just one frame
-;
-_get_cur_message_speed_delay:
-		LDX		_cur_message_speed
-		CPX		#7
-		BCS		.adjustSpeedDelayForType7
-		LDA		_message_speed_delays_list,X
-		TAX
-		RTS
-.adjustSpeedDelayForType7:
-		LDX		#1
-		RTS
-
-; =============== T A B	L E =================================================
-_message_speed_delays_list:
-		.BYTE	$18,$24,$30,$3C,$48,$54,$64
+sub_6BA46:				; CODE XREF: _b4_s16+3-p _b4_s5+3-p
+		LDX		byte_6DD	; code used at a000
+		CPX		#7		; code used at a000
+		BCS		loc_6BA52	; code used at a000
+		LDA		byte_6BA55,X	; code used at a000
+		TAX				; code used at a000
+		RTS				; code used at a000
+loc_6BA52:				; CODE XREF: sub_6BA46+5-j
+		LDX		#1		; code used at a000
+		RTS				; code used at a000
+byte_6BA55:
+		.BYTE $18,$24,$30,$3C,$48,$54,$64 ; DATA XREF: sub_6BA46+7-r
+					; data used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; calculates a random number between [0,255] with a SHARP BELL CURVE (more tosses, more likely to approach mean)
-;
-_b4_sE:
-		LDA		#$1F
-		STA		byte_42
-		LDX		#$10
-		BNE		_random_bell_curve
+_b4_sE:					; CODE XREF: sub_A3FB+91-P _bD_s29+11-P
+					; DATA XREF: BANK4:801C-o
+		LDA		#$1F		; code used at a000
+		STA		byte_42		; code used at a000
+		LDX		#$10		; code used at a000
+		BNE		sub_6BA6A	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; calculates a random number between [0,255] (not completely sure) with a BELL CURVE
-;
-sub_6BA64:
-		LDA		#$F
-		STA		byte_42
-		LDX		#$20
-
-;; FALLTHROUGH ;;
+sub_6BA64:				; CODE XREF: sub_6ACD9:loc_6AD00-p
+		LDA		#$F		; code used as ind data	at a000
+		STA		byte_42		; code used as ind data	at a000
+		LDX		#$20       ; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; X: number of dice throws
-; byte_42: number of sides on dice
-; effect
-;
-_random_bell_curve:
-		TXA
-		PHA
-		STX		word_3C
-		LSR		word_3C
-		LDA		#0
-		STA		word_3C+1
-loc_6BA74:
-		JSR		_rand
-		LDA		_rand_seed ; 1C contains some portion of the random data returned by _rand. not sure why the A=_rand() return value is insufficient
-		AND		byte_42 ; AND that random data by a mask set earlier (1F, F, others?)
-; multiple precision add to word_3c
-		CLC
-		ADC		word_3C
-		STA		word_3C
-		BCC		loc_6BA84
-		INC		word_3C+1
-loc_6BA84:
-		DEX
-		BNE		loc_6BA74
-; done looping X times. pop the original X value
-		PLA
-		TAX
-; load the value we just worked on and do a multiple precision subtract #$80.
-; I think the purpose is to move the mean from ~256 to ~128
-		LDA		word_3C
-		SEC
-		SBC		#$80
-		STA		word_3C
-		LDA		word_3C+1
-		SBC		#0
-; roll again if we didnt get it to a [0,255] value? what? why not just clamp it?
-		BNE		_random_bell_curve
-		STA		word_3C+1 ; must be 0
-		RTS
+sub_6BA6A:				; CODE XREF: _b4_sE+6-j	sub_6BA6A+2A-j
+		TXA				; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		STX		word_3C		; code used at a000
+		LSR		word_3C		; code used as ind data	at a000
+		LDA		#0		; code used as ind data	at a000
+		STA		word_3C+1	; code used as ind data	at a000
+loc_6BA74:				; CODE XREF: sub_6BA6A+1B-j
+		JSR		sub_1743B8	; code used as ind data	at a000
+		LDA		byte_1C		; code used as ind data	at a000
+		AND		byte_42		; code used as ind data	at a000
+		CLC				; code used as ind data	at a000
+		ADC		word_3C		; code used as ind data	at a000
+		STA		word_3C		; code used as ind data	at a000
+		BCC		loc_6BA84	; code used as ind data	at a000
+		INC		word_3C+1	; code used at a000
+loc_6BA84:				; CODE XREF: sub_6BA6A+16-j
+		DEX				; code used as ind data	at a000
+		BNE		loc_6BA74	; code used as ind data	at a000
+		PLA				; code used at a000
+		TAX				; code used as ind data	at a000
+		LDA		word_3C		; code used as ind data	at a000
+		SEC				; code used as ind data	at a000
+		SBC		#$80       ; code used at a000
+		STA		word_3C		; code used as ind data	at a000
+		LDA		word_3C+1	; code used as ind data	at a000
+		SBC		#0		; code used as ind data	at a000
+		BNE		sub_6BA6A	; code used as ind data	at a000
+		STA		word_3C+1	; code used as ind data	at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BA99:
-		LDX		#0
-loc_6BA9B:
-		LDA		byte_6A77,X
-		BPL		loc_6BAA7
-		TXA
-		PHA
-		JSR		sub_6BAAD
-		PLA
-		TAX
-loc_6BAA7:
-		INX
-		CPX		#4
-		BNE		loc_6BA9B
-		RTS
+sub_6BA99:				; CODE XREF: _b4_s26+54-p
+		LDX		#0		; code used at a000
+loc_6BA9B:				; CODE XREF: sub_6BA99+11-j
+		LDA		byte_6A77,X	; code used at a000
+		BPL		loc_6BAA7	; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BAAD	; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+loc_6BAA7:				; CODE XREF: sub_6BA99+5-j
+		INX				; code used at a000
+		CPX		#4		; code used as ind data	at a000
+		BNE		loc_6BA9B	; code used as ind data	at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BAAD:
-		ASL
-		ASL
-		ASL
-		STA		byte_44
-		LDA		#8
-		STA		_tmp12+1
-loc_6BAB6:
-		LDY		byte_44
-		LDA		byte_6A7B,Y
-		BPL		loc_6BAC4
-		TXA
-		PHA
-		JSR		sub_6BACB
-		PLA
-		TAX
-loc_6BAC4:
-		INC		byte_44
-		DEC		_tmp12+1
-		BNE		loc_6BAB6
-		RTS
+sub_6BAAD:				; CODE XREF: sub_6BA99+9-p
+		ASL		; code used as ind data	at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		STA		byte_44		; code used at a000
+		LDA		#8		; code used at a000
+		STA		_tmp12+1	; code used at a000
+loc_6BAB6:				; CODE XREF: sub_6BAAD+1B-j
+		LDY		byte_44		; code used as ind data	at a000
+		LDA		byte_6A7B,Y	; code used at a000
+		BPL		loc_6BAC4	; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BACB	; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+loc_6BAC4:				; CODE XREF: sub_6BAAD+E-j
+		INC		byte_44		; code used as ind data	at a000
+		DEC		_tmp12+1	; code used as ind data	at a000
+		BNE		loc_6BAB6	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Loads enemy's stats at the beginning of battle (how about when reinforcements come?
-; Y - enemy index
-;
-sub_6BACB:
-		LDA		byte_6A7B,Y ; meaning unknown
-		AND		#7
-		STA		byte_43
-		STA		_acting_enemy
-		ASL
-		TAY
-		TXA
-		ASL
-		ASL
-		ORA		#$80
-		STA		byte_530,Y
-		JSR		_bs_read_enemy_prop_HP ; slightly randomize enemy's starting HP
-		LDA		byte_59
-		STA		byte_5B
-		LDA		byte_5A
-		STA		byte_5C
-		LSR		byte_5C
-		ROR		byte_5B
-		LSR		byte_5C
-		ROR		byte_5B
-		INC		byte_5B
-		LDA		byte_5B
-		JSR		_b4_sF_rand_mul_A
-		LDX		#byte_59 ; setup pointer for _sub8_from_16
-		JSR		_sub8_from_16
-		LDA		byte_43
-		ASL
-		TAY
-		LDA		byte_59
-		STA		_enemy_HP,Y
-		LDA		byte_5A
-		STA		_enemy_HP+1,Y
-		JSR		_bs_load_enemy_prop_MP
-		LDY		byte_43
-		LDA		byte_59
-		STA		_enemy_MP,Y
-		JSR		_bs_load_enemy_prop_AGI
-		LDY		byte_43
-		LDA		byte_59
-		STA		_enemy_AGI,Y
-		JSR		_bs_load_enemy_prop_DEF
-		LDA		byte_43
-		ASL
-		TAY
-		LDA		byte_59
-		STA		_enemy_DEF,Y
-		LDA		byte_5A
-		STA		byte_530+1,Y
-		LDA		#$80
-		STA		byte_530+1,Y
-		RTS
+sub_6BACB:				; CODE XREF: sub_6BAAD+12-p
+		LDA		byte_6A7B,Y	; code used at a000
+		AND		#7		; code used at a000
+		STA		byte_43		; code used at a000
+		STA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		TXA				; code used at a000
+		ASL		; code used at a000
+		ASL		; code used at a000
+		ORA		#$80       ; code used at a000
+		STA		byte_530,Y	; code used as ind data	at a000
+		JSR		sub_6B6B8	; code used as ind data	at a000
+		LDA		byte_59		; code used as ind data	at a000
+		STA		byte_5B		; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		byte_5C		; code used at a000
+		LSR		byte_5C		; code used at a000
+		ROR		byte_5B		; code used at a000
+		LSR		byte_5C		; code used as ind data	at a000
+		ROR		byte_5B		; code used as ind data	at a000
+		INC		byte_5B		; code used as ind data	at a000
+		LDA		byte_5B		; code used as ind data	at a000
+		JSR		_b4_sF		; code used at a000
+		LDX		#byte_59	; code used at a000
+		JSR		_add_8_to_neg16	; code used at a000
+		LDA		byte_43		; code used as ind data	at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		byte_59		; code used at a000
+		STA		byte_500,Y	; code used as ind data	at a000
+		LDA		byte_5A		; code used at a000
+		STA		byte_501,Y	; code used at a000
+		JSR		sub_6B72F	; code used at a000
+		LDY		byte_43		; code used as ind data	at a000
+		LDA		byte_59		; code used at a000
+		STA		byte_510,Y	; code used as ind data	at a000
+		JSR		sub_6B746	; code used as ind data	at a000
+		LDY		byte_43		; code used at a000
+		LDA		byte_59		; code used as ind data	at a000
+		STA		byte_518,Y	; code used at a000
+		JSR		sub_6B786	; code used at a000
+		LDA		byte_43		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		byte_59		; code used at a000
+		STA		byte_520,Y	; code used at a000
+		LDA		byte_5A		; code used at a000
+		STA		byte_521,Y	; code used as ind data	at a000
+		LDA		#$80       ; code used at a000
+		STA		byte_531,Y	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; this is used to read a value from the enemies lib
-; X&Y - pointers suitable for _far_byte_read_by_ptr
-; A - resulting byte
-;
-_bs_prepare_read_enemy_prop_byte:
-		LDA		#0 ; specify bank 0
-		JMP		_far_byte_read_by_ptr ; TAILCALL
+sub_6BB36:				; CODE XREF: sub_6B6B8+5-p sub_6B6B8+C-p
+					; _b4_s4+A-p sub_6B72F+5-p sub_6B746+5-p
+					; sub_6B763+5-p	sub_6B763+C-p
+					; sub_6B786+5-p	sub_6B786+C-p
+					; sub_6B7F2+A-p	sub_6B7F2+14-p
+					; sub_6B81D+A-p	sub_6B81D+15-p
+					; _b4_s17+7-p _b4_s17+14-p sub_6B974+7-p
+					; sub_6B974+11-p sub_6B9D2+5-p
+					; sub_6B9D2+11-p sub_6B9F2+A-p
+					; sub_6BA04+5-p
+		LDA		#0		; code used as ind data	at a000
+		JMP		_get_far_ptr_byte_safe ; code used as ind data at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Safely wraps sub_6BB4D, saving registers
-;
-_b4_s23:
-		STA		word_4
-		TXA
-		PHA
-		TYA
-		PHA
-		LDA		word_4
-		JSR		sub_6BB4D
-		PLA
-		TAY
-		PLA
-		TAX
-		LDA		word_6+1
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================;
-;
-;
-sub_6BB4D:
-		CMP		#2
-		BCS		loc_6BB5E ; BCS->JAE branch down if it's 2 or 3 (not 100% sure)
-		LDA		#<[_player_battle_order_and_flags]
-		LDX		#>[_player_battle_order_and_flags]
-		JSR		_store_AX_in_3C
-		LDA		#8
-		BNE		loc_6BB85 ; UNCONDITIONAL
-loc_6BB5E:
-		CMP		#$10
-		BCC		loc_6BB72
-		SBC		#$10
-		ASL
-		TAY
-		LDA		off_6BC11,Y
-		LDX		off_6BC11+1,Y
-		JSR		_store_AX_in_3C
-		JMP		loc_6BB85
-
-loc_6BB72:
-		LSR
-		LSR
-		LSR
-		ASL
-		TAY
-		LDA		off_6BC0D,Y
-		LDX		off_6BC0D+1,Y
-		JSR		_store_AX_in_3C
-		LDX		word_4
-		LDA		byte_6BBFD-2,X
-loc_6BB85:
-		STA		word_4+1
-		JSR		_bs_init_bitmasks_in_6_and_7
-loc_6BB8A:
-		TXA
-		ASL
-		TAY
-		LDA		_players_status,Y
-		AND		_players_status+1,Y
-		BMI		loc_6BBA2
-loc_6BB95:
-		JSR		_bs_or_bitmasks_in_6_and_7
-loc_6BB98:
-		ASL		word_6
-		INX
-		CPX		#4
-		BNE		loc_6BB8A
-		LDA		word_6+1
-		RTS
-loc_6BBA2:
-		TXA
-		LDY		word_4
-		CPY		#$10
-		BCC		loc_6BBAE
-		ASL
-		TAY
-		JMP		(word_3C)
-loc_6BBAE:
-		LDY		word_4
-		CPY		#2
-		BCC		loc_6BBB5
-		ASL
-loc_6BBB5:
-		TAY
-		LDA		(word_3C),Y
-		AND		word_4+1
-		PHP
-		LDA		word_4
-		CMP		#$F
-		BEQ		loc_6BBC6
-		PLP
-		BNE		loc_6BB95
-		BEQ		loc_6BB98
-loc_6BBC6:
-		PLP
-		BEQ		loc_6BB95
-		BNE		loc_6BB98
+_b4_s23:				; CODE XREF: _b4_s28+D-p sub_685A0+2-p
+					; sub_68638-p sub_68643+2-p
+					; sub_68643+12-p sub_68660+C-p
+					; sub_686E7+2-j	sub_686F4+2-j
+					; sub_68701-p sub_6A0B4+2-p
+					; sub_F846B+2-P
+					; DATA XREF: BANK4:8046-o
+		STA		word_4		; code used at a000
+		TXA				; code used at a000
+		PHA				; code used at a000
+		TYA				; code used as ind data	at a000
+		PHA				; code used as ind data	at a000
+		LDA		word_4		; code used as ind data	at a000
+		JSR		sub_6BB4D	; code used as ind data	at a000
+		PLA				; code used as ind data	at a000
+		TAY				; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		LDA		word_6+1	; code used at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Just stores the A,X registers in word_3c, most likely for indirect jumps
-;
-_store_AX_in_3C:
-		STA		word_3C
-		STX		word_3C+1
-		RTS
+sub_6BB4D:				; CODE XREF: _b4_s23+8-p
+		CMP		#2		; code used at a000
+		BCS		loc_6BB5E	; code used at a000
+		LDA		off_6BC0B	; code used at a000
+		LDX		off_6BC0B+1	; code used at a000
+		JSR		sub_6BBCB	; code used at a000
+		LDA		#8		; code used at a000
+		BNE		loc_6BB85	; code used at a000
+loc_6BB5E:				; CODE XREF: sub_6BB4D+2-j
+		CMP		#$10		; code used as ind data	at a000
+		BCC		loc_6BB72	; code used as ind data	at a000
+		SBC		#$10		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		off_6BC11,Y	; code used as ind data	at a000
+		LDX		off_6BC11+1,Y	; code used at a000
+		JSR		sub_6BBCB	; code used at a000
+		JMP		loc_6BB85	; code used at a000
+loc_6BB72:				; CODE XREF: sub_6BB4D+13-j
+		LSR		; code used at a000
+		LSR		; code used at a000
+		LSR		; code used as ind data	at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		off_6BC0D,Y	; code used as ind data	at a000
+		LDX		off_6BC0D+1,Y	; code used as ind data	at a000
+		JSR		sub_6BBCB	; code used at a000
+		LDX		word_4		; code used at a000
+		LDA		byte_6BBFD-2,X	; code used as ind data	at a000
+loc_6BB85:				; CODE XREF: sub_6BB4D+F-j
+					; sub_6BB4D+22-j
+		STA		word_4+1	; code used at a000
+		JSR		sub_6BBD5	; code used as ind data	at a000
+loc_6BB8A:				; CODE XREF: sub_6BB4D+50-j
+		TXA				; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+		TAY				; code used as ind data	at a000
+		LDA		byte_73C,Y	; code used as ind data	at a000
+		AND		byte_73D,Y	; code used as ind data	at a000
+		BMI		loc_6BBA2	; code used as ind data	at a000
+loc_6BB95:				; CODE XREF: sub_6BB4D+75-j
+					; sub_6BB4D+7A-j sub_6BBF9-j
+		JSR		sub_6BBDD	; code used at a000
+loc_6BB98:				; CODE XREF: sub_6BB4D+77-j
+					; sub_6BB4D+7C-j sub_6BBF9+2-j
+		ASL		word_6		; code used as ind data	at a000
+		INX				; code used as ind data	at a000
+		CPX		#4		; code used as ind data	at a000
+		BNE		loc_6BB8A	; code used at a000
+		LDA		word_6+1	; code used at a000
+		RTS				; code used as ind data	at a000
+loc_6BBA2:				; CODE XREF: sub_6BB4D+46-j
+		TXA				; code used at a000
+		LDY		word_4		; code used as ind data	at a000
+		CPY		#$10		; code used as ind data	at a000
+		BCC		loc_6BBAE	; code used as ind data	at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		JMP		(word_3C)	; code used at a000
+loc_6BBAE:				; CODE XREF: sub_6BB4D+5A-j
+		LDY		word_4		; code used as ind data	at a000
+		CPY		#2		; code used as ind data	at a000
+		BCC		loc_6BBB5	; code used as ind data	at a000
+		ASL		; code used as ind data	at a000
+loc_6BBB5:				; CODE XREF: sub_6BB4D+65-j
+		TAY				; code used as ind data	at a000
+		LDA		(word_3C),Y	; code used as ind data	at a000
+		AND		word_4+1	; code used as ind data	at a000
+		PHP				; code used as ind data	at a000
+		LDA		word_4		; code used as ind data	at a000
+		CMP		#$F		; code used as ind data	at a000
+		BEQ		loc_6BBC6	; code used at a000
+		PLP				; code used at a000
+		BNE		loc_6BB95	; code used at a000
+		BEQ		loc_6BB98	; code used at a000
+loc_6BBC6:				; CODE XREF: sub_6BB4D+72-j
+		PLP				; code used as ind data	at a000
+		BEQ		loc_6BB95	; code used as ind data	at a000
+		BNE		loc_6BB98	; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Just stores the A,X registers in word_3e, most likely for indirect jumps 
-;
-_store_AX_in_3E:
-		STA		word_3E
-		STX		word_3E+1
-		RTS
+sub_6BBCB:				; CODE XREF: _b4_s28+8C-p sub_6BB4D+A-p
+					; sub_6BB4D+1F-p sub_6BB4D+30-p
+					; sub_6BC27+8-p
+		STA		word_3C		; code used at a000
+		STX		word_3C+1	; code used at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Initializes a bitmask in u8[6] and a target bitmask for accumulation in u8[7]
-; The fact that this leaves 0 in X is important
-;
-_bs_init_bitmasks_in_6_and_7:
-		LDX		#1
-		STX		word_6
-		DEX
-		STX		word_6+1
-		RTS
+sub_6BBD0:				; CODE XREF: _b4_s2B+22-p sub_69B1B+B-p
+					; sub_6AF34+6-p
+		STA		word_3E		; code used at a000
+		STX		word_3E+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; u8[7] |= u8[6] -- incorporate bitmask
-;
-_bs_or_bitmasks_in_6_and_7:
-		LDA		word_6
-		ORA		word_6+1
-		STA		word_6+1
-		RTS
+sub_6BBD5:				; CODE XREF: sub_6BB4D+3A-p
+					; sub_6BC27+B-p	sub_6BCBF+2-p
+		LDX		#1		; code used as ind data	at a000
+		STX		word_6		; code used at a000
+		DEX				; code used as ind data	at a000
+		STX		word_6+1	; code used at a000
+		RTS				; code used as ind data	at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; tests whether player's rDEF is 0?
-;
-_bs_test_rDEF_0:
-		LDA		_players_rDEF,Y
-		ORA		_players_rDEF+1,Y
-		JMP		.test_stat ; TAILCALL
+sub_6BBDD:				; CODE XREF: sub_6BB4D:loc_6BB95-p
+					; sub_6BC27:loc_6BC3F-p	sub_6BCBF+10-p
+		LDA		word_6		; code used as ind data	at a000
+		ORA		word_6+1	; code used as ind data	at a000
+		STA		word_6+1	; code used as ind data	at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; tests whether player's rAGI is 0
-_bs_test_rAGI_0:
-		LDA		_players_rAGI,X
-		JMP		.test_stat ; TAILCALL
+sub_6BBE4:				; DATA XREF: BANK4:off_6BC11-o
+		LDA		byte_6AA3,Y	; ind code used	at a000
+		ORA		byte_6AA4,Y	; code used at a000
+		JMP		sub_6BBF9	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; tests whether player's MP is 0
-_bs_test_MP_0:
-		LDA		_players_MP,Y
-		ORA		_players_MP+1,Y
+sub_6BBED:				; DATA XREF: BANK4:BC13-o
+		LDA		byte_6A9F,X	; ind code used	at a000
+		JMP		sub_6BBF9	; code used at a000
 
-;; FALLTHROUGH ;;
+; =============== S U B	R O U T	I N E =======================================
+sub_6BBF3:				; DATA XREF: BANK4:BC15-o
+		LDA		byte_72C,Y	; ind code used	at a000
+		ORA		byte_72D,Y	; code used at a000
 
-; used above to test results of MP, rAGI, rDEF tests
-.test_stat:
-		BEQ		loc_6BB95
-		BNE		loc_6BB98 ; unconditional
-
+; =============== S U B	R O U T	I N E =======================================
+sub_6BBF9:				; CODE XREF: sub_6BBE4+6-j sub_6BBED+3-j
+		BEQ		loc_6BB95	; code used at a000
+		BNE		loc_6BB98	; code used at a000
 byte_6BBFD:
-		.BYTE	  4,  8,$10,$20,$40,$80, $F, $F, $F, $F,$10,$20,$40,$80
+		.BYTE	4,  8,$10,$20,$40,$80, $F, $F, $F, $F,$10,$20,$40,$80
+					; DATA XREF: sub_6BB4D+35-r
+off_6BC0B:
+		.WORD byte_6A9B		; DATA XREF: sub_6BB4D+4-r sub_6BB4D+7-r
+					; data used at a000
 off_6BC0D:
-		.WORD	_players_status
-		.WORD	_players_status+1
-
-; =============== T A B L E =================================================
-; handlers for testing various player conditions
-; 
+		.WORD byte_73C		; DATA XREF: sub_6BB4D+2A-r
+					; sub_6BB4D+2D-r
+					; data used at a000
+		.WORD byte_73D
 off_6BC11:
-		.WORD	_bs_test_rDEF_0
-		.WORD	_bs_test_rAGI_0
-		.WORD	_bs_test_MP_0
+		.WORD sub_6BBE4		; DATA XREF: sub_6BB4D+19-r
+					; sub_6BB4D+1C-r
+					; data used at a000
+		.WORD sub_6BBED		; data used at a000
+		.WORD sub_6BBF3		; data used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BC17:
-		STA		word_4
-		LDA		_acting_enemy
-		PHA
-		LDA		word_4
-		JSR		sub_6BC27
-		PLA
-		STA		_acting_enemy
-		LDA		word_6+1
-		RTS
+sub_6BC17:				; CODE XREF: _b4_s28:loc_68490-p
+					; sub_68675+E-p	sub_6868C+F-p
+					; sub_686D5+3-p	sub_68707-p
+					; sub_687E3+9-p	sub_69C0B+47-p
+		STA		word_4		; code used at a000
+		LDA		byte_64		; code used at a000
+		PHA				; code used at a000
+		LDA		word_4		; code used at a000
+		JSR		sub_6BC27	; code used at a000
+		PLA				; code used at a000
+		STA		byte_64		; code used at a000
+		LDA		word_6+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BC27:
-		ASL
-		TAY
-		LDA		off_6BCA2,Y
-		LDX		off_6BCA2+1,Y
-		JSR		_store_AX_in_3C
-		JSR		_bs_init_bitmasks_in_6_and_7 ; X will equal 0 now
-
-; loop across 8 enemies
-loc_6BC35:
-		STX		_acting_enemy ; seems kind of nuts to overwrite this here
-		TXA
-		ASL
-		TAY
-		LDA		byte_530,Y ; read stat value for current Xth entry (dead flag?)
-		BMI		loc_6BC4E
-loc_6BC3F: ; <- target HP >= current
-		JSR		_bs_or_bitmasks_in_6_and_7
-loc_6BC42: ; <- target HP < current
-		ASL		word_6 ; next bit for bitmask
-		LDX		_acting_enemy
-		INX
-		CPX		#8
-		BNE		loc_6BC35
-
-		LDA		word_6+1 ; read result of above bitmask checks
-		RTS
-loc_6BC4E:
-		LDA		word_4
-		BEQ		loc_6BC5D
-		LDA		byte_530+1,Y
-		BPL		loc_6BC3F
-		LDA		word_4
-		CMP		#5
-		BCS		loc_6BC42
-loc_6BC5D:
-		JMP		(word_3C)
+sub_6BC27:				; CODE XREF: sub_6BC17+7-p
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		off_6BCA2,Y	; code used at a000
+		LDX		off_6BCA2+1,Y	; code used at a000
+		JSR		sub_6BBCB	; code used at a000
+		JSR		sub_6BBD5	; code used at a000
+loc_6BC35:				; CODE XREF: sub_6BC27+22-j
+		STX		byte_64		; code used at a000
+		TXA				; code used as ind data	at a000
+		ASL		; code used at a000
+		TAY				; code used as ind data	at a000
+		LDA		byte_530,Y	; code used at a000
+		BMI		loc_6BC4E	; code used at a000
+loc_6BC3F:				; CODE XREF: sub_6BC27+2E-j
+					; sub_6BC60+5-j	sub_6BC67+14-j
+					; sub_6BC67+1D-j sub_6BC90+5-j
+					; sub_6BC99+7-j
+		JSR		sub_6BBDD	; code used at a000
+loc_6BC42:				; CODE XREF: sub_6BC27+34-j
+					; sub_6BC60+3-j	sub_6BC67+12-j
+					; sub_6BC67+1B-j sub_6BC90+7-j
+					; sub_6BC99+5-j
+		ASL		word_6		; code used at a000
+		LDX		byte_64		; code used at a000
+		INX				; code used at a000
+		CPX		#8		; code used at a000
+		BNE		loc_6BC35	; code used at a000
+		LDA		word_6+1	; code used at a000
+		RTS				; code used at a000
+loc_6BC4E:				; CODE XREF: sub_6BC27+16-j
+		LDA		word_4		; code used at a000
+		BEQ		loc_6BC5D	; code used as ind data	at a000
+		LDA		byte_531,Y	; code used at a000
+		BPL		loc_6BC3F	; code used at a000
+		LDA		word_4		; code used at a000
+		CMP		#5		; code used at a000
+		BCS		loc_6BC42	; code used at a000
+loc_6BC5D:				; CODE XREF: sub_6BC27+29-j
+		JMP		(word_3C)	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BC60:
-		LDA		byte_530+1,Y
+sub_6BC60:				; DATA XREF: BANK4:off_6BCA2-o
+		LDA		byte_531,Y
 		BPL		loc_6BC42
-		BMI		loc_6BC3F ; unconditional 
+		BMI		loc_6BC3F
 
 ; =============== S U B	R O U T	I N E =======================================
-; tests an enemy's current HP against a fraction (half or quarter) of its MHP
-;
-_bs_test_enemy_HP:
-		JSR		_bs_read_enemy_prop_HP
-.enemy_hp_cmp_quarter: ; branch here after dividing MHP by 2 to divide by 2 again and run comparison
-		LSR		byte_5A ; multilpe precision rightshift of HP in 59. this will be a target HP value
-		ROR		byte_59
-		LDA		_acting_enemy
-		ASL
-		TAY
-		LDA		_enemy_HP+1,Y ; reference current HP
-		CMP		byte_5A
-		BEQ		.hp_cmp_tiebreaker ; branch down for tiebreaker
-		BCC		loc_6BC42
-		BCS		loc_6BC3F ; BCS->JAE branch if target HP >= current
-.hp_cmp_tiebreaker:
-		LDA		_enemy_HP,Y ; reference current HP (low byte)
-		CMP		byte_59
-		BCC		loc_6BC42
-		BCS		loc_6BC3F ; BCS->JAE branch if target HP >= current
+sub_6BC67:				; DATA XREF: BANK4:BCA4-o
+		JSR		sub_6B6B8	; ind code used	at a000
+loc_6BC6A:				; CODE XREF: sub_6BC86+7-j
+		LSR		byte_5A		; code used at a000
+		ROR		byte_59		; code used at a000
+		LDA		byte_64		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		byte_501,Y	; code used at a000
+		CMP		byte_5A		; code used at a000
+		BEQ		loc_6BC7D	; code used at a000
+		BCC		loc_6BC42	; code used at a000
+		BCS		loc_6BC3F	; code used at a000
+loc_6BC7D:				; CODE XREF: sub_6BC67+10-j
+		LDA		byte_500,Y	; code used at a000
+		CMP		byte_59		; code used at a000
+		BCC		loc_6BC42	; code used at a000
+		BCS		loc_6BC3F	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; tests an enemy's current HP against a quarter of its MHP
-;
-_bs_test_enemy_HP_quarter:
-		JSR		_bs_read_enemy_prop_HP
-		LSR		byte_5A ; multiple precision rightshift of HP in 59
-		ROR		byte_59
-		JMP		.enemy_hp_cmp_quarter ; TAILCALL
+sub_6BC86:				; DATA XREF: BANK4:BCA6-o
+		JSR		sub_6B6B8	; ind code used	at a000
+		LSR		byte_5A		; code used at a000
+		ROR		byte_59		; code used at a000
+		JMP		loc_6BC6A	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BC90:
-		LDA		byte_530+1,Y
-		CMP		#3
-		BCC		loc_6BC3F
+sub_6BC90:				; DATA XREF: BANK4:BCA8-o
+		LDA		byte_521,Y	; ind code used	at a000
+		CMP		#3		; code used at a000
+		BCC		loc_6BC3F	; code used at a000
 		BCS		loc_6BC42
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BC99:
-		LDA		byte_530+1,Y
+sub_6BC99:				; DATA XREF: BANK4:BCAA-o
+		LDA		byte_531,Y
 		AND		#$F
 		BEQ		loc_6BC42
 		BNE		loc_6BC3F
-
-; =============== T A B L E =================================================
-; handlers for checking various AI conditions
-;
 off_6BCA2:
-		.WORD	sub_6BC60
-		.WORD	_bs_test_enemy_HP
-		.WORD	_bs_test_enemy_HP_quarter
-		.WORD	sub_6BC90
-		.WORD	sub_6BC99
+		.WORD sub_6BC60		; DATA XREF: sub_6BC27+2-r sub_6BC27+5-r
+		.WORD sub_6BC67		; data used at a000
+		.WORD sub_6BC86		; data used at a000
+		.WORD sub_6BC90		; data used at a000
+		.WORD sub_6BC99
 
 ; =============== S U B	R O U T	I N E =======================================
-_b4_s10:
-		CMP		#8
-		BCS		loc_6BCBC
-		STA		word_4
-		SEC
-		LDX		word_4
+_b4_s10:				; CODE XREF: _b4_s28+62-p sub_68675+6-p
+					; sub_6868C+7-p	sub_687E3+3-p
+					; sub_68808+B-p	sub_6A4E4+2A-p
+					; sub_F846B+7-P
+					; DATA XREF: BANK4:8020-o
+		CMP		#8		; code used as data at a000
+		BCS		loc_6BCBC	; code used at a000
+		STA		word_4		; code used at a000
+		SEC				; code used at a000
+		LDX		word_4		; code used at a000
+		LDA		#0		; code used at a000
+loc_6BCB7:				; CODE XREF: _b4_s10+D-j
+		ROL		; code used at a000
+		DEX				; code used as ind data	at a000
+		BPL		loc_6BCB7	; code used at a000
+		RTS				; code used at a000
+loc_6BCBC:				; CODE XREF: _b4_s10+2-j
 		LDA		#0
-loc_6BCB7:
-		ROL
-		DEX
-		BPL		loc_6BCB7
-		RTS
-loc_6BCBC:
-		LDA		#0
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BCBF:
-		STA		word_4
-		JSR		_bs_init_bitmasks_in_6_and_7
-loc_6BCC4:
-		TXA
-		PHA
-		JSR		sub_6BCDE
-		ORA		word_4
-		CMP		#$FF
-		BNE		loc_6BCD2
-		JSR		_bs_or_bitmasks_in_6_and_7
-loc_6BCD2:
-		ASL		word_6
-		PLA
-		TAX
-		INX
-		CPX		#4
-		BNE		loc_6BCC4
-		LDA		word_6+1
-		RTS
+sub_6BCBF:				; CODE XREF: sub_6868C+12-p
+					; sub_687E3+C-p
+		STA		word_4		; code used at a000
+		JSR		sub_6BBD5	; code used at a000
+loc_6BCC4:				; CODE XREF: sub_6BCBF+1A-j
+		TXA				; code used at a000
+		PHA				; code used at a000
+		JSR		sub_6BCDE	; code used at a000
+		ORA		word_4		; code used at a000
+		CMP		#$FF		; code used at a000
+		BNE		loc_6BCD2	; code used at a000
+		JSR		sub_6BBDD	; code used at a000
+loc_6BCD2:				; CODE XREF: sub_6BCBF+E-j
+		ASL		word_6		; code used at a000
+		PLA				; code used at a000
+		TAX				; code used at a000
+		INX				; code used at a000
+		CPX		#4		; code used at a000
+		BNE		loc_6BCC4	; code used at a000
+		LDA		word_6+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BCDE:
-		STA		byte_10
-		LDA		byte_42
-		PHA
-		LDA		byte_43
-		PHA
-		LDA		byte_10
-		JSR		sub_6A8B3
-		STA		byte_10
-		PLA
-		STA		byte_43
-		PLA
+sub_6BCDE:				; CODE XREF: sub_686BB+5-p
+					; sub_686BB+13-p sub_6BCBF+7-p
+		STA		byte_10		; code used at a000
+		LDA		byte_42		; code used at a000
+		PHA				; code used at a000
+		LDA		byte_43		; code used at a000
+		PHA				; code used at a000
+		LDA		byte_10		; code used at a000
+		JSR		sub_6A8B3	; code used at a000
+		STA		byte_10		; code used at a000
+		PLA				; code used at a000
+		STA		byte_43		; code used at a000
+		PLA				; code used at a000
+		STA		byte_42		; code used at a000
+		LDA		byte_10		; code used at a000
+		RTS				; code used at a000
+
+; =============== S U B	R O U T	I N E =======================================
+sub_6BCF6:
+		LDA		#$FF
 		STA		byte_42
-		LDA		byte_10
-		RTS
-
-; =============== S U B	R O U T	I N E =======================================
-; unreferenced code
-;sub_6BCF6:
-;		LDA		#$FF
-;		STA		byte_42
-;		LDA		#0
-;		STA		byte_55
-;		STA		byte_56
-;		TAX
-;		RTS
-
-; =============== T A B L E =================================================
-; it looks like these maye be some of the actual logic for the enemy commands, which takes place after the message is set, in some cases
-; index for this table comes from byte_4F (it can be modified during stage1)
-;
-_bs_emove_fptr_stage2_tbl:
-		.WORD	_bs_emove_stage2_nothing
-		.WORD	_bs_emove_stage2_01_parry
-		.WORD	_b4_s2B_emove_stage2_02_through_06_attacks
-		.WORD	_b4_s2B_emove_stage2_02_through_06_attacks
-		.WORD	_b4_s2B_emove_stage2_02_through_06_attacks
-		.WORD	_b4_s2B_emove_stage2_02_through_06_attacks 
-		.WORD	_b4_s2B_emove_stage2_02_through_06_attacks
-		.WORD	_bs_emove_stage2_07_try_flee 
-		.WORD	sub_68576
-		.WORD	_bs_emove_stage2_spell_robmagic
-		.WORD	_bs_emove_stage2_nothing ; breath attacks
-		.WORD	_bs_emove_stage2_nothing
-		.WORD	_bs_emove_stage2_nothing
-		.WORD	_bs_emove_stage2_nothing
-		.WORD	_bs_emove_stage2_nothing
-		.WORD	_bs_emove_stage2_nothing
-		.WORD	_bs_emove_stage2_sleep_and_sweet_breath ; sweet breath
-		.WORD	_bs_emove_stage2_toxic_breath
-		.WORD	_bs_emove_stage2_nothing ; scorching breath.. that's weird
-		.WORD	_bs_emove_stage2_spell_single ; BLAZE (see _bs_attackspell_single_tbl)
-		.WORD	_bs_emove_stage2_spell_single ; BLAZEMORE
-		.WORD	_bs_emove_stage2_spell_single ; BLAZEMOST
-		.WORD	_bs_emove_stage2_spell_single ; ICEBOLT
-		.WORD	_bs_emove_stage2_spell_party ; FIREBAL
-		.WORD	_bs_emove_stage2_spell_party ; FIREBANE
-		.WORD	_bs_emove_stage2_spell_party ; EXPLODET
-		.WORD	_bs_emove_stage2_spell_party ; SNOWBLAST
-		.WORD	_bs_emove_stage2_spell_party ; SNOWSTORM
-		.WORD	_bs_emove_stage2_spell_party ; INFERNOS
-		.WORD	_bs_emove_stage2_spell_party ; INFERMORE
-		.WORD	_bs_emove_stage2_spell_party ; INFERMOST
-		.WORD	_bs_emove_stage2_spell_single ; BEAT
-		.WORD	_bs_emove_stage2_spell_party ; DEFEAT
-		.WORD	_bs_emove_stage2_spell_sacrifice ; SACRIFICE
-		.WORD	_bs_emove_stage2_sleep_and_sweet_breath ; SLEEP
-		.WORD	_bs_emove_stage2_spell_stopspell ; STOPSPELL
-		.WORD	_bs_emove_stage2_spell_sap ; SAP
-		.WORD	_bs_emove_stage2_spell_defence ; DEFENCE
-		.WORD	_bs_emove_stage2_spell_surround ; SURROUND
-		.WORD	_bs_emove_stage2_spell_robmagic ; ROBMAGIC
-		.WORD	_bs_emove_stage2_spell_chaos ; CHAOS
-		.WORD	_bs_emove_stage2_spell_slow ; SLOW
-		.WORD	_bs_emove_stage2_spell_limbo ; LIMBO
-		.WORD	_bs_emove_stage2_nothing ; ZOMA_FREEZE_BEAM
-		.WORD	_bs_emove_stage2_spell_bounce ; BOUNCE
-		.WORD	_bs_emove_stage2_spell_increase ; INCREASE
-		.WORD	_bs_emove_stage2_spell_increase2 ; INCREASE2
-		.WORD	_bs_emove_stage2_spell_vivify_and_revive ; VIVIFY
-		.WORD	_bs_emove_stage2_spell_vivify_and_revive ; REVIVE
-		.WORD	_bs_emove_stage2_heal_single ; HEAL
-		.WORD	_bs_emove_stage2_heal_single ; HEALMORE
-		.WORD	_bs_emove_stage2_heal_single ; HEALALL
-		.WORD	_bs_emove_stage2_heal_multi ; HEALUS
-		.WORD	_bs_emove_stage2_heal_multi ; HEALUSALL
-		.WORD	_bs_emove_stage2_heal_single_2 ; HEAL (2)
-		.WORD	_bs_emove_stage2_heal_single_2 ; HEALMORE (2)
-		.WORD	_bs_emove_stage2_heal_single_2 ; HEALALL (2)
-		.WORD	_bs_emove_stage2_heal_multi_2 ; HEALUS (2)
-		.WORD	_bs_emove_stage2_heal_multi_2 ; HEALUSALL (2)
-		.WORD	_bs_emove_stage2_reinforce_specific
-		.WORD	_bs_emove_stage2_reinforce_specific
-		.WORD	_bs_emove_stage2_reinforce_specific
-		.WORD	_bs_emove_stage2_reinforce_specific
-		.WORD	_bs_emove_stage2_reinforce_specific
-
-_bs_enemy_mp_cost:
-		.BYTE	2  ; BLAZE
-		.BYTE	6  ; BLAZEMORE
-		.BYTE	12 ; BLAZEMOST
-		.BYTE	3  ; ICEBOLT
-		.BYTE	4  ; FIREBAL
-		.BYTE	6  ; FIREBANE
-		.BYTE	18 ; EXPLODET
-		.BYTE	6  ; SNOWBLAST
-		.BYTE	12 ; SNOWSTORM
-		.BYTE	4  ; INFERNOS
-		.BYTE	6  ; INFERMORE
-		.BYTE	9  ; INFERMOST
-		.BYTE	5  ; BEAT
-		.BYTE	8  ; DEFEAT
-		.BYTE	1  ; SACRIFICE
-		.BYTE	3  ; SLEEP
-		.BYTE	4  ; STOPSPELL
-		.BYTE	3  ; SAP
-		.BYTE	4  ; DEFENCE
-		.BYTE	4  ; SURROUND
-		.BYTE	0  ; ROBMAGIC
-		.BYTE	5  ; CHAOS
-		.BYTE	3  ; SLOW
-		.BYTE	7  ; LIMBO
-		.BYTE	0  ; ZOMA FREEZE BEAM
-		.BYTE	8  ; BOUNCE
-		.BYTE	4  ; INCREASE
-		.BYTE	5  ; INCREASE2
-		.BYTE	10 ; VIVIFY
-		.BYTE	20 ; REVIVE
-		.BYTE	3  ; HEAL
-		.BYTE	6  ; HEALMORE
-		.BYTE	7  ; HEALALL
-		.BYTE	18 ; HEALUS
-		.BYTE	62 ; HEALUSALL
-		.BYTE	3  ; HEAL (2)
-		.BYTE	6  ; HEALMORE (2)
-		.BYTE	9  ; HEALALL (2)
-		.BYTE	18 ; HEALUS (2)
-		.BYTE	62 ; HEALUSALL (2)
-
-; =============== T A B L E =================================================
-; a table of function pointers for each type of enemy move
-; NOTE: they may be the 1st stage logic for the move (when it prints what the move is and does some special effects
-; the resolution logic is... just above!
-;
-_bs_emove_fptr_stage1_tbl:
-		.WORD	_bs_emove_stage1_00_assessing
-		.WORD	_bs_emove_stage1_01_protects_itself
-		.WORD	_bs_emove_stage1_02_regular_attack
-		.WORD	_bs_emove_stage1_03_attack_maybe_crit
-		.WORD	_bs_emove_stage1_04_attack_maybe_sleep
-		.WORD	_bs_emove_stage1_05_attack_maybe_poison
-		.WORD	_bs_emove_stage1_06_attack_maybe_numb
-		.WORD	_bs_emove_stage1_07_try_flee
-		.WORD	_bs_emove_stage1_08_reinforce_own_type
-		.WORD	_bs_emove_stage1_09_curious_dance
-		.WORD	_bs_emove_stage1_0A_through_0F_breath_attacks
-		.WORD	_bs_emove_stage1_0A_through_0F_breath_attacks
-		.WORD	_bs_emove_stage1_0A_through_0F_breath_attacks
-		.WORD	_bs_emove_stage1_0A_through_0F_breath_attacks
-		.WORD	_bs_emove_stage1_0A_through_0F_breath_attacks
-		.WORD	_bs_emove_stage1_0A_through_0F_breath_attacks
-		.WORD	_bs_emove_stage1_10_sweet_breath
-		.WORD	_bs_emove_stage1_11_toxic_breath
-		.WORD	_bs_emove_stage1_12_scorching_breath
-		.WORD	_bs_emove_stage1_spell_single ; BLAZE (see _bs_attackspell_single_tbl)
-		.WORD	_bs_emove_stage1_spell_single ; BLAZEMORE
-		.WORD	_bs_emove_stage1_spell_single ; BLAZEMOST
-		.WORD	_bs_emove_stage1_spell_single ; ICEBOLT
-		.WORD	_bs_emove_stage1_spell_party ; FIREBAL
-		.WORD	_bs_emove_stage1_spell_party ; FIREBANE
-		.WORD	_bs_emove_stage1_spell_party ; EXPLODET
-		.WORD	_bs_emove_stage1_spell_party ; SNOWBLAST
-		.WORD	_bs_emove_stage1_spell_party ; SNOWSTORM
-		.WORD	_bs_emove_stage1_spell_party ; INFERNOS
-		.WORD	_bs_emove_stage1_spell_party ; INFERMORE
-		.WORD	_bs_emove_stage1_spell_party ; INFERMOST
-		.WORD	_bs_emove_stage1_1F_chant_beat ; $12
-		.WORD	_bs_emove_stage1_20_chant_beat ; $13
-		.WORD	_bs_emove_stage1_21_chant_sacrifice ; $14
-		.WORD	_bs_emove_stage1_22_chant_sleep
-		.WORD	_bs_emove_stage1_23_chant_stopspell
-		.WORD	_bs_emove_stage1_24_chant_sap
-		.WORD	_bs_emove_stage1_25_chant_defence
-		.WORD	_bs_emove_stage1_26_chant_surround
-		.WORD	_bs_emove_stage1_27_chant_robmagic
-		.WORD	_bs_emove_stage1_28_chant_chaos
-		.WORD	_bs_emove_stage1_29_chant_slow
-		.WORD	_bs_emove_stage1_2A_chant_limbo
-		.WORD	_bs_emove_stage1_2B_zoma_freeze_beam
-		.WORD	_bs_emove_stage1_2C_chant_bounce
-		.WORD	_bs_emove_stage1_2D_chant_increase
-		.WORD	_bs_emove_stage1_2E_chant_increase2
-		.WORD	_bs_emove_stage1_2F_chant_vivify
-		.WORD	_bs_emove_stage1_30_chant_revive
-		.WORD	_bs_emove_stage1_heal_various_single
-		.WORD	_bs_emove_stage1_heal_various_single
-		.WORD	_bs_emove_stage1_heal_various_single
-		.WORD	_bs_emove_stage1_heal_various_multi
-		.WORD	_bs_emove_stage1_heal_various_multi
-		.WORD	_bs_emove_stage1_heal_various_single
-		.WORD	_bs_emove_stage1_heal_various_single
-		.WORD	_bs_emove_stage1_heal_various_single
-		.WORD	_bs_emove_stage1_heal_various_multi
-		.WORD	_bs_emove_stage1_heal_various_multi
-		.WORD	_bs_emove_stage1_reinforce_specific
-		.WORD	_bs_emove_stage1_reinforce_specific
-		.WORD	_bs_emove_stage1_reinforce_specific
-		.WORD	_bs_emove_stage1_reinforce_specific
-		.WORD	_bs_emove_stage1_reinforce_specific
-
-; =============== T A B L E =================================================
-; a table of function pointers for each major PC action
-_bs_pc_action_fptr_tbl:
-		.WORD	_bs_pcAction_00_attack
-		.WORD	_bs_pcAction_01_chant
-		.WORD	_bs_pcAction_02_parry
-		.WORD	_bs_pcAction_03_item ;sub_6AE6C
-		.WORD	sub_697D0 ; some kind of nonsense? "gales of flaming breath" .. is this used by BeDragon? why two of them?
-		.WORD	sub_697D0
-		.WORD	_bs_pcAction_06_equip_attack
-		.WORD	nullsub_11 ; bypass the player's action
-
-; =============== T A B L E =================================================
-; a table of spell effect function pointers for player spells
-; it's only a portion of the spells though, starting with "Lightning". Earlier spells (blaze, etc.) are handled by special case code with the same handler as 'Lighting'
-; note, this is including spell effects for spells you dont expect to do anything in battle, like stepguard..
-;
-_bs_pc_spell_effect_fptr_tbl:
-		.WORD	_bs_spell_multiple ; this table entry should not be used, as far as I can tell
-		.WORD	_bs_spell_beat ; this is the first table entry that can get used
-		.WORD	_bs_spell_defeat
-		.WORD	_bs_spell_sacrifice 
-		.WORD	_bs_spell_expel
-		.WORD	_bs_spell_limbo
-		.WORD	_bs_spell_robmagic
-		.WORD	_bs_spell_slow
-		.WORD	_bs_spell_speedup
-		.WORD	_bs_spell_heal_single ; Heal
-		.WORD	_bs_spell_heal_single ; Healmore
-		.WORD	_bs_spell_heal_single ; Healall
-		.WORD	_bs_spell_heal_multiple ; Dummy
-		.WORD	_bs_spell_heal_multiple ; Healus
-		.WORD	_bs_spell_heal_multiple ; Healusall
-		.WORD	_bs_spell_vivify
-		.WORD	_bs_spell_revive
-		.WORD	_bs_spell_sleep
-		.WORD	_bs_spell_awaken
-		.WORD	_bs_spell_stopspell
-		.WORD	_bs_spell_surround
-		.WORD	_bs_spell_return
-		.WORD	_bs_spell_chaos
-		.WORD	_bs_spell_transform
-		.WORD	_bs_spell_bedragon
-		.WORD	_bs_spell_ironize
-		.WORD	_bs_spell_sap
-		.WORD	_bs_spell_defence
-		.WORD	_bs_spell_upper
-		.WORD	_bs_spell_increase
-		.WORD	_bs_spell_multiple ; increase2?
-		.WORD	_bs_spell_bounce
-		.WORD	_bs_spell_barrier
-		.WORD	_bs_spell_bikill
-		.WORD	_bs_spell_chance
-		.WORD	_bs_spell_antidote
-		.WORD	_bs_spell_numboff ; $35
-; after here, the item command handler is using the spell command handler via these special 'fake spells'
-		.WORD	_bs_fake_spell_36 ; whats this ? ? not sure. seems to wake people up. It's in about the right order to be 'wake up powder' but that item setup otherwise as usable. Nonetheless the logic is here.
-		.WORD	_bs_fake_spell_various
-		.WORD	_bs_fake_spell_wizards_ring
-		.WORD	_bs_fake_spell_black_pepper
-		.WORD	_bs_fake_spell_dream_ruby
-		.WORD	_bs_fake_spell_strength_seed
-		.WORD	_bs_fake_spell_agility_seed
-		.WORD	_bs_fake_spell_vitality_seed
-		.WORD	_bs_fake_spell_luck_seed
-		.WORD	_bs_fake_spell_intelligence_seed
-		.WORD	_bs_fake_spell_acorns_of_life
-		.WORD	_bs_fake_spell_medical_herb
-		.WORD	nullsub_12 ; the dummied-out ITEM_BLANK_6A
-		.WORD	_bs_fake_spell_silver_harp
-		.WORD	_bs_fake_spell_sphere_of_light
-		.WORD	_bs_fake_spell_fairy_water
-
-; =============== S U B	R O U T	I N E =======================================
-; Calculates a random damage range value for the player's spell indicated in byte_49
-; returns it in u16[4] (MSB is always 0)
-;
-_bs_player_spell_randrange:
-		LDA		byte_49
-		ASL
-		TAY
-		LDA		_bs_player_spell_randrange_tbl+1,Y
-		JSR		_b4_sF_rand_mul_A
-		CLC
-		ADC		_bs_player_spell_randrange_tbl,Y
-		STA		word_4
 		LDA		#0
-		STA		word_4+1
+		STA		byte_55
+		STA		byte_56
+		TAX
 		RTS
+off_6BD02:
+		.WORD sub_68505		; DATA XREF: _b4_s28+86-r _b4_s28+89-r
+					; data used at a000
+		.WORD sub_68509		; data used at a000
+		.WORD _b4_s2B		; data used at a000
+		.WORD _b4_s2B		; data used at a000
+		.WORD _b4_s2B		; data used at a000
+		.WORD _b4_s2B		; data used at a000
+		.WORD _b4_s2B		; data used at a000
+		.WORD sub_68567		; data used at a000
+		.WORD sub_68576		; data used at a000
+		.WORD sub_685A0		; data used at a000
+		.WORD sub_68505		; data used at a000
+		.WORD sub_68505
+		.WORD sub_68505
+		.WORD sub_68505
+		.WORD sub_68505		; data used at a000
+		.WORD sub_68505		; data used at a000
+		.WORD sub_685A8		; data used at a000
+		.WORD sub_685AD		; data used at a000
+		.WORD sub_68505
+		.WORD sub_685B2		; data used at a000
+		.WORD sub_685B2
+		.WORD sub_685B2
+		.WORD sub_685B2		; data used at a000
+		.WORD sub_685C0
+		.WORD sub_685C0
+		.WORD sub_685C0		; data used at a000
+		.WORD sub_685C0
+		.WORD sub_685C0		; data used at a000
+		.WORD sub_685C0
+		.WORD sub_685C0
+		.WORD sub_685C0
+		.WORD sub_685B2
+		.WORD sub_685C0
+		.WORD sub_685CB		; data used at a000
+		.WORD sub_685A8		; data used at a000
+		.WORD sub_685D5		; data used at a000
+		.WORD sub_685DA
+		.WORD sub_685DF		; data used at a000
+		.WORD sub_685E4		; data used at a000
+		.WORD sub_685A0
+		.WORD sub_685E9
+		.WORD sub_685EE		; data used at a000
+		.WORD sub_685F3
+		.WORD sub_68505		; data used at a000
+		.WORD sub_685FF
+		.WORD sub_68606		; data used at a000
+		.WORD sub_6860D		; data used at a000
+		.WORD sub_68619
+		.WORD sub_68619
+		.WORD sub_6861E		; data used at a000
+		.WORD sub_6861E
+		.WORD sub_6861E		; data used at a000
+		.WORD sub_68625
+		.WORD sub_68625
+		.WORD sub_6862C
+		.WORD sub_6862C
+		.WORD sub_6862C
+		.WORD sub_68631
+		.WORD sub_68631
+		.WORD sub_6858A		; data used at a000
+		.WORD sub_6858A		; data used at a000
+		.WORD sub_6858A		; data used at a000
+		.WORD sub_6858A
+		.WORD sub_6858A
+byte_6BD82:
+		.BYTE	2,  6, $C,  3,	4,  6,$12,  6, $C,  4,	6,  9,	5,  8,	1,  3
+					; DATA XREF: _b4_s28+4D-r sub_6A35F+8-r
+		.BYTE	4,  3,	4,  4,	0,  5,	3,  7,	0,  8,	4,  5, $A,$14,	3,  6 ;	data used at a000
+		.BYTE	7,$12,$3E,  3,	6,  9,$12,$3E
+off_6BDAA:
+		.WORD sub_68B2F		; DATA XREF: sub_68A52+66-r
+					; sub_68A52+6B-r
+					; data used at a000
+		.WORD sub_68B32		; data used at a000
+		.WORD sub_68B35		; data used at a000
+		.WORD sub_68BC9		; data used at a000
+		.WORD sub_68BF0		; data used at a000
+		.WORD sub_68C0A		; data used at a000
+		.WORD sub_68C26		; data used at a000
+		.WORD sub_68C48		; data used at a000
+		.WORD sub_68C64		; data used at a000
+		.WORD sub_68D8D		; data used at a000
+		.WORD sub_68DB1		; data used at a000
+		.WORD sub_68DB1		; data used at a000
+		.WORD sub_68DB1
+		.WORD sub_68DB1
+		.WORD sub_68DB1		; data used at a000
+		.WORD sub_68DB1		; data used at a000
+		.WORD sub_68DEC		; data used at a000
+		.WORD sub_68E00		; data used at a000
+		.WORD sub_68E4B
+		.WORD sub_68E96		; data used at a000
+		.WORD sub_68E96
+		.WORD sub_68E96
+		.WORD sub_68E96		; data used at a000
+		.WORD sub_68EC7		; data used at a000
+		.WORD sub_68EC7
+		.WORD sub_68EC7		; data used at a000
+		.WORD sub_68EC7
+		.WORD sub_68EC7		; data used at a000
+		.WORD sub_68EC7
+		.WORD sub_68EC7
+		.WORD sub_68EC7
+		.WORD sub_68F21
+		.WORD sub_68FBC
+		.WORD sub_68FF8
+		.WORD sub_69081		; data used at a000
+		.WORD sub_690A9		; data used at a000
+		.WORD sub_690CD
+		.WORD sub_690E9		; data used at a000
+		.WORD sub_69111		; data used at a000
+		.WORD sub_69135
+		.WORD sub_69173
+		.WORD sub_691C3		; data used at a000
+		.WORD sub_69225
+		.WORD sub_692D4		; data used at a000
+		.WORD sub_692B7
+		.WORD sub_69322
+		.WORD sub_6934C		; data used at a000
+		.WORD sub_6936E
+		.WORD sub_6936A
+		.WORD sub_69415		; data used at a000
+		.WORD sub_69415
+		.WORD sub_69415		; data used at a000
+		.WORD sub_69453
+		.WORD sub_69453
+		.WORD sub_69415		; data used at a000
+		.WORD sub_69415
+		.WORD sub_69415
+		.WORD sub_69453
+		.WORD sub_69453
+		.WORD sub_68D39		; data used at a000
+		.WORD sub_68D39
+		.WORD sub_68D39		; data used at a000
+		.WORD sub_68D39
+		.WORD sub_68D39
+off_6BE2A:
+		.WORD sub_695C6		; DATA XREF: sub_694DA+96-r
+					; sub_694DA+9B-r
+					; data used at a000
+		.WORD sub_69782		; data used at a000
+		.WORD sub_697CD		; data used at a000
+		.WORD sub_6AE6C		; data used at a000
+		.WORD sub_697D0
+		.WORD sub_697D0
+		.WORD sub_6B0C1		; data used at a000
+		.WORD nullsub_11
+off_6BE3A:
+		.WORD sub_69840		; DATA XREF: sub_69782+36-r
+					; sub_69782+3B-r
+					; data used at a000
+		.WORD sub_6990D
+		.WORD sub_6995B		; data used at a000
+		.WORD sub_69973
+		.WORD sub_699F1		; data used at a000
+		.WORD sub_69A2E
+		.WORD sub_69A80
+		.WORD sub_69ABF
+		.WORD sub_69B1B
+		.WORD sub_69BA0		; data used at a000
+		.WORD sub_69BA0
+		.WORD sub_69BA0		; data used at a000
+		.WORD sub_69BE0
+		.WORD sub_69BE0		; data used at a000
+		.WORD sub_69BE0
+		.WORD sub_69C09
+		.WORD sub_69C81		; data used at a000
+		.WORD sub_69C86		; data used at a000
+		.WORD sub_69D20
+		.WORD sub_69D60		; data used at a000
+		.WORD sub_69DDF
+		.WORD sub_69E5B		; data used at a000
+		.WORD sub_69E7F
+		.WORD sub_6A263
+		.WORD sub_69ECB
+		.WORD sub_69EF8
+		.WORD sub_69F05		; data used at a000
+		.WORD sub_69F23
+		.WORD sub_69F43
+		.WORD sub_69F64
+		.WORD sub_69840
+		.WORD sub_69F85
+		.WORD sub_69F97
+		.WORD sub_69FC5
+		.WORD sub_6A017
+		.WORD sub_6A2CB
+		.WORD sub_6A2FF
+		.WORD sub_6AEEF
+		.WORD sub_6AF04
+		.WORD sub_6AF0E		; data used at a000
+		.WORD sub_6AF34
+		.WORD sub_6AF65
+		.WORD sub_6AF6D
+		.WORD sub_6AF7B
+		.WORD sub_6AFA5
+		.WORD sub_6AF97
+		.WORD sub_6AF89
+		.WORD sub_6AFD2
+		.WORD sub_6AFF7		; data used at a000
+		.WORD nullsub_12
+		.WORD sub_6B008
+		.WORD sub_6B027		; data used at a000
+		.WORD sub_6B04B
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6BEB9:
-		LDX		_bs_curr_actor
-		LDA		byte_558,X ; load the current actor's move, or something like that
-		CMP		#$10 ; SWEET_BREATH
-		BCS		loc_6BEC4 ; BCS->JAE - branch down for moves $10 and beyond
-		ADC		#$15 ; otherwise.. rebase the table a bit
-loc_6BEC4:
-		SEC
-		SBC		#$13 ; and..rebase the table again, this is confusing
-		ASL
-		TAY
-		LDA		word_6B4C5+1,Y
-		JSR		_b4_sF_rand_mul_A
-		CLC
-		ADC		word_6B4C5,Y
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
+sub_6BEA4:				; CODE XREF: sub_69840+3E-p
+					; sub_69840:loc_6988C-p	sub_69840+6D-p
+					; sub_69840+92-p sub_69840+BF-p
+		LDA		byte_49		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		word_6B4A1+1,Y	; code used at a000
+		JSR		_b4_sF		; code used at a000
+		CLC				; code used at a000
+		ADC		word_6B4A1,Y	; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#0		; code used at a000
+		STA		word_4+1	; code used at a000
+		RTS				; code used at a000
 
-; done with random computation.. now look for modifiers
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		CMP		#$10
-		BCS		locret_6BEF4
-		LDA		_players_status ; just the first party member's status, huh?
-		AND		#4
-		BEQ		locret_6BEF4
-; multiply precision multiply by 2 and then divide by 3
+; =============== S U B	R O U T	I N E =======================================
+sub_6BEB9:				; CODE XREF: sub_68E96+1F-p
+					; sub_68EC7+34-p
+		LDX		byte_51		; code used at a000
+		LDA		byte_558,X	; code used at a000
+		CMP		#$10		; code used at a000
+		BCS		loc_6BEC4	; code used at a000
+		ADC		#$15		; code used at a000
+loc_6BEC4:				; CODE XREF: sub_6BEB9+7-j
+		SEC				; code used at a000
+		SBC		#$13		; code used at a000
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		word_6B4C5+1,Y	; code used at a000
+		JSR		_b4_sF		; code used at a000
+		CLC				; code used at a000
+		ADC		word_6B4C5,Y	; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#0		; code used at a000
+		STA		word_4+1	; code used at a000
+		LDX		byte_51		; code used at a000
+		LDA		byte_558,X	; code used at a000
+		CMP		#$10		; code used at a000
+		BCS		locret_6BEF4	; code used at a000
+		LDA		byte_73C	; code used at a000
+		AND		#4		; code used at a000
+		BEQ		locret_6BEF4	; code used at a000
 		ASL		word_4
 		ROL		word_4+1
 		LDX		#word_4
 		LDA		#3
-		JSR		_div16_by_8
-locret_6BEF4:
-		RTS
+		JSR		_div16_to_8
+locret_6BEF4:				; CODE XREF: sub_6BEB9+27-j
+					; sub_6BEB9+2E-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Calculates a random healing range for the current enemy actor's healing spell
-; 
-_bs_espell_heal_randrange:
-		LDX		_bs_curr_actor
-		LDA		byte_558,X
-		SEC
-		SBC		#$31 ; enemy move $31 is first healing spell
-		TAX
-		LDA		_bs_espell_heal_lookup_tbl,X
-
-; FALLTHROUGH ;
+sub_6BEF5:				; CODE XREF: sub_69415+2B-p
+					; sub_69443+7-p	sub_69453+4E-p
+		LDX		byte_51		; code used at a000
+		LDA		byte_558,X	; code used at a000
+		SEC				; code used at a000
+		SBC		#$31       ; code used at a000
+		TAX				; code used at a000
+		LDA		byte_6B4F5,X	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Calculates a  random healing range for the type of healing spell stored in A
-;
-_b4_s1E_healing_randrange:
-		ASL
-		TAY
-		LDA		_bs_healing_randrange_tbl,Y
-		CMP		#$FF
-		BEQ		loc_6BF1B
-		LDA		_bs_healing_randrange_tbl+1,Y
-		JSR		_b4_sF_rand_mul_A
-		CLC
-		ADC		_bs_healing_randrange_tbl,Y
-		STA		word_4
-		LDA		#0
-		STA		word_4+1
-		RTS
-loc_6BF1B:
-		LDA		#$FF
-		STA		word_4
-		STA		word_4+1
-		RTS
+_b4_s1E:				; CODE XREF: sub_9FBE+C-P sub_6BF22+9-j
+					; BANK4:BF30-j
+					; DATA XREF: BANK4:803C-o
+		ASL		; code used at a000
+		TAY				; code used at a000
+		LDA		_b4_d15,Y	; code used at a000
+		CMP		#$FF		; code used at a000
+		BEQ		loc_6BF1B	; code used at a000
+		LDA		_b4_d15+1,Y	; code used at a000
+		JSR		_b4_sF		; code used at a000
+		CLC				; code used at a000
+		ADC		_b4_d15,Y	; code used at a000
+		STA		word_4		; code used at a000
+		LDA		#0		; code used at a000
+		STA		word_4+1	; code used at a000
+		RTS				; code used at a000
+loc_6BF1B:				; CODE XREF: _b4_s1E+7-j
+		LDA		#$FF		; code used at a000
+		STA		word_4		; code used at a000
+		STA		word_4+1	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; Calculates a random healing range for the player's spell currently in byte_49
-;
-_bs_player_heal_randrange:
-		LDA		byte_49
-		CMP		#SPELL_DUMMY_1D
-		BCS		loc_6BF2E ; BCS->JAE branch down if >= DUMMY_1D
-		SEC
-		SBC		#SPELL_HEAL ; rebase $1A SPELL_HEAL down to 0
-		JMP		_b4_s1E_healing_randrange
-loc_6BF2E:
-		SBC		#SPELL_DUMMY_1D ; rebase $1D SPELL_DUMMY_1D down to 0
-		BNE		_b4_s1E_healing_randrange ; UNCONDITIONAL, in practice, only since SPELL_DUMMY_1D should never be used.
+sub_6BF22:				; CODE XREF: sub_69453:loc_694A7-p
+					; sub_69BA0-p sub_69BE5+C-p
+		LDA		byte_49		; code used at a000
+		CMP		#$1D		; code used at a000
+		BCS		loc_6BF2E	; code used at a000
+		SEC				; code used at a000
+		SBC		#$1A		; code used at a000
+		JMP		_b4_s1E		; code used at a000
+loc_6BF2E:				; CODE XREF: sub_6BF22+4-j
+		SBC		#$1D		; code used at a000
+		BNE		_b4_s1E		; code used at a000
 
+		ORG $BFD2
+		
+; =============== S U B	R O U T	I N E =======================================
+_syscall0F:				; CODE XREF: sub_68A52+37-P
+					; sub_68BC9+13-P sub_68C64-P
+					; sub_68C64+CF-P sub_68D3F-P sub_68D8D-P
+					; sub_68DEC-P sub_68E00-P sub_68E4B-P
+					; sub_68E96+16-P sub_68EC7+16-P
+					; sub_68F73-P sub_68FF8+52-P
+					; sub_69058+17-P sub_69173+41-P
+					; sub_691DF+37-P sub_69225:loc_69267-P
+					; sub_692D4+10-P sub_69370+74-P
+					; sub_69370+90-P sub_69415+22-P
+					; sub_69453+22-P sub_694DA+53-P
+					; sub_6957D-P sub_69604+B-P
+					; sub_69604+B5-P sub_696E8:loc_69709-P
+					; sub_696E8+4A-P sub_696E8:loc_6974C-P
+					; sub_6975F+8-P	sub_697D0+3-P
+					; sub_69973+10-P sub_699A0+31-P
+					; sub_69CA7+30-P sub_69CED+19-P
+					; sub_69D77+31-P sub_69DAF+19-P
+					; sub_69DF6+2B-P sub_69E2E+19-P
+					; sub_69E98:loc_69EC1-P	sub_69F97+7-P
+					; sub_6A044-P sub_6A049+C-P sub_6A070-P
+					; sub_6A10C-P sub_6A121+7-P sub_6A134-P
+					; sub_6A158-P sub_6A16D-P sub_6A1E8-P
+					; sub_6A1EE-P sub_6A23B-P sub_6A2CB+25-P
+					; sub_6A35F+18-P sub_6A38A+2-P
+					; sub_6A38A+F-P	sub_6A3D3+18-P
+					; sub_6A3D3:loc_6A3F1-P	sub_6A3F8+5B-P
+					; sub_6A3F8+5E-P sub_6A544-P
+					; sub_6A5F7+1F-P sub_6A676:loc_6A6BD-P
+					; sub_6ADD1+10-P sub_6AE6C+48-P
+					; sub_6AF0E+1A-P sub_6AF53+3-P
+					; sub_6AF5C+3-P	sub_6B01E+3-P
+					; sub_6B027+7-P	sub_6B027+10-P
+					; sub_6B0C1+11-P sub_6B347+35-P
+					; DATA XREF: BANKF:E7DE-o
+		JMP		__syscall0F	; ind code used	at a000
 
+; =============== S U B	R O U T	I N E =======================================
+_syscall10:				; CODE XREF: sub_68B00+21-P
+					; sub_68B00+2C-P sub_68B2F-P sub_68B32-P
+					; sub_68B3B+37-P sub_68B3B+46-P
+					; sub_68BB0+3-P	sub_68D3F:loc_68D56-P
+					; sub_68E1E+21-P sub_68E1E+2A-P
+					; sub_68E69+21-P sub_68E69+2A-P
+					; sub_68F21:loc_68F6D-P	sub_68FEB+A-P
+					; sub_691BA:loc_691BD-P	sub_692B7+1A-P
+					; sub_69370:loc_693EA-P	sub_69589+28-P
+					; sub_69589+3A-P sub_69604+13-P
+					; sub_69604+40-P sub_69604+E1-P
+					; sub_696E8+9-P	sub_696E8+1E-P
+					; sub_696E8+61-P sub_69782+48-P
+					; sub_697CD-P sub_69931:loc_6994B-P
+					; sub_69AE1+34-P sub_69B34+28-P
+					; sub_69B74+29-P sub_69C62+15-P
+					; sub_69C62:loc_69C7A-P
+					; sub_69C62:loc_69C7E-P	sub_69CA7+3B-P
+					; sub_69D1D-P sub_69D35+24-P
+					; sub_69D35:loc_69D5C-P
+					; sub_69E5B:loc_69E7C-P	sub_69ECB+2A-P
+					; sub_69EF8+A-P	sub_69F85+F-P
+					; sub_69FC5+1E-P sub_69FC5+4F-P
+					; sub_6A263:loc_6A2C5-P
+					; sub_6A263:loc_6A2C8-P	sub_6A5D6+1D-P
+					; sub_6A6DF+39-P sub_6A74B+3C-P
+					; sub_6A790+28-P sub_6A7BC+2A-P
+					; sub_6AE6C+4B-P sub_6AFD2+22-P
+					; sub_6B027:loc_6B048-P	sub_6B3D8-P
+					; DATA XREF: BANKF:E7E0-o
+		JMP		__syscall10	; ind code used	at a000
 
+		ECHO "bank 04 size", [.-$8000], "free space", [$BFD8-.]
 
-		ECHO "bank 04 free space", [SAFE_STUB_ORG-.]
-
-		ORG SAFE_STUB_ORG
-		SAFE_STUB
+		ORG $BFD8
+		SEI
+		INC	$BFDF
+		JMP	_RESET
+		.BYTE $80
+		.BYTE "DRAGON WARRIOR "
+		.BYTE $33
+		.WORD $FFFF
+		.WORD 0
+		.BYTE $48
+		.BYTE 4
+		.BYTE 1
+		.BYTE $F
+		.BYTE 7
+		.BYTE $9D
+		.WORD $BFD8
+		.WORD $BFD8
+		.WORD $BFD8
