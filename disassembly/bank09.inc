@@ -1,297 +1,327 @@
 
 		ORG $8000
 
-; this data is referencing from 0F bank, the only single case where they used
-; direct offset loading, instead of using the syscall to get pointers from
-; external banks
-;
 _chr_terrain_bg_data0:
+					; DATA XREF: sub_176305+AE-o
+					; sub_176305+B2-o
+		;	ind data used at 8000
 		.ROM	$24010, 432
 _chr_terrain_bg_data1:
+					; DATA XREF: sub_176305+B6-o
+					; sub_176305+BA-o
 		.ROM	$241C0, 14304
-;----------------------------------------------
-; contains the primary stat (ATK or DEF) of items
-; ends with iron mask. note the extreme def of the NOH mask
-_gear_pri_stat_tbl:
+byte_E3990:
+					; DATA XREF: sub_174D3F+5-r
+		;	data used at a000
 		.ROM	$279A0, 71
+_unused_16:
+		.BYTE $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_E39E0:
-		LDA		#$10
-		STA		word_4+1 ; ; set a hardcoded return value?
-		LDX		#0 ; load X=0 for referencing 0th table
-		BEQ		sub_E3A01 ; poll input Z flag?
-loc_E39E8:
-		LDA		#0
-		LDX		#2 ; load X=2 for referencing 2nd table
-		STX		word_4+1
-		JSR		sub_E3A01
-		LDA		#0
-		STA		word_4+1
-		LDA		#$20
-		STA		word_6E+1
-		LDA		#1
-		STA		word_6E
-		LDX		#4
-		BNE		loc_E3A05
+sub_E39E0:				; CODE XREF: sub_174CFF+5-P
+		LDA		#$10		; code used at a000
+		STA		word_4+1	; code used at a000
+		LDX		#0		; code used at a000
+		BEQ		sub_E3A01	; code used at a000
+loc_E39E8:				; CODE XREF: sub_174D0D+5-P
+		LDA		#0		; code used at a000
+		LDX		#2		; code used at a000
+		STX		word_4+1	; code used at a000
+		JSR		sub_E3A01	; code used at a000
+		LDA		#0		; code used at a000
+		STA		word_4+1	; code used at a000
+		LDA		#$20       ; code used at a000
+		STA		word_6E+1	; code used at a000
+		LDA		#1		; code used at a000
+		STA		word_6E		; code used at a000
+		LDX		#4		; code used at a000
+		BNE		loc_E3A05	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-; reference a table X=0,1,2 from off_E3A8E
-; ehh i tried, but failed to crack this
-sub_E3A01:
-; unsure...
-		STA		word_6E+1
-		STA		word_6E
-loc_E3A05:
-; load pointer to desired table
-		LDA		off_E3A8E,X
-		STA		word_6C
-		LDA		off_E3A8E+1,X
-		STA		word_6C+1
-		LDA		#$A
-		STA		word_4
-loc_E3A13:
-		LDA		word_6E
-		ORA		#$80 ; set MSBit of LSB of target address to $80... why?
-		STA		_ppu_queue_buf ; store in "ppuDMAList" ppu queue
-		LDA		#$40 ; set MSB of target address to $40, which doesnt make sense to me. its past the end of the PPU bus
-		STA		_ppu_queue_buf+1 ; store in "ppuDMAList" ppu queue
-		LDA		word_6E+1
-		STA		_ppu_queue_buf+2 ; store in "ppuDMAList" ppu queue
-		LDX		#0
-		JSR		sub_E3A4A
-		JSR		sub_E3A4A
-		JSR		sub_E3A4A
-		JSR		sub_E3A4A
-;set 1 item in queue
-		LDA		#1
-		STA		_ppu_queue_chunks_count
-		JSR		_ppu_force_dequeue_0
-		LDA		word_6E+1
-		CLC
-		ADC		#$40
-		STA		word_6E+1
-		BCC		loc_E3A45
-		INC		word_6E
-loc_E3A45:
-		DEC		word_4
-		BNE		loc_E3A13
-		RTS
+sub_E3A01:				; CODE XREF: sub_E39E0+6-j sub_E39E0+E-p
+		STA		word_6E+1	; code used at a000
+		STA		word_6E		; code used at a000
+loc_E3A05:				; CODE XREF: sub_E39E0+1F-j
+		LDA		off_E3A8E,X	; code used at a000
+		STA		word_6C		; code used at a000
+		LDA		off_E3A8E+1,X	; code used at a000
+		STA		word_6C+1	; code used at a000
+		LDA		#$A		; code used at a000
+		STA		word_4		; code used at a000
+loc_E3A13:				; CODE XREF: sub_E3A01+46-j
+		LDA		word_6E		; code used at a000
+		ORA		#$80       ; code used at a000
+		STA		byte_300	; code used at a000
+		LDA		#$40       ; code used at a000
+		STA		byte_301	; code used at a000
+		LDA		word_6E+1	; code used at a000
+		STA		byte_302	; code used at a000
+		LDX		#0		; code used at a000
+		JSR		sub_E3A4A	; code used at a000
+		JSR		sub_E3A4A	; code used at a000
+		JSR		sub_E3A4A	; code used at a000
+		JSR		sub_E3A4A	; code used at a000
+		LDA		#1		; code used at a000
+		STA		byte_6D9	; code used at a000
+		JSR		sub_E3A77	; code used at a000
+		LDA		word_6E+1	; code used at a000
+		CLC				; code used at a000
+		ADC		#$40       ; code used at a000
+		STA		word_6E+1	; code used at a000
+		BCC		loc_E3A45	; code used at a000
+		INC		word_6E		; code used at a000
+loc_E3A45:				; CODE XREF: sub_E3A01+40-j
+		DEC		word_4		; code used at a000
+		BNE		loc_E3A13	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_E3A4A:
-		JSR		sub_E3A51
-		LDA		word_4+1
-		BNE		sub_E3A6B
+sub_E3A4A:				; CODE XREF: sub_E3A01+25-p
+					; sub_E3A01+28-p sub_E3A01+2B-p
+					; sub_E3A01+2E-p
+		JSR		sub_E3A51	; code used at a000
+		LDA		word_4+1	; code used at a000
+		BNE		sub_E3A6B	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_E3A51:
-		LDY		#0
-loc_E3A53:
-		LDA		(word_6C),Y
-		STA		_ppu_queue_buf+3,X ; store in "ppuDMAList"
-		INX
-		INY
-		TYA
-		AND		#7
-		BNE		loc_E3A53
-		LDA		word_6C
-		CLC
-		ADC		#8
-		STA		word_6C
-		BCC		locret_E3A6A
-		INC		word_6C+1
-locret_E3A6A:
-		RTS
+sub_E3A51:				; CODE XREF: sub_E3A4A-p
+		LDY		#0		; code used at a000
+loc_E3A53:				; CODE XREF: sub_E3A51+C-j
+		LDA		(word_6C),Y	; code used at a000
+		STA		byte_303,X	; code used at a000
+		INX				; code used at a000
+		INY				; code used at a000
+		TYA				; code used at a000
+		AND		#7		; code used at a000
+		BNE		loc_E3A53	; code used at a000
+		LDA		word_6C		; code used at a000
+		CLC				; code used at a000
+		ADC		#8		; code used at a000
+		STA		word_6C		; code used at a000
+		BCC		locret_E3A6A	; code used at a000
+		INC		word_6C+1	; code used at a000
+locret_E3A6A:				; CODE XREF: sub_E3A51+15-j
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_E3A6B:
-		LDA		#0
-		STA		_ppu_queue_buf+3,X
-		INX
-		TXA
-		AND		#$F
-		BNE		sub_E3A6B
-		RTS
+sub_E3A6B:				; CODE XREF: sub_E3A4A+5-j sub_E3A6B+9-j
+		LDA		#0		; code used at a000
+		STA		byte_303,X	; code used at a000
+		INX				; code used at a000
+		TXA				; code used at a000
+		AND		#$F		; code used at a000
+		BNE		sub_E3A6B	; code used at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_ppu_force_dequeue_0:
-		JSR		_ppu_set_dequeue_flag_0
-loc_E3A7A:
-		LDA		#4
-		AND		_nmi_flags
-		BNE		loc_E3A7A
-		RTS
+sub_E3A77:				; CODE XREF: sub_E3A01+36-p
+		JSR		sub_E3A81	; code used at a000
+loc_E3A7A:				; CODE XREF: sub_E3A77+7-j
+		LDA		#4		; code used as ind data	at a000
+		AND		_nmi_flags	; code used as ind data	at a000
+		BNE		loc_E3A7A	; code used as ind data	at a000
+		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_ppu_set_dequeue_flag_0:
-		LDA		#4
-		AND		_nmi_flags
-		BNE		_ppu_set_dequeue_flag_0
-		LDA		#4
-		ORA		_nmi_flags
-		STA		_nmi_flags
-		RTS
-
+sub_E3A81:				; CODE XREF: sub_E3A77-p sub_E3A81+4-j
+		LDA		#4		; code used at a000
+		AND		_nmi_flags	; code used at a000
+		BNE		sub_E3A81	; code used at a000
+		LDA		#4		; code used at a000
+		ORA		_nmi_flags	; code used at a000
+		STA		_nmi_flags	; code used at a000
+		RTS				; code used at a000
 off_E3A8E:
-		.WORD	byte_E3A94
-		.WORD	byte_E3BBC
-		.WORD	byte_E3C4C
+		.WORD byte_E3A94	; DATA XREF: sub_E3A01:loc_E3A05-r
+					; sub_E3A01+9-r
+					; data used at a000
+		.WORD byte_E3BBC	; data used at a000
+		.WORD byte_E3C4C	; data used at a000
 byte_E3A94:
+					; DATA XREF: BANK9:off_E3A8E-o
+		;	ind data used at a000
 		.ROM	$27AA4, 296
 byte_E3BBC:
+					; DATA XREF: BANK9:BA90-o
+		;	ind data used at a000
 		.ROM	$27BCC, 144
 byte_E3C4C:
+					; DATA XREF: BANK9:BA92-o
+		;	ind data used at a000
 		.ROM	$27C5C, 52
 
 ; =============== S U B	R O U T	I N E =======================================
-; some locations has different npc lists, they assigned to different locations
-; indexes with dummied out map pointers, which is unused, but the corresponding
-; index used for looking up the npc list in the npc location library _bD_d1_location_npc_lists_lib
-; so we here convert the current location number to the number of the npc list
-; record
-;
-_get_adjusted_location_number:
-		LDA		_mapNumber
-		STA		word_3E
-		BIT		_global_flags_array.byte2
-		BVC		loc_E3C93
-		JMP		._maps_king_of_romaly
-loc_E3C93:
-		LDX		_global_flags_array.byte18
-		CMP		#$72	; test location "New Town Ver.1 (empty, just the old man) ; 7,A"
-		BNE		loc_E3C9C
-		JMP		.map_72
-loc_E3C9C:
-		CMP		#$75	; test location "New Town Ver.4 (run into the ground by merchant) ;7,A"
-		BNE		loc_E3C96
-		JMP		.map_75
-loc_E3C96:
-		LDX		_playerWorldX
-		CPX		#$D7
-		BNE		loc_E3CAC
-		LDY		_playerWorldY
-		CPY		#$9A
-		BNE		loc_E3CAC
-		JMP		.map_samanao
-loc_E3CAC:
-		CMP		#$E	; test location "Baharata"
-		BNE		loc_E3CC4
-		LDX		_global_flags_array.byte5
-		BPL		loc_E3CB9
-		LDA		#$C2	; return location "$C2" with dummied map ptr, but non zero npc list
-		BNE		.return_val
-loc_E3CB9:
-		LDA		_global_flags_array.byte15
-		AND		#4
-		BEQ		locret_E3D16
-		LDA		#$C0
-		BNE		.return_val
-loc_E3CC4:
-		CMP		#$7D
-		BNE		loc_E3CD1
-		LDX		_global_flags_array.byte5
-		BPL		.return_val
-		LDA		#$C1
-		BNE		.return_val
-loc_E3CD1:
-		CMP		#$23
-		BNE		loc_E3CE0
-		LDA		_global_flags_array.byte15
-		AND		#$20
-		BEQ		locret_E3D16
-		LDA		#$95
-		BNE		.return_val
-loc_E3CE0:
-		CMP		#$47
-		BNE		loc_E3CED
-		LDX		_global_flags_array.byte16
-		BPL		locret_E3D16
-		LDA		#$AC
-		BNE		.return_val
-loc_E3CED:
-		CMP		#$6B
-		BNE		loc_E3CFA
-		LDX		_global_flags_array.byte10
-		BPL		locret_E3D16
-		LDA		#$AB
-		BNE		.return_val
-loc_E3CFA:
-		CMP		#$17
-		BNE		loc_E3D07
-		LDX		_global_flags_array.byte4
-		BPL		locret_E3D16
-		LDA		#$B7
-		BNE		.return_val
-loc_E3D07:
-		CMP		#$8A
-		BNE		.return_val
-		LDX		_global_flags_array.byte4
-		BPL		locret_E3D16
-		LDA		#$B8
-.return_val:
-		STA		word_3E
-locret_E3D16:
-		RTS
-._maps_king_of_romaly:
-		LDX		#0
-loc_E3D19:
-		LDY		.king_romaly_map_num_lookup,X
-		BEQ		locret_E3D16
-		CPY		word_3E
-		BEQ		loc_E3D25
-		INX
-		BNE		loc_E3D19
-loc_E3D25:
-		LDA		.king_romaly_map_num_replace,X
-		BNE		.return_val
-.map_75:
-		CPX		#$FF
-		BNE		.return_val
-		LDA		_global_flags_array.byte2
-		BMI		locret_E3D16
-		LDA		#$CE
-		BNE		.return_val
-.map_72:
-		CPX		#0
-		BEQ		.return_val
-		BIT		_global_flags_array.byte2
-		BMI		.return_val
-		TXA
-		LSR
-		LDA		#$CD
-		BCS		.return_val
-		BCC		locret_E3D16
-.map_samanao:
-		LDA		_global_flags_array.byte18
-		AND		#$20
-		BEQ		loc_E3D55					; test _q_SamanaoDone
-		LDA		word_3E
-		LDX		#7
-		BNE		loc_E3D19
-loc_E3D55:
-		LDA		_global_flags_array.byte15
-		AND		#8
-		BEQ		locret_E3D16
-		LDA		_mapNumber
-		CMP		#6
-		BNE		locret_E3D16
-		LDA		#$F3
-		BNE		.return_val	; unconditional jump
-		
-.king_romaly_map_num_lookup:
+sub_E3C80:				; CODE XREF: sub_177E23+5-P
+		LDA		byte_8B		; code used as ind data	at a000
+		STA		word_3E		; code used as ind data	at a000
+		BIT		byte_60B7	; code used as ind data	at a000
+		BVS		loc_E3C93	; code used as ind data	at a000
+		LDX		byte_60CD	; code used as ind data	at a000
+		CMP		#$72       ; code used as ind data at a000
+		BNE		loc_E3C9C	; code used as ind data	at a000
+		JMP		loc_E3D37	; ind data used	at a000
+loc_E3C93:				; CODE XREF: sub_E3C80+7-j
+		JMP		loc_E3D17	; code used as ind data	at a000
+loc_E3C96:				; CODE XREF: sub_E3C80+1E-j
+		JMP		loc_E3D2A	; ind data used	at a000
+loc_E3C99:				; CODE XREF: sub_E3C80+2A-j
+		JMP		loc_E3D48	; ind data used	at a000
+loc_E3C9C:				; CODE XREF: sub_E3C80+E-j
+		CMP		#$75       ; code used as ind data at a000
+		BEQ		loc_E3C96	; code used as ind data	at a000
+		LDX		byte_2A		; code used as ind data	at a000
+		CPX		#$D7       ; code used as ind data at a000
+		BNE		loc_E3CAC	; code used as ind data	at a000
+		LDY		byte_2B		; ind data used	at a000
+		CPY		#$9A       ; ind data used at a000
+		BEQ		loc_E3C99	; ind data used	at a000
+loc_E3CAC:				; CODE XREF: sub_E3C80+24-j
+		CMP		#$E		; code used as ind data	at a000
+		BNE		loc_E3CC4	; code used as ind data	at a000
+		LDX		byte_60BA	; ind data used	at a000
+		BPL		loc_E3CB9	; ind data used	at a000
+		LDA		#$C2       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3CB9:				; CODE XREF: sub_E3C80+33-j
+		LDA		byte_60CA	; ind data used	at a000
+		AND		#4		; ind data used	at a000
+		BEQ		locret_E3D16	; ind data used	at a000
+		LDA		#$C0       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3CC4:				; CODE XREF: sub_E3C80+2E-j
+		CMP		#$7D       ; code used as ind data at a000
+		BNE		loc_E3CD1	; code used as ind data	at a000
+		LDX		byte_60BA	; ind data used	at a000
+		BPL		loc_E3D14	; ind data used	at a000
+		LDA		#$C1       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3CD1:				; CODE XREF: sub_E3C80+46-j
+		CMP		#$23       ; code used as ind data at a000
+		BNE		loc_E3CE0	; code used as ind data	at a000
+		LDA		byte_60CA	; ind data used	at a000
+		AND		#$20       ; ind data used at a000
+		BEQ		locret_E3D16	; ind data used	at a000
+		LDA		#$95       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3CE0:				; CODE XREF: sub_E3C80+53-j
+		CMP		#$47       ; code used as ind data at a000
+		BNE		loc_E3CED	; code used as ind data	at a000
+		LDX		byte_60CB	; code used as ind data	at a000
+		BPL		locret_E3D16	; code used as ind data	at a000
+		LDA		#$AC       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3CED:				; CODE XREF: sub_E3C80+62-j
+		CMP		#$6B       ; code used as ind data at a000
+		BNE		loc_E3CFA	; code used as ind data	at a000
+		LDX		byte_60C5	; code used as ind data	at a000
+		BPL		locret_E3D16	; code used as ind data	at a000
+		LDA		#$AB       ; code used as ind data at a000
+		BNE		loc_E3D14	; code used as ind data	at a000
+loc_E3CFA:				; CODE XREF: sub_E3C80+6F-j
+		CMP		#$17		; code used as ind data	at a000
+		BNE		loc_E3D07	; code used as ind data	at a000
+		LDX		byte_60B9	; ind data used	at a000
+		BPL		locret_E3D16	; ind data used	at a000
+		LDA		#$B7       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3D07:				; CODE XREF: sub_E3C80+7C-j
+		CMP		#$8A       ; code used as ind data at a000
+		BNE		loc_E3D14	; code used as ind data	at a000
+		LDX		byte_60B9	; ind data used	at a000
+		BPL		locret_E3D16	; ind data used	at a000
+		LDA		#$B8       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3D14:				; CODE XREF: sub_E3C80+37-j
+					; sub_E3C80+42-j sub_E3C80+4B-j
+					; sub_E3C80+4F-j sub_E3C80+5E-j
+					; sub_E3C80+6B-j sub_E3C80+78-j
+					; sub_E3C80+85-j sub_E3C80+89-j
+					; sub_E3C80+A8-j sub_E3C80+AC-j
+					; sub_E3C80+B5-j sub_E3C80+B9-j
+					; sub_E3C80+BE-j sub_E3C80+C4-j
+					; sub_E3C80+E4-j
+		STA		word_3E		; code used as ind data	at a000
+locret_E3D16:				; CODE XREF: sub_E3C80+3E-j
+					; sub_E3C80+5A-j sub_E3C80+67-j
+					; sub_E3C80+74-j sub_E3C80+81-j
+					; sub_E3C80+8E-j sub_E3C80+9C-j
+					; sub_E3C80+B1-j sub_E3C80+C6-j
+					; sub_E3C80+DA-j sub_E3C80+E0-j
+		RTS				; code used as ind data	at a000
+loc_E3D17:				; CODE XREF: sub_E3C80:loc_E3C93-j
+		LDX		#0		; code used as ind data	at a000
+loc_E3D19:				; CODE XREF: sub_E3C80+A3-j
+					; sub_E3C80+D3-j
+		LDY		byte_E3D66,X	; code used as ind data	at a000
+		BEQ		locret_E3D16	; code used as ind data	at a000
+		CPY		word_3E		; code used as ind data	at a000
+		BEQ		loc_E3D25	; code used as ind data	at a000
+		INX				; code used as ind data	at a000
+		BNE		loc_E3D19	; code used as ind data	at a000
+loc_E3D25:				; CODE XREF: sub_E3C80+A0-j
+		LDA		byte_E3D74,X	; code used as ind data	at a000
+		BNE		loc_E3D14	; code used as ind data	at a000
+loc_E3D2A:				; CODE XREF: sub_E3C80:loc_E3C96-j
+		CPX		#$FF		; ind data used	at a000
+		BNE		loc_E3D14	; ind data used	at a000
+		LDA		byte_60B7	; ind data used	at a000
+		BMI		locret_E3D16	; ind data used	at a000
+		LDA		#$CE       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+loc_E3D37:				; CODE XREF: sub_E3C80+10-j
+		CPX		#0		; ind data used	at a000
+		BEQ		loc_E3D14	; ind data used	at a000
+		BIT		byte_60B7	; ind data used	at a000
+		BMI		loc_E3D14	; ind data used	at a000
+		TXA				; ind data used	at a000
+		LSR		; ind data used	at a000
+		LDA		#$CD       ; ind data used at a000
+		BCS		loc_E3D14	; ind data used	at a000
+		BCC		locret_E3D16	; ind data used	at a000
+loc_E3D48:				; CODE XREF: sub_E3C80:loc_E3C99-j
+		LDA		byte_60CD	; ind data used	at a000
+		AND		#$20       ; ind data used at a000
+		BEQ		loc_E3D55	; ind data used	at a000
+		LDA		word_3E		; ind data used	at a000
+		LDX		#7		; ind data used	at a000
+		BNE		loc_E3D19	; ind data used	at a000
+loc_E3D55:				; CODE XREF: sub_E3C80+CD-j
+		LDA		byte_60CA	; ind data used	at a000
+		AND		#8		; ind data used	at a000
+		BEQ		locret_E3D16	; ind data used	at a000
+		LDA		byte_8B		; ind data used	at a000
+		CMP		#6		; ind data used	at a000
+		BNE		locret_E3D16	; ind data used	at a000
+		LDA		#$F3       ; ind data used at a000
+		BNE		loc_E3D14	; ind data used	at a000
+byte_E3D66:
 		.ROM	$27D76, 14
-.king_romaly_map_num_replace:
+					; DATA XREF: sub_E3C80:loc_E3D19-r
+					; ind data used	at a000
+byte_E3D74:
 		.ROM	$27D84, 14
-		
+					; DATA XREF: sub_E3C80:loc_E3D25-r
+					; ind data used	at a000
+_unused_22:
+		.BYTE $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ;	ind data used at a000
+		.BYTE $FF,$FF,$FF,$FF,$FF,$FF
 _chr_data_unk5:
+					; DATA XREF: BANKF:C1CB-o
+		;	ind data used at a000
 		.ROM	$27DA8, 64
 _chr_data_unk6:
+					; DATA XREF: BANKF:C1CE-o
+		;	ind data used at a000
 		.ROM	$27DE8, 256
 _chr_data_unk7:
+					; DATA XREF: BANKF:C1D1-o
+		;	ind data used at a000
 		.ROM	$27EE8, 256
 
-		ECHO "bank 09 free space", [SAFE_STUB_ORG-.]
+		ECHO "bank 09 size", [.-$8000], "free space", [$BFD8-.]
 
-		ORG SAFE_STUB_ORG
-		SAFE_STUB
+		ORG $BFD8
+		SEI
+		INC	$BFDF
+		JMP	_RESET
+		.ROM	$03FEF, 33

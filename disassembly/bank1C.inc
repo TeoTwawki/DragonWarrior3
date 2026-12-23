@@ -1,9 +1,12 @@
 
 		ORG $8000
 
-		ECHO "bank 1C free space", [SAFE_STUB_ORG-.]
-
 		.BYTE $FF
 
-		ORG SAFE_STUB_ORG
-		SAFE_STUB
+		ECHO "bank 1C size", [.-$8000], "free space", [$BFD8-.]
+
+		ORG $BFD8
+		SEI
+		INC	$BFDF
+		JMP	_RESET
+		.ROM	$03FEF, 33
