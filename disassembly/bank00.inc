@@ -7027,9 +7027,9 @@ _stat_baseline:
 _add_stat_capped:
 		CLC
 		ADC		byte_63F
-		BCC		.done
+		BCC		.seed_done
 		LDA		#$FF
-.done:
+.seed_done:
 		RTS
 
 		ECHO "bank 00 size", [.-$8000], "free space", [$BFD8-.]
