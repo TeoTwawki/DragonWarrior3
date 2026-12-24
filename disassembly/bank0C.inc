@@ -5979,8 +5979,7 @@ _bC_s19:				; CODE XREF: sub_143AEA+19-P
 		JSR		sub_174369	; code used at a000
 		BRK
 		.BYTE 1, $2F		; _syscall12
-		BRK
-		.BYTE $7B, $17		; ofs 0x000080ac, -> dst _b0_s56
+		JSR		_solo_hero_start
 		LDA		byte_60B7	; code used at a000
 		ORA		#$40       ; code used at a000
 		STA		byte_60B7	; code used at a000
@@ -6013,8 +6012,7 @@ _bC_s19:				; CODE XREF: sub_143AEA+19-P
 		JMP		sub_175B0E	; code used at a000
 loc_12A686:				; CODE XREF: _bC_s19+3-j
 		JSR		sub_174369	; code used at a000
-		BRK
-		.BYTE $46, $17		; ofs 0x0000809e, -> dst _b0_s4F
+		JSR		_solo_return
 		LDA		byte_60B7	; code used at a000
 		AND		#$BF       ; code used at a000
 		STA		byte_60B7	; code used at a000
@@ -6050,8 +6048,7 @@ loc_12A6C4:				; CODE XREF: _bC_s28+12-j
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_12A6C8:				; CODE XREF: _bC_s28+8-p sub_12B3D1+5F-p
-		BRK
-		.BYTE $45, $17		; ofs 0x0000809c, -> dst _b0_s4E
+		JSR		_solo_any_start
 		JSR		sub_12A6FD	; code used at a000
 		LDY		#4		; code used at a000
 loc_12A6D0:				; CODE XREF: sub_12A6C8+27-j
@@ -7973,8 +7970,7 @@ loc_12B30D:				; CODE XREF: sub_12B2EB+11-j
 		LDA		#0
 		STA		byte_6BC
 		STA		byte_644
-		BRK
-		.BYTE $46, $17		; ofs 0x0000809e, -> dst _b0_s4F
+		JSR		_solo_return
 		LDA		byte_60BA
 		AND		#$FC 
 		STA		byte_60BA
@@ -8167,8 +8163,7 @@ loc_12B453:				; CODE XREF: sub_12B3D1+16-j
 		LDA		#0		; code used at a000
 		STA		byte_6BC	; code used at a000
 		STA		byte_644	; code used at a000
-		BRK
-		.BYTE $46, $17		; ofs 0x0000809e, -> dst _b0_s4F
+		JSR		_solo_return
 		LDA		#1		; code used at a000
 		JSR		sub_12B353	; code used at a000
 		JSR		sub_174CCF	; code used at a000
@@ -9379,6 +9374,42 @@ sub_12BC33:				; DATA XREF: BANKC:BA0E-o
 		STA		byte_113	; code used at a000
 locret_12BC40:				; CODE XREF: sub_12BC33+3-j
 		RTS				; code used at a000
+
+; Events where one member goes alone. That member sits in formation slot 0.
+_solo_hero_start:
+		BRK
+		.BYTE	$7B,$17		; _b0_s56
+		JMP		_solo_recover
+
+_solo_any_start:
+		BRK
+		.BYTE	$45,$17		; _b0_s4E
+		JMP		_solo_recover
+
+_solo_return:
+		JSR		_solo_recover
+		BRK
+		.BYTE	$46,$17		; _b0_s4F
+		RTS
+
+; if slot 0 is dead or numb: full HP, no bad status
+_solo_recover:
+		LDA		byte_73C
+		AND		byte_73C+1
+		BPL		.solo_heal
+		LDA		byte_73C+1
+		AND		#$40
+		BEQ		.solo_done
+.solo_heal:
+		LDA		#$80
+		STA		byte_73C
+		STA		byte_73C+1
+		LDA		byte_724
+		STA		byte_71C
+		LDA		byte_724+1
+		STA		byte_71C+1
+.solo_done:
+		RTS
 
 		ECHO "bank 0C size", [.-$8000], "free space", [$BFD8-.]
 
