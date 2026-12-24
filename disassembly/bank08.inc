@@ -3,7 +3,7 @@
 
 _chr_character_sprites_data:
 		; ind	data used at 8000
-		.ROM	$20010, 15552
+		.ROM	$20010, 15552, 6950:$7E, 6951:$80, 6959:$7F, 7062:$0E, 7063:$F0, 7071:$0F
 _unused_15:
 		.BYTE $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 		.BYTE $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF

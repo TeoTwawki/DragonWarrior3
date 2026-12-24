@@ -1915,7 +1915,7 @@ off_82DD2:
 					; sub_1764E3+C1-r
 byte_82DD4:
 					; DATA XREF: BANK5:off_82DD0-o
-		.ROM	$16DE4, 1296
+		.ROM	$16DE4, 1296, 321:$5D, 322:$80, 323:$55
 byte_832E4:
 					; DATA XREF: BANK5:off_82DD2-o
 		.ROM	$172F4, 340
