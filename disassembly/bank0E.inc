@@ -22,7 +22,7 @@
 		.WORD _bE_s12		; data used at 8000
 		.WORD _bE_s13		; data used at 8000
 		.WORD _bE_s14
-		.WORD 0
+		.WORD _merch_vault_check
 		.WORD _bE_s16		; data used at 8000
 		.WORD _bE_s1C
 		.WORD _bE_s18		; data used at 8000
@@ -7996,6 +7996,40 @@ _walk_damage_checked:
 		BEQ		.walk_skip
 		JMP		sub_15B1EE
 .walk_skip:
+		RTS
+
+; Far call $1C,$17. The yes/no prompt for the merchant staying in the new town.
+; If the vault can't take all of his items, say so and answer "no".
+; byte_D2 = merchant
+_merch_vault_check:
+		BRK
+		.BYTE	$20,$17		; yes/no prompt
+		BNE		.merch_done
+		LDA		byte_D2
+		STA		byte_CE
+		LDA		#0
+		STA		byte_CF
+		JSR		$6BED		; _sram_b0_s28: word_4 = number of items he holds
+		LDX		#0
+.merch_count:
+		LDA		$600D,X		; vault item list
+		BMI		.merch_counted
+		INX
+		CPX		#120
+		BNE		.merch_count
+.merch_counted:
+		TXA
+		CLC
+		ADC		word_4
+		CMP		#121
+		BCC		.merch_fits
+		BRK
+		.BYTE	$86,$87		; msg $286, the vault is full
+		LDA		#1		; Z clear = "no"
+		RTS
+.merch_fits:
+		LDA		#0
+.merch_done:
 		RTS
 
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]

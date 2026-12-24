@@ -5929,7 +5929,7 @@ loc_1435E5:				; CODE XREF: _npc_hndl3+2F-j
 		BRK
 		.BYTE $19, $27		; _msg_m00_b3
 		BRK
-		.BYTE $20, $17		; ofs 0x00158038, -> dst _bE_s1C
+		.BYTE $1C, $17		; ofs 0x00158038, -> dst _bE_s1C
 		BNE		loc_143628
 		BRK
 		.BYTE $1B, $27		; _msg_m00_b3
