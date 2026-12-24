@@ -6613,7 +6613,7 @@ loc_15B11B:				; CODE XREF: sub_15B1EE+37-j
 		ORA		byte_743	; code used at a000
 		AND		#$20       ; code used at a000
 		BEQ		locret_15B117	; code used at a000
-		JSR		sub_15B1BD	; code used at a000
+		JSR		_walk_init_checked	; code used at a000
 		LDY		#1		; code used at a000
 		STY		byte_64		; code used at a000
 		LDA		#$16		; code used at a000
@@ -6690,7 +6690,7 @@ loc_15B1B1:				; CODE XREF: _bE_s24+42-j
 		BNE		loc_15B192	; code used at a000
 loc_15B1B7:				; CODE XREF: _bE_s24+1C-j
 		JSR		sub_15B1BD	; code used at a000
-		JMP		sub_15B1EE	; code used at a000
+		JMP		_walk_damage_checked	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_15B1BD:				; CODE XREF: _bE_s23+1A-p
@@ -7980,6 +7980,23 @@ _bE_s1A:				; CODE XREF: sub_17536E+A-P
 		BNE		loc_15BA5E	; code used at a000
 		CLC				; code used at a000
 		RTS				; code used at a000
+
+; With no living members the walking damage loops run out of bounds
+_walk_init_checked:
+		JSR		sub_15B1BD
+		LDA		byte_66		; number alive
+		BNE		.walk_ok
+		PLA				; return from the caller too
+		PLA
+.walk_ok:
+		RTS
+
+_walk_damage_checked:
+		LDA		byte_66
+		BEQ		.walk_skip
+		JMP		sub_15B1EE
+.walk_skip:
+		RTS
 
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]
 
