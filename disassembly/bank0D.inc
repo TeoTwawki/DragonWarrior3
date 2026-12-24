@@ -4509,11 +4509,11 @@ loc_142DD0:				; CODE XREF: sub_142CE7+DA-j
 		LDX		word_4		; code used at a000
 		DEX				; code used at a000
 		BNE		loc_142DE7	; code used at a000
-		BRK
-		.BYTE $2D, $17		; ofs 0x0014004c, -> dst _bD_s26
-		LDA		word_4		; code used at a000
-		CMP		byte_C3		; code used at a000
-		BNE		loc_142DE7	; code used at a000
+		LDA		byte_C3		; one member alive: refuse if it is the one leaving
+		ASL
+		TAY
+		LDA		byte_73C+1,Y
+		BPL		loc_142DE7
 		BRK
 		.BYTE $95, $87		; _msg_m00_arg2
 		JMP		sub_142E35
