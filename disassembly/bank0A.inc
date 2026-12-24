@@ -1999,7 +1999,7 @@ _bA_s11:				; CODE XREF: sub_12B99D-P
 		LDA		byte_60B7	; code used at 8000
 		ORA		#$80       ; code used at 8000
 		STA		byte_60B7	; code used at 8000
-		LDA		#$32       ; code used at 8000
+		LDA		#100       ; code used at 8000
 		STA		byte_7BC	; code used at 8000
 		LDX		#$FF		; code used at 8000
 		STX		byte_77E	; code used at 8000
