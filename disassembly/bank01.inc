@@ -2249,23 +2249,8 @@ loc_20D41:				; CODE XREF: sub_20D11+27-j
 ; =============== S U B	R O U T	I N E =======================================
 _b1_sE:					; CODE XREF: sub_142C17:loc_142C96-P
 					; DATA XREF: BANK1:801C-o
-		LDX		byte_CE
-		LDA		byte_718,X
-		AND		#7
-		CMP		#7
-		BNE		loc_20D64
-		TXA
-		ASL
-		ASL
-		ASL
-		TAX
-		LDY		#8
-		LDA		#0
-loc_20D5D:				; CODE XREF: _b1_sE+19-j
-		STA		byte_79C,X
-		INX
-		DEY
-		BNE		loc_20D5D
+		JMP		loc_20D64	; learned spells are kept through any class change
+		DS		24,$EA		; keeps later addresses unchanged
 loc_20D64:				; CODE XREF: _b1_sE+9-j
 		LDX		byte_CE
 		LDA		#1
