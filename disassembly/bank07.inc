@@ -1609,7 +1609,7 @@ sub_B28E7:				; DATA XREF: BANK7:off_B2D2B-o
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_B28ED:				; CODE XREF: _begin_new_quest+A7-j
-		JSR		_b7_s14		; code used at a000
+		JSR		_bx_hook_load		; code used at a000
 		JSR		sub_174369	; code used at a000
 		JSR		_ppu_screen_clear ; code used at a000
 		LDA		#0		; code used at a000
@@ -1666,7 +1666,7 @@ loc_B2949:				; CODE XREF: sub_B2917+27-j
 		LDA		word_6A2F	; code used at a000
 		STA		word_6A2F,X	; code used at a000
 		PLA				; code used at a000
-		STA		word_6A2F	; code used at a000
+		JSR		_bx_hook_swap	; code used at a000
 locret_B295A:				; CODE XREF: sub_B2917+3-j
 		RTS				; code used at a000
 
@@ -1807,7 +1807,7 @@ sub_B2A29:				; DATA XREF: BANK7:AD31-o
 		JSR		sub_B2B98	; code used at a000
 		PHA				; code used at a000
 		JSR		sub_B2BB5	; code used at a000
-		JSR		sub_B2B31	; code used at a000
+		JSR		_bx_hook_copy	; code used at a000
 		LDX		#word_40	; code used at a000
 		LDA		#3		; code used at a000
 		JSR		_add_8_to_neg16	; code used at a000
@@ -1860,7 +1860,7 @@ sub_B2A83:				; DATA XREF: BANK7:AD33-o
 ; =============== S U B	R O U T	I N E =======================================
 sub_B2A9D:				; CODE XREF: _begin_new_quest+B-p
 					; sub_B2C66+5F-p
-		JSR		sub_B2B31	; code used at a000
+		JSR		_bx_hook_erase	; code used at a000
 		LDA		#3		; code used at a000
 		LDX		#word_40	; code used at a000
 		JSR		_add_8_to_neg16	; code used at a000
@@ -2417,7 +2417,7 @@ loc_B2DF7:				; CODE XREF: sub_B2DBE+43-j
 		ASL		; code used at a000
 		ORA		byte_CF		; code used at a000
 		LDX		byte_D0		; code used at a000
-		STA		byte_611E,X	; code used at a000
+		JSR		_bx_hook_newchar	; code used at a000
 		LDA		#1		; code used at a000
 		STA		byte_60D6,X	; code used at a000
 		TXA				; code used at a000
@@ -2740,7 +2740,7 @@ loc_B3009:				; code used at a000
 		CPX		#9		; code used at a000
 		BNE		loc_B3006	; code used at a000
 		LDA		byte_6DD	; code used at a000
-		STA		byte_63E7	; code used at a000
+		JSR		_bx_hook_save	; code used at a000
 		LDX		#0		; code used at a000
 loc_B3019:				; CODE XREF: _b7_sD+4E-j
 		TXA				; code used at a000
@@ -4285,6 +4285,35 @@ _log_write_bank:
 		STA		$BFFF
 		LSR
 		STA		$BFFF
+		RTS
+
+; Seed bonus storage hooks. Each replaces one 3-byte instruction.
+_bx_hook_swap:
+		STA		word_6A2F
+		BRK
+		.BYTE	$03,$CF		; swap with block byte_6A6E
+		RTS
+_bx_hook_load:
+		BRK
+		.BYTE	$02,$CF
+		JMP		_b7_s14
+_bx_hook_save:
+		STA		byte_63E7
+		BRK
+		.BYTE	$01,$CF
+		RTS
+_bx_hook_copy:
+		BRK
+		.BYTE	$04,$CF		; block at word_3E to block at word_3C
+		JMP		sub_B2B31
+_bx_hook_erase:
+		BRK
+		.BYTE	$05,$CF		; block at word_3C
+		JMP		sub_B2B31
+_bx_hook_newchar:
+		STA		byte_611E,X
+		BRK
+		.BYTE	$06,$CF		; registry slot byte_D0
 		RTS
 
 		ECHO "bank 07 size", [.-$8000], "free space", [$BFD8-.]
