@@ -8022,12 +8022,10 @@ sub_6AFD2:				; DATA XREF: BANK4:BE98-o
 		JSR		sub_6B2B3
 		ASL
 		TAX
-		CLC
-		LDA		byte_724,X
-		ADC		word_4
-		STA		byte_724,X
-		BCC		loc_6AFEF
-		INC		byte_725,X
+		LDA		word_4
+		BRK
+		.BYTE	$3D,$17		; _max_stat_add
+		DS		9,$EA
 loc_6AFEF:				; CODE XREF: sub_6AFD2+18-j
 		LDA		word_4
 		JSR		sub_6B2CF
