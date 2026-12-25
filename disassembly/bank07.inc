@@ -1526,7 +1526,7 @@ sub_B2860:				; CODE XREF: sub_B2821+1C-p
 ; =============== S U B	R O U T	I N E =======================================
 _b7_sA_sram_test_and_init:		; CODE XREF: sub_174BB3+29-P
 					; DATA XREF: BANK7:8014-o
-		JSR		__render_on_flag10_clear_reinit	; code used at a000
+		JSR		_xram_hook	; code used at a000
 		LDX		#$C		; code used at a000
 loc_B286A:				; CODE XREF: _b7_sA_sram_test_and_init+13-j
 		LDA		_txt_manabu_yamana,X	; code used at a000
@@ -1646,12 +1646,12 @@ sub_B2917:				; CODE XREF: sub_B28E7+3-p sub_B295B+3-p
 		LDY		#0		; code used at a000
 loc_B2931:				; CODE XREF: sub_B2917+2A-j
 					; sub_B2917+30-j
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		PHA				; code used as ind data	at a000
-		LDA		(word_3E),Y	; code used as ind data	at a000
-		STA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3e	; code used as ind data	at a000
+		JSR		_log_sta_3c	; code used at a000
 		PLA				; code used as ind data	at a000
-		STA		(word_3E),Y	; code used as ind data	at a000
+		JSR		_log_sta_3e	; code used as ind data	at a000
 		JSR		sub_B2B3C	; code used as ind data	at a000
 		BEQ		loc_B2949	; code used as ind data	at a000
 		INY				; code used at a000
@@ -1814,8 +1814,8 @@ sub_B2A29:				; DATA XREF: BANK7:AD31-o
 		LDY		#0		; code used at a000
 loc_B2A50:				; CODE XREF: sub_B2A29+31-j
 					; sub_B2A29+37-j
-		LDA		(word_3E),Y	; code used at a000
-		STA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3e	; code used at a000
+		JSR		_log_sta_3c	; code used at a000
 		JSR		sub_B2B3C	; code used at a000
 		BEQ		loc_B2A62	; code used at a000
 		INY				; code used at a000
@@ -1836,10 +1836,10 @@ loc_B2A62:				; CODE XREF: sub_B2A29+2E-j
 		JSR		_add_16_to_16	; code used at a000
 		LDY		#0		; code used at a000
 		LDA		byte_1C		; code used at a000
-		STA		(word_3C),Y	; code used at a000
+		JSR		_log_sta_3c	; code used at a000
 		INY				; code used at a000
 		LDA		byte_1D		; code used at a000
-		STA		(word_3C),Y	; code used at a000
+		JSR		_log_sta_3c	; code used at a000
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -1868,7 +1868,7 @@ sub_B2A9D:				; CODE XREF: _begin_new_quest+B-p
 loc_B2AA9:				; CODE XREF: sub_B2A9D+16-j
 					; sub_B2A9D+1A-j
 		LDA		#0		; code used as ind data	at a000
-		STA		(word_3C),Y	; code used as ind data	at a000
+		JSR		_log_sta_3c	; code used as ind data	at a000
 		JSR		sub_B2B3C	; code used as ind data	at a000
 		BEQ		locret_B2AB9	; code used as ind data	at a000
 		INY				; code used as ind data	at a000
@@ -1933,7 +1933,7 @@ loc_B2AF9:				; CODE XREF: sub_B2AF2+33-j
 		STA		word_4		; code used at a000
 		TAY				; code used at a000
 loc_B2B06:				; CODE XREF: sub_B2AF2+1D-j
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		ORA		word_4		; code used at a000
 		STA		word_4		; code used at a000
 		INY				; code used at a000
@@ -2132,7 +2132,7 @@ loc_B2C02:				; CODE XREF: sub_B2BF5+1E-j
 		BCS		loc_B2C1E	; code used at a000
 		JSR		sub_B2BB5	; code used at a000
 		LDY		#0		; code used at a000
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		BEQ		loc_B2C15	; code used at a000
 		INC		word_6		; code used at a000
 		BNE		loc_B2C02	; code used at a000
@@ -2140,7 +2140,7 @@ loc_B2C15:				; CODE XREF: sub_B2BF5+1A-j
 		JSR		sub_B2C46	; code used at a000
 		PLA				; code used at a000
 		PHA				; code used at a000
-		STA		(word_3C),Y	; code used at a000
+		JSR		_log_sta_3c	; code used at a000
 		INC		word_6		; code used at a000
 loc_B2C1E:				; CODE XREF: sub_B2BF5+B-j
 					; sub_B2BF5+11-j
@@ -2159,7 +2159,7 @@ loc_B2C28:				; CODE XREF: sub_B2C26+19-j
 		PHA				; code used at a000
 		JSR		sub_B2BB5	; code used at a000
 		LDY		#0		; code used at a000
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		BEQ		loc_B2C3A	; code used at a000
 		JSR		sub_B2C46	; code used at a000
 		CMP		word_4		; code used at a000
@@ -2186,7 +2186,7 @@ sub_B2C46:				; CODE XREF: sub_B2B98+9-p
 		LDY		off_B2D3D+1	; code used at a000
 		JSR		_add_16_to_16	; code used at a000
 		LDY		#0		; code used at a000
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -2216,7 +2216,7 @@ loc_B2C68:				; CODE XREF: sub_B2C66+67-j
 		TAX				; code used at a000
 		JSR		sub_B2BB5	; code used at a000
 		LDY		#0		; code used at a000
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		BEQ		loc_B2CC8	; code used at a000
 		LDA		off_B2D3B	; code used at a000
 		LDY		off_B2D3B+1	; code used at a000
@@ -2224,11 +2224,11 @@ loc_B2C68:				; CODE XREF: sub_B2C66+67-j
 		JSR		_add_16_to_16	; code used at a000
 		LDY		#0		; code used at a000
 		LDA		byte_1C		; code used at a000
-		CMP		(word_3C),Y	; code used at a000
+		JSR		_log_cmp_3c	; code used at a000
 		BNE		loc_B2C93	; code used at a000
 		INY				; code used at a000
 		LDA		byte_1D		; code used at a000
-		CMP		(word_3C),Y	; code used at a000
+		JSR		_log_cmp_3c	; code used at a000
 		BEQ		loc_B2CC8	; code used at a000
 loc_B2C93:				; CODE XREF: sub_B2C66+24-j
 		PLA				; code used at a000
@@ -2282,7 +2282,7 @@ sub_B2CD0:				; CODE XREF: sub_B2A29+3B-p _b7_s1D+2-p
 		LDY		#0		; code used at a000
 loc_B2CE6:				; CODE XREF: sub_B2CD0+27-j
 					; sub_B2CD0+2B-j
-		LDA		(word_3C),Y	; code used as ind data	at a000
+		JSR		_log_lda_3c	; code used as ind data	at a000
 		STA		_tmp21		; code used as ind data	at a000
 		TYA				; code used as ind data	at a000
 		PHA				; code used as ind data	at a000
@@ -2992,7 +2992,7 @@ _b7_sE:					; CODE XREF: sub_15881A+15F-P
 		JSR		_add_16_to_16	; code used at a000
 		LDY		#0		; code used at a000
 loc_B31B2:				; CODE XREF: _b7_sE+1B-j
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		STA		word_4,Y	; code used at a000
 		INY				; code used at a000
 		CPY		#8		; code used at a000
@@ -3009,7 +3009,7 @@ _b7_sF:					; DATA XREF: BANK7:801E-o
 		JSR		_add_16_to_16	; code used at a000
 		LDY		#0		; code used at a000
 		STY		word_4+1	; code used at a000
-		LDA		(word_3C),Y	; code used at a000
+		JSR		_log_lda_3c	; code used at a000
 		STA		word_4		; code used at a000
 		RTS				; code used at a000
 
@@ -4157,6 +4157,135 @@ _staff_txt_block18:
 		.BYTE $FF		; ind data used	at a000
 		.BYTE $2B, $B,$17, $F,$1C,$13, $D, $B,$6E ; ind	data used at a000
 		.BYTE $FF		; ind data used	at a000
+
+; set up the extra save RAM, then carry on as before
+_xram_hook:
+		BRK
+		.BYTE	$00,$CF		; _xram_boot (bank $1C)
+		JMP		__render_on_flag10_clear_reinit
+
+; The two inactive adventure logs live in extra save RAM, at their old
+; addresses: $63EB-$66FF in bank 1, $6700-$6A14 in bank 2. These stand in for
+; LDA/STA/CMP (ptr),Y in the save code. A, X, Y and flags act as before.
+; They run from ROM with NMI off: bank 0 holds code the game runs.
+_log_cmp_3c:
+		JSR		_log_bank_in_3c
+		CMP		(word_3C),Y
+		JSR		_log_bank_out
+		RTS
+
+_log_lda_3c:
+		JSR		_log_bank_in_3c
+		LDA		(word_3C),Y
+		JSR		_log_bank_out
+		RTS
+
+_log_lda_3e:
+		JSR		_log_bank_in_3e
+		LDA		(word_3E),Y
+		JSR		_log_bank_out
+		RTS
+
+_log_sta_3c:
+		PHP
+		JSR		_log_bank_in_3c
+		STA		(word_3C),Y
+		JSR		_log_bank_out
+		PLP
+		RTS
+
+_log_sta_3e:
+		PHP
+		JSR		_log_bank_in_3e
+		STA		(word_3E),Y
+		JSR		_log_bank_out
+		PLP
+		RTS
+
+_log_bank_in_3c:
+		PHA
+		TXA
+		PHA
+		TYA
+		CLC
+		ADC		word_3C
+		TAX
+		LDA		word_3C+1
+		ADC		#0
+		JMP		_log_bank_select
+
+_log_bank_in_3e:
+		PHA
+		TXA
+		PHA
+		TYA
+		CLC
+		ADC		word_3E
+		TAX
+		LDA		word_3E+1
+		ADC		#0
+		JMP		_log_bank_select
+
+; A:X = address about to be used
+_log_bank_select:
+		PHA
+		CPX		#$EB
+		SBC		#$63
+		PLA
+		BCC		.log_bank0	; below $63EB
+		CMP		#$67
+		BCC		.log_bank1
+		CPX		#$15
+		SBC		#$6A
+		BCS		.log_bank0	; $6A15 and up
+		LDX		#$08
+		BNE		.log_set
+.log_bank1:
+		LDX		#$04
+		BNE		.log_set
+.log_bank0:
+		LDX		#0
+.log_set:
+		LDA		byte_6D3
+		AND		#$7F
+		STA		_PPU_CTRL	; NMI off
+		TXA
+		JSR		_log_write_bank
+		PLA
+		TAX
+		PLA
+		RTS
+
+_log_bank_out:
+		PHP
+		PHA
+		LDA		#0
+		JSR		_log_write_bank
+		LDA		byte_6D3
+		STA		_PPU_CTRL
+		PLA
+		PLP
+		RTS
+
+; A = bank bits (0, 4 or 8) for MMC1 $A000
+_log_write_bank:
+		PHA
+		LDA		_cur_chr0_bank_prg_hi
+		AND		#$F3
+		STA		_cur_chr0_bank_prg_hi
+		PLA
+		ORA		_cur_chr0_bank_prg_hi
+		STA		_cur_chr0_bank_prg_hi
+		STA		$BFFF
+		LSR
+		STA		$BFFF
+		LSR
+		STA		$BFFF
+		LSR
+		STA		$BFFF
+		LSR
+		STA		$BFFF
+		RTS
 
 		ECHO "bank 07 size", [.-$8000], "free space", [$BFD8-.]
 
