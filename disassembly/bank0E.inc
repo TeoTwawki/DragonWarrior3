@@ -6862,7 +6862,7 @@ loc_15B2C7:				; CODE XREF: sub_15B288+3B-j
 		TXA
 		LDX		#0
 		JSR		_bE_s4_msg_m00
-		JMP		sub_174BB3
+		JMP		_walk_death_end
 loc_15B2D0:				; CODE XREF: sub_15B288+2C-j
 		BRK
 		.BYTE $27, $67		; _msg_m00_arg0
@@ -8031,6 +8031,26 @@ _merch_vault_check:
 		LDA		#0
 .merch_done:
 		RTS
+
+; Walking death. In a go-alone challenge, do what a battle defeat does before
+; returning to the main entry: revive, bring the party back, warp to the NPC.
+_walk_death_end:
+		LDA		byte_60BA	; bit 0 = go-alone challenge
+		AND		#1
+		BEQ		.walk_death_normal
+		LDA		#$80
+		STA		byte_73C
+		STA		byte_73D
+		LDA		byte_724
+		STA		byte_71C
+		LDA		byte_724+1
+		STA		byte_71C+1
+		BRK
+		.BYTE	$46,$17		; _b0_s4F return party members
+		BRK
+		.BYTE	$4A,$17		; _bC_s2F warp, does not return
+.walk_death_normal:
+		JMP		sub_174BB3
 
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]
 
