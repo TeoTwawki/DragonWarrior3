@@ -1706,8 +1706,8 @@ loc_B298D:				; CODE XREF: _begin_new_quest+29-j
 		.BYTE $41, $E7		; _syscall0E
 		BRK
 		.BYTE $61, $17		; ofs 0x00098028, -> dst _b6_s14_name_entry_screen
-		BRK				; TEST FOR "ERDRICK" in	any cases
-		.BYTE $9A, $17		; ofs 0x00098040, -> dst _b6_s20_player_name_veryfy
+		LDA		#1		; any name is allowed for the Hero
+		NOP
 		BNE		loc_B29A1	; code used at a000
 		BRK
 		.BYTE $58, $E7		; _syscall0E
