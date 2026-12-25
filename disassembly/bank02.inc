@@ -4111,7 +4111,7 @@ _str_lib5_classes:
 ; [00000008 BYTES: END OF AREA BANK2:AA41. PRESS KEYPAD	"-" TO COLLAPSE]
 		.BYTE $31, $F,$1C, $D,$12, $B,$18,$1E,$FF ; ind	data used at a000
 		.BYTE $2A,$13,$11,$12,$1E, $F,$1C,$FF ;	ind data used at a000
-		.BYTE $2B,$19,$19,$10,$6B,$19,$10,$10,$FF
+		.BYTE $2E,$19,$15, $F,$1C,$FF
 _str_lib_erdrick:
 		.BYTE $29,$1C,	$E,$1C,$13, $D,$15,$FF
 					; DATA XREF: BANK2:_str_lib_erdrick_ofs-o
