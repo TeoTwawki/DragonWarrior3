@@ -35,7 +35,10 @@ _b12_txt_block9:
 _b12_txt_blockA:
 					; DATA XREF: BANKA:80F0-o
 		;	ind data used at a000
-		.ROM	$4A91D, 1442
+		.ROM	$4A91D, 1021
+		.BYTE	$2E,$19,$15
+		.ROM	$4227E, 8
+		.ROM	$4AD28, 407
 _b12_txt_blockB:
 					; DATA XREF: BANKA:80F2-o
 		;	ind data used at a000

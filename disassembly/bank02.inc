@@ -3854,7 +3854,7 @@ _str_lib5_classes:
 ; [00000008 BYTES: END OF AREA BANK2:AA41. PRESS KEYPAD	"-" TO COLLAPSE]
 		; ind	data used at a000
 		;	ind data used at a000
-		.ROM	$0AA38, 59
+		.ROM	$0AA38, 56, 50:$2E, 52:$15, 53:$0F, 54:$1C, 55:$FF
 _str_lib_erdrick:
 		.ROM	$0AA73, 8
 					; DATA XREF: BANK2:_str_lib_erdrick_ofs-o
