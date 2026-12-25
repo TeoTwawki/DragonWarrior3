@@ -4103,11 +4103,11 @@ _str_lib_erdrick_ofs:
 _str_lib5_classes:
 		.BYTE	$2C, $F,$1C,$19,$FF ; DATA XREF: BANK2:AA18-o
 					; ind data used	at a000
-		.BYTE $3B,$13,$24, $B,$1C, $E,$FF ; ind	data used at a000
-		.BYTE $34,$13,$16,$11,$1C,$13,$17,$FF ;	ind data used at a000
+		.BYTE $31,$B,$11,$F,$FF
+		.BYTE $34,$1C,$13,$F,$1D,$1E,$FF
 		.BYTE $37, $B,$11, $F,$FF ; ind	data used at a000
 ; [00000008 BYTES: BEGIN OF AREA BANK2:AA41. PRESS KEYPAD "-" TO COLLAPSE]
-		.BYTE $37,$19,$16, $E,$13, $F,$1C,$FF ;	ind data used at a000
+		.BYTE $3B,$B,$1C,$1C,$13,$19,$1C,$FF
 ; [00000008 BYTES: END OF AREA BANK2:AA41. PRESS KEYPAD	"-" TO COLLAPSE]
 		.BYTE $31, $F,$1C, $D,$12, $B,$18,$1E,$FF ; ind	data used at a000
 		.BYTE $2A,$13,$11,$12,$1E, $F,$1C,$FF ;	ind data used at a000
