@@ -87,7 +87,9 @@ _b11_txt_block16:
 _b11_txt_block17:
 					; DATA XREF: BANKA:80D2-o
 		;	ind data used at a000
-		.ROM	$46A5F, 1181
+		.ROM	$46A5F, 392
+		.BYTE	$17,$0B,$11,$0F
+		.ROM	$46BED, 783
 _b11_txt_block18:
 					; DATA XREF: BANKA:80D4-o
 		;	ind data used at a000

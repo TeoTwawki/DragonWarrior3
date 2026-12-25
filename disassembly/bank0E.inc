@@ -2872,8 +2872,8 @@ byte_15955F:
 		; ind	data used at 8000
 		.ROM	$3956F, 21
 byte_159574:
-					; DATA XREF: BANKE:8FC8-o
-		.ROM	$39584, 26
+		.ROM	$39584, 11
+		.BYTE	$31,$0B,$11,$0F,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF
 byte_15958E:
 		.ROM	$3959E, 14
 					; DATA XREF: BANKE:8FCA-o
@@ -2977,9 +2977,11 @@ byte_1597A1:
 		; ind	data used at 8000
 		.ROM	$397B1, 23
 byte_1597B8:
-					; DATA XREF: BANKE:900A-o
-		;	ind data used at 8000
-		.ROM	$397C8, 57, 51:$2E, 53:$15, 54:$0F, 55:$1C, 56:$FF
+		.ROM	$397C8, 11
+		.BYTE	$3B,$0B,$1C,$1C,$13,$19,$1C,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$31
+		.BYTE	$0B,$11,$0F
+		.ROM	$397E9, 18
+		.BYTE	$2E,$19,$15,$0F,$1C,$FF
 byte_1597F4:
 					; DATA XREF: BANKE:900C-o
 		;	ind data used at 8000
@@ -2994,7 +2996,10 @@ byte_15981D:
 		.ROM	$3982D, 44
 byte_159849:
 		.BYTE	$0C,$08
-		.ROM	$3985B, 49
+		.ROM	$3985B, 9
+		.BYTE	$3B,$0B,$1C,$1C,$13,$19,$1C,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$31
+		.BYTE	$0B,$11,$0F
+		.ROM	$397E9, 18
 		.BYTE	$2E,$19,$15,$0F,$1C,$FF,$37,$0B,$11,$0F,$FF
 byte_159881:
 		.ROM	$39891, 15
@@ -3014,7 +3019,11 @@ byte_1598DD:
 					; DATA XREF: BANKE:9020-o
 					; ind data used	at 8000
 byte_1598EB:
-		.ROM	$39859, 57, 51:$2E, 52:$19, 53:$15, 55:$1C, 56:$FF
+		.ROM	$39859, 11
+		.BYTE	$3B,$0B,$1C,$1C,$13,$19,$1C,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$31
+		.BYTE	$0B,$11,$0F
+		.ROM	$397E9, 18
+		.BYTE	$2E,$19,$15,$0F,$1C,$FF
 byte_15991E:
 					; DATA XREF: BANKE:9024-o
 		.ROM	$3992E, 27
