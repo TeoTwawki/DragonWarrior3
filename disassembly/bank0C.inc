@@ -8,7 +8,7 @@
 		.WORD _bC_s4		; data used at 8000
 		.WORD _bC_s5		; data used at 8000
 		.WORD _bC_s6
-		.WORD 0
+		.WORD _max_stat_add
 		.WORD 0
 		.WORD _bC_s9
 		.WORD _bC_sA		; data used at 8000
@@ -9409,6 +9409,27 @@ _solo_recover:
 		LDA		byte_724+1
 		STA		byte_71C+1
 .solo_done:
+		RTS
+
+; Far call $3D,$17. Add A to max HP or MP, capped at 999.
+; X = offset from max HP: party position*2, plus $10 for max MP
+_max_stat_add:
+		CLC
+		ADC		byte_724,X
+		STA		byte_724,X
+		BCC		.max_check
+		INC		byte_724+1,X
+.max_check:
+		LDA		byte_724,X
+		CMP		#$E8		; 1000 = $03E8
+		LDA		byte_724+1,X
+		SBC		#3
+		BCC		.max_done
+		LDA		#$E7
+		STA		byte_724,X
+		LDA		#3
+		STA		byte_724+1,X
+.max_done:
 		RTS
 
 		ECHO "bank 0C size", [.-$8000], "free space", [$BFD8-.]

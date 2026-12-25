@@ -4712,11 +4712,9 @@ loc_A50D:				; CODE XREF: sub_A3FB+FD-j
 		JSR		sub_A8AD	; code used at a000
 		JSR		sub_A8A8	; code used at a000
 		LDA		byte_63F	; code used at a000
-		CLC				; code used at a000
-		ADC		byte_724,X	; code used at a000
-		STA		byte_724,X	; code used at a000
-		BCC		loc_A522	; code used at a000
-		INC		byte_725,X
+		BRK
+		.BYTE	$3D,$17		; _max_stat_add
+		DS		9,$EA
 loc_A522:				; CODE XREF: sub_A3FB+122-j
 		LDA		#5		; code used at a000
 		JSR		sub_A8A2	; code used at a000
@@ -4764,11 +4762,14 @@ loc_A56E:				; CODE XREF: sub_A3FB+15E-j
 		JSR		sub_A8AD	; code used at a000
 		JSR		sub_A8A8	; code used at a000
 		LDA		byte_63F	; code used at a000
-		CLC				; code used at a000
-		ADC		byte_734,X	; code used at a000
-		STA		byte_734,X	; code used at a000
-		BCC		loc_A583	; code used at a000
-		INC		byte_735,X
+		PHA
+		TXA
+		ORA		#$10		; max MP is $10 after max HP
+		TAX
+		PLA
+		BRK
+		.BYTE	$3D,$17		; _max_stat_add
+		DS		3,$EA
 loc_A583:				; CODE XREF: sub_A3FB+183-j
 		LDA		#5		; code used at a000
 		JSR		sub_A8A2	; code used at a000
@@ -6658,12 +6659,10 @@ sub_B1F6:				; CODE XREF: sub_AF4F-j
 		LDA		byte_45		; code used at a000
 		ASL		; code used at a000
 		TAX				; code used at a000
-		CLC				; code used at a000
-		LDA		byte_724,X	; code used at a000
-		ADC		word_4		; code used at a000
-		STA		byte_724,X	; code used at a000
-		BCC		loc_B212	; code used at a000
-		INC		byte_725,X
+		LDA		word_4
+		BRK
+		.BYTE	$3D,$17		; _max_stat_add
+		DS		9,$EA
 loc_B212:				; CODE XREF: sub_B1F6+17-j
 		LDA		word_4		; code used at a000
 		JSR		sub_B2AD	; code used at a000

@@ -7191,7 +7191,7 @@ _get_syscall1_sub_table_banks:
 		.BYTE $CC,$DD,$C6,$DE,  0, $A,$7D,$DC,  0,$66,$11,$11,$1E,$EE,$EC,$EE
 					; DATA XREF: _get_syscall1_bank_ptr+C-r
 					; _get_syscall1_bank_ptr+19-r
-		.BYTE $EE, $C,$EE,$CD,$D0, $C, $D, $D,	4,$DD,$DD,$DD,$DC,$CC,$D5,$D1 ;	data used at e000
+		.BYTE $EE, $C,$EE,$CD,$D0, $C, $D, $D,	4,$DD,$DD,$DD,$DC,$CC,$DC,$D1 ;	data used at e000
 		.BYTE $4C,$6C,$D0, $C,$C0,$CC,	0,  0,$EE,$E6,$40,$5C,$DC,$CC,$44,$C5
 		.BYTE $A6,$70,	7,$77,$77,$77,$7C,$67,$CC,$C0,$5A,$AC,$A5,$D0,$7D,$76
 		.BYTE $46,$DD,$D6,$26,$66,$CD,$DD,$CA,$D6,$CE,$67,$6A,$20,$6A,$A4,$44
@@ -7220,7 +7220,7 @@ _get_syscall1_sub_idx:
 					; DATA XREF: _get_syscall1_bank_ptr-r
 		.BYTE $48,$49,	6,  7,$14,$15,$16,$17,$13,$12,$13,$14,$15,$31,$16,$17 ;	data used at e000
 		.BYTE $1C, $F,$61,$32,$10,$34,$33,$16,$17,$5C,$62,$37,$4D,$26,$64,$28
-		.BYTE $63,$21,$18,$19,$1A,$1B,$1C,$1D,$1E,$24,$39,$3A,$1F,  8,$21, $E
+		.BYTE $63,$21,$18,$19,$1A,$1B,$1C,$1D,$1E,$24,$39,$3A,$1F,  7,$21, $E
 		.BYTE $22,$3B,$12,$19,$22,$4E,$4F,$27,$28,$50,$2F,$30,$51,$52,	1,$53
 		.BYTE $36,$18,$38,$13,$23,$54,	5,  1, $A,$34,$35,$1A,$24,$25,$1B, $B
 		.BYTE  $F,$14, $A,$65,$66, $D, $E, $F,$10,$11,$12,$13,$14, $C,$15,$15
