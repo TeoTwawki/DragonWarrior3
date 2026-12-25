@@ -3085,7 +3085,7 @@ loc_1294C9:				; CODE XREF: sub_1294A8+1C-j
 ; =============== S U B	R O U T	I N E =======================================
 sub_1294D0:				; CODE XREF: sub_129446+46-j
 					; sub_129446+50-j sub_129446+56-j
-		JSR		sub_176C3C	; code used at 8000
+		JSR		_door_pause	; code used at 8000
 		LDA		#0		; code used at 8000
 		BRK
 		.BYTE $1F, 7		; ofs 0x00158016, -> dst _bE_sB
@@ -9430,6 +9430,16 @@ _max_stat_add:
 		LDA		#3
 		STA		byte_724+1,X
 .max_done:
+		RTS
+
+; The pause before a door opens, skipped when it is opened by walking into it
+_door_pause:
+		LDA		$64AE		; _door_pending, $A0-$A3 while walking opens it
+		AND		#$FC
+		CMP		#$A0
+		BEQ		.door_no_pause
+		JMP		sub_176C3C	; 30-frame pause
+.door_no_pause:
 		RTS
 
 		ECHO "bank 0C size", [.-$8000], "free space", [$BFD8-.]

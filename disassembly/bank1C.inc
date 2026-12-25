@@ -8,6 +8,8 @@
 		.WORD	_bx_copy
 		.WORD	_bx_erase
 		.WORD	_bx_newchar
+		.WORD	_door_bump	; $07
+		.WORD	_door_walk_poll	; $08
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -17,6 +19,7 @@ _xram_boot:
 		AND		#$7F
 		STA		_PPU_CTRL
 		LDA		#0
+		STA		_door_pending
 		STA		word_3E		; nonzero: clear every bank
 		LDA		$6A15		; bank 0 signatures, "M"ANABU YAMANA
 		CMP		#$4D
@@ -280,6 +283,122 @@ _bx_bank:
 		STA		$BFFF
 		RTS
 
+
+; ---- Doors open by walking into them ----
+_door_pending	=	$64AE	; $A0 + key level while a door waits to be opened
+
+; Blocked indoor step. A = tile collision type. Locked doors are $B (any key),
+; $C (Magic or Final) and $D (Final). Otherwise play the bump sound.
+_door_bump:
+		CMP		#$B
+		BCC		.door_thud
+		CMP		#$E
+		BCS		.door_thud
+		STA		_door_pending	; tile type, for now
+		TXA
+		PHA
+		TYA
+		PHA
+		JSR		_door_best_key	; A = 0, 1, 3, or $FF for none
+		TAX
+		BMI		.door_locked
+		LDY		_door_pending
+		CMP		_door_needs-$B,Y
+		BCC		.door_locked
+		ORA		#$A0
+		STA		_door_pending
+		PLA
+		TAY
+		PLA
+		TAX
+		RTS
+.door_locked:
+		LDA		#0
+		STA		_door_pending
+		PLA
+		TAY
+		PLA
+		TAX
+.door_thud:
+		BRK
+		.BYTE	$A2,$2F		; bump sound
+		RTS
+
+_door_needs:		; key level for tile types $B, $C, $D
+		.BYTE	0,1,3
+
+; best key carried by anyone in the party
+_door_best_key:
+		LDX		#4
+.door_save:
+		LDA		word_4,X
+		PHA
+		DEX
+		BPL		.door_save
+		JSR		$6C1A		; _sram_b0_s31: word_4 = party size
+		LDA		word_4
+		ASL
+		ASL
+		ASL
+		TAX				; inventory bytes in use
+		LDY		#$FF		; best so far
+.door_scan:
+		DEX
+		BMI		.door_scanned
+		LDA		byte_77C,X
+		AND		#$7F
+		CMP		#$5A		; Final Key
+		BNE		.door_not_final
+		LDY		#3
+		BNE		.door_scanned
+.door_not_final:
+		CMP		#$59		; Magic Key
+		BNE		.door_not_magic
+		LDY		#1
+		BNE		.door_scan
+.door_not_magic:
+		CMP		#$58		; Thief's Key
+		BNE		.door_scan
+		CPY		#1
+		BEQ		.door_scan
+		LDY		#0
+		BEQ		.door_scan
+.door_scanned:
+		LDX		#0
+.door_restore:
+		PLA
+		STA		word_4,X
+		INX
+		CPX		#5
+		BNE		.door_restore
+		TYA
+		RTS
+
+; top of the walking loop: open a pending door, then read the pads
+_door_walk_poll:
+		LDA		_door_pending
+		CMP		#$A0
+		BEQ		.door_thief
+		CMP		#$A1
+		BEQ		.door_magic
+		CMP		#$A3
+		BNE		.door_pads
+		BRK
+		.BYTE	$BA,$07		; Final Key use
+		JMP		.door_done
+.door_thief:
+		BRK
+		.BYTE	$B8,$07		; Thief's Key use
+		JMP		.door_done
+.door_magic:
+		BRK
+		.BYTE	$B9,$07		; Magic Key use
+.door_done:
+		LDA		#0
+		STA		_door_pending
+.door_pads:
+		JSR		$CB53		; _calc_pads (fixed bank)
+		RTS
 ; save registers and scratch, NMI off
 _bx_enter:
 		STA		_bx_tmp_a

@@ -2991,7 +2991,8 @@ loc_174EAB:
 		JMP		loc_1752EB
 loc_174ED8:				; CODE XREF: sub_174E52:loc_174E99-j
 		JSR		sub_174E25	; code used at c000
-		JSR		_calc_pads	; code used at c000
+		BRK
+		.BYTE	$08,$CF		; _door_walk_poll (bank $1C), then _calc_pads
 		LDA		byte_2C		; code used at c000
 		CMP		#2		; code used at c000
 		BNE		loc_174F04	; code used at c000
@@ -4512,7 +4513,7 @@ loc_17588B:				; CODE XREF: sub_175853+27-j
 		CMP		#4		; code used at c000
 		BEQ		loc_1758A1	; code used at c000
 		BRK
-		.BYTE $A2, $2F		; _syscall12
+		.BYTE	$07,$CF		; _door_bump (bank $1C): A = tile type
 loc_17589F:				; CODE XREF: sub_175853+5C-j
 					; sub_175853+62-j sub_175853+68-j
 		SEC				; code used at c000
