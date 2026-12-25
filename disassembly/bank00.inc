@@ -2140,13 +2140,14 @@ _b0_s1C:				; DATA XREF: BANK0:8038-o
 		STA		word_6		; code used at 8000
 		LDA		word_6		; code used at 8000
 		BEQ		loc_9631	; code used at 8000
-		LDA		word_4+1
-		CMP		#$86 
-		BCC		loc_9631
-		BNE		loc_9625
-		LDA		word_4
-		CMP		#$9F 
-		BCC		loc_9631
+		LDA		#$9F		; 99999 = $01869F, compare all three bytes
+		CMP		word_4
+		LDA		#$86
+		SBC		word_4+1
+		LDA		#1
+		SBC		word_6
+		BCS		loc_9631
+		DS		4,$EA		; keeps later addresses unchanged
 loc_9625:				; CODE XREF: _b0_s1C+20-j
 		LDA		#$9F 
 		STA		word_4
