@@ -2740,10 +2740,12 @@ _b0_s34:				; DATA XREF: BANK0:8068-o
 sub_99CF:				; CODE XREF: _b0_s34+4-p _b0_s35+6-p
 					; _b0_s36+4-p _b0_s37+5-p _b0_s38+5-p
 					; _b0_s39+8-p _b0_s62+4-p
-		JSR		_b0_s2C		; code used at 8000
+		BRK
+		.BYTE	$0D,$CF		; _other_list_ptr
+		BCS		_spell_ptr_done
 		LDA		word_4		; code used at 8000
 		BEQ		loc_9A3D	; code used at 8000
-		DS		4,$EA		; Jokers keep their learned spells
+		DS		2,$EA
 		STA		_tmp12+1	; code used at 8000
 		LDA		byte_D0		; code used at 8000
 		AND		#3		; code used at 8000
@@ -2804,6 +2806,7 @@ loc_9A36:				; CODE XREF: sub_99CF+9-j sub_99CF+17-j
 		LDA		#0
 		STA		byte_F
 		STA		byte_E
+_spell_ptr_done:
 		RTS
 loc_9A3D:				; CODE XREF: sub_99CF+5-j
 		LDA		byte_D0		; code used at 8000
@@ -3586,20 +3589,10 @@ loc_9EC1:				; CODE XREF: sub_9E9C+1E-j
 		LDA		#$C6 
 		JMP		sub_A13A
 loc_9ED3:				; CODE XREF: sub_9E9C+30-j
-		JSR		_b0_s2C		; code used at 8000
-		DS		4,$EA		; Jokers keep their learned spells
-		LDA		#2		; code used at 8000
-		STA		byte_D0		; code used at 8000
-		JSR		_b0_s39		; code used at 8000
-loc_9EE1:				; code used at 8000
-		LDA		word_6+1
-		BNE		loc_9EF3	; code used at 8000
-		DEC		byte_D0		; code used at 8000
-		JSR		_b0_s39		; code used at 8000
-		LDA		word_6+1	; code used at 8000
-loc_9EEC:				; code used at 8000
-		BNE		loc_9EF3
-loc_9EEE:				; CODE XREF: sub_9E9C+3C-j
+		BRK
+		.BYTE $14,$CF		; _first_field_school: A = list, carry set if any
+		STA		byte_D0
+		BCS		loc_9EF3
 		LDA		#$C4       ; code used at 8000
 		JMP		sub_A13A	; code used at 8000
 loc_9EF3:				; CODE XREF: sub_9E9C+47-j
@@ -3611,8 +3604,8 @@ loc_9EF3:				; CODE XREF: sub_9E9C+47-j
 		BEQ		sub_9E8B	; code used at 8000
 		STA		byte_49		; code used at 8000
 		TAX				; code used at 8000
-		LDA		#$78       ; code used at 8000
-		JSR		_get_syscall0_data_byte_X ; code used at 8000
+		BRK
+		.BYTE $0F,$CF		; _spell_info_x
 		AND		#$3F       ; code used at 8000
 		JSR		_b0_s67		; code used at 8000
 		JSR		_b0_sB		; code used at 8000
@@ -3624,8 +3617,9 @@ loc_9F13:				; CODE XREF: sub_9E9C+70-j
 		STX		byte_D3		; code used at 8000
 		CPX		#$26       ; code used at 8000
 		BEQ		loc_9F2A	; code used at 8000
-		LDA		#$78       ; code used at 8000
-		JSR		_get_syscall0_data_byte_X ; code used at 8000
+		BRK
+		.BYTE $0F,$CF		; _spell_info_x
+		CMP		#0
 		BPL		loc_9F34	; code used at 8000
 		LDA		#$2B       ; code used at 8000
 		JSR		sub_A120	; code used at 8000
@@ -3644,17 +3638,16 @@ loc_9F34:				; CODE XREF: sub_9E9C+84-j sub_9E9C+93-j
 		STA		byte_D2		; code used at 8000
 		STA		byte_CE		; code used at 8000
 		LDX		byte_49		; code used at 8000
-		LDA		#$78       ; code used at 8000
-		JSR		_get_syscall0_data_byte_X ; code used at 8000
+		BRK
+		.BYTE $0F,$CF		; _spell_info_x
 		AND		#$3F       ; code used at 8000
 		JSR		_b0_s67		; code used at 8000
 		JSR		_b0_s9		; code used at 8000
 		JSR		sub_A169	; code used at 8000
 		LDA		#2		; code used at 8000
 		JSR		sub_A10E	; code used at 8000
-		LDA		#$8E       ; code used at 8000
 		BRK
-		.BYTE $A0, 7		; ofs 0x00020006, -> dst _b1_s3_far_apu_load
+		.BYTE $18,$CF		; _field_cast_sound
 		BRK
 		.BYTE $66, 7		; ofs 0x0003800e, -> dst _b2_s7_screen_spell_blink
 		LDA		byte_50		; code used at 8000
@@ -3668,6 +3661,9 @@ loc_9F34:				; CODE XREF: sub_9E9C+84-j sub_9E9C+93-j
 		JSR		sub_A10E
 		JMP		sub_9E8B
 loc_9F75:				; CODE XREF: sub_9E9C+CF-j
+		BRK
+		.BYTE $17,$CF		; _field_effect: maps byte_49, carry = none yet
+		BCS		loc_no_effect
 		LDX		#0		; code used at 8000
 loc_9F77:				; CODE XREF: sub_9E9C+E3-j
 		LDA		byte_A1F4,X	; code used at 8000
@@ -3687,6 +3683,7 @@ loc_9F81:				; CODE XREF: sub_9E9C+E0-j
 		STA		byte_CE		; code used at 8000
 		JSR		_call_indirect_3C ; code used at 8000
 		BCS		loc_9F9F	; code used at 8000
+loc_no_effect:
 		LDA		#$40       ; code used at 8000
 		JSR		sub_A10E	; code used at 8000
 		JMP		sub_9E8B	; code used at 8000
@@ -4150,10 +4147,11 @@ off_A1D0:
 		.WORD sub_A0F4		; data used at a000
 		.WORD sub_A0F8
 		.WORD sub_A0FC		; data used at a000
+		.WORD sub_whistle
 byte_A1F4:
 					; DATA XREF: sub_9E9C:loc_9F77-r
 		; data used at a000
-		.ROM	$02204, 18
+		.ROM	$02204, 19, 18:$4E
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s61_sram_b0_syscall_shortcuts_load:	; CODE XREF: _b7_s8+28-P
@@ -4592,7 +4590,6 @@ loc_A50D:				; CODE XREF: sub_A3FB+FD-j
 		LDA		byte_63F	; code used at a000
 		BRK
 		.BYTE	$3D,$17		; _max_stat_add
-		DS		9,$EA
 loc_A522:				; CODE XREF: sub_A3FB+122-j
 		LDA		#5		; code used at a000
 		JSR		sub_A8A2	; code used at a000
@@ -4602,8 +4599,13 @@ loc_A52C:				; CODE XREF: sub_A3FB+FB-j
 					; sub_A3FB+101-j sub_A3FB+10E-j
 					; sub_A3FB+110-j
 		JSR		_b0_s2C		; code used at a000
-		CMP		#4		; code used at a000
-		BCS		loc_A58D	; code used at a000
+		BRK
+		.BYTE	$0C,$CF		; _mp_melee: carry set = non-caster, A = gain
+		BCC		.mp_caster
+		CMP		#0
+		BNE		loc_A56E
+		BEQ		loc_A58D
+.mp_caster:
 		LDX		byte_51		; code used at a000
 		LDA		byte_700,X	; code used at a000
 		LDX		#5		; code used at a000
@@ -4647,7 +4649,6 @@ loc_A56E:				; CODE XREF: sub_A3FB+15E-j
 		PLA
 		BRK
 		.BYTE	$3D,$17		; _max_stat_add
-		DS		3,$EA
 loc_A583:				; CODE XREF: sub_A3FB+183-j
 		LDA		#5		; code used at a000
 		JSR		sub_A8A2	; code used at a000
@@ -4656,7 +4657,15 @@ loc_A583:				; CODE XREF: sub_A3FB+183-j
 loc_A58D:				; CODE XREF: sub_A3FB+136-j
 					; sub_A3FB+15C-j sub_A3FB+162-j
 					; sub_A3FB+16F-j sub_A3FB+171-j
-		JSR		_b0_s2C		; code used at a000
+		BRK
+		.BYTE	$11,$CF		; _other_learn
+		BCC		.no_new_spell
+		LDA		#5
+		JSR		sub_A8A2
+		LDA		#$BA		; learned a spell
+		JSR		sub_A8A2
+.no_new_spell:
+		JSR		_b0_s2C
 		LDA		word_4		; code used at a000
 		CMP		#7		; code used at a000
 		BNE		loc_A59A	; code used at a000
@@ -4714,19 +4723,20 @@ loc_A5E5:				; CODE XREF: sub_A5B9+27-j
 		LDA		byte_58		; code used at a000
 		CMP		#$3F       ; code used at a000
 		BNE		loc_A5EE	; code used at a000
+loc_spell_skip:
 		JMP		loc_A6E7	; code used at a000
 loc_A5EE:				; CODE XREF: sub_A5B9+30-j
 		LDA		byte_57		; code used at a000
 		BMI		loc_A642	; code used at a000
 		LDX		byte_51		; code used at a000
-		LDA		byte_700,X	; code used at a000
-		SEC				; code used at a000
-		SBC		byte_58		; code used at a000
-		CLC				; code used at a000
-		ADC		#1		; code used at a000
-		CMP		#3		; code used at a000
-		BCC		loc_A604	; code used at a000
-		JMP		loc_A6E7	; code used at a000
+		LDA		byte_700,X	; chance from one level early to one late,
+		CLC			; certain after that
+		ADC		#1
+		CMP		byte_58
+		BCC		loc_spell_skip
+		SBC		byte_58
+		CMP		#3
+		BCS		loc_A661
 loc_A604:				; CODE XREF: sub_A5B9+46-j
 		ASL		; code used at a000
 		TAX				; code used at a000
@@ -6277,6 +6287,18 @@ sub_B09C:				; DATA XREF: BANK0:B13B-o
 		.BYTE $1B, $2F		; _syscall12
 		BRK
 		.BYTE $F0, 7		; ofs 0x00020020, -> dst _b1_s10
+		JSR		sub_call_monsters
+		BCS		loc_harp_done
+		BRK
+		.BYTE $44, $17		; ofs 0x00140044, -> dst _bD_s22
+		CLC
+loc_harp_done:
+		RTS
+
+; The Silver Harp without its tune. Waiting on a tune that was never started
+; does not end, so this skips the harp's waits. Falls through.
+sub_whistle:
+sub_call_monsters:		; carry set if monsters were called
 		LDA		byte_60C5
 		BMI		loc_B0B5
 		BRK
@@ -6287,9 +6309,7 @@ sub_B09C:				; DATA XREF: BANK0:B13B-o
 		JSR		sub_174CBD
 		SEC
 		RTS
-loc_B0B5:				; CODE XREF: sub_B09C+9-j sub_B09C+12-j
-		BRK
-		.BYTE $44, $17		; ofs 0x00140044, -> dst _bD_s22
+loc_B0B5:
 		CLC
 		RTS
 

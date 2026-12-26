@@ -581,6 +581,7 @@ loc_158385:				; CODE XREF: sub_158377+3-j
 		STA		byte_D0		; code used at 8000
 		JSR		sub_1583D0	; code used at 8000
 		JSR		sub_1583D0	; code used at 8000
+		JSR		sub_1583D0	; Other list
 		JMP		sub_1580A1	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -2738,6 +2739,7 @@ _windows_lib:
 		.WORD byte_159CFE	; data used at 8000
 		.WORD byte_159D0A
 		.WORD byte_159D18	; data used at 8000
+		.WORD	_wnd_three_schools	; $6C
 byte_15905C:
 					; DATA XREF: BANKE:_windows_lib-o
 					; BANKE:910Co
@@ -2818,7 +2820,7 @@ byte_1593C7:
 byte_1593F1:
 					; DATA XREF: BANKE:8FAC-o
 		;	ind data used at 8000
-		.ROM	$39401, 47
+		.ROM	$39401, 47, 17:$2F, 18:$2D
 byte_159420:
 					; DATA XREF: BANKE:8FAE-o
 		;	ind data used at 8000
@@ -2834,11 +2836,11 @@ byte_159454:
 byte_159479:
 					; DATA XREF: BANKE:8FB4-o
 		;	ind data used at 8000
-		.ROM	$39489, 32
+		.ROM	$39489, 32, 18:$2F, 19:$2D
 byte_159499:
 					; DATA XREF: BANKE:8FB6-o
 		;	ind data used at 8000
-		.ROM	$394A9, 34
+		.ROM	$394A9, 34, 18:$2F, 19:$2D
 byte_1594BB:
 					; DATA XREF: BANKE:8FB8-o
 		;	ind data used at 8000
@@ -3130,7 +3132,7 @@ _txt_window_names:
 		; DATA XREF: sub_158C26:loc_158C49-r
 					; sub_158C26:loc_158C59-r
 					; data used at 8000
-		.ROM	$39D3B, 91
+		.ROM	$39D3B, 91, 26:$2F, 27:$2D
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_159D86:				; CODE XREF: sub_159DA4+6C-j
@@ -4455,7 +4457,8 @@ byte_15A531:
 					; DATA XREF: BANKE:A4FB-o
 					; ind data used	at a000
 byte_15A540:
-		.ROM	$3A550, 15
+		.BYTE	$00,$02,$37,$2F,$2D
+		.ROM	$3A555, 10
 					; DATA XREF: BANKE:A4FD-o
 					; ind data used	at a000
 byte_15A54F:
@@ -7948,6 +7951,11 @@ _walk_death_end:
 .walk_death_normal:
 		JMP		sub_174BB3
 
+_wnd_three_schools:		; Mage / Priest / Special
+		.BYTE	$0A,$04,$A2
+		.ROM	$39587, 8
+		.BYTE	$31,$0B,$11,$0F,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$37,$1A,$0F,$0D
+		.BYTE	$13,$0B,$16,$FF
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]
 
 		ORG $BFD8

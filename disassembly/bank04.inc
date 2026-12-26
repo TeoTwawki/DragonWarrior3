@@ -2664,7 +2664,8 @@ sub_68FEB:				; CODE XREF: sub_68F21+2-p sub_68FE0+2-p
 					; sub_694B8-p sub_69782+22-p
 					; sub_69782+45-p
 		PHA				; code used at 8000
-		JSR		sub_6983C	; code used at 8000
+		BRK					; A = spell id
+		.BYTE	$19,$CF		; _battle_cast_sound
 		BRK
 		.BYTE $66, 7		; ofs 0x0003800e, -> dst _b2_s7_screen_spell_blink
 		PLA				; code used at 8000
@@ -3858,6 +3859,7 @@ loc_6977A:				; CODE XREF: sub_696E8+31-p
 		TAX				; code used at 8000
 		LDA		byte_73D,X	; code used at 8000
 		AND		#$10		; code used at 8000
+_spell_no_effect:
 		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -3868,7 +3870,8 @@ sub_69782:				; DATA XREF: BANK4:BE2C-o
 		STA		byte_49		; code used at 8000
 		STA		byte_D3		; code used at 8000
 		TAX				; code used at 8000
-		LDA		_b4_dD_spells_list,X ; code used at 8000
+		BRK
+		.BYTE	$0F,$CF		; _spell_info_x
 		AND		#$3F       ; code used at 8000
 		BRK
 		.BYTE $99, $17		; ofs 0x000080ce, -> dst _b0_s67
@@ -3880,16 +3883,12 @@ sub_69782:				; DATA XREF: BANK4:BE2C-o
 		JSR		sub_68FEB	; code used at 8000
 		JSR		sub_6A39F	; code used at 8000
 loc_697AA:				; CODE XREF: sub_6AE6C:loc_6AEEC-j
-		LDA		byte_49		; code used at 8000
-		CMP		#$12		; code used at 8000
-		BCS		loc_697B4	; code used at 8000
-		LDA		#0		; code used at 8000
-		BEQ		loc_697B6	; code used at 8000
-loc_697B4:				; CODE XREF: sub_69782+2C-j
-		SBC		#$11		; code used at 8000
-loc_697B6:				; CODE XREF: sub_69782+30-j
-		ASL		; code used at 8000
-		TAX				; code used at 8000
+		BRK
+		.BYTE	$10,$CF		; _spell_effect_index
+		BCS		_spell_no_effect
+		DS		7,$EA
+		ASL
+		TAX
 		LDA		off_6BE3A,X	; code used at 8000
 		STA		word_3C		; code used at 8000
 		LDA		off_6BE3A+1,X	; code used at 8000

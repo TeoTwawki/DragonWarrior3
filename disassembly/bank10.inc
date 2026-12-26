@@ -4,7 +4,9 @@
 _b10_txt_block0:
 					; DATA XREF: BANKA:_b10_text_lib-o
 		;	ind data used at 8000
-		.ROM	$40010, 384
+		.ROM	$40010, 46
+		.BYTE	$1F,$1D,$0F
+		.ROM	$40043, 333
 _b10_txt_block1:
 					; DATA XREF: BANKA:8072-o
 		;	ind data used at 8000
