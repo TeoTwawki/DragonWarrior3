@@ -3628,7 +3628,8 @@ loc_3A750:				; CODE XREF: _b2_sD+5-j	_b2_sD+20-j
 		CLC				; code used at a000
 		RTS				; code used at a000
 loc_3A752:				; CODE XREF: _b2_sD+C-j
-		JSR		_b2_sE
+		BRK
+		.BYTE	$09,$CF		; _antic_pick_ptr (bank $1C)
 		LDA		off_3A946
 		STA		word_3E
 		LDA		off_3A946+1

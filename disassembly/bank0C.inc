@@ -9434,7 +9434,7 @@ _max_stat_add:
 
 ; The pause before a door opens, skipped when it is opened by walking into it
 _door_pause:
-		LDA		$64AE		; _door_pending, $A0-$A3 while walking opens it
+		LDA		$656E		; _door_pending, $A0-$A3 while walking opens it
 		AND		#$FC
 		CMP		#$A0
 		BEQ		.door_no_pause

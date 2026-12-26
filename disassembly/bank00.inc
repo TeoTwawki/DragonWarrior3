@@ -2875,8 +2875,7 @@ sub_99CF:				; CODE XREF: _b0_s34+4-p _b0_s35+6-p
 		JSR		_b0_s2C		; code used at 8000
 		LDA		word_4		; code used at 8000
 		BEQ		loc_9A3D	; code used at 8000
-		CMP		#7		; code used at 8000
-		BEQ		loc_9A36	; code used at 8000
+		DS		4,$EA		; Jokers keep their learned spells
 		STA		_tmp12+1	; code used at 8000
 		LDA		byte_D0		; code used at 8000
 		AND		#3		; code used at 8000
@@ -3718,8 +3717,7 @@ loc_9EC1:				; CODE XREF: sub_9E9C+1E-j
 		JMP		sub_A13A
 loc_9ED3:				; CODE XREF: sub_9E9C+30-j
 		JSR		_b0_s2C		; code used at 8000
-		CMP		#7		; code used at 8000
-		BEQ		loc_9EEE	; code used at 8000
+		DS		4,$EA		; Jokers keep their learned spells
 		LDA		#2		; code used at 8000
 		STA		byte_D0		; code used at 8000
 		JSR		_b0_s39		; code used at 8000
@@ -4931,7 +4929,8 @@ loc_A68D:				; code used at a000
 		ASL		; code used at a000
 		ASL		; code used at a000
 		LDX		#word_3E	; code used at a000
-		JSR		_add8_to_16	; code used at a000
+		BRK
+		.BYTE	$0A,$CF		; _antic_learn_ptr (bank $1C)
 		LDA		#0		; code used at a000
 		STA		byte_44		; code used at a000
 loc_A699:				; CODE XREF: sub_A5B9+EE-j
