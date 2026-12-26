@@ -50,11 +50,11 @@ _b10_txt_blockA:
 _b10_txt_blockB:
 					; DATA XREF: BANKA:8086-o
 		;	ind data used at 8000
-		.ROM	$414A2, 487
+		.ROM	$414A2, 487, 358:$15, 359:$13
 _b10_txt_blockC:
 					; DATA XREF: BANKA:8088-o
 		;	ind data used at 8000
-		.ROM	$41689, 483
+		.ROM	$41689, 483, 115:$15, 116:$13
 _b10_txt_blockD:
 					; DATA XREF: BANKA:808A-o
 		;	ind data used at 8000
