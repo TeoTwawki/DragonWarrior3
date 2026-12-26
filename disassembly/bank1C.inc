@@ -13,6 +13,20 @@
 		.WORD	_antic_pick_ptr	; $09
 		.WORD	_antic_learn_ptr	; $0A
 		.WORD	_antic_wipe	; $0B
+		.WORD	_mp_melee	; $0C
+		.WORD	_other_list_ptr	; $0D
+		.WORD	_battle_spell_select	; $0E
+		.WORD	_spell_info_x	; $0F
+		.WORD	_spell_effect_index	; $10
+		.WORD	_other_learn	; $11
+		.WORD	_spell_info_y	; $12
+		.WORD	_has_spells	; $13
+		.WORD	_first_field_school	; $14
+		.WORD	_next_field_school	; $15
+		.WORD	_other_field_count	; $16
+		.WORD	_field_effect	; $17
+		.WORD	_field_cast_sound	; $18
+		.WORD	_battle_cast_sound	; $19
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -337,11 +351,630 @@ _bx_bank:
 		RTS
 
 
+; ---- "Other" spell list for the non-caster classes ----
+_other_ids_ram	=	$6570
+_learn_new	=	$6578
+_rep_base	=	$6579
+_rep_mask	=	$657A
+_field_cur	=	$657B
+_olp_n	=	$657C
+_olp_i	=	$657D
+_olp_end	=	$657E
+_olp_skip	=	$657F
+
+; sub_99CF hook. Lists 1 and 2: word_4 = class, carry clear (original code runs).
+; List 3: word_10 -> spell IDs of this page, byte_F = which are known, carry set.
+_other_list_ptr:
+		LDA		byte_D0
+		AND		#3
+		CMP		#3
+		BEQ		.olp_other
+		LDX		byte_CE
+		LDA		byte_718,X
+		AND		#7
+		STA		word_4
+		CLC
+		RTS
+.olp_other:
+		; The learned spells of the page, packed with no gaps. Battle spells are
+		; bits 0-15 of bonus bytes 14-15 (8 a page), field spells byte 16.
+		LDA		byte_42
+		AND		#7
+		STA		byte_E
+		LDX		#7
+		LDA		#$FF
+.olp_clear:
+		STA		_other_ids_ram,X
+		DEX
+		BPL		.olp_clear
+		LDA		#<_other_ids_ram
+		STA		byte_10
+		LDA		#>_other_ids_ram
+		STA		byte_11
+		LDA		#0
+		STA		byte_F
+		STA		_olp_n
+		LDA		byte_42
+		AND		#$18
+		CMP		#$10
+		BEQ		.olp_done		; third page is empty
+		STA		_olp_skip		; battle pages: 0 or 8
+		LDX		#0
+		LDY		#16
+		CMP		#$18
+		BNE		.olp_range
+		LDA		#0
+		STA		_olp_skip
+		LDX		#16
+		LDY		#24
+.olp_range:
+		STX		_olp_i
+		STY		_olp_end
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		LDA		#14
+		JSR		_other_block_ptr
+.olp_bit:
+		LDA		_olp_i
+		AND		#7
+		TAX
+		LDA		_olp_i
+		LSR
+		LSR
+		LSR
+		CLC
+		ADC		#14
+		TAY
+		LDA		(word_3C),Y
+		AND		_rep_masks,X
+		BEQ		.olp_next
+		LDA		_olp_skip
+		BEQ		.olp_take
+		DEC		_olp_skip
+		JMP		.olp_next
+.olp_take:
+		LDA		_olp_i			; id = $3E + bit, field $4C + bit - 16
+		CLC
+		ADC		#$3E
+		LDY		_olp_i
+		CPY		#16
+		BCC		.olp_store
+		SEC
+		SBC		#2
+.olp_store:
+		LDY		_olp_n
+		STA		_other_ids_ram,Y
+		LDA		byte_F			; positions 0..n are filled
+		ASL
+		ORA		#1
+		STA		byte_F
+		INC		_olp_n
+		LDA		_olp_n
+		CMP		#8
+		BEQ		.olp_end
+.olp_next:
+		INC		_olp_i
+		LDA		_olp_i
+		CMP		_olp_end
+		BNE		.olp_bit
+.olp_end:
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+.olp_done:
+		SEC
+		RTS
+
+; word_3C = bonus block of party position byte_CE, Y = offset given in A
+_other_block_ptr:
+		TAY
+		LDA		#$63
+		STA		word_3C+1
+		LDX		byte_CE
+		LDA		byte_7C1,X	; registry slot; $630F is stale until a save
+		AND		#$F
+		CMP		#8
+		BCC		.obp_low
+		INC		word_3C+1
+.obp_low:
+		ASL
+		ASL
+		ASL
+		ASL
+		ASL
+		CLC
+		ADC		#$EB
+		STA		word_3C
+		BCC		.obp_done
+		INC		word_3C+1
+.obp_done:
+		RTS
+
+; spell data byte for spell X / Y
+_spell_info_x:
+		TYA
+		PHA
+		TXA
+		TAY
+		JSR		_spell_info_y
+		STA		byte_CF
+		PLA
+		TAY
+		LDA		byte_CF
+		RTS
+
+_spell_info_y:
+		CPY		#$3E
+		BCS		.info_new
+		LDA		#$78
+		JSR		_get_syscall0_data_byte_Y
+		RTS
+.info_new:
+		LDA		_new_spell_mp-$3E,Y
+		RTS
+
+_new_spell_mp:		; spells $3E-$51
+		.BYTE	$03,$06,$09,$0C,$04,$08,$10,$20,$02,$01
+		.BYTE	$03,$01,$01,$04,$00,$0F,$00,$84,$00,$00
+; spell effect table index for byte_49. Carry set = no effect yet.
+_spell_effect_index:
+		LDA		byte_49
+		CMP		#$3E
+		BCS		.fx_ret			; carry set
+		CMP		#$12
+		BCC		.fx_zero
+		SBC		#$11
+		CLC
+		RTS
+.fx_zero:
+		LDA		#0
+.fx_ret:
+		RTS
+
+; level-up: set the "Other" bits this class and level have earned
+_other_learn:
+		JSR		_spell_repair
+		LDA		#0
+		STA		_learn_new
+		LDX		byte_CE
+		LDY		#0
+.learn_next:
+		LDA		_other_reqs,Y
+		CMP		#$FF
+		BEQ		.learn_end
+		LDA		byte_718,X
+		AND		#7
+		CMP		_other_reqs,Y
+		BNE		.learn_skip
+		LDA		byte_700,X
+		CMP		_other_reqs+1,Y
+		BCC		.learn_skip
+		TYA
+		PHA
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		LDA		_other_reqs+3,Y
+		PHA
+		LDA		_other_reqs+2,Y
+		JSR		_other_block_ptr
+		PLA
+		ORA		(word_3C),Y
+		CMP		(word_3C),Y
+		BEQ		.learn_had
+		STA		(word_3C),Y
+		LDA		#1
+		STA		_learn_new
+.learn_had:
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		PLA
+		TAY
+		LDX		byte_CE
+.learn_skip:
+		INY
+		INY
+		INY
+		INY
+		BNE		.learn_next
+.learn_end:
+		LSR		_learn_new	; carry set = something new
+		RTS
+
+; A spell in both the battle and field lists: if party position byte_CE has
+; either bit, set both. Indexes count from byte_79C (+32 = priest list).
+_spell_repair:
+		LDX		byte_CE
+		TXA
+		ASL
+		ASL
+		ASL
+		STA		_rep_base
+		LDY		#0		; Hero table
+		LDA		byte_718,X
+		AND		#7
+		BEQ		.rep_next
+		LDY		#_rep_casters-_rep_hero
+.rep_next:
+		LDA		_rep_hero,Y
+		CMP		#$FF
+		BEQ		.rep_done
+		JSR		_rep_bit
+		AND		byte_79C,X
+		BNE		.rep_set
+		LDA		_rep_hero+1,Y
+		JSR		_rep_bit
+		AND		byte_79C,X
+		BEQ		.rep_skip
+.rep_set:
+		LDA		_rep_hero,Y
+		JSR		_rep_bit
+		ORA		byte_79C,X
+		STA		byte_79C,X
+		LDA		_rep_hero+1,Y
+		JSR		_rep_bit
+		ORA		byte_79C,X
+		STA		byte_79C,X
+.rep_skip:
+		INY
+		INY
+		BNE		.rep_next
+.rep_done:
+		RTS
+
+; A = spell bit index -> X = offset from byte_79C, A = mask
+_rep_bit:
+		PHA
+		AND		#7
+		TAX
+		LDA		_rep_masks,X
+		STA		_rep_mask
+		PLA
+		LSR
+		LSR
+		LSR
+		CLC
+		ADC		_rep_base
+		TAX
+		LDA		_rep_mask
+		RTS
+_rep_masks:
+		.BYTE	1,2,4,8,$10,$20,$40,$80
+_rep_hero:
+		.BYTE	1,24, 5,25, 9,28, 11,29, 13,30, 15,31, $FF
+_rep_casters:
+		.BYTE	5,25			; Mage list
+		.BYTE	33,56, 35,57, 41,58, 43,59, 49,61, 51,62, 53,60, 55,63	; Priest list
+		.BYTE	$FF
+
+; Field SPELL menu. Lists: 1 Mage, 2 Priest, 3 Other.
+; A = list -> byte_D0 = list, A = its field spells (Z set if none)
+_field_count:
+		STA		byte_D0
+		JSR		_sram_bank0_sub39
+		LDA		word_6+1
+		RTS
+
+; Cast sound. "Other" spells use the character attack sound ($89) instead of
+; the magic one ($8E).
+_field_cast_sound:
+		LDA		byte_49
+_battle_cast_sound:		; A = spell id
+		CMP		#$3E
+		LDA		#$8E
+		BCC		.cs_play
+		LDA		#$89
+.cs_play:
+		BRK
+		.BYTE	$A0, 7		; _b1_s3_far_apu_load
+		RTS
+
+; A = list to open (0 if none), carry set if any. Priest first, as before.
+_first_field_school:
+		LDA		#2
+		JSR		_field_count
+		BNE		.ffs_found
+		LDA		#1
+		JSR		_field_count
+		BNE		.ffs_found
+		LDA		#3
+		JSR		_field_count
+		BNE		.ffs_found
+		LDA		#0
+		CLC
+		RTS
+.ffs_found:
+		LDA		byte_D0
+		SEC
+		RTS
+
+; A = current list -> next one with field spells, or the same one
+_next_field_school:
+		STA		_field_cur
+		STA		byte_D0
+.nfs_next:
+		LDA		byte_D0
+		AND		#3
+		TAX
+		LDA		_nfs_order,X
+		CMP		_field_cur
+		BEQ		.nfs_done
+		JSR		_field_count
+		BEQ		.nfs_next
+		LDA		byte_D0
+.nfs_done:
+		STA		byte_D0
+		RTS
+_nfs_order:		; after list 0-3: Priest, Mage, Other
+		.BYTE	2,3,1,2
+
+; A = current list -> nonzero if the arrow should offer another one
+_other_field_count:
+		JSR		_next_field_school
+		CMP		_field_cur
+		BEQ		.ofc_none
+		JSR		_field_count
+		PHA
+		LDA		_field_cur
+		STA		byte_D0
+		PLA
+		RTS
+.ofc_none:
+		LDA		#0
+		RTS
+
+; byte_49 = field spell being cast. Carry set = nothing happens (yet).
+_field_effect:
+		LDA		byte_49
+		CMP		#$3E
+		BCC		.fe_ok			; original spell
+		CMP		#$4E		; Whistle has its own table entry
+		BEQ		.fe_ok
+		CMP		#$4F		; NoseHonk = Vivify
+		BNE		.fe_none
+		LDA		#$20
+		STA		byte_49
+.fe_ok:
+		CLC
+		RTS
+.fe_none:
+		SEC
+		RTS
+
+_other_reqs:		; class, level, block byte, bit
+		.BYTE	$04,$09,$0E,$01
+		.BYTE	$04,$14,$0E,$02
+		.BYTE	$04,$1E,$0E,$04
+		.BYTE	$04,$28,$0E,$08
+		.BYTE	$06,$0A,$0E,$10
+		.BYTE	$06,$14,$0E,$20
+		.BYTE	$06,$1E,$0E,$40
+		.BYTE	$06,$28,$0E,$80
+		.BYTE	$05,$05,$0F,$01
+		.BYTE	$05,$28,$0F,$02
+		.BYTE	$05,$19,$10,$01
+		.BYTE	$05,$19,$10,$02
+		.BYTE	$07,$08,$0F,$04
+		.BYTE	$07,$0A,$0F,$08
+		.BYTE	$07,$0F,$10,$04
+		.BYTE	$07,$1E,$10,$08
+		.BYTE	$FF
+; X = which lists party position byte_CE knows: bits 0-2 = Mage, Priest, Other
+_count_schools:
+		LDA		#0
+		PHA
+		LDA		#3
+		STA		byte_D0
+.cs_next:
+		JSR		_sram_bank0_sub39
+		PLA
+		ASL
+		LDX		byte_8
+		BEQ		.cs_none
+		ORA		#1
+.cs_none:
+		PHA
+		DEC		byte_D0
+		BNE		.cs_next
+		PLA
+		TAX
+		RTS
+
+; A = remembered page of the "Other" list; move off a page with nothing on it
+_other_start_page:		; second page only if over 8 battle spells
+		PHA
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		LDA		#14
+		JSR		_other_block_ptr	; Y = 14
+		LDX		#0
+		LDA		(word_3C),Y
+		JSR		.osp_count
+		INY
+		LDA		(word_3C),Y
+		JSR		.osp_count
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		PLA
+		CPX		#9
+		BCS		.osp_keep
+		LDA		#1
+.osp_keep:
+		RTS
+.osp_count:
+		ASL
+		BCC		.osp_zero
+		INX
+.osp_zero:
+		CMP		#0
+		BNE		.osp_count
+		RTS
+
+; battle command menu: carry set = offer SPELL (any class, any list)
+_has_spells:
+		TXA
+		PHA
+		TYA
+		PHA
+		JSR		_count_schools
+		CPX		#1		; carry set if X is not 0
+		PLA
+		TAY
+		PLA
+		TAX
+		RTS
+
+; Choose the spell list, then browse it. Carry set = backed out,
+; else A = chosen spell.
+_battle_spell_select:
+		LDX		byte_51
+		LDA		byte_6A9B,X
+		AND		#3
+		STA		byte_CE
+		JSR		_count_schools
+		LDY		#1
+		CPX		#1
+		BEQ		.sel_go
+		INY
+		CPX		#2
+		BEQ		.sel_go
+		INY
+		CPX		#4
+		BEQ		.sel_go
+		DEY
+		CPX		#0
+		BEQ		.sel_go
+		TXA
+		PHA
+		LDA		#$6C
+		BRK
+		.BYTE	$72,7
+		CMP		#$FF
+		BEQ		.sel_drop
+		TAY
+		PLA
+		AND		_school_bits,Y
+		BEQ		.sel_back
+		INY
+		BNE		.sel_go
+.sel_drop:
+		PLA
+.sel_back:
+		SEC
+		RTS
+.sel_go:
+		STY		byte_D0
+		LDX		byte_51
+		LDA		byte_6A4B,X
+		CPY		#1
+		BEQ		.page_got
+.page_shift:
+		LSR
+		LSR
+		DEY
+		CPY		#1
+		BNE		.page_shift
+.page_got:
+		AND		#3
+		BNE		.page_ok
+		LDA		#1
+.page_ok:
+		LDY		byte_D0
+		CPY		#3
+		BNE		.page_set
+		JSR		_other_start_page
+.page_set:
+		BRK
+		.BYTE	$14,$17
+		CMP		#$FF
+		BEQ		.sel_back
+		PHA
+		LDY		byte_D0
+		LDX		byte_51
+		LDA		byte_7E
+		AND		#3
+		CPY		#2
+		BCC		.save_1
+		BEQ		.save_2
+		ASL
+		ASL
+		ASL
+		ASL
+		STA		byte_CF
+		LDA		byte_6A4B,X
+		AND		#$CF
+		JMP		.save_put
+.save_2:
+		ASL
+		ASL
+		STA		byte_CF
+		LDA		byte_6A4B,X
+		AND		#$F3
+		JMP		.save_put
+.save_1:
+		STA		byte_CF
+		LDA		byte_6A4B,X
+		AND		#$FC
+.save_put:
+		ORA		byte_CF
+		STA		byte_6A4B,X
+		PLA
+		CLC
+		RTS
+_school_bits:
+		.BYTE	1,2,4
+
+; Non-casters aim for max MP = INT. Carry clear: caster, nothing done.
+; Carry set: A = gain, the larger of this level's INT gain (byte_58) and half
+; of what is still missing; 0 if max MP already reaches INT.
+_mp_melee:
+		LDX		byte_CE
+		LDA		byte_718,X
+		AND		#7
+		CMP		#4
+		BCC		.mpm_caster
+		TXA
+		ASL
+		TAY				; party position * 2
+		LDA		byte_735,Y
+		BNE		.mpm_full
+		LDA		byte_70C,X
+		SEC
+		SBC		byte_734,Y
+		BCC		.mpm_full
+		BEQ		.mpm_full
+		CLC
+		ADC		#1
+		ROR				; half, rounded up
+		CMP		byte_58
+		BCS		.mpm_done
+		LDA		byte_58
+.mpm_done:
+		SEC
+		RTS
+.mpm_full:
+		LDA		#0
+		SEC
+		RTS
+.mpm_caster:
+		CLC
+		RTS
+
 ; ---- Joker antics: 5 bytes per registry slot ----
 ; A = party position -> A:X = address (low:high) of that character's antics
 _antic_address:
 		TAX
-		LDA		$630F,X		; formation: registry slot
+		LDA		byte_7C1,X	; live party order: registry slot
 		AND		#$F
 		LDX		#$63
 		CMP		#8

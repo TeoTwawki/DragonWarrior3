@@ -581,6 +581,7 @@ loc_158385:				; CODE XREF: sub_158377+3-j
 		STA		byte_D0		; code used at 8000
 		JSR		sub_1583D0	; code used at 8000
 		JSR		sub_1583D0	; code used at 8000
+		JSR		sub_1583D0	; Other list
 		JMP		sub_1580A1	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -2735,6 +2736,7 @@ _windows_lib:
 		.WORD byte_159CFE	; data used at 8000
 		.WORD byte_159D0A
 		.WORD byte_159D18	; data used at 8000
+		.WORD	_wnd_three_schools	; $6C
 byte_15905C:
 		.BYTE	8,  4,$AA,$81,$60,$21,$22,$23,	0,  0,	0,$2C,$80,  3,$FF,$31
 					; DATA XREF: BANKE:_windows_lib-o
@@ -2852,7 +2854,7 @@ byte_1593C7:
 byte_1593F1:
 		.BYTE $10,  4,$12,$83,$40,  0,	0,$80,$11,$62,	0,$38,$25,$30,$2F,$DE
 					; DATA XREF: BANKE:8FAC-o
-		.BYTE $37,$34,$29,$30,$30,$FF,$37,$38,$25,$38,$39,$37,$9E,$2D,$38,$29 ;	ind data used at 8000
+		.BYTE $37,$2F,$2D,$30,$30,$FF,$37,$38,$25,$38,$39,$37,$9E,$2D,$38,$29 ;	ind data used at 8000
 		.BYTE $31,$FF,$37,$29,$25,$36,$27,$2C,$9E,$29,$35,$39,$2D,$34,$FF
 byte_159420:
 		.BYTE  $C,  4,$53,  0,$A0,$21,$22,$A3,	2,  2,	0,$39,$37,$29,$FF,$38
@@ -2870,11 +2872,11 @@ byte_159454:
 byte_159479:
 		.BYTE	8,  5,$92,$81,$64,$21,$22,$A3,	1,  2,	0,$2A,$2D,$2B,$2C,$38
 					; DATA XREF: BANKE:8FB4-o
-		.BYTE $FF,$37,$34,$29,$30,$30,$FF,$36,$39,$32,$FF,$2D,$38,$29,$31,$FF ;	ind data used at 8000
+		.BYTE $FF,$37,$2F,$2D,$30,$30,$FF,$36,$39,$32,$FF,$2D,$38,$29,$31,$FF ;	ind data used at 8000
 byte_159499:
 		.BYTE	8,  5,$92,$81,$64,$21,$22,$A3,	1,  2,	0,$2A,$2D,$2B,$2C,$38
 					; DATA XREF: BANKE:8FB6-o
-		.BYTE $FF,$37,$34,$29,$30,$30,$FF,$34,$25,$36,$36,$3D,$FF,$2D,$38,$29 ;	ind data used at 8000
+		.BYTE $FF,$37,$2F,$2D,$30,$30,$FF,$34,$25,$36,$36,$3D,$FF,$2D,$38,$29 ;	ind data used at 8000
 		.BYTE $31,$FF
 byte_1594BB:
 		.BYTE	8,  5,$92,$81,$64,$21,$22,$A3,	1,  2,	0,$2A,$2D,$2B,$2C,$38
@@ -3213,7 +3215,7 @@ _txt_window_names:
 		.BYTE $37,$38,$25,$38,$39,$37,$FF
 		.BYTE $2D,$38,$29,$31,$FF
 		.BYTE $3B,$2C,$33,$31,$FF
-		.BYTE $37,$34,$29,$30,$30,$FF
+		.BYTE $37,$2F,$2D,$30,$30,$FF
 		.BYTE $29,$35,$39,$2D,$34,$FF
 		.BYTE $3B,$29,$25,$34,$33,$32,$FF
 		.BYTE $25,$36,$31,$33,$36,$FF
@@ -4550,7 +4552,7 @@ byte_15A531:
 					; DATA XREF: BANKE:A4FB-o
 					; ind data used	at a000
 byte_15A540:
-		.BYTE	0,  2,$37,$34,$29,$30,$30,$7C,$FF,  8,	0,  7,$7C,$FF,	8
+		.BYTE	0,  2,$37,$2F,$2D,$30,$30,$7C,$FF,  8,	0,  7,$7C,$FF,	8
 					; DATA XREF: BANKE:A4FD-o
 					; ind data used	at a000
 byte_15A54F:
@@ -8048,6 +8050,9 @@ _walk_death_end:
 .walk_death_normal:
 		JMP		sub_174BB3
 
+_wnd_three_schools:		; Mage / Priest / Special
+		.BYTE	$0A,$04,$A2,$81,$44,$21,$22,$A3,$01,$02,$00,$31,$0B,$11,$0F,$FF
+		.BYTE	$34,$1C,$13,$0F,$1D,$1E,$FF,$37,$1A,$0F,$0D,$13,$0B,$16,$FF
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]
 
 		ORG $BFD8

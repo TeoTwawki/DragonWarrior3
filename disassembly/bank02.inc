@@ -3185,93 +3185,15 @@ loc_3A46F:				; CODE XREF: _b2_sB+10F-j _b2_sB+113-j
 		LDA		byte_53		; code used at a000
 		RTS				; code used at a000
 loc_3A473:				; CODE XREF: _b2_sB+DD-j _b2_sB+253-j
-		LDA		#1		; code used at a000
-		STA		byte_D0		; code used at a000
-		LDX		byte_51		; code used at a000
-		LDA		byte_6A9B,X	; code used at a000
-		AND		#3		; code used at a000
-		STA		byte_CE		; code used at a000
-		JSR		_sram_bank0_sub39 ; code used at a000
-		LDY		#0		; code used at a000
-		LDA		byte_8		; code used at a000
-		BEQ		loc_3A48A	; code used at a000
-		INY				; code used at a000
-loc_3A48A:				; CODE XREF: _b2_sB+138-j
-		INC		byte_D0		; code used at a000
-		TYA				; code used at a000
-		PHA				; code used at a000
-		JSR		_sram_bank0_sub39 ; code used at a000
-		PLA				; code used at a000
-		TAY				; code used at a000
-		LDA		byte_8		; code used at a000
-		BEQ		loc_3A498	; code used at a000
-		INY				; code used at a000
-loc_3A498:				; CODE XREF: _b2_sB+146-j
-		CPY		#2		; code used at a000
-		BNE		loc_3A4B0	; code used at a000
-		LDA		#$22 
 		BRK
-		.BYTE $72, 7		; ofs 0x0006800e, -> dst _b4_s7
-		CMP		#$FF
-		BNE		loc_3A4A8
+		.BYTE	$0E,$CF		; _battle_spell_select
+		BCC		.spell_chosen
 		JMP		loc_3A3CF
-loc_3A4A8:				; CODE XREF: _b2_sB+154-j
-		CLC
-		ADC		#1
-		STA		byte_D0
-		JMP		loc_3A4BD
-loc_3A4B0:				; CODE XREF: _b2_sB+14B-j
-		LDA		#1		; code used at a000
-		STA		byte_D0		; code used at a000
-		JSR		_sram_bank0_sub39 ; code used at a000
-		LDA		byte_8		; code used at a000
-		BNE		loc_3A4BD	; code used at a000
-		INC		byte_D0		; code used at a000
-loc_3A4BD:				; CODE XREF: _b2_sB+15E-j _b2_sB+16A-j
-		LDX		byte_51		; code used at a000
-		LDA		byte_6A4B,X	; code used at a000
-		LDX		byte_D0		; code used at a000
-		DEX				; code used at a000
-		BEQ		loc_3A4C9	; code used at a000
-		LSR		; code used at a000
-		LSR		; code used at a000
-loc_3A4C9:				; CODE XREF: _b2_sB+176-j
-		AND		#3		; code used at a000
+.spell_chosen:
+		TAY
 		BRK
-		.BYTE $14, $17		; ofs 0x00020028, -> dst _b1_s14
-		CMP		#$FF		; code used at a000
-		BNE		loc_3A4D5	; code used at a000
-		JMP		loc_3A3CF
-loc_3A4D5:				; CODE XREF: _b2_sB+181-j
-		PHA				; code used at a000
-		LDA		byte_7E		; code used at a000
-		LDX		byte_D0		; code used at a000
-		DEX				; code used at a000
-		BEQ		loc_3A4F1	; code used at a000
-		ASL		; code used at a000
-		ASL		; code used at a000
-		LDX		byte_51		; code used at a000
-		PHA				; code used at a000
-		LDA		byte_6A4B,X	; code used at a000
-		AND		#3		; code used at a000
-		STA		byte_6A4B,X	; code used at a000
-		PLA				; code used at a000
-		ORA		byte_6A4B,X	; code used at a000
-		JMP		loc_3A500	; code used at a000
-loc_3A4F1:				; CODE XREF: _b2_sB+18C-j
-		LDX		byte_51		; code used at a000
-		PHA				; code used at a000
-		LDA		byte_6A4B,X	; code used at a000
-		AND		#$C		; code used at a000
-		STA		byte_6A4B,X	; code used at a000
-		PLA				; code used at a000
-		ORA		byte_6A4B,X	; code used at a000
-loc_3A500:				; CODE XREF: _b2_sB+19F-j
-		STA		byte_6A4B,X	; code used at a000
-		PLA				; code used at a000
-		TAY				; code used at a000
-		LDA		#$78       ; code used at a000
-		JSR		_get_syscall0_data_byte_Y ; code used at a000
+		.BYTE	$12,$CF		; _spell_info_y
+		DS		2,$EA
 		AND		#$3F       ; code used at a000
 		STA		byte_CF		; code used at a000
 		LDA		byte_D0		; code used at a000
@@ -3582,19 +3504,9 @@ sub_3A6FD:				; CODE XREF: _b2_sB+8A-p
 		LDA		byte_6A9B,X	; code used at a000
 		AND		#3		; code used at a000
 		STA		byte_CE		; code used at a000
-		JSR		_sram_b0_s2C	; code used at a000
-		CMP		#7		; code used at a000
-		BEQ		loc_3A721	; code used at a000
-		LDA		#1		; code used at a000
-		STA		byte_D0		; code used at a000
-		JSR		_sram_bank0_sub39 ; code used at a000
-		LDA		byte_8		; code used at a000
-		PHA				; code used at a000
-		INC		byte_D0		; code used at a000
-		JSR		_sram_bank0_sub39 ; code used at a000
-		PLA				; code used at a000
-		ORA		byte_8		; code used at a000
-		BNE		loc_3A725	; code used at a000
+		BRK
+		.BYTE	$13,$CF		; _has_spells
+		BCS		loc_3A725
 loc_3A721:				; CODE XREF: sub_3A6FD+E-j
 		LDY		#2		; code used at a000
 		BNE		loc_3A727	; code used at a000
@@ -4225,6 +4137,27 @@ byte_3ABF6:
 		.BYTE $FF		; ind data used	at a000
 		.BYTE $37,$1E, $F,$1A,$2B,$1F, $B,$1C, $E ; ind	data used at a000
 		.BYTE $FF		; ind data used	at a000
+; spells $3E-$51
+		.BYTE	$31,$0F,$1C,$0D,$1F,$1C,$13,$0B,$16,$FF
+		.BYTE	$2A,$13,$1C,$0F,$37,$16,$1D,$12,$FF
+		.BYTE	$27,$16,$0F,$0B,$20,$0F,$FF
+		.BYTE	$31,$0F,$1E,$0B,$16,$37,$16,$1D,$12,$FF
+		.BYTE	$2C,$0B,$21,$15,$0F,$27,$16,$0B,$21,$FF
+		.BYTE	$34,$19,$21,$1C,$34,$1F,$18,$0D,$12,$FF
+		.BYTE	$37,$1A,$13,$18,$2F,$13,$0D,$15,$FF
+		.BYTE	$27,$1C,$13,$1E,$27,$16,$0B,$13,$17,$FF
+		.BYTE	$34,$0F,$0C,$0C,$16,$0F,$1D,$FF
+		.BYTE	$27,$0B,$16,$16,$6B,$25,$1C,$17,$23,$FF
+		.BYTE	$37,$16,$0B,$1A,$FF
+		.BYTE	$38,$0B,$1F,$18,$1E,$FF
+		.BYTE	$37,$0B,$18,$0E,$FF
+		.BYTE	$25,$1D,$1D,$0B,$1D,$1D,$13,$18,$FF
+		.BYTE	$28,$13,$11,$FF
+		.BYTE	$27,$0B,$16,$16,$6B,$37,$12,$19,$1A,$FF
+		.BYTE	$3B,$12,$13,$1D,$1E,$16,$0F,$FF
+		.BYTE	$32,$19,$1D,$0F,$2C,$19,$18,$15,$FF
+		.BYTE	$34,$0B,$0E,$10,$19,$19,$1E,$FF
+		.BYTE	$2A,$13,$18,$0E,$FF
 _str_lib0_items_low0:
 		.BYTE $27,$23,$1A,$1C, $F,$1D,$1D ; DATA XREF: BANK2:_str_libs_list-o
 					; ind data used	at a000

@@ -284,7 +284,8 @@ locret_2014C:				; CODE XREF: _b1_s17+9-j
 		RTS				; code used at 8000
 loc_2014D:				; CODE XREF: _b1_s17+D-j
 		LDA		word_7C+1
-		EOR		#3
+		BRK
+		.BYTE	$15,$CF		; _next_field_school
 		JMP		_b1_s17
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -623,12 +624,10 @@ sub_2034D:				; DATA XREF: BANK1:8385-o
 		LDA		word_6+1	; code used at 8000
 		STA		byte_75		; code used at 8000
 		INC		byte_75		; code used at 8000
-		LDA		word_7C+1	; code used at 8000
-		EOR		#3		; code used at 8000
-		STA		byte_D0		; code used at 8000
-		JSR		_sram_bank0_sub39 ; code used at 8000
-		LDA		word_6+1	; code used at 8000
-		RTS				; code used at 8000
+		LDA		word_7C+1
+		BRK
+		.BYTE	$16,$CF		; _other_field_count
+		RTS
 off_20369:
 		.WORD 0			; DATA XREF: sub_202A9+5-r sub_202A9+A-r
 off_2036B:
