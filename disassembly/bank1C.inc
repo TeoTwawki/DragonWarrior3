@@ -10,6 +10,9 @@
 		.WORD	_bx_newchar
 		.WORD	_door_bump	; $07
 		.WORD	_door_walk_poll	; $08
+		.WORD	_antic_pick_ptr	; $09
+		.WORD	_antic_learn_ptr	; $0A
+		.WORD	_antic_wipe	; $0B
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -97,10 +100,11 @@ _xram_sig:
 		.BYTE	$58, $52, $41, $31	; "XRA1"
 
 ; ---- Seed bonus storage ----
-_bx_tmp_a	=	$64AB
-_bx_tmp_ret	=	$64AC
-; Working copy: bank 0, $63EB, 16 bytes per registry slot (12 slots).
-; Saved copy of adventure log block k (0 = the active one): bank 3, $6100+k*$100.
+_bx_tmp_a	=	$656B
+_bx_tmp_ret	=	$656C
+; Working copy: bank 0, $63EB, 32 bytes per registry slot (12 slots).
+; 0-4 STR AGI VIT INT LUCK seeds, 5-6 HP, 7-8 MP, 9-13 Joker antics, rest spare.
+; Saved copy of adventure log block k (0 = the active one): bank 3, $6100+k*$200.
 ; All of these keep A, X, Y, word_3C, word_3E, byte_1C and byte_1D.
 
 _bx_save:			; working -> saved copy of block 0
@@ -127,6 +131,19 @@ _bx_swap:			; exchange saved copies of block 0 and block byte_6A6E
 		JSR		_bx_saved_dst
 		LDY		#0
 .bx_swap_loop:
+		JSR		_bx_exchange
+		INY
+		BNE		.bx_swap_loop
+		INC		word_3C+1
+		INC		word_3E+1
+.bx_swap_rest:
+		JSR		_bx_exchange
+		INY
+		CPY		#128
+		BNE		.bx_swap_rest
+		JMP		_bx_leave
+
+_bx_exchange:
 		JSR		_bx_get		; source byte
 		PHA
 		LDA		#$0C
@@ -135,10 +152,7 @@ _bx_swap:			; exchange saved copies of block 0 and block byte_6A6E
 		STA		(word_3C),Y
 		PLA
 		STA		(word_3E),Y
-		INY
-		CPY		#192
-		BNE		.bx_swap_loop
-		JMP		_bx_leave
+		RTS
 
 _bx_copy:			; saved copy: block at word_3E -> block at word_3C
 		JSR		_bx_enter
@@ -159,7 +173,11 @@ _bx_erase:			; zero the saved copy of the block at word_3C
 		JSR		_bx_block_of
 		JSR		_bx_saved_dst
 		LDY		#0
-		LDX		#192
+		LDX		#0		; 256 bytes
+		JSR		_bx_zero
+		INC		word_3E+1
+		LDY		#0
+		LDX		#128
 		JSR		_bx_zero
 		JMP		_bx_leave
 
@@ -167,21 +185,44 @@ _bx_newchar:		; new character in registry slot byte_D0: clear both copies
 		JSR		_bx_enter
 		LDA		#0
 		JSR		_bx_saved_dst
-		LDA		byte_D0
-		ASL
-		ASL
-		ASL
-		ASL
-		PHA
-		TAY
-		LDX		#16
-		JSR		_bx_zero
+		JSR		_bx_zero_slot
 		JSR		_bx_working_dst
+		JSR		_bx_zero_slot
+		JMP		_bx_leave
+
+; zero the 32 bytes of slot byte_D0 in the area at word_3E
+_bx_zero_slot:
+		LDA		word_3E+1
+		PHA
+		LDA		byte_D0
+		CMP		#8
+		BCC		.bx_low_slot
+		INC		word_3E+1
+.bx_low_slot:
+		ASL
+		ASL
+		ASL
+		ASL
+		ASL
+		CLC
+		ADC		word_3E
+		PHA				; low byte of the slot
+		BCC		.bx_no_carry
+		INC		word_3E+1
+.bx_no_carry:
 		PLA
 		TAY
-		LDX		#16
+		LDA		word_3E
+		PHA
+		STY		word_3E
+		LDY		#0
+		LDX		#32
 		JSR		_bx_zero
-		JMP		_bx_leave
+		PLA
+		STA		word_3E
+		PLA
+		STA		word_3E+1
+		RTS
 
 ; zero X bytes from (word_3E),Y in bank byte_1D
 _bx_zero:
@@ -199,15 +240,25 @@ _bx_zero:
 _bx_move:
 		LDY		#0
 .bx_move_loop:
+		JSR		_bx_one
+		INY
+		BNE		.bx_move_loop
+		INC		word_3C+1
+		INC		word_3E+1
+.bx_move_rest:
+		JSR		_bx_one
+		INY
+		CPY		#128
+		BNE		.bx_move_rest
+		RTS
+
+_bx_one:
 		JSR		_bx_get
 		PHA
 		LDA		byte_1D
 		JSR		_bx_bank
 		PLA
 		STA		(word_3E),Y
-		INY
-		CPY		#192
-		BNE		.bx_move_loop
 		RTS
 
 _bx_get:
@@ -233,6 +284,7 @@ _bx_working_dst:
 		STA		byte_1D
 		RTS
 _bx_saved_src:		; A = block
+		ASL				; $200 per block
 		CLC
 		ADC		#$61
 		STA		word_3C+1
@@ -242,6 +294,7 @@ _bx_saved_src:		; A = block
 		STA		byte_1C
 		RTS
 _bx_saved_dst:
+		ASL				; $200 per block
 		CLC
 		ADC		#$61
 		STA		word_3E+1
@@ -284,8 +337,79 @@ _bx_bank:
 		RTS
 
 
+; ---- Joker antics: 5 bytes per registry slot ----
+; A = party position -> A:X = address (low:high) of that character's antics
+_antic_address:
+		TAX
+		LDA		$630F,X		; formation: registry slot
+		AND		#$F
+		LDX		#$63
+		CMP		#8
+		BCC		.antic_low
+		INX
+.antic_low:
+		ASL
+		ASL
+		ASL
+		ASL
+		ASL
+		CLC
+		ADC		#$F4		; $63EB + 9
+		BCC		.antic_done
+		INX
+.antic_done:
+		RTS
+
+_antic_pick_ptr:	; word_3C = antics of party position byte_CE
+		LDA		byte_CE
+		JSR		_antic_address
+		STA		word_3C
+		STX		word_3C+1
+		RTS
+
+; word_3E = spell bytes of this class, A = party position * 8.
+; Jokers (class index 4) use their antic bytes instead.
+_antic_learn_ptr:
+		PHA
+		LDA		byte_55
+		CMP		#4
+		BEQ		.antic_learn
+		PLA
+		CLC
+		ADC		word_3E
+		STA		word_3E
+		BCC		.antic_learned
+		INC		word_3E+1
+.antic_learned:
+		RTS
+.antic_learn:
+		PLA
+		LDA		byte_51
+		JSR		_antic_address
+		STA		word_3E
+		STX		word_3E+1
+		RTS
+
+_antic_wipe:		; party position byte_CE
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		JSR		_antic_pick_ptr
+		LDY		#4
+		LDA		#0
+.antic_clear:
+		STA		(word_3C),Y
+		DEY
+		BPL		.antic_clear
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		RTS
+
 ; ---- Doors open by walking into them ----
-_door_pending	=	$64AE	; $A0 + key level while a door waits to be opened
+_door_pending	=	$656E	; $A0 + key level while a door waits to be opened
 
 ; Blocked indoor step. A = tile collision type. Locked doors are $B (any key),
 ; $C (Magic or Final) and $D (Final). Otherwise play the bump sound.
