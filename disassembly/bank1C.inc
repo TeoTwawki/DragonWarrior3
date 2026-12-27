@@ -46,6 +46,7 @@
 		.WORD _crit_class	; $2A
 		.WORD _turn_priority	; $2B
 		.WORD _taunt_redirect	; $2C
+		.WORD _army_weapon	; $2D
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -575,6 +576,13 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_pebbles:
+		CMP		#$47		; Call-Army
+		BNE		.fx_not_army
+		JSR		_army
+		LDA		#$FF
+		CLC
+		RTS
+.fx_not_army:
 		CMP		#$49		; Taunt: mark a monster, nothing else
 		BNE		.fx_not_taunt
 		JSR		_taunt
@@ -632,6 +640,8 @@ _strike_mode:
 		AND		#$40
 		BEQ		.md_none
 		LDA		byte_49
+		CMP		#$FA
+		BEQ		.md_ret
 		CMP		#$40
 		BEQ		.md_ret
 		CMP		#$FE
@@ -881,7 +891,9 @@ _atk_retry:
 ; After each attack. Carry set: strike again.
 _atk_next:
 		JSR		_strike_mode
-		BEQ		.an_stop
+		BNE		.an_on
+		JMP		.an_stop
+.an_on:
 		CMP		#$40
 		BNE		.an_sweep
 		JSR		_living
@@ -903,6 +915,16 @@ _atk_next:
 		JSR		_aim
 		JMP		.an_go
 .an_sweep:
+		CMP		#$FA		; Call-Army: another random enemy
+		BNE		.an_not_army
+		DEC		S_MASK
+		BEQ		.an_army_done
+		JSR		_random_foe
+		BCS		.an_go
+.an_army_done:
+		CLC
+		RTS
+.an_not_army:
 		CMP		#$FB
 		BNE		.an_wide
 		JSR		_next_pebble
@@ -996,6 +1018,8 @@ _falloff:
 		CMP		#$FC		; SpinKick has its own fraction
 		BEQ		.fo_done
 		CMP		#$FB		; and so has Pebbles
+		BEQ		.fo_done
+		CMP		#$FA		; mercenaries are paid for full damage
 		BEQ		.fo_done
 		LDA		word_4
 		ORA		word_4+1
@@ -1141,6 +1165,13 @@ _sure_surround:
 		LDA		byte_CE
 		ASL
 		TAX
+		LDA		byte_575	; mercenaries are not the ones
+		AND		#$40		; who are surrounded
+		BEQ		.ss_own
+		LDA		byte_49
+		CMP		#$FA
+		BEQ		.ss_yes
+.ss_own:
 		JSR		_sure
 		BNE		.ss_yes
 		LDA		byte_73C,X
@@ -1323,6 +1354,10 @@ _skill_damage:
 		BNE		.kd_not_pebbles
 		JMP		_fifth
 .kd_not_pebbles:
+		CMP		#$FA
+		BNE		.kd_not_army
+		JMP		_army_damage
+.kd_not_army:
 		CMP		#$3F
 		BNE		.kd_done
 		JMP		_fire_damage
@@ -1375,12 +1410,148 @@ _skill_damage:
 		STA		word_4+1
 		JMP		.kd_min
 
+; --- Call-Army --------------------------------------------------------------
+ARMY_HITS	EQU	4
+; Costs 50 gold a level: four strikes at random enemies. Short of gold, the
+; merchant makes one ordinary attack on one and keeps the money.
+_army:
+		JSR		_cleave_start	; marks a skill's attack
+		LDA		#0
+		STA		S_TMP
+		STA		S_TMP+1
+		LDX		byte_CE
+		LDY		byte_700,X
+		BEQ		.ar_pay
+.ar_cost:
+		LDA		S_TMP
+		CLC
+		ADC		#50
+		STA		S_TMP
+		BCC		.ar_c
+		INC		S_TMP+1
+.ar_c:
+		DEY
+		BNE		.ar_cost
+.ar_pay:
+		LDA		byte_7BC
+		SEC
+		SBC		S_TMP
+		TAX
+		LDA		byte_7BD
+		SBC		S_TMP+1
+		TAY
+		LDA		byte_7BE
+		SBC		#0
+		BCC		.ar_aim		; cannot pay
+		STA		byte_7BE
+		STY		byte_7BD
+		STX		byte_7BC
+		LDA		#$FA
+		STA		byte_49
+		LDA		#ARMY_HITS
+		STA		S_MASK
+.ar_aim:
+		JMP		_random_foe
+
+; Aim at a living enemy, each equally likely. Carry clear: there is none.
+_random_foe:
+		LDA		#0
+		STA		S_WANT
+		LDY		#0
+.rf_count:
+		JSR		_slot_info
+		BCC		.rf_cn
+		INC		S_WANT
+.rf_cn:
+		INY
+		CPY		#8
+		BNE		.rf_count
+		LDA		S_WANT
+		BEQ		.rf_none
+.rf_roll:
+		JSR		_battle_rand
+		AND		#7
+		CMP		S_WANT
+		BCS		.rf_roll
+		STA		S_WANT
+		LDY		#0
+.rf_find:
+		JSR		_slot_info
+		BCC		.rf_next
+		DEC		S_WANT
+		BMI		.rf_got
+.rf_next:
+		INY
+		BNE		.rf_find
+.rf_got:
+		STY		S_POS
+		JSR		_aim
+		SEC
+		RTS
+.rf_none:
+		CLC
+		RTS
+
+; The equipped items, as _sram_bank0_sub1E gives them, except that the
+; mercenaries do not carry the merchant's weapon: none of its effects apply.
+_army_weapon:
+		JSR		_sram_bank0_sub1E
+		LDA		byte_575
+		AND		#$40
+		BEQ		.aw_done
+		LDA		byte_49
+		CMP		#$FA
+		BNE		.aw_done
+		LDA		#$FF
+		STA		word_4
+.aw_done:
+		RTS
+
+; A mercenary's blow: the merchant's own, doubled, or half again against a
+; monster of a higher level than the merchant.
+_army_damage:
+		LDA		word_4
+		ORA		word_4+1
+		BEQ		.ad_done
+		JSR		_target_rec
+		LDY		#0		; bits 5-0: monster level
+		LDX		#word_4A
+		LDA		#0
+		JSR		_get_far_ptr_byte_safe
+		AND		#$3F
+		STA		S_TMP
+		LDX		S_ACTOR
+		LDA		byte_700,X
+		CMP		S_TMP
+		BCS		.ad_double
+		JMP		_half_again
+.ad_double:
+		ASL		word_4
+		ROL		word_4+1
+.ad_done:
+		RTS
+
 ; FireSlsh: 1.25 times a normal attack, cut by the target's fire resistance
 ; on the scale breath attacks use (100/80/60/50%). In eighths: 10, 8, 6, 5.
 _fire_damage:
 		LDA		word_4
 		ORA		word_4+1
 		BEQ		.fd_done
+		JSR		_target_rec
+		LDY		#$12		; bits 7-6: fire resistance
+		LDX		#word_4A
+		LDA		#0
+		JSR		_get_far_ptr_byte_safe
+		ASL
+		ROL
+		ROL
+		AND		#3
+		TAX
+		LDY		_fire_eighths,X
+		JMP		.fd_scale
+
+; word_4A = the record of the monster in target slot byte_64 (bank 0)
+_target_rec:
 		LDA		byte_64		; target slot -> group -> monster id
 		ASL
 		TAX
@@ -1407,16 +1578,9 @@ _fire_damage:
 		LDA		byte_5C
 		ADC		word_4A+1
 		STA		word_4A+1
-		LDY		#$12		; bits 7-6: fire resistance
-		LDX		#word_4A
-		LDA		#0
-		JSR		_get_far_ptr_byte_safe
-		ASL
-		ROL
-		ROL
-		AND		#3
-		TAX
-		LDY		_fire_eighths,X
+		RTS
+
+.fd_scale:
 		LDA		word_4
 		STA		S_TMP
 		LDA		word_4+1
