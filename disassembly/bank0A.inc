@@ -1,4 +1,5 @@
 
+EQ_FLAG		EQU	$63FD
 		ORG $8000
 
 		.WORD 0
@@ -1544,15 +1545,15 @@ loc_F8E36:				; CODE XREF: sub_F8E2D+BB-j
 		LDA		#$28       ; code used at 8000
 		STA		byte_471	; code used at 8000
 		LDA		byte_581	; code used at 8000
-		TAX				; code used at 8000
-		BPL		loc_F8E63	; code used at 8000
-		CMP		#$FF		; code used at 8000
-		BEQ		loc_F8E91	; code used at 8000
+		TAX
+		CMP		#$FF
+		BEQ		loc_F8E91
+		LDA		EQ_FLAG
+		BEQ		loc_F8E63
 		LDA		#$5F       ; code used at 8000
 		STA		byte_400	; code used at 8000
-loc_F8E63:				; CODE XREF: sub_F8E2D+2B-j
-		TXA				; code used at 8000
-		AND		#$7F       ; code used at 8000
+loc_F8E63:
+		TXA
 		LDX		#0		; code used at 8000
 		JSR		sub_F9099	; code used at 8000
 		LDX		#0		; code used at 8000
@@ -1564,9 +1565,8 @@ loc_F8E6D:				; CODE XREF: sub_F8E2D+4A-j
 		INX				; code used at 8000
 		BNE		loc_F8E6D	; code used at 8000
 loc_F8E79:				; CODE XREF: sub_F8E2D+44-j
-		LDA		byte_581	; code used at 8000
-		AND		#$7F       ; code used at 8000
-		LDX		#1		; code used at 8000
+		LDA		byte_581
+		LDX		#1
 		JSR		sub_F9099	; code used at 8000
 		LDX		#0		; code used at 8000
 loc_F8E85:				; CODE XREF: sub_F8E2D+62-j
@@ -1585,15 +1585,15 @@ loc_F8E91:				; CODE XREF: sub_F8E2D+2F-j
 		LDA		word_4+1	; code used at 8000
 		STA		byte_581	; code used at 8000
 		LDA		byte_581	; code used at 8000
-		TAX				; code used at 8000
-		BPL		loc_F8EAF	; code used at 8000
-		CMP		#$FF		; code used at 8000
-		BEQ		loc_F8EDD	; code used at 8000
+		TAX
+		CMP		#$FF
+		BEQ		loc_F8EDD
+		LDA		EQ_FLAG
+		BEQ		loc_F8EAF
 		LDA		#$5F       ; code used at 8000
 		STA		byte_420	; code used at 8000
-loc_F8EAF:				; CODE XREF: sub_F8E2D+77-j
-		TXA				; code used at 8000
-		AND		#$7F       ; code used at 8000
+loc_F8EAF:
+		TXA
 		LDX		#0		; code used at 8000
 		JSR		sub_F9099	; code used at 8000
 		LDX		#0		; code used at 8000
@@ -1605,9 +1605,8 @@ loc_F8EB9:				; CODE XREF: sub_F8E2D+96-j
 		INX				; code used at 8000
 		BNE		loc_F8EB9	; code used at 8000
 loc_F8EC5:				; CODE XREF: sub_F8E2D+90-j
-		LDA		byte_581	; code used at 8000
-		AND		#$7F       ; code used at 8000
-		LDX		#1		; code used at 8000
+		LDA		byte_581
+		LDX		#1
 		JSR		sub_F9099	; code used at 8000
 		LDX		#0		; code used at 8000
 loc_F8ED1:				; CODE XREF: sub_F8E2D+AE-j

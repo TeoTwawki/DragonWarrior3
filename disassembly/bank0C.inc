@@ -3736,8 +3736,9 @@ loc_1298A9:				; CODE XREF: sub_129874+29-j
 		BRK
 		.BYTE $49, 7		; ofs 0x00008050, -> dst _b0_s28
 		LDA		word_4+1
-		AND		#$7F 
 		TAX
+		NOP
+		NOP
 		BRK
 		.BYTE 0,$DF		; flags,X
 		NOP
@@ -3765,9 +3766,10 @@ loc_1298E5:				; CODE XREF: sub_129874+54-j
 		STA		byte_CE
 		JSR		_sram_bank0_sub28
 		LDA		word_4+1
-		AND		#$7F 
 		STA		byte_D3
 		STA		byte_D4
+		NOP
+		NOP
 		JSR		_sram_bank0_sub2A
 		LDY		#$3F 
 		LDA		_tmp_pak_data_bank

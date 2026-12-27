@@ -3621,9 +3621,10 @@ sub_695C6:				; CODE XREF: sub_6B0C1+17-j
 loc_695DE:				; CODE XREF: sub_695C6+C-j
 		BRK
 		.BYTE	$2D,$CF		; _army_weapon: the equipped items
-		LDA		word_4		; code used at 8000
-		AND		#$7F       ; code used at 8000
-		CMP		#$18		; code used at 8000
+		LDA		word_4
+		CMP		#$18
+		NOP
+		NOP
 		BNE		loc_69600	; code used at 8000
 		LDA		byte_CE
 		PHA
@@ -8145,52 +8146,17 @@ sub_6B076:				; CODE XREF: sub_6AF04+7-j sub_6B0C1+E-p
 
 ; =============== S U B	R O U T	I N E =======================================
 _b4_s1F:				; CODE XREF: sub_B143+1B-P
-					; DATA XREF: BANK4:803E-o
-		ASL		; code used at a000
-		ASL		; code used at a000
-		ASL		; code used at a000
-		TAX				; code used at a000
-		LDA		#8		; code used at a000
-		STA		word_4		; code used at a000
-loc_6B085:				; CODE XREF: _b4_s1F+18-j
-		LDA		byte_77C,X	; code used at a000
-		CMP		#$FF		; code used at a000
-		BEQ		loc_6B092	; code used at a000
-		AND		#$7F       ; code used at a000
-		CMP		byte_42		; code used at a000
-		BEQ		loc_6B098	; code used at a000
-loc_6B092:				; CODE XREF: _b4_s1F+D-j
-		INX				; code used at a000
-		DEC		word_4		; code used at a000
-		BNE		loc_6B085	; code used at a000
+		BRK
+		.BYTE		$3A,$CF
 		RTS
-loc_6B098:				; CODE XREF: _b4_s1F+13-j
-		LDA		byte_77C,X	; code used at a000
-		ORA		#$80       ; code used at a000
-		STA		byte_77C,X	; code used at a000
-		RTS				; code used at a000
+
 
 ; =============== S U B	R O U T	I N E =======================================
 _b4_s20:				; CODE XREF: sub_B16B+20-P sub_68F73+5-p
-					; sub_6AE6C+7A-p sub_6AF0E+1F-p
-					; DATA XREF: BANK4:8040-o
-		STA		word_4		; code used at a000
-		LDA		byte_CE		; code used at a000
-		ASL		; code used at a000
-		ASL		; code used at a000
-		ASL		; code used at a000
-		TAX				; code used at a000
-		LDY		#0		; code used at a000
-loc_6B0AB:				; CODE XREF: _b4_s20+13-j
-		LDA		byte_77C,X	; code used at a000
-		CMP		word_4		; code used at a000
-		BEQ		loc_6B0B6	; code used at a000
-		INX				; code used at a000
-		INY				; code used at a000
-		BNE		loc_6B0AB	; code used at a000
-loc_6B0B6:				; CODE XREF: _b4_s20+F-j
-		STY		byte_CF		; code used at a000
-		RTS				; code used at a000
+		BRK
+		.BYTE		$3B,$CF
+		RTS
+
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6B0B9:				; CODE XREF: sub_68F21+2F-p
@@ -8290,7 +8256,7 @@ loc_6B145:				; CODE XREF: sub_6B0E5+6-j
 					; sub_6B0E5+49-j sub_6B0E5+54-j
 		JSR		_sram_bank0_sub1E ; code used at a000
 		LDA		word_4+1	; code used at a000
-		CMP		#$AD       ; code used at a000
+		CMP		#$2D       ; code used at a000
 		BNE		loc_6B154	; code used at a000
 		JSR		sub_1743B8
 		CMP		#$AA 
@@ -8331,27 +8297,27 @@ loc_6B175:				; CODE XREF: sub_6B1E4+2-j
 		LDA		word_4+1	; code used at a000
 		CPY		#$13		; code used at a000
 		BCC		loc_6B18E	; code used at a000
-		CMP		#$AD       ; code used at a000
+		CMP		#$2D       ; code used at a000
 		BEQ		loc_6B1D2	; code used at a000
 loc_6B18E:				; CODE XREF: sub_6B170+18-j
-		CMP		#$AE       ; code used at a000
+		CMP		#$2E       ; code used at a000
 		BEQ		loc_6B1B2	; code used at a000
-		CMP		#$A8       ; code used at a000
+		CMP		#$28       ; code used at a000
 		BEQ		loc_6B1B2	; code used at a000
 		CPY		#$13		; code used at a000
 		BCC		loc_6B1A4	; code used at a000
-		CMP		#$A6       ; code used at a000
+		CMP		#$26       ; code used at a000
 		BEQ		loc_6B1B2	; code used at a000
-		CMP		#$AC       ; code used at a000
+		CMP		#$2C       ; code used at a000
 		BEQ		loc_6B1B2	; code used at a000
 		BNE		loc_6B1DB	; code used at a000
 loc_6B1A4:				; CODE XREF: sub_6B170+28-j
 		LDX		word_6		; code used at a000
-		CPX		#$BB       ; code used at a000
+		CPX		#$3B
 		BEQ		loc_6B1B2	; code used at a000
 		CPY		#$D		; code used at a000
 		BCS		loc_6B1DB	; code used at a000
-		CMP		#$B5       ; code used at a000
+		CMP		#$35       ; code used at a000
 		BNE		loc_6B1DB	; code used at a000
 loc_6B1B2:				; CODE XREF: sub_6B170+20-j
 					; sub_6B170+24-j sub_6B170+2C-j
@@ -8399,12 +8365,12 @@ sub_6B1E8:				; CODE XREF: sub_68B3B+16-p
 		PHA				; code used at a000
 		JSR		_sram_bank0_sub1E ; code used at a000
 		LDA		word_4+1	; code used as ind data	at a000
-		CMP		#$A7       ; code used as ind data at a000
+		CMP		#$27       ; code used as ind data at a000
 		BEQ		loc_6B209	; code used as ind data	at a000
-		CMP		#$B6       ; code used as ind data at a000
+		CMP		#$36       ; code used as ind data at a000
 		BEQ		loc_6B211	; code used as ind data	at a000
 		LDA		word_6		; code used as ind data	at a000
-		CMP		#$BC       ; code used as ind data at a000
+		CMP		#$3C
 		BEQ		loc_6B235	; code used as ind data	at a000
 loc_6B201:				; CODE XREF: sub_6B1E8+2C-j
 					; sub_6B1E8+43-j sub_6B1E8+4A-j

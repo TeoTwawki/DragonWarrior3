@@ -21,6 +21,7 @@ Item names and mentions of particular people are unchanged.
 
 * A new class with its own male and female sprites and stats.
 * Available at character creation and at Dharma. Shown as `Th`.
+* A new Thief starts with a Bronze knife and Clothes. Thieves can equip Clothes.
 
 ### Class changes
 
@@ -49,8 +50,17 @@ Item names and mentions of particular people are unchanged.
   Saves from the original game or from earlier builds are not supported.
 * Item properties and names are stored in their own ROM bank, with room for 254 items
   and a type mask on each in place of fixed ID ranges.
+* Item IDs use a full byte. Whether an item is equipped is stored separately, one byte per character.
+* Shop stock lists moved to the item bank.
 * The build is made from source and outputs a ROM plus BPS and IPS patches.
   The original ROM is only read.
+
+### Items
+
+| Item | ID | Kind | Power | Price | Sold in |
+|---|---|---|---|---|---|
+| Bronze knife | `0x82` | Weapon | 8 | 34 | Aliahan and Reeve weapon shops |
+| Pot lid | `0x9E` | Shield | 2 | 2 | Aliahan and Reeve item shops |
 
 ## Skills
 
@@ -120,7 +130,8 @@ Item names and mentions of particular people are unchanged.
 ## TODO
 
 * Thief equipment.
-* New items.
+* The rest of the new items.
+* Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
 * Add Mystic Nuts: the MP mirror of Acorns of Life, always raising max MP by 4.
 * Changes to existing items, which will need new bits or bytes of item data.
 * Items that use the group and all-enemy sweep attacks. The attack code exists, with damage
@@ -129,7 +140,7 @@ Item names and mentions of particular people are unchanged.
   once the new whips and boomerangs are chosen.
 * Decide on a limit for Cleave repeats.
 * Let chests hold any item ID: byte values 0x7F and up currently mean gold or a special result,
-  so add a 193-bit "holds an item" map, along with full-byte item IDs.
+  so add a 193-bit "holds an item" map.
 * Mini medals as a counter instead of an item (no inventory slot), capped at 255:
   * Each monster on a boss list awards one medal, the first time only. The list is still to be chosen.
   * Man-Eater Chests and Mimics award one only when they come from a treasure chest.

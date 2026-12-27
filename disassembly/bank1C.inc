@@ -49,6 +49,19 @@
 		.WORD _army_weapon	; $2D
 		.WORD _shop_note	; $2E
 		.WORD _battle_or_run	; $2F
+		.WORD	_inv_equipped	; $30
+		.WORD	_inv_by_type	; $31
+		.WORD	_inv_equip_type	; $32
+		.WORD	_inv_unequip_type	; $33
+		.WORD	_inv_get	; $34
+		.WORD	_inv_add	; $35
+		.WORD	_inv_remove	; $36
+		.WORD	_inv_find	; $37
+		.WORD	_inv_cursed	; $38
+		.WORD	_inv_clear_eq	; $39
+		.WORD	_inv_equip_id	; $3A
+		.WORD	_inv_slot_of	; $3B
+		.WORD	_inv_new_gear	; $3C
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -3302,8 +3315,7 @@ _door_best_key:
 		DEX
 		BMI		.door_scanned
 		LDA		byte_77C,X
-		AND		#$7F
-		CMP		#$5A		; Final Key
+		CMP		#$5A
 		BNE		.door_not_final
 		LDY		#3
 		BNE		.door_scanned
@@ -3413,6 +3425,587 @@ _bx_leave:
 		PLA
 		RTS
 
+
+; ---- Inventory: full byte item ids, equipped state kept apart ----------------
+; byte_77C holds 8 item ids per member ($FF empty). Which slots are equipped is
+; one bit per slot, in spare byte 17 of the character's block (indexed by
+; registry number, so it follows him to Luisa's and is saved with the log).
+EQ_FLAG		=	$63FD		; 1: the item just returned is equipped
+EQ_NEW		=	$63FE
+EQ_OLD		=	$63FF
+
+		SUBROUTINE
+_eq_bit:
+		.BYTE	1,2,4,8,$10,$20,$40,$80
+
+; A = registry number -> Y = offset, C = which page
+		SUBROUTINE
+_eq_slot_a:
+		AND		#$0F
+		CMP		#8
+		BCS		.high
+		ASL
+		ASL
+		ASL
+		ASL
+		ASL
+		TAY
+		CLC
+		RTS
+.high:
+		SBC		#8
+		ASL
+		ASL
+		ASL
+		ASL
+		ASL
+		TAY
+		SEC
+		RTS
+
+; A = equipped bits of member byte_CE (0 if there is no such member). Keeps X
+		SUBROUTINE
+_eq_read:
+		STX		EQ_NEW
+		LDX		byte_CE
+		LDA		byte_7C1,X
+		LDX		EQ_NEW
+		CMP		#$FF
+		BEQ		.none
+		JSR		_eq_slot_a
+		BCS		.high
+		LDA		$63FC,Y
+		RTS
+.high:
+		LDA		$64FC,Y
+		RTS
+.none:
+		LDA		#0
+		RTS
+
+; A = equipped bits to store for member byte_CE. Keeps X
+		SUBROUTINE
+_eq_write:
+		PHA
+		STX		EQ_NEW
+		LDX		byte_CE
+		LDA		byte_7C1,X
+		LDX		EQ_NEW
+		CMP		#$FF
+		BEQ		.none
+		JSR		_eq_slot_a
+		PLA
+		BCS		.high
+		STA		$63FC,Y
+		RTS
+.high:
+		STA		$64FC,Y
+		RTS
+.none:
+		PLA
+		RTS
+
+		SUBROUTINE
+_eq_member_x:		; X = first slot of member byte_CE
+		LDA		byte_CE
+		ASL
+		ASL
+		ASL
+		TAX
+		RTS
+
+; _b0_s1E: word_4..word_6+1 = equipped weapon, armor, shield, helmet ($FF none)
+		SUBROUTINE
+_inv_equipped:
+		JSR		_eq_read
+		STA		EQ_OLD
+		LDA		#0
+		STA		_tmp12+1
+.type:
+		JSR		_eq_member_x
+		LDY		#0
+.slot:
+		LDA		EQ_OLD
+		AND		_eq_bit,Y
+		BEQ		.next
+		LDA		byte_77C,X
+		CMP		#$FF
+		BEQ		.next
+		BRK
+		.BYTE	3,$DF		; _it_type
+		CMP		_tmp12+1
+		BNE		.next
+		LDA		byte_77C,X
+		BNE		.store
+		BEQ		.store
+.next:
+		INX
+		INY
+		CPY		#8
+		BNE		.slot
+		LDA		#$FF
+.store:
+		LDY		_tmp12+1
+		STA		word_4,Y
+		INC		_tmp12+1
+		LDY		_tmp12+1
+		CPY		#4
+		BNE		.type
+		LDY		#1
+		STY		EQ_FLAG
+		PHA
+		JSR		_eq_member_x
+		PLA
+		LDY		#4
+		RTS
+
+; _b0_s1F..s22: items of type byte_42 -> word_4 = how many, word_4+1 = the one
+; numbered byte_CF ($FF none), EQ_FLAG and C set if it is equipped
+		SUBROUTINE
+_inv_by_type:
+		JSR		_eq_read
+		STA		EQ_OLD
+		LDA		#0
+		STA		EQ_NEW
+		JSR		_eq_member_x
+		LDY		#0
+.slot:
+		LDA		byte_77C,X
+		CMP		#$FF
+		BEQ		.next
+		BRK
+		.BYTE	3,$DF		; _it_type
+		CMP		byte_42
+		BNE		.next
+		LDA		byte_77C,X
+		STA		word_4+1,Y
+		TXA
+		PHA
+		AND		#7
+		TAX
+		LDA		EQ_OLD
+		AND		_eq_bit,X
+		BEQ		.not_on
+		LDA		EQ_NEW
+		ORA		_eq_bit,Y
+		STA		EQ_NEW
+.not_on:
+		PLA
+		TAX
+		INY
+.next:
+		INX
+		TXA
+		AND		#7
+		BNE		.slot
+		STY		word_4
+		LDX		byte_CF
+		CPX		word_4
+		BCS		.none
+		LDA		EQ_NEW
+		AND		_eq_bit,X
+		BEQ		.off
+		LDA		#1
+.off:
+		STA		EQ_FLAG
+		LDA		word_4+1,X
+		STA		word_4+1
+		PHA
+		LDA		EQ_FLAG
+		LSR
+		PLA
+		RTS
+.none:
+		LDA		#0
+		STA		EQ_FLAG
+		LDA		#$FF
+		STA		word_4+1
+		CLC
+		RTS
+
+; word_4 = number of items member byte_CE holds, word_4+1.. = them ($FF after),
+; EQ_NEW = equipped bits in the same order
+		SUBROUTINE
+_inv_list:
+		JSR		_eq_read
+		STA		EQ_OLD
+		LDA		#0
+		STA		EQ_NEW
+		LDY		#8
+		LDA		#$FF
+.blank:
+		STA		word_4,Y
+		DEY
+		BNE		.blank
+		STY		word_4
+		JSR		_eq_member_x
+.slot:
+		LDA		byte_77C,X
+		CMP		#$FF
+		BEQ		.next
+		STA		word_4+1,Y
+		INC		word_4
+		TXA
+		PHA
+		AND		#7
+		TAX
+		LDA		EQ_OLD
+		AND		_eq_bit,X
+		BEQ		.not_on
+		LDA		EQ_NEW
+		ORA		_eq_bit,Y
+		STA		EQ_NEW
+.not_on:
+		PLA
+		TAX
+		INY
+.next:
+		INX
+		TXA
+		AND		#7
+		BNE		.slot
+		RTS
+
+; _b0_s28: the item numbered byte_CF -> word_4+1, C set if it is equipped
+		SUBROUTINE
+_inv_get:
+		JSR		_inv_list
+		LDX		byte_CF
+		LDA		#0
+		CPX		#8
+		BCS		.off
+		LDA		EQ_NEW
+		AND		_eq_bit,X
+		BEQ		.off
+		LDA		#1
+.off:
+		STA		EQ_FLAG
+		LDA		word_4+1,X
+		STA		word_4+1
+		PHA
+		LDA		EQ_FLAG
+		LSR
+		PLA
+		RTS
+
+; write the list in word_4+1.. ($FF = gone) back, closing gaps
+		SUBROUTINE
+_inv_store:
+		JSR		_eq_member_x
+		LDY		#8
+		LDA		#$FF
+.blank:
+		STA		byte_77C,X
+		INX
+		DEY
+		BNE		.blank
+		LDA		#0
+		STA		EQ_OLD
+		JSR		_eq_member_x
+.item:
+		LDA		word_4+1,Y
+		CMP		#$FF
+		BEQ		.next
+		STA		byte_77C,X
+		LDA		EQ_NEW
+		AND		_eq_bit,Y
+		BEQ		.not_on
+		TXA
+		PHA
+		AND		#7
+		TAX
+		LDA		EQ_OLD
+		ORA		_eq_bit,X
+		STA		EQ_OLD
+		PLA
+		TAX
+.not_on:
+		INX
+.next:
+		INY
+		CPY		#8
+		BNE		.item
+		LDA		EQ_OLD
+		JSR		_eq_write
+		SEC
+		RTS
+
+; _b0_s29: give item byte_CF (not equipped). C clear and word_4 = $FF if full
+		SUBROUTINE
+_inv_add:
+		JSR		_inv_list
+		LDA		word_4
+		CMP		#8
+		BCS		.full
+		LDY		word_4
+		LDA		byte_CF
+		STA		word_4+1,Y
+		JMP		_inv_store
+.full:
+		LDA		#$FF
+		STA		word_4
+		CLC
+		RTS
+
+; _b0_s2A: take away the item numbered byte_CF
+		SUBROUTINE
+_inv_remove:
+		JSR		_inv_list
+		LDY		byte_CF
+		CPY		#8
+		BCS		.store
+		LDA		#$FF
+		STA		word_4+1,Y
+.store:
+		JMP		_inv_store
+
+; _b0_s45: look for item byte_CF (below $80). word_4 = id+$80 if an equipped one
+; is held, else id if held, else $FF
+		SUBROUTINE
+_inv_find:
+		JSR		_eq_read
+		STA		EQ_OLD
+		LDA		#$FF
+		STA		word_4
+		JSR		_eq_member_x
+		LDY		#0
+.slot:
+		LDA		byte_77C,X
+		CMP		byte_CF
+		BNE		.next
+		STA		word_4
+		LDA		EQ_OLD
+		AND		_eq_bit,Y
+		BEQ		.next
+		LDA		byte_CF
+		ORA		#$80
+		STA		word_4
+		RTS
+.next:
+		INX
+		INY
+		CPY		#8
+		BNE		.slot
+		LDA		word_4
+		RTS
+
+; _b0_s5C: an equipped cursed item? C set and word_4 = its slot
+		SUBROUTINE
+_inv_cursed:
+		JSR		_eq_read
+		STA		EQ_OLD
+		JSR		_eq_member_x
+		LDY		#0
+.slot:
+		LDA		EQ_OLD
+		AND		_eq_bit,Y
+		BEQ		.next
+		LDA		byte_77C,X
+		CMP		#$FF
+		BEQ		.next
+		TYA
+		PHA
+		LDA		byte_77C,X
+		TAY
+		BRK
+		.BYTE	2,$DF		; _it_flags_y
+		AND		#8
+		BEQ		.not_cursed
+		PLA
+		STA		word_4
+		SEC
+		RTS
+.not_cursed:
+		PLA
+		TAY
+.next:
+		INX
+		INY
+		CPY		#8
+		BNE		.slot
+		CLC
+		RTS
+
+; _b0_s63: take off every item of type byte_42
+		SUBROUTINE
+_inv_unequip_type:
+		JSR		_eq_read
+		STA		EQ_OLD
+		JSR		_eq_member_x
+		LDY		#0
+.slot:
+		LDA		byte_77C,X
+		CMP		#$FF
+		BEQ		.next
+		BRK
+		.BYTE	3,$DF		; _it_type
+		CMP		byte_42
+		BNE		.next
+		LDA		_eq_bit,Y
+		EOR		#$FF
+		AND		EQ_OLD
+		STA		EQ_OLD
+.next:
+		INX
+		INY
+		CPY		#8
+		BNE		.slot
+		LDA		EQ_OLD
+		JMP		_eq_write
+
+; _b0_s27: wear the item numbered byte_CF among those of type byte_42
+		SUBROUTINE
+_inv_equip_type:
+		JSR		_inv_unequip_type
+		JSR		_eq_read
+		STA		EQ_OLD
+		LDA		#0
+		STA		_tmp12+1	; items of the type passed so far
+		JSR		_eq_member_x
+		LDY		#0
+.slot:
+		LDA		byte_77C,X
+		CMP		#$FF
+		BEQ		.next
+		BRK
+		.BYTE	3,$DF		; _it_type
+		CMP		byte_42
+		BNE		.next
+		LDA		_tmp12+1
+		CMP		byte_CF
+		BEQ		.found
+		INC		_tmp12+1
+.next:
+		INX
+		INY
+		CPY		#8
+		BNE		.slot
+		RTS
+.found:
+		LDA		_eq_bit,Y
+		ORA		EQ_OLD
+		JMP		_eq_write
+
+; class change: take everything off
+		SUBROUTINE
+_inv_clear_eq:
+		LDA		#0
+		JMP		_eq_write
+
+; _b4_s1F: A = member, wear the first item byte_42
+		SUBROUTINE
+_inv_equip_id:
+		ASL
+		ASL
+		ASL
+		TAX
+		LDY		#0
+.slot:
+		LDA		byte_77C,X
+		CMP		byte_42
+		BEQ		.found
+		INX
+		INY
+		CPY		#8
+		BNE		.slot
+		RTS
+.found:
+		LDA		byte_CE
+		PHA
+		LDA		_eq_bit,Y
+		PHA
+		TXA
+		LSR
+		LSR
+		LSR
+		STA		byte_CE
+		JSR		_eq_read	; (changes Y)
+		STA		EQ_OLD
+		PLA
+		ORA		EQ_OLD
+		JSR		_eq_write
+		PLA
+		STA		byte_CE
+		RTS
+
+; _b4_s20: A = id -> byte_CF = slot of member byte_CE holding it, preferring one
+; not equipped (8 if none)
+		SUBROUTINE
+_inv_slot_of:
+		STA		word_4
+		JSR		_eq_read
+		STA		EQ_OLD
+		LDA		#8
+		STA		byte_CF
+		JSR		_eq_member_x
+		LDY		#0
+.slot:
+		LDA		byte_77C,X
+		CMP		word_4
+		BNE		.next
+		STY		byte_CF
+		LDA		EQ_OLD
+		AND		_eq_bit,Y
+		BEQ		.done
+.next:
+		INX
+		INY
+		CPY		#8
+		BNE		.slot
+.done:
+		LDY		byte_CF
+		RTS
+
+; new character in registry slot byte_D0: wear his starting weapon and armor
+		SUBROUTINE
+_inv_new_gear:
+		LDA		byte_D0
+		ASL
+		ASL
+		ASL
+		TAX
+		LDA		#0
+		LDY		byte_624A,X
+		CPY		#$FF
+		BEQ		.no_weapon
+		ORA		#1
+.no_weapon:
+		LDY		byte_624A+1,X
+		CPY		#$FF
+		BEQ		.no_armor
+		ORA		#2
+.no_armor:
+		PHA
+		LDA		byte_D0
+		JSR		_eq_slot_a
+		PLA
+		BCS		.high
+		STA		$63FC,Y
+		BCC		.mirror
+.high:
+		STA		$64FC,Y
+; The same byte goes into the saved copy of the active log: a new quest loads
+; that copy over the working one as soon as its characters are made.
+.mirror:
+		JSR		_bx_enter
+		LDA		byte_D0
+		JSR		_eq_slot_a
+		LDA		#$63
+		ADC		#0
+		STA		word_3C+1
+		SEC
+		SBC		#2
+		STA		word_3E+1          ; $61xx
+		LDA		#$FC
+		STA		word_3C
+		LDA		#$11
+		STA		word_3E
+		LDA		#0
+		STA		byte_1C
+		LDA		#$0C
+		STA		byte_1D
+		JSR		_bx_one
+		JMP		_bx_leave
 		ECHO "bank 1C size", [.-$8000], "free space", [$BFD8-.]
 
 		ORG $BFD8

@@ -201,10 +201,10 @@ _it_shop_00:	; Magic Knife, Chain Sickle, Iron Spear, Broad Sword, Battle Axe
 		.BYTE	$03,$0C,$04,$06,$05,$FF
 _it_shop_01:	; Staff of Force, Sledge Hammer, Zombie Slasher, Magic Armor, Sacred Robe, Bronze Shield, Iron Mask
 		.BYTE	$15,$19,$17,$26,$2C,$3D,$46,$FF
-_it_shop_02:	; Cypress Stick, Club, Copper Sword, Clothes, Wayfarer's Clothes, Leather Armor, Leather Shield
-		.BYTE	$00,$01,$02,$20,$30,$22,$38,$FF
-_it_shop_03:	; Magic Knife, Thorn Whip, Chain Sickle, Training Suit, Leather Armor, Leather Shield, Leather Helmet
-		.BYTE	$03,$0A,$0C,$21,$22,$38,$45,$FF
+_it_shop_02:	; Cypress Stick, Club, Bronze knife, Copper Sword, Clothes, Wayfarer's Clothes, Leather Armor, Leather Shield
+		.BYTE	$00,$01,$82,$02,$20,$30,$22,$38,$FF
+_it_shop_03:	; Magic Knife, Thorn Whip, Chain Sickle, Training Suit, Leather Armor, Leather Shield, Leather Helmet, Bronze knife
+		.BYTE	$03,$0A,$0C,$21,$22,$38,$45,$82,$FF
 _it_shop_04:	; Iron Spear, Broad Sword, Iron Claw, Half Plate Armor, Fighting Suit, Bronze Shield, Iron Shield
 		.BYTE	$04,$06,$09,$24,$2B,$3D,$39,$FF
 _it_shop_05:	; Zombie Slasher, Dragon Killer, Staff of Judgment, Magic Armor, Sacred Robe, Dragon Mail, Silver Shield
@@ -241,10 +241,10 @@ _it_shop_15:	; Wizard's Ring, Invisibility Herb, Wing of Wyvern, Poison Moth Pow
 		.BYTE	$4E,$56,$68,$73,$74,$37,$FF
 _it_shop_16:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Poison Moth Powder
 		.BYTE	$65,$66,$67,$68,$6C,$73,$FF
-_it_shop_17:	; Medical Herb, Antidote Herb, Wing of Wyvern
-		.BYTE	$65,$66,$68,$FF
-_it_shop_18:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Turban
-		.BYTE	$65,$66,$67,$68,$43,$FF
+_it_shop_17:	; Medical Herb, Antidote Herb, Wing of Wyvern, Pot lid
+		.BYTE	$65,$66,$68,$9E,$FF
+_it_shop_18:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Turban, Pot lid
+		.BYTE	$65,$66,$67,$68,$43,$9E,$FF
 _it_shop_19:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Iron Apron
 		.BYTE	$65,$66,$67,$68,$6C,$29,$FF
 _it_shop_1A:	; Medical Herb, Leather Helmet
@@ -329,7 +329,7 @@ _it_equip_lo:
 _it_equip_hi:
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $10
-		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $20
+		.BYTE	$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $20
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $30
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $40
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $50
@@ -403,7 +403,7 @@ _it_price_tbl:
 		.BYTE	$00,$80,$80,$80,$80,$00,$83,$80,$80,$80,$80,$80,$80,$80,$1E,$98	; $50
 		.BYTE	$88,$8C,$86,$90,$82,$88,$8A,$82,$99,$85,$81,$80,$83,$82,$80,$80	; $60
 		.BYTE	$80,$81,$00,$05,$23,$00,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00	; $70
-		.BYTE	$00,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $80
+		.BYTE	$00,$00,$22,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $80
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00	; $90
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $A0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $B0

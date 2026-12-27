@@ -1958,7 +1958,9 @@ loc_20B5E:				; CODE XREF: _b1_sD+150-j
 		BEQ		loc_20B87
 loc_20B6F:				; CODE XREF: _b1_sD+169-j
 		LDA		byte_48
-		CMP		#$77 
+		CMP		#$80
+		BCS		loc_20B7D
+		CMP		#$77
 		BCC		loc_20B7D
 loc_20B75:				; CODE XREF: _b1_sD+196-j
 		LDA		#$60 
@@ -1996,8 +1998,9 @@ loc_20B87:				; CODE XREF: _b1_sD+143-j _b1_sD+17B-j
 		STA		byte_CE
 		JSR		_sram_bank0_sub28
 		LDA		word_4+1
-		AND		#$7F 
 		STA		byte_D3
+		NOP
+		NOP
 		TAX
 		BRK
 		.BYTE 0,$DF		; flags,X
@@ -2298,22 +2301,8 @@ _new_class_ok:
 		STA		byte_746,X
 		STA		byte_745,X
 		STA		byte_744,X
-		LDA		byte_CE
-		ASL
-		ASL
-		ASL
-		TAX
-		LDY		#8
-loc_20DBD:				; CODE XREF: _b1_sE+82-j
-		LDA		byte_77C,X
-		CMP		#$FF
-		BEQ		loc_20DC9
-		AND		#$7F 
-		STA		byte_77C,X
-loc_20DC9:				; CODE XREF: _b1_sE+79-j
-		INX
-		DEY
-		BNE		loc_20DBD
+		BRK
+		.BYTE		$39,$CF
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================

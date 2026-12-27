@@ -2464,8 +2464,9 @@ _bD_s1F:				; CODE XREF: sub_20122+6-P sub_20325+3-P
 					; DATA XREF: BANKD:803E-o
 		LDX		#0		; code used at a000
 loc_14209D:				; CODE XREF: _bD_s1F+8-j
-		LDA		byte_600D,X	; code used at a000
-		BMI		loc_1420A5	; code used at a000
+		LDA		byte_600D,X
+		CMP		#$FF
+		BEQ		loc_1420A5
 		INX
 		BPL		loc_14209D
 loc_1420A5:				; CODE XREF: _bD_s1F+5-j
@@ -2503,7 +2504,6 @@ loc_1420D0:				; CODE XREF: sub_1420CC+15-j
 		LDA		word_4
 		BEQ		locret_1420CB
 		LDA		word_4+1
-		AND		#$7F 
 		JSR		sub_141EEE
 		JSR		_sram_bank0_sub2A
 		JMP		loc_1420D0
@@ -2562,7 +2562,6 @@ loc_14210B:				; CODE XREF: sub_142104+14-j
 		BMI		locret_142103
 		JSR		_sram_bank0_sub28
 		LDA		word_4+1
-		AND		#$7F 
 		CMP		byte_C5
 		BNE		loc_14210B
 		JMP		_sram_bank0_sub2A
@@ -2885,10 +2884,9 @@ loc_142303:				; CODE XREF: sub_1422E1+12-j
 		STA		byte_BD		; code used at a000
 		STA		byte_CF		; code used at a000
 		JSR		_sram_bank0_sub28 ; code used at a000
-		LDA		word_4+1	; code used at a000
-		AND		#$7F       ; code used at a000
-		STA		byte_C5		; code used at a000
-		CMP		#$5E       ; code used at a000
+		LDA		word_4+1
+		STA		byte_C5
+		CMP		#$5E
 		BEQ		loc_142333	; code used at a000
 		TAX				; code used at a000
 		BRK
@@ -2951,9 +2949,8 @@ loc_142377:				; CODE XREF: sub_1422E1+8E-j
 		LDA		byte_BD		; code used at a000
 		STA		byte_CF		; code used at a000
 		JSR		_sram_bank0_sub28 ; code used at a000
-		LDA		word_4+1	; code used at a000
-		AND		#$80       ; code used at a000
-		BEQ		loc_1423AA	; code used at a000
+		LDA		word_4+1
+		BCC		loc_1423AA
 		LDX		byte_C5		; code used at a000
 		BRK
 		.BYTE 0,$DF		; flags,X
@@ -3732,7 +3729,6 @@ loc_1429CA:				; CODE XREF: sub_142923:loc_1429BE-j
 		STA		byte_CF
 		JSR		_sram_bank0_sub28
 		LDA		word_4+1
-		AND		#$7F 
 		STA		byte_C5
 		STA		byte_D2
 		TAX
@@ -3764,8 +3760,7 @@ loc_142A02:				; CODE XREF: sub_142923+E5-j
 loc_142A1B:				; CODE XREF: sub_142923+F0-j
 		JSR		_sram_bank0_sub28
 		LDA		word_4+1
-		BPL		loc_142A41
-		AND		#$7F 
+		BCC		loc_142A41
 		TAX
 		BRK
 		.BYTE 0,$DF		; flags,X
@@ -3791,8 +3786,7 @@ loc_142A41:				; CODE XREF: sub_142923+FD-j
 		JSR		sub_141EEE
 		JSR		_sram_bank0_sub2A
 		LDA		byte_C5
-		AND		#$7F 
-		CMP		#$2A 
+		CMP		#$2A
 		BEQ		loc_142A5C
 		CMP		#$31 
 		BEQ		loc_142A5C
@@ -3888,7 +3882,7 @@ loc_142ADC:				; CODE XREF: sub_142923+1B1-j
 		JMP		sub_142BC0
 loc_142AF1:				; CODE XREF: sub_142923+174-j
 		LDA		byte_600D
-		CMP		#$7F 
+		CMP		#$FF
 		BCC		loc_142AFE
 		BRK
 		.BYTE $7A, $87		; _msg_m00_arg2
@@ -3998,7 +3992,7 @@ loc_142BA4:				; CODE XREF: sub_142923+273-j
 loc_142BAE:				; CODE XREF: sub_142923+21F-j
 					; sub_142923+25C-j
 		LDA		byte_600D
-		CMP		#$7F 
+		CMP		#$FF
 		BCS		sub_142BC0
 		BRK
 		.BYTE $83, $87		; _msg_m00_arg2
