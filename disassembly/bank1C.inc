@@ -36,6 +36,12 @@
 		.WORD _atk_retry	; $20
 		.WORD _atk_next	; $21
 		.WORD _crit_mark	; $22
+		.WORD _sure_surround	; $23
+		.WORD _sure_weapon	; $24
+		.WORD _crit_roll	; $25
+		.WORD _sure_dodge	; $26
+		.WORD _powr_guard	; $27
+		.WORD _powr_enemy	; $28
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -526,7 +532,7 @@ _spell_info_y:
 		RTS
 
 _new_spell_mp:		; spells $3E-$51
-		.BYTE	$03,$06,$C9,$0C,$04,$08,$10,$20,$02,$01
+		.BYTE	$03,$06,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
 		.BYTE	$03,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
@@ -546,6 +552,24 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_cleave:
+		CMP		#$44		; SpinKick: a sweep of one group at 2/3
+		BNE		.fx_not_spin
+		JSR		_sweep_group
+		LDA		#$FC
+		STA		byte_49
+		LDA		#$FF
+		CLC
+		RTS
+.fx_not_spin:
+		CMP		#$41		; MetalSlsh, HawkeClaw, PowrPunch and
+		BCC		.fx_not_melee	; CritClaim: one attack, marked like
+		CMP		#$46		; Cleave but never repeated
+		BCS		.fx_not_melee
+		JSR		_cleave_start
+		LDA		#$FF
+		CLC
+		RTS
+.fx_not_melee:
 		CMP		#$4A		; Sand: Surround's effect
 		BNE		.fx_not_sand
 		LDA		#$C0		; marks Sand until the next action
@@ -584,6 +608,8 @@ _strike_mode:
 		CMP		#$40
 		BEQ		.md_ret
 		CMP		#$FE
+		BEQ		.md_ret
+		CMP		#$FC
 		BEQ		.md_ret
 		CMP		#$FD
 		BEQ		.md_ret
@@ -843,8 +869,8 @@ _atk_next:
 		LDA		#4		; any group
 		STA		S_TMP
 		PLA
-		CMP		#$FE
-		BNE		.an_find
+		CMP		#$FD
+		BEQ		.an_find
 		LDX		byte_51
 		LDA		byte_54C,X
 		AND		#3
@@ -879,10 +905,14 @@ _crit_mark:
 		BNE		.cm_mode
 		INC		word_4+1
 .cm_mode:
+		LDA		byte_49
+		CMP		#$41		; MetalSlsh keeps a critical's damage
+		BEQ		.cm_flag
 		JSR		_strike_mode
 		BEQ		.cm_done
 		CMP		#$40
 		BEQ		.cm_done
+.cm_flag:
 		LDA		S_HITS
 		ORA		#$80
 		STA		S_HITS
@@ -894,6 +924,8 @@ _falloff:
 		JSR		_strike_mode
 		BEQ		.fo_done
 		CMP		#$40
+		BEQ		.fo_done
+		CMP		#$FC		; SpinKick has its own fraction
 		BEQ		.fo_done
 		LDA		word_4
 		ORA		word_4+1
@@ -1017,11 +1049,220 @@ _sand_resist:
 		CMP		#$FF
 		RTS
 
+; A != 0 if this attack cannot miss: MetalSlsh, HawkeClaw.
+_sure:
+		LDA		byte_575
+		AND		#$40
+		BEQ		.su_done
+		LDA		byte_49
+		CMP		#$41
+		BEQ		.su_yes
+		CMP		#$42
+		BEQ		.su_yes
+		LDA		#0
+.su_done:
+		RTS
+.su_yes:
+		LDA		#1
+		RTS
+
+; Bank 4 hooks. Each returns what the two instructions it replaced did.
+_sure_surround:
+		LDA		byte_CE
+		ASL
+		TAX
+		JSR		_sure
+		BNE		.ss_yes
+		LDA		byte_73C,X
+		AND		#$10
+		RTS
+.ss_yes:
+		LDA		#0
+		RTS
+_sure_weapon:
+		JSR		_sure
+		BNE		.sw_yes
+		LDA		byte_575
+		AND		#8
+		RTS
+.sw_yes:
+		LDA		#0
+		RTS
+_sure_dodge:				; nonzero skips the enemy's dodge
+		JSR		_sure
+		BNE		.sd_done
+		LDA		byte_575
+		AND		#$40
+		BEQ		.sd_normal
+		LDA		byte_49
+		CMP		#$45		; CritClaim: no dodge, but Surround and
+		BNE		.sd_normal	; weapon misses still apply
+		LDA		#1
+		RTS
+.sd_normal:
+		LDA		byte_566
+		AND		#8
+.sd_done:
+		RTS
+; The critical roll, in place of JSR sub_6ACBE: 0 (always under the chance)
+; for CritClaim, else the same random byte that routine gives.
+_crit_roll:
+		LDA		byte_575
+		AND		#$40
+		BEQ		.cr_random
+		LDA		byte_49
+		CMP		#$45
+		BNE		.cr_random
+		LDA		#0
+		RTS
+.cr_random:
+		TXA
+		PHA
+		TYA
+		PHA
+		LDA		byte_6A68
+		AND		#$F
+		TAX
+		INX
+.cr_loop:
+		JSR		sub_1743B8
+		DEX
+		BNE		.cr_loop
+		PLA
+		TAY
+		PLA
+		TAX
+		JMP		sub_1743B8
+
+; A regular attack is about to land on a party member: half again if that
+; member chose PowrPunch this turn. _powr_enemy is the enemies' attack (member
+; in byte_CE), _powr_guard an ally's (member in word_6 & 3).
+_powr_enemy:
+		LDA		byte_CE
+		JSR		_powr_check
+		LDA		byte_575
+		AND		#$20
+		RTS
+_powr_guard:
+		LDA		word_6
+		AND		#3
+_powr_check:				; turn slots with byte_540 below $80 are party
+		STA		S_TMP		; members; command $10 is a skill
+		LDX		#11
+.pg_loop:
+		LDA		byte_540,X
+		BMI		.pg_next
+		AND		#3
+		CMP		S_TMP
+		BNE		.pg_next
+		LDA		byte_54C,X
+		AND		#$70
+		CMP		#$10
+		BNE		.pg_next
+		LDA		byte_558,X
+		CMP		#$43
+		BNE		.pg_next
+		JSR		_half_again
+		JMP		.pg_done
+.pg_next:
+		DEX
+		BPL		.pg_loop
+.pg_done:
+		LDA		S_TMP
+		RTS
+
+; word_4 *= 1.5
+_half_again:
+		LDA		word_4+1
+		LSR
+		PHA
+		LDA		word_4
+		ROR
+		CLC
+		ADC		word_4
+		STA		word_4
+		PLA
+		ADC		word_4+1
+		STA		word_4+1
+		RTS
+
+; Damage changes of the single skills, applied to word_4 as a hit lands.
+_skill_damage:
+		LDA		byte_575
+		AND		#$40
+		BEQ		.kd_done
+		LDA		byte_49
+		CMP		#$41
+		BEQ		.kd_metal
+		CMP		#$42
+		BEQ		.kd_min
+		CMP		#$45
+		BEQ		.kd_min
+		CMP		#$43
+		BEQ		_half_again
+		CMP		#$FC
+		BEQ		.kd_spin
+.kd_done:
+		RTS
+.kd_metal:				; exactly 2, unless critical
+		LDA		S_HITS
+		BMI		.kd_crit
+		LDA		#2
+		STA		word_4
+		LDA		#0
+		STA		word_4+1
+		RTS
+.kd_crit:
+		AND		#$7F
+		STA		S_HITS
+.kd_min:				; cannot miss: at least 1
+		LDA		word_4
+		ORA		word_4+1
+		BNE		.kd_done
+		INC		word_4
+		RTS
+.kd_spin:				; two thirds: word_4 * 2 / 3
+		LDA		word_4
+		ORA		word_4+1
+		BEQ		.kd_done
+		ASL		word_4
+		ROL		word_4+1
+		LDA		#0
+		STA		S_TMP
+		STA		S_TMP+1
+.kd_div:
+		LDA		word_4
+		SEC
+		SBC		#3
+		TAX
+		LDA		word_4+1
+		SBC		#0
+		BCC		.kd_quot
+		STA		word_4+1
+		STX		word_4
+		INC		S_TMP
+		BNE		.kd_div
+		INC		S_TMP+1
+		BNE		.kd_div
+.kd_quot:
+		LDA		S_TMP
+		STA		word_4
+		LDA		S_TMP+1
+		STA		word_4+1
+		JMP		.kd_min
+
 ; byte_575 bit 7: Poison Needle. Bit 6 with byte_49 = $4B: Assassin.
 ; _needle_gate: carry clear = roll to kill. Also applies sweep falloff, since
 ; every landing hit passes here.
 _needle_gate:
+		JSR		_skill_damage
 		JSR		_falloff
+		BIT		byte_575
+		BVC		.ng_check
+		LDA		byte_49
+		CMP		#$41		; MetalSlsh never kills outright
+		BEQ		.ng_no
+.ng_check:
 		BIT		byte_575
 		BMI		.ng_roll
 		BVC		.ng_no

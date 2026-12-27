@@ -1942,8 +1942,10 @@ loc_68B94:				; CODE XREF: sub_68B3B+53-j
 		BMI		loc_68BAB	; code used at 8000
 		STA		byte_D2		; code used at 8000
 		STA		byte_CE		; code used at 8000
-		LDA		byte_575	; code used at 8000
-		AND		#$20       ; code used at 8000
+		BRK
+		.BYTE	$28,$CF		; _powr_enemy: LDA byte_575 / AND #$20
+		NOP
+		NOP
 		BEQ		loc_68BA8	; code used at 8000
 		LSR		word_4+1
 		ROR		word_4
@@ -3667,8 +3669,10 @@ loc_6962A:				; CODE XREF: sub_69604+23-j
 		LDA		byte_CE		; code used as ind data	at 8000
 		ASL		; code used at 8000
 		TAX				; code used at 8000
-		LDA		byte_73C,X	; code used at 8000
-		AND		#$10		; code used at 8000
+		BRK
+		.BYTE	$23,$CF		; _sure_surround
+		NOP
+		NOP
 		BEQ		loc_69647	; code used at 8000
 		JSR		sub_6ACBE	; code used at 8000
 		CMP		#$A0       ; code used at 8000
@@ -3681,8 +3685,10 @@ loc_6963E:				; CODE XREF: sub_69604+4F-j
 		.BYTE $22, $F		; _syscall10
 loc_69647:				; CODE XREF: sub_69604+31-j
 					; sub_69604+38-j
-		LDA		byte_575	; code used at 8000
-		AND		#8		; code used at 8000
+		BRK
+		.BYTE	$24,$CF		; _sure_weapon
+		NOP
+		NOP
 		BEQ		loc_69655	; code used at 8000
 		JSR		sub_6ACBE
 		CMP		#$20 
@@ -3703,8 +3709,10 @@ loc_69660:				; CODE XREF: sub_69604+56-j
 		BNE		loc_6968F	; code used at 8000
 		JSR		sub_6B9D2	; code used at 8000
 		BEQ		loc_6968F	; code used as ind data	at 8000
-		LDA		byte_566	; code used at 8000
-		AND		#8		; code used as ind data	at 8000
+		BRK
+		.BYTE	$26,$CF		; _sure_dodge
+		NOP
+		NOP
 		BNE		loc_6968F	; code used at 8000
 		LDA		byte_64		; code used at 8000
 		ASL		; code used at 8000
@@ -3734,7 +3742,8 @@ loc_696A2:				; CODE XREF: sub_69604+94-j
 		LDX		#$20 
 loc_696AD:				; CODE XREF: sub_69604+A5-j
 		STX		word_6+1	; code used as ind data	at 8000
-		JSR		sub_6ACBE	; code used at 8000
+		BRK
+		.BYTE	$25,$CF		; _crit_roll: A = random
 		CMP		word_6+1	; code used at 8000
 		BCS		loc_696C9	; code used at 8000
 loc_696B6:				; CODE XREF: sub_69604+66-j
@@ -3790,8 +3799,9 @@ loc_69709:				; CODE XREF: sub_696E8+E-j
 					; sub_696E8+17-j sub_696E8+51-j
 		BRK
 		.BYTE 1, $F7		; _syscall0F
-		LDA		word_6		; code used at 8000
-		AND		#3		; code used at 8000
+		BRK
+		.BYTE	$27,$CF		; _powr_guard: A = word_6 & 3
+		NOP
 		STA		byte_CE		; code used at 8000
 		STA		byte_D2		; code used at 8000
 		PHA				; code used at 8000
@@ -3838,8 +3848,9 @@ loc_6974C:				; CODE XREF: sub_696E8+5F-j
 ; =============== S U B	R O U T	I N E =======================================
 sub_6975F:				; CODE XREF: sub_696E8+19-p
 					; sub_696E8+53-p
-		LDA		word_6
-		AND		#3
+		BRK
+		.BYTE	$27,$CF		; _powr_guard: A = word_6 & 3
+		NOP
 		STA		byte_CE
 		STA		byte_D3
 		BRK
