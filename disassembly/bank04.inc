@@ -3702,8 +3702,10 @@ loc_69655:				; CODE XREF: sub_69604+48-j
 loc_69660:				; CODE XREF: sub_69604+56-j
 		LDA		byte_575	; code used at 8000
 		BMI		loc_696C9	; code used at 8000
-		LDA		byte_567	; code used at 8000
-		AND		#$20       ; code used at 8000
+		BRK
+		.BYTE	$29,$CF		; _crit_force: LDA byte_567 / AND #$20
+		NOP
+		NOP
 		BNE		loc_696B6	; code used at 8000
 		JSR		sub_6B95A	; code used at 8000
 		BNE		loc_6968F	; code used at 8000
@@ -3726,9 +3728,12 @@ loc_69660:				; CODE XREF: sub_69604+56-j
 loc_6968F:				; CODE XREF: sub_69604+6B-j
 					; sub_69604+70-j sub_69604+77-j
 					; sub_69604+82-j
-		LDX		byte_CE		; code used at 8000
-		LDA		byte_718,X	; code used at 8000
-		AND		#7		; code used at 8000
+		BRK
+		.BYTE	$2A,$CF		; _crit_class: X = byte_CE, A = class
+		NOP
+		NOP
+		NOP
+		NOP
 		CMP		#6		; code used at 8000
 		BNE		loc_696A2	; code used at 8000
 		JSR		sub_6ACBE	; code used at 8000
