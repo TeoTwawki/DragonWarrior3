@@ -3051,7 +3051,7 @@ loc_3A364:				; CODE XREF: _b2_sB+51-j
 		CMP		byte_51
 		BNE		loc_3A39B
 loc_3A396:				; CODE XREF: _b2_sB+3C-j
-		JSR		loc_3A3CF	; code used at a000
+		JSR		_battle_or_cmd	; code used at a000
 		INC		byte_52		; code used at a000
 loc_3A39B:				; CODE XREF: _b2_sB+1C-j _b2_sB+27-j
 					; _b2_sB+2E-j _b2_sB+45-j _b2_sB+6B-j
@@ -3084,7 +3084,17 @@ loc_3A3BC:				; CODE XREF: _b2_sB+64-j
 		ASL
 		ORA		#$80 
 		STA		byte_54C,X
-		BNE		loc_3A39B
+		BNE		loc_3A39B
+; The first member asked for a command chooses BATTLE or RUN for the party.
+_battle_or_cmd:
+		LDA		byte_52
+		BNE		loc_3A3CF
+_battle_menu:
+		BRK
+		.BYTE	$2F,$CF		; _battle_or_run, C set = run
+		BCC		loc_3A3CF
+		JMP		loc_3A689
+
 loc_3A3CF:				; CODE XREF: _b2_sB:loc_3A396-p
 					; _b2_sB:loc_3A454-j _b2_sB+156-j
 					; _b2_sB+183-j _b2_sB+217-j _b2_sB+277-j
@@ -3104,7 +3114,7 @@ loc_3A3CF:				; CODE XREF: _b2_sB:loc_3A396-p
 		CMP		#$FF		; code used at a000
 		BNE		loc_3A417	; code used at a000
 		LDA		byte_52		; code used at a000
-		BEQ		loc_3A412	; code used at a000
+		BEQ		_battle_menu	; code used at a000
 		DEC		byte_52		; code used at a000
 loc_3A3EE:				; CODE XREF: _b2_sB+A8-j _b2_sB+B3-j
 					; _b2_sB+BA-j _b2_sB+C1-j
@@ -3126,9 +3136,7 @@ loc_3A3EE:				; CODE XREF: _b2_sB+A8-j _b2_sB+B3-j
 		AND		#$40       ; code used at a000
 		BNE		loc_3A3EE	; code used at a000
 loc_3A412:				; CODE XREF: _b2_sB+9B-j
-		DEC		byte_52		; code used at a000
-		DEC		byte_51		; code used at a000
-		RTS				; code used at a000
+		JMP		loc_3A3CF	; back to the previous member's menu
 loc_3A417:				; CODE XREF: _b2_sB+97-j
 		STA		word_4		; code used at a000
 		LDA		byte_54		; code used at a000
@@ -3516,9 +3524,7 @@ loc_3A725:				; CODE XREF: sub_3A6FD+22-j
 loc_3A727:				; CODE XREF: sub_3A6FD+26-j
 		PLA				; code used at a000
 		TAX				; code used at a000
-		LDA		byte_52		; code used at a000
-		BEQ		loc_3A72E	; code used at a000
-		INY				; code used at a000
+		INY			; the menus with PARRY
 loc_3A72E:				; CODE XREF: sub_3A6FD+2E-j
 		STY		byte_54		; code used at a000
 		STX		byte_CE		; code used at a000
