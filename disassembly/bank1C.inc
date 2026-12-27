@@ -551,6 +551,20 @@ _new_spell_mp:		; spells $3E-$51
 		.BYTE	$83,$C1,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
+		LDX		byte_51
+		LDA		byte_54C,X
+		AND		#$70
+		CMP		#$30		; using an item? Its effect codes overlap the
+		BNE		.fx_skill	; new skill ids, so index as the game did
+		LDA		byte_49
+		SEC
+		SBC		#$11
+		BCS		.fx_item
+		LDA		#0
+.fx_item:
+		CLC
+		RTS
+.fx_skill:
 		LDA		byte_49
 		CMP		#$4B		; Assassin
 		BNE		.fx_not_assassin
