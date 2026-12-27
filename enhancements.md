@@ -123,4 +123,6 @@ Item names and mentions of particular people are unchanged.
 * Changes to existing items, which will need new bits or bytes of item data.
 * Items that use the group and all-enemy sweep attacks. The attack code exists, with damage
   falling off by 1/8 per hit, but no item uses it yet.
+* Give whips the group sweep and boomerangs the all-enemy sweep, including existing whips,
+  once the new whips and boomerangs are chosen.
 * Decide on a limit for Cleave repeats.
