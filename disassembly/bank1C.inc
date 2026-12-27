@@ -536,7 +536,7 @@ _spell_info_y:
 
 _new_spell_mp:		; spells $3E-$51
 		.BYTE	$C3,$C6,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
-		.BYTE	$03,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
+		.BYTE	$83,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
 		LDA		byte_49
@@ -564,6 +564,18 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_spin:
+		CMP		#$46		; Pebbles: every enemy, 1-3 weak hits each
+		BNE		.fx_not_pebbles
+		JSR		_sweep_all
+		LDA		#$FB
+		STA		byte_49
+		JSR		_roll_hits
+		LDA		#$FF
+		CLC
+		RTS
+.fx_not_pebbles:
+		CMP		#$48		; Slap: an attack on an ally, which
+		BEQ		.fx_melee	; _powr_guard turns into 1 damage
 		CMP		#$3E		; Mercurial: an ordinary attack, taken
 		BEQ		.fx_melee	; first (_turn_priority)
 		CMP		#$3F		; FireSlsh
@@ -619,6 +631,8 @@ _strike_mode:
 		BEQ		.md_ret
 		CMP		#$FC
 		BEQ		.md_ret
+		CMP		#$FB
+		BEQ		.md_ret
 		CMP		#$FD
 		BEQ		.md_ret
 .md_none:
@@ -665,6 +679,10 @@ _slot_info:
 
 ; Aim the attacker (byte_51) at slot Y's group and force slot Y.
 _aim:
+		LDX		byte_51		; Pebbles asks for no target, so make
+		LDA		byte_54C,X	; sure this is aimed at the enemy side
+		ORA		#$80
+		STA		byte_54C,X
 		TYA				; tagged, so that save RAM which was
 		ORA		#$A0		; never written cannot force a target
 		STA		S_FORCE
@@ -878,6 +896,12 @@ _atk_next:
 		JSR		_aim
 		JMP		.an_go
 .an_sweep:
+		CMP		#$FB
+		BNE		.an_wide
+		JSR		_next_pebble
+		BCS		.an_go
+		BCC		.an_stop
+.an_wide:
 		PHA
 		LDA		#4		; any group
 		STA		S_TMP
@@ -912,6 +936,30 @@ _atk_next:
 		CLC
 		RTS
 
+; Pebbles: aim at the next hit's target. Carry clear: none left.
+_next_pebble:
+		DEC		S_MASK		; hits left on this enemy
+		BEQ		.np_foe
+		LDY		S_POS
+		JSR		_slot_info
+		BCC		.np_foe		; it died early
+		LDY		S_POS
+		JSR		_aim
+		SEC
+		RTS
+.np_foe:
+		LDY		S_POS
+		INY
+		LDA		#4		; any group
+		JSR		_from_slot
+		BCC		.np_done
+		STY		S_POS
+		JSR		_aim
+		JSR		_roll_hits
+		SEC
+.np_done:
+		RTS
+
 ; A critical hit, in place of word_4 += 1.
 _crit_mark:
 		INC		word_4
@@ -939,6 +987,8 @@ _falloff:
 		CMP		#$40
 		BEQ		.fo_done
 		CMP		#$FC		; SpinKick has its own fraction
+		BEQ		.fo_done
+		CMP		#$FB		; and so has Pebbles
 		BEQ		.fo_done
 		LDA		word_4
 		ORA		word_4+1
@@ -1196,6 +1246,14 @@ _powr_enemy:
 		AND		#$20
 		RTS
 _powr_guard:
+		LDA		byte_575
+		AND		#$40
+		BEQ		.pg_not_slap
+		LDA		byte_49
+		CMP		#$48
+		BNE		.pg_not_slap
+		JMP		_slap
+.pg_not_slap:
 		LDA		word_6
 		AND		#3
 _powr_check:				; turn slots with byte_540 below $80 are party
@@ -1254,6 +1312,10 @@ _skill_damage:
 		BEQ		_half_again
 		CMP		#$FC
 		BEQ		.kd_spin
+		CMP		#$FB
+		BNE		.kd_not_pebbles
+		JMP		_fifth
+.kd_not_pebbles:
 		CMP		#$3F
 		BNE		.kd_done
 		JMP		_fire_damage
@@ -1468,6 +1530,92 @@ _turn_priority:
 		TXS
 		LDX		#0
 		STX		byte_52
+		RTS
+
+; S_MASK = 1 to 3, the hits Pebbles lands on the next enemy
+_roll_hits:
+		JSR		_battle_rand
+		SEC
+.rh_mod:
+		SBC		#3
+		BCS		.rh_mod
+		ADC		#4
+		STA		S_MASK
+		RTS
+
+; word_4 / 5, but never down to nothing: Pebbles' 20%
+_fifth:
+		LDA		word_4
+		ORA		word_4+1
+		BEQ		.ff_done
+		LDA		#0
+		STA		S_TMP
+		STA		S_TMP+1
+.ff_loop:
+		LDA		word_4
+		SEC
+		SBC		#5
+		TAX
+		LDA		word_4+1
+		SBC		#0
+		BCC		.ff_quot
+		STA		word_4+1
+		STX		word_4
+		INC		S_TMP
+		BNE		.ff_loop
+		INC		S_TMP+1
+		BNE		.ff_loop
+.ff_quot:
+		LDA		S_TMP
+		STA		word_4
+		LDA		S_TMP+1
+		STA		word_4+1
+		ORA		word_4
+		BNE		.ff_done
+		INC		word_4
+.ff_done:
+		RTS
+
+; Slap lands on party member word_6 & 3: 1 damage (parrying or not), and confusion, sleep,
+; Surround and numbness end. Someone who had no action this turn still has
+; none (command $70), as with the numbness spell. Returns A = the member.
+_slap:
+		LDA		#1
+		STA		word_4
+		LDA		#0
+		STA		word_4+1
+		LDA		word_6
+		AND		#3
+		ASL
+		TAX			; X = member * 2
+		LDA		byte_73D,X
+		AND		#$50		; confused or numb
+		STA		S_TMP
+		LDA		byte_73D,X
+		AND		#$AF
+		STA		byte_73D,X
+		LDA		byte_73C,X
+		AND		#$EC		; Surround and the sleep counter
+		STA		byte_73C,X
+		TXA
+		LSR
+		TAX			; X = member
+		LDA		byte_6A9B,X
+		AND		#$20		; parrying: bank 4 halves the damage,
+		BEQ		.sl_bare
+		INC		word_4		; so give it 2 to halve
+.sl_bare:
+		LDA		byte_6A9B,X
+		AND		#8		; asleep
+		ORA		S_TMP
+		BEQ		.sl_done
+		LDA		#$70
+		STA		byte_54C,X
+		LDA		byte_6A9B,X
+		AND		#$F7
+		STA		byte_6A9B,X
+.sl_done:
+		TXA
 		RTS
 
 ; byte_575 bit 7: Poison Needle. Bit 6 with byte_49 = $4B: Assassin.
