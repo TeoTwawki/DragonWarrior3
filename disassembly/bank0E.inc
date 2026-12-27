@@ -1747,9 +1747,9 @@ loc_1589D2:				; CODE XREF: sub_15881A+1A8-j
 loc_1589D5:				; CODE XREF: sub_15881A+19F-j
 		JMP		sub_158B52	; code used at 8000
 byte_1589D8:
-		; Th
+		; Th (the ordinary letters)
 		.ROM	$389E8, 16
-		.BYTE	$50,$51
+		.BYTE	$38,$12
 					; DATA XREF: sub_15881A+1AD-r
 					; sub_15881A+1B3-r
 					; data used at 8000
