@@ -8020,9 +8020,8 @@ sub_6AFB3:				; CODE XREF: sub_6AF6D+7-p sub_6AF7B+7-p
 					; sub_6AF89+7-p	sub_6AF97+7-p
 					; sub_6AFA5+7-p
 		PHA
-		JSR		sub_1743B8
-		AND		#1
-		ADC		#1
+		LDA		#2		; fixed gain, was random
+		DS		5,$EA
 		JSR		sub_6B2CF
 		PLA
 		CLC
@@ -8040,10 +8039,8 @@ loc_6AFC7:				; CODE XREF: sub_6AFB3+10-j
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6AFD2:				; DATA XREF: BANK4:BE98-o
-		JSR		sub_1743B8
-		AND		#3
-		CLC
-		ADC		#2
+		LDA		#4		; fixed gain, was random
+		DS		6,$EA
 		STA		word_4
 		JSR		sub_6B2B3
 		ASL

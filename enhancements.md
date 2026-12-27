@@ -38,6 +38,8 @@ Item names and mentions of particular people are unchanged.
 
 ### Other
 
+* Seeds always raise their stat by 2 (originally 1 to 3), and Acorns of Life always raise
+  max HP by 4 (originally 2 to 5).
 * Locked doors open when you walk into them, if someone in the party holds a key that fits.
 * The Hero can be given any name at a new game, including Erdrick.
 * The King gives 100 gold at the start instead of 50.
@@ -116,6 +118,7 @@ Item names and mentions of particular people are unchanged.
 
 * Thief equipment.
 * New items.
+* Add Mystic Nuts: the MP mirror of Acorns of Life, always raising max MP by 4.
 * Changes to existing items, which will need new bits or bytes of item data.
 * Items that use the group and all-enemy sweep attacks. The attack code exists, with damage
   falling off by 1/8 per hit, but no item uses it yet.

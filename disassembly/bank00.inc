@@ -6612,9 +6612,8 @@ sub_B1CC:				; CODE XREF: sub_AF46-j
 sub_B1D9:				; CODE XREF: sub_B198+5-p sub_B1A5+5-p
 					; sub_B1B2+5-p sub_B1BF+5-p sub_B1CC+5-p
 		PHA				; code used at a000
-		JSR		sub_1743B8	; code used at a000
-		AND		#1		; code used at a000
-		ADC		#1		; code used at a000
+		LDA		#2		; fixed gain, was random
+		DS		5,$EA
 		JSR		sub_B2AD	; code used at a000
 		PLA				; code used at a000
 		JSR		_add_stat_capped
@@ -6630,10 +6629,8 @@ sub_B1D9:				; CODE XREF: sub_B198+5-p sub_B1A5+5-p
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_B1F6:				; CODE XREF: sub_AF4F-j
-		JSR		sub_1743B8	; code used at a000
-		AND		#3		; code used at a000
-		CLC				; code used at a000
-		ADC		#2		; code used at a000
+		LDA		#4		; fixed gain, was random
+		DS		6,$EA
 		STA		word_4		; code used at a000
 		LDA		byte_45		; code used at a000
 		ASL		; code used at a000
