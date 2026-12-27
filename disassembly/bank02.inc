@@ -3256,8 +3256,9 @@ loc_3A536:				; CODE XREF: _b2_sB+1D7-j
 		.BYTE $70, 7		; ofs 0x0006800a, -> dst _b4_s5
 		JMP		loc_3A3CF
 loc_3A569:				; CODE XREF: _b2_sB+1FF-j
-		LDA		#$78       ; code used at a000
-		JSR		_get_syscall0_data_byte_Y ; code used at a000
+		BRK
+		.BYTE	$12,$CF		; _spell_info_y: skills have their own targets
+		CMP		#0
 		BMI		loc_3A57B	; code used at a000
 		LDX		#0
 		AND		#$40 

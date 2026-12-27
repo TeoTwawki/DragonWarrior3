@@ -28,6 +28,8 @@
 		.WORD	_field_cast_sound	; $18
 		.WORD	_battle_cast_sound	; $19
 		.WORD	_growth_row	; $1A
+		.WORD	_needle_gate	; $1B
+		.WORD	_needle_fail	; $1C
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -519,10 +521,18 @@ _spell_info_y:
 
 _new_spell_mp:		; spells $3E-$51
 		.BYTE	$03,$06,$09,$0C,$04,$08,$10,$20,$02,$01
-		.BYTE	$03,$01,$01,$04,$00,$0F,$00,$84,$00,$00
+		.BYTE	$03,$01,$01,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
 		LDA		byte_49
+		CMP		#$4B		; Assassin
+		BNE		.fx_not_assassin
+		LDA		#$40		; kill roll like the Poison Needle, normal damage
+		STA		byte_575
+		LDA		#$FF
+		CLC
+		RTS
+.fx_not_assassin:
 		CMP		#$3E
 		BCS		.fx_ret			; carry set
 		CMP		#$12
@@ -533,6 +543,27 @@ _spell_effect_index:
 .fx_zero:
 		LDA		#0
 .fx_ret:
+		RTS
+
+; byte_575: bit 7 Poison Needle, bit 6 Assassin. Carry clear = roll to kill.
+_needle_gate:
+		LDA		byte_575
+		AND		#$C0
+		BNE		.ng_roll
+		SEC
+		RTS
+.ng_roll:
+		CLC
+		RTS
+
+_needle_fail:
+		BIT		byte_575
+		BVS		.nf_keep
+		LDA		#1
+		STA		word_4
+		LDA		#0
+		STA		word_4+1
+.nf_keep:
 		RTS
 
 ; level-up: set the "Other" bits this class and level have earned
@@ -733,12 +764,78 @@ _other_field_count:
 		RTS
 
 ; byte_49 = field spell being cast. Carry set = nothing happens (yet).
+; Find: the Echo Flute's two tunes. It echoes if the loaded map still
+; holds a closed chest. Chests are numbered in map order and tested against
+; the opened flags, as _bE_s16 does when a map loads.
+_find:
+		LDA		byte_2F
+		BEQ		.f_none		; overworld
+		BRK
+		.BYTE	$AB,7		; word_6C = last map byte
+		LDA		#<byte_7400
+		STA		word_6E
+		LDA		#>byte_7400
+		STA		word_6E+1
+		LDA		#0
+		STA		word_3C		; chest number
+.f_loop:
+		LDY		#0
+		LDA		(word_6E),Y
+		AND		#$1F
+		TAX
+		LDA		byte_6DE0,X
+		AND		#$F
+		CMP		#3		; chest
+		BNE		.f_skip
+		LDA		word_3C
+		INC		word_3C
+		BRK
+		.BYTE	$17,7		; carry set if opened
+		BCC		.f_found
+.f_skip:
+		LDA		word_6E
+		CMP		word_6C
+		BNE		.f_next
+		LDA		word_6E+1
+		CMP		word_6C+1
+		BEQ		.f_none
+.f_next:
+		INC		word_6E
+		BNE		.f_loop
+		INC		word_6E+1
+		BNE		.f_loop
+.f_found:
+		BRK
+		.BYTE	$1D,$2F		; flute, with echo
+		JMP		.f_wait
+.f_none:
+		BRK
+		.BYTE	$1E,$2F		; flute
+.f_wait:
+		BRK
+		.BYTE	$44,$17		; wait for the tune
+		RTS
+
+
 _field_effect:
 		LDA		byte_49
 		CMP		#$3E
 		BCC		.fe_ok			; original spell
 		CMP		#$4E		; Whistle has its own table entry
 		BEQ		.fe_ok
+		CMP		#$50		; Padfoot = Repel
+		BNE		.fe_other
+		LDA		#$37
+		STA		byte_49
+		BNE		.fe_ok
+.fe_other:
+		CMP		#$51		; Find
+		BNE		.fe_whistle
+		JSR		_find
+		LDA		#$51
+		STA		byte_49
+		BNE		.fe_ok
+.fe_whistle:
 		CMP		#$4F		; NoseHonk = Vivify
 		BNE		.fe_none
 		LDA		#$20

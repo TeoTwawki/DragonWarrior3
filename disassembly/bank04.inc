@@ -3886,7 +3886,10 @@ loc_697AA:				; CODE XREF: sub_6AE6C:loc_6AEEC-j
 		BRK
 		.BYTE	$10,$CF		; _spell_effect_index
 		BCS		_spell_no_effect
-		DS		7,$EA
+		CMP		#$FF			; Assassin: an ordinary attack
+		BNE		.has_effect
+		JMP		sub_695C6
+.has_effect:
 		ASL
 		TAX
 		LDA		off_6BE3A,X	; code used at 8000
@@ -5973,8 +5976,9 @@ loc_6A42E:				; CODE XREF: sub_68B3B+72-j
 		JSR		sub_68F16	; code used at a000
 		BPL		locret_6A3F7	; code used at a000
 		JSR		sub_6B5B7	; code used at a000
-		LDA		byte_575	; code used at a000
-		BPL		loc_6A467	; code used at a000
+		BRK
+		.BYTE	$1B,$CF		; _needle_gate
+		BCS		loc_6A467
 		JSR		sub_6ACBE	; code used at a000
 		CMP		#$20       ; code used at a000
 		BCS		loc_6A45F	; code used at a000
@@ -5989,11 +5993,9 @@ loc_6A42E:				; CODE XREF: sub_68B3B+72-j
 		JSR		sub_6ADB6	; code used at a000
 		JMP		_b4_s5		; code used at a000
 loc_6A45F:				; CODE XREF: sub_6A3F8+51-j
-					; sub_6A3F8+56-j
-		LDA		#1		; code used at a000
-		STA		word_4		; code used at a000
-		LDA		#0		; code used at a000
-		STA		word_4+1	; code used at a000
+		BRK
+		.BYTE	$1C,$CF		; _needle_fail
+		DS		5,$EA
 loc_6A467:				; CODE XREF: sub_6A3F8+4A-j
 		LDA		byte_64		; code used at a000
 		ASL		; code used as ind data	at a000

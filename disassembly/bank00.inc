@@ -4035,6 +4035,7 @@ locret_A0D9:				; CODE XREF: sub_A0BC+3-j
 sub_A0DA:				; DATA XREF: BANK0:A1E4-o
 		LDA		#$FF
 		STA		byte_AD
+_field_done:
 		SEC
 		RTS
 
@@ -4286,10 +4287,11 @@ off_A1D0:
 		.WORD sub_A0F8
 		.WORD sub_A0FC		; data used at a000
 		.WORD sub_whistle
+		.WORD _field_done	; $51 Find
 byte_A1F4:
 		.BYTE $1A,$1B,$1C,$1E,$1F,$20,$21,$36,$34,$35,$37,$38,$39,$3A,$26,$3B
 					; DATA XREF: sub_9E9C:loc_9F77-r
-		.BYTE $3C,$3D,$4E		; data used at a000
+		.BYTE $3C,$3D,$4E,$51
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s61_sram_b0_syscall_shortcuts_load:	; CODE XREF: _b7_s8+28-P
