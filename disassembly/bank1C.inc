@@ -48,6 +48,7 @@
 		.WORD _taunt_redirect	; $2C
 		.WORD _army_weapon	; $2D
 		.WORD _shop_note	; $2E
+		.WORD _battle_or_run	; $2F
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -2255,6 +2256,24 @@ SHOP_TOOLS	EQU	$14		; numbers below this sell weapons
 
 ; A shop counter is being used: byte_6FF = A, and remember it. $07 and $1E
 ; have dialog of their own and are left out.
+; The party's choice before the first command of a round: BATTLE or RUN.
+; byte_51 = the member about to be asked. Returns C set for RUN; B does nothing.
+_battle_or_run:
+		BRK
+		.BYTE	$77,7
+		LDA		#$3F
+		BRK
+		.BYTE	$72,7		; clear the command area
+		LDA		byte_51
+		STA		byte_CE		; whose name heads the window
+		LDA		#$18
+		BRK
+		.BYTE	$72,7		; BATTLE / RUN
+		CMP		#$FF
+		BEQ		_battle_or_run
+		CMP		#1
+		RTS
+
 _shop_note:
 		STA		byte_6FF
 		CMP		#$07

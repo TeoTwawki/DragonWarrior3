@@ -2910,10 +2910,8 @@ byte_159454:
 					; DATA XREF: BANKE:8FB2-o
 		;	ind data used at 8000
 		.ROM	$39464, 37
-byte_159479:
-					; DATA XREF: BANKE:8FB4-o
-		;	ind data used at 8000
-		.ROM	$39489, 32, 18:$2F, 19:$2D
+byte_159479:
+		.BYTE $0E,$02,$92,$81,$40,$21,$22,$A3,$11,$52,$00,$26,$25,$38,$38,$30,$29,$00,$36,$39,$32,$FF,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; BATTLE / RUN, side by side
 byte_159499:
 					; DATA XREF: BANKE:8FB6-o
 		;	ind data used at 8000
