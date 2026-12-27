@@ -7181,7 +7181,7 @@ _get_syscall0_sub_table_banks:
 					; _get_syscall0_bank_ptr_no_prg_change+13-r
 					; _get_syscall0_bank_ptr_no_prg_change+20-r
 		;	data used at e000
-		.ROM	$3E927, 128
+		.ROM	$3E927, 128, 67:$AD, 72:$0D
 _get_syscall1_sub_table_banks:
 					; DATA XREF: _get_syscall1_bank_ptr+C-r
 					; _get_syscall1_bank_ptr+19-r
@@ -7191,7 +7191,7 @@ _get_syscall0_sub_idx:
 					; DATA XREF: _get_syscall0_bank_ptr-r
 					; _get_syscall0_bank_ptr_no_prg_change+7-r
 		;	data used at e000
-		.ROM	$3E9FD, 256
+		.ROM	$3E9FD, 256, 135:$08, 145:$25
 _get_syscall1_sub_idx:
 					; DATA XREF: _get_syscall1_bank_ptr-r
 		;	data used at e000
