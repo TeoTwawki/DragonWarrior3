@@ -7848,8 +7848,10 @@ loc_6AEA2:				; CODE XREF: sub_6AE6C+24-j
 		LDX		#0		; code used at a000
 		LDY		#0		; code used at a000
 loc_6AEA6:				; CODE XREF: sub_6AE6C+46-j
-		LDA		#$90       ; code used at a000
-		JSR		_get_syscall0_data_byte_X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#$80       ; code used at a000
 		BMI		loc_6AEBA	; code used at a000
 loc_6AEAF:				; CODE XREF: sub_6AE6C+51-j
@@ -7878,8 +7880,10 @@ loc_6AED0:				; CODE XREF: sub_6AE6C+5C-j
 loc_6AED7:				; CODE XREF: sub_6AE6C+66-j
 		LDA		byte_6B270,Y	; code used at a000
 		STA		byte_49		; code used at a000
-		LDA		#$90       ; code used at a000
-		JSR		_get_syscall0_data_byte_X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#4		; code used at a000
 		BEQ		loc_6AEEC	; code used at a000
 		TXA				; code used at a000

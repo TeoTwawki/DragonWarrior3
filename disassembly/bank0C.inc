@@ -3738,8 +3738,10 @@ loc_1298A9:				; CODE XREF: sub_129874+29-j
 		LDA		word_4+1
 		AND		#$7F 
 		TAX
-		LDA		#$90 
-		JSR		_get_syscall0_data_byte_X
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#$10
 		BEQ		loc_1298E5
 		BRK

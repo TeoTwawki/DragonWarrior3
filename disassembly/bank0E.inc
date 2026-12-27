@@ -853,8 +853,10 @@ sub_15851F:				; CODE XREF: sub_158409+4C-p
 		PLA				; code used at 8000
 		TAX				; code used at 8000
 		BCC		loc_158550	; code used at 8000
-		LDA		#$90       ; code used at 8000
-		JSR		_get_syscall0_data_byte_X ; code used at 8000
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#8		; code used at 8000
 		BEQ		loc_15854E	; code used at 8000
 		BRK
@@ -930,8 +932,10 @@ sub_15858D:				; CODE XREF: sub_158409+44-p
 		AND		#$7F       ; code used at 8000
 		STA		byte_D2		; code used at 8000
 		TAX				; code used at 8000
-		LDA		#$90       ; code used at 8000
-		JSR		_get_syscall0_data_byte_X ; code used at 8000
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#8		; code used at 8000
 		BNE		loc_1585A5	; code used at 8000
 		CLC				; code used at 8000

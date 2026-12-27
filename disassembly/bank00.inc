@@ -74,11 +74,11 @@ off_8072:
 		.WORD _b0_s3D		; data used at 8000
 		.WORD _b0_s3E		; data used at 8000
 		.WORD _b0_d3F
-		.WORD _b0_d40_weapon_power_list
-		.WORD _b0_d41_equip_list
-		.WORD _b0_d42_effects_list ; data used at 8000
+		.WORD	  0		; _b0_d40_weapon_power_list moved to bank $1D
+		.WORD	  0		; _b0_d41_equip_list moved to bank $1D
+		.WORD	  0		; _b0_d42_effects_list moved to bank $1D
 		.WORD _b0_d43_enemies_lib ; data used at 8000
-		.WORD _b0_d44		; data used at 8000
+		.WORD	  0		; _b0_d44 moved to bank $1D
 		.WORD _b0_s45		; data used at 8000
 		.WORD _b0_s46		; data used at 8000
 		.WORD _b0_s47		; data used at 8000
@@ -1526,43 +1526,6 @@ byte_90F3:
 		.BYTE $14,$28,$37,$46,$64,$78,$8C,$96,$A5,$AF,$D7,$E2,$F1,$40,$80,$B1,	1 ; ind	data used at 8000
 		.BYTE $12,$32,$3F,$44,$67,$71,$84,$9D,$B0,$BF,$DD,$E2,$F1,$40,$10,$B4,	2
 		.BYTE  $A,$14,$26,$30,$76,$76,$80,$8A,$9C,$A6,$EC,$F6,$FF,$40,	0,$93,	1
-_b0_d40_weapon_power_list:
-		.BYTE	$FF,$FD,$FD,$FF,$FD,$F1,$79, $A,  2,$40,$B9,$10,$FD,$11,$11,$10
-					; DATA XREF: BANK0:8080-o _b0_s5E+2-r
-		.BYTE  $E,$11, $E,$11,$11, $E,$B0,$3D,$29,$10,$11, $A,	1,$19,$11, $C ;	data used at 8000
-		.BYTE $FF,$C8,$3D,$80,$31,$11,$1D,$FF,	1,$20,$FF,$48, $C,$11,	2,$3D
-		.BYTE $BF,$FF,$FF,$3D,$11,$11,$11, $E,$BD,$31,$11,  1,$11,$3D,$1D,$BF
-		.BYTE $1D,$AE,$11,$A0,$FF,$BF,$11,  1,$FF,$FF,$40,$FF,$FF,$FF,$FF
-_b0_d41_equip_list:
-		.BYTE $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$11,$11,$FF
-					; DATA XREF: BANK0:8082-o
-					; _b0_s5F:loc_97B7-r
-		.BYTE  $E,$FF, $E,$FF,$FF,$FF,$FF,$FF,$20,$FF,$11,$FF,	1,$19,$FF, $C ;	data used at 8000
-		.BYTE	1,$FF,$FF,$40,$FF,  4, $E, $F
-_b0_d42_effects_list:
-		.BYTE   0,	 1,  2,	 2,  1,	 2,  2,$E2,  1,	 1,  1,	 2,  1,$E3,$E3,	 2
-					; DATA XREF: BANK0:8084-o _b0_s5C+16-r
-					; _b0_s5D+81-r _b0_s5D+B9-r
-					; _b0_s5D+149-r	sub_AD31+39-r
-					; sub_ADF4+7-r
-		.BYTE $F3,$14,$83, $B, $B,  2,$F0,  2,	3,  2,$A2,$E2,$F3,$E3,	3,$E2 ;	ind data used at 8000
-		.BYTE	1,  1,	1,  2,	2,  2,	2,  2,$10,  2,	1,  2,	2, $B,	2,  1
-		.BYTE	1,  3,$10,  2,$10,  2,$10,  3,	1,  2,$83,$10,	9,  1,	2,$10
-		.BYTE	2,  0,$18,  1,	8,  1,	2,$90,$90,$82,$83,$90,$14,  2,$82,$B0
-		.BYTE $90,$10,$13,$10,$10,$10,	6,$14,$10,$10,$10,$90,$14,$10,$13,$85
-		.BYTE $85,$85,$85,$85,$86,$C4,$C4,$E5,$84,$C4,$81,$14,$C5,  1,$10,$10
-		.BYTE $F0,$A1,$B0,$E6,$E4,$90,$14,$14,$14,$14,$14,$14,$14
-_b0_d44:
-		.BYTE	5,  3,	1,  2,$4B,$19, $F, $F,	1,$4D,$20,$25,$37,$41, $F,  5
-					; DATA XREF: BANK0:8088-o _b0_s5D+7C-r
-					; sub_AE12:loc_AE24-r
-		.BYTE	0,$80,	7,$2D,	5,$19,	0,$62,$19,$41,$4B,$19,$23,  1, $F,$1B ;	ind data used at 8000
-		.BYTE	1,  8, $F, $D, $B,$18,$3A,$1D,	0,  7,$23,  8,$2C,  7,$7D,$30
-		.BYTE	7,$4E,	0,  3,	0,$62,	0,  3,	9,  7, $F,  0,	1,$12,$58,  0
-		.BYTE  $A,  8,	0,$10,	2,  8,$23,$80,$80,$81,$8F,$80,$80,  0,$99,$80
-		.BYTE	0,$80,$80,$80,$80,  0,$83,$80,$80,$80,$80,$80,$80,$80,$1E,$98
-		.BYTE $88,$8C,$86,$90,$82,$88,$8A,$82,$99,$85,$81,$80,$83,$82,$80,$80
-		.BYTE $80,$81,	0,  5,$23,  0,$80,$80,	0,  0,	0,  0,	0
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s2:					; DATA XREF: BANK0:8004-o
@@ -2385,65 +2348,17 @@ locret_976F:				; CODE XREF: _b0_s63+C-j _b0_s63+13-j
 		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b0_s5E:				; CODE XREF: _b2_sB+29E-P
-					; sub_142135+7B-P sub_15851F+13-P
-					; DATA XREF: BANK0:80BC-o
-		LDX		byte_CF		; code used at 8000
-		LDA		_b0_d40_weapon_power_list,X ; code used	at 8000
-		STA		word_4+1	; code used at 8000
-		LDA		byte_CF		; code used at 8000
-		CMP		#$4C       ; code used at 8000
-		BCS		loc_978E	; code used at 8000
-loc_977D:				; CODE XREF: _b0_s5F+17-j
-		JSR		_b0_s2C		; code used at 8000
-		LDA		#0		; code used at 8000
-		LDX		word_4		; code used at 8000
-		INX				; code used at 8000
-		SEC				; code used at 8000
-loc_9786:				; CODE XREF: _b0_s5E+18-j
-		ROL		; code used at 8000
-		DEX				; code used at 8000
-		BNE		loc_9786	; code used at 8000
-		AND		word_4+1	; code used at 8000
-		BNE		loc_9790	; code used at 8000
-loc_978E:				; CODE XREF: _b0_s5E+B-j _b0_s5E+29-j
-					; _b0_s5E+2D-j _b0_s5E+31-j
-		CLC				; code used at 8000
-		RTS				; code used at 8000
-loc_9790:				; CODE XREF: _b0_s5E+1C-j
-		JSR		_b0_s2F		; code used at 8000
-		BNE		loc_97A3	; code used at 8000
-		LDA		byte_CF		; code used at 8000
-		CMP		#$16		; code used at 8000
-		BEQ		loc_978E	; code used at 8000
-		CMP		#$31       ; code used at 8000
-		BEQ		loc_978E	; code used at 8000
-		CMP		#$32       ; code used at 8000
-		BEQ		loc_978E	; code used at 8000
-loc_97A3:				; CODE XREF: _b0_s5E+23-j _b0_s5F+4-j
-					; _b0_s5F+C-j
-		SEC				; code used at 8000
-		RTS				; code used at 8000
+_b0_s5E:				; can byte_CE equip item byte_CF?
+		JSR		_b0_s2C
+		BRK
+		.BYTE 4,$DF		; _it_can_equip
+		RTS
 
-; =============== S U B	R O U T	I N E =======================================
-_b0_s5F:				; CODE XREF: sub_ADAC:loc_ADC6-p
-					; _b2_sB:loc_3A5F4-P
-					; sub_142135:loc_142293-P
-					; DATA XREF: BANK0:80BE-o
-		LDX		byte_CF		; code used at 8000
-		CPX		#$4F       ; code used at 8000
-		BCS		loc_97A3	; code used at 8000
-		CPX		#$20       ; code used at 8000
-		BCC		loc_97B7	; code used at 8000
-		CPX		#$47       ; code used at 8000
-		BCC		loc_97A3	; code used at 8000
-		TXA				; code used at 8000
-		SBC		#$27       ; code used at 8000
-		TAX				; code used at 8000
-loc_97B7:				; CODE XREF: _b0_s5F+8-j
-		LDA		_b0_d41_equip_list,X ; code used at 8000
-		STA		word_4+1	; code used at 8000
-		JMP		loc_977D	; code used at 8000
+_b0_s5F:				; can byte_CE use item byte_CF?
+		JSR		_b0_s2C
+		BRK
+		.BYTE 5,$DF		; _it_can_use
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s28:				; CODE XREF: sub_A07D+E-p _b0_s5D+23-p
@@ -2650,7 +2565,8 @@ loc_98B0:				; CODE XREF: _b0_s5C+23-j
 		BEQ		loc_98C5
 		AND		#$7F 
 		TAY
-		LDA		_b0_d42_effects_list,Y
+		BRK
+		.BYTE 2,$DF		; flags,Y
 		AND		#8
 		BNE		loc_98CF
 loc_98C5:				; CODE XREF: _b0_s5C+D-j _b0_s5C+11-j
@@ -3303,43 +3219,10 @@ sub_9C55:				; CODE XREF: _b0_s19+2-p _b0_s1A+41-p
 		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
-_b0_s60:				; CODE XREF: _b0_s1E+19-p sub_96B8+15-p
-					; _b0_s27+1D-p _b0_s63+17-p
-					; sub_AD31+4E-p	_b2_sB+299-P
-					; DATA XREF: BANK0:80C0-o
-		CMP		#$4A       ; code used as ind data at 8000
-		BEQ		loc_9C6C	; code used as ind data	at 8000
-		CMP		#0		; code used as ind data	at 8000
-		BCC		loc_9C6F	; code used as ind data	at 8000
-		CMP		#$20       ; code used as ind data at 8000
-		BCS		loc_9C6F	; code used as ind data	at 8000
-loc_9C6C:				; CODE XREF: _b0_s60+2-j
-		LDA		#0		; code used at 8000
-		RTS				; code used as ind data	at 8000
-loc_9C6F:				; CODE XREF: _b0_s60+6-j _b0_s60+A-j
-		CMP		#$20       ; code used as ind data at 8000
-		BCC		loc_9C7A	; code used as ind data	at 8000
-		CMP		#$38       ; code used as ind data at 8000
-		BCS		loc_9C7A	; code used as ind data	at 8000
-		LDA		#1		; code used as ind data	at 8000
-		RTS				; code used as ind data	at 8000
-loc_9C7A:				; CODE XREF: _b0_s60+11-j _b0_s60+15-j
-		CMP		#$38       ; code used at 8000
-		BCC		loc_9C85	; code used as ind data	at 8000
-		CMP		#$3F       ; code used as ind data at 8000
-		BCS		loc_9C85	; code used as ind data	at 8000
-		LDA		#2		; code used at 8000
-		RTS				; code used as ind data	at 8000
-loc_9C85:				; CODE XREF: _b0_s60+1C-j _b0_s60+20-j
-		CMP		#$3F       ; code used at 8000
-		BCC		loc_9C90	; code used at 8000
-		CMP		#$47       ; code used at 8000
-		BCS		loc_9C90	; code used at 8000
-		LDA		#3		; code used at 8000
-		RTS				; code used at 8000
-loc_9C90:				; CODE XREF: _b0_s60+27-j _b0_s60+2B-j
-		LDA		#5		; code used at 8000
-		RTS				; code used at 8000
+_b0_s60:				; A = item id -> A = type
+		BRK
+		.BYTE 3,$DF		; _it_type
+		RTS
 off_9C93:
 		.WORD _b0_d58		; DATA XREF: sub_99CF+9D-r sub_99CF+A2-r
 					; data used at 8000
@@ -5433,9 +5316,11 @@ loc_AB65:				; CODE XREF: _b0_s5D+6E-j
 		CMP		#$77       ; code used at a000
 		BCS		loc_AB8B	; code used at a000
 		TAX				; code used at a000
-		LDA		_b0_d44,X	; code used at a000
+		BRK
+		.BYTE 1,$DF		; price,X
 		BPL		loc_ABDD	; code used at a000
-		LDA		_b0_d42_effects_list,X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
 		AND		#$40       ; code used at a000
 		BEQ		loc_AB8B	; code used at a000
 		CPX		#$67       ; code used at a000
@@ -5470,7 +5355,8 @@ loc_AB8B:				; CODE XREF: _b0_s5D+79-j _b0_s5D+86-j
 		PLA				; code used at a000
 		STA		byte_45		; code used at a000
 		BCC		loc_ABE0	; code used at a000
-		LDA		_b0_d42_effects_list,X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
 		AND		#4		; code used at a000
 		BEQ		loc_ABCF	; code used at a000
 		CPX		#$68       ; code used at a000
@@ -5549,7 +5435,8 @@ loc_AC2E:				; CODE XREF: _b0_s5D+68-j
 		LDA		byte_48		; code used at a000
 		AND		#$7F       ; code used at a000
 		TAX				; code used at a000
-		LDA		_b0_d42_effects_list,X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
 		AND		#$10		; code used at a000
 		BEQ		loc_AC48	; code used at a000
 		BRK
@@ -5779,7 +5666,8 @@ loc_AD62:				; CODE XREF: sub_AD31+29-j
 		LDA		byte_48
 		AND		#$7F 
 		TAX
-		LDA		_b0_d42_effects_list,X
+		BRK
+		.BYTE 0,$DF		; flags,X
 		PHA
 		AND		#$10
 		BEQ		loc_AD7B
@@ -5877,7 +5765,8 @@ sub_ADF4:				; CODE XREF: _b0_s5D:loc_ABE7-p
 		BPL		loc_ADEA	; code used at a000
 		AND		#$7F       ; code used at a000
 		TAX				; code used at a000
-		LDA		_b0_d42_effects_list,X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
 		AND		#8		; code used at a000
 		BEQ		loc_ADEA	; code used at a000
 		STX		byte_D2
@@ -5904,7 +5793,8 @@ loc_AE1D:				; CODE XREF: sub_AE12+6-j
 		AND		#$7F       ; code used at a000
 		TAX				; code used at a000
 loc_AE24:				; CODE XREF: sub_AE12+1B-j
-		LDA		_b0_d44,X	; code used at a000
+		BRK
+		.BYTE 1,$DF		; price,X
 		BPL		loc_AE2C	; code used at a000
 		INY				; code used at a000
 		INY				; code used at a000
