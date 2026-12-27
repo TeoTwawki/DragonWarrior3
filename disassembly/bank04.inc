@@ -3629,7 +3629,10 @@ loc_695DE:				; CODE XREF: sub_695C6+C-j
 		BEQ		locret_69603
 		JSR		_b4_sA
 loc_69600:				; CODE XREF: sub_695C6+21-j
-		JSR		sub_69604	; code used at 8000
+		JSR		sub_69604
+		BRK
+		.BYTE	$21,$CF		; _atk_next: carry = strike again
+		BCS		sub_695C6
 locret_69603:				; CODE XREF: sub_695C6+31-j
 					; sub_695C6+35-j
 		RTS				; code used at 8000
@@ -3742,9 +3745,8 @@ loc_696B6:				; CODE XREF: sub_69604+66-j
 		.BYTE $10, $F7		; _syscall0F
 		JSR		_sram_bank0_sub17 ; code used at 8000
 		JSR		sub_6ADA4	; code used at 8000
-		LDX		#word_4		; code used at 8000
-		LDA		#1		; code used at 8000
-		JSR		_add8_to_16	; code used at 8000
+		BRK
+		.BYTE	$22,$CF		; _crit_mark: word_4 += 1
 loc_696C9:				; CODE XREF: sub_69604+5F-j
 					; sub_69604+B0-j
 		LDA		byte_575	; code used as ind data	at 8000
@@ -5776,7 +5778,6 @@ loc_6A345:				; CODE XREF: sub_6A337+5-j
 		BEQ		loc_6A358	; code used at a000
 		BRK
 		.BYTE	$1E,$CF		; _sand_resist: LDA byte_59 / CMP #$FF
-		DS		1,$EA
 		BEQ		loc_6A356	; code used at a000
 		JSR		sub_6ACBE	; code used at a000
 		CMP		byte_59		; code used at a000
@@ -5874,7 +5875,6 @@ sub_6A3B1:				; CODE XREF: sub_6934C+1B-j
 					; sub_6AF34+18-j sub_6B008+11-j
 		BRK
 		.BYTE	$1D,$CF		; _sand_mask: STA byte_47 / LDY #0
-		DS		1,$EA
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6A3B5:				; CODE XREF: sub_6A3CB+5-j
@@ -5997,7 +5997,6 @@ loc_6A42E:				; CODE XREF: sub_68B3B+72-j
 loc_6A45F:				; CODE XREF: sub_6A3F8+51-j
 		BRK
 		.BYTE	$1C,$CF		; _needle_fail
-		DS		5,$EA
 loc_6A467:				; CODE XREF: sub_6A3F8+4A-j
 		LDA		byte_64		; code used at a000
 		ASL		; code used as ind data	at a000
@@ -7208,7 +7207,8 @@ loc_6AB02:				; CODE XREF: sub_6AABA+2C-j
 		INY				; code used at a000
 		DEC		byte_47		; code used as ind data	at a000
 		BNE		loc_6AAE3	; code used at a000
-		LDX		#0		; code used at a000
+		BRK
+		.BYTE	$1F,$CF		; _atk_filter; returns X = 0
 loc_6AB09:				; CODE XREF: sub_6AABA+59-j
 		LDA		byte_677,X	; code used at a000
 		CMP		#$FF		; code used at a000
@@ -7218,8 +7218,9 @@ loc_6AB09:				; CODE XREF: sub_6AABA+59-j
 		BNE		loc_6AB09	; code used at a000
 loc_6AB15:				; CODE XREF: sub_6AABA+1E-j
 					; sub_6AABA+106-j
-		LDA		#$FF		; code used at a000
-		STA		word_6		; code used at a000
+		BRK
+		.BYTE	$20,$CF		; _atk_retry
+		BCS		loc_6AAD0
 		RTS				; code used at a000
 loc_6AB1A:				; CODE XREF: sub_6AABA+54-j
 		LDA		#0		; code used at a000
