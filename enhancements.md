@@ -40,6 +40,7 @@ Item names and mentions of particular people are unchanged.
 
 * Seeds always raise their stat by 2 (originally 1 to 3), and Acorns of Life always raise
   max HP by 4 (originally 2 to 5).
+* Seed and Acorn gains are stored separately from base stats and are kept through class changes.
 * Locked doors open when you walk into them, if someone in the party holds a key that fits.
 * The Hero can be given any name at a new game, including Erdrick.
 * The King gives 100 gold at the start instead of 50.
