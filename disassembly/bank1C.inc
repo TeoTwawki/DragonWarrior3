@@ -44,6 +44,7 @@
 		.WORD _powr_enemy	; $28
 		.WORD _crit_force	; $29
 		.WORD _crit_class	; $2A
+		.WORD _turn_priority	; $2B
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -534,7 +535,7 @@ _spell_info_y:
 		RTS
 
 _new_spell_mp:		; spells $3E-$51
-		.BYTE	$03,$C6,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
+		.BYTE	$C3,$C6,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
 		.BYTE	$03,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
@@ -563,6 +564,8 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_spin:
+		CMP		#$3E		; Mercurial: an ordinary attack, taken
+		BEQ		.fx_melee	; first (_turn_priority)
 		CMP		#$3F		; FireSlsh
 		BEQ		.fx_melee
 		CMP		#$41		; MetalSlsh, HawkeClaw, PowrPunch and
@@ -1375,6 +1378,97 @@ _fire_damage:
 		RTS
 _fire_eighths:
 		.BYTE	10,8,6,5
+
+; Runs once a round, after the commands are chosen and Ironize has been moved
+; to the front. byte_540 bits 3-6 are each actor's place in the turn order.
+; Party members using Mercurial move ahead of everyone but Ironize, and
+; everyone else keeps their order. Returns X = 0 and clears byte_52.
+_turn_priority:
+		LDX		#11
+.tp_key:				; push a sort key for each actor:
+		LDA		byte_540,X	; class * 16 + current place
+		AND		#$78
+		LSR
+		LSR
+		LSR
+		ORA		#$20		; everyone else
+		CPX		#4
+		BCS		.tp_push	; enemy
+		PHA
+		LDA		byte_54C,X
+		AND		#$70
+		CMP		#$10		; using a skill
+		BNE		.tp_keep
+		LDA		byte_558,X
+		CMP		#$3E		; Mercurial
+		BEQ		.tp_merc
+		CMP		#$2A		; Ironize, if it holds first place
+		BNE		.tp_keep
+		PLA
+		CMP		#$20
+		BNE		.tp_push
+		LDA		#0
+		BEQ		.tp_push
+.tp_merc:
+		PLA
+		AND		#$1F
+		ORA		#$10		; class 1
+		BNE		.tp_push
+.tp_keep:
+		PLA
+.tp_push:
+		PHA
+		DEX
+		BPL		.tp_key
+		TSX				; key of actor n is at $101+X+n
+		LDY		#11
+.tp_place:				; new place = number of smaller keys
+		TYA
+		PHA
+		LDA		#0
+		STA		S_TMP		; count
+		STY		S_TMP+1
+		TXA
+		CLC
+		ADC		S_TMP+1
+		TAY
+		LDA		$101,Y		; this actor's key
+		STA		S_TMP+1
+		LDY		#12
+.tp_count:
+		LDA		$101,X
+		CMP		S_TMP+1
+		BCS		.tp_next
+		INC		S_TMP
+.tp_next:
+		INX
+		DEY
+		BNE		.tp_count
+		TXA
+		SEC
+		SBC		#12
+		TAX
+		PLA
+		TAY
+		LDA		S_TMP
+		ASL
+		ASL
+		ASL
+		STA		S_TMP
+		LDA		byte_540,Y
+		AND		#$87
+		ORA		S_TMP
+		STA		byte_540,Y
+		DEY
+		BPL		.tp_place
+		TXA
+		CLC
+		ADC		#12
+		TAX
+		TXS
+		LDX		#0
+		STX		byte_52
+		RTS
 
 ; byte_575 bit 7: Poison Needle. Bit 6 with byte_49 = $4B: Assassin.
 ; _needle_gate: carry clear = roll to kill. Also applies sweep falloff, since
