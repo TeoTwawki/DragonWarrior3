@@ -1998,8 +1998,10 @@ loc_20B87:				; CODE XREF: _b1_sD+143-j _b1_sD+17B-j
 		AND		#$7F 
 		STA		byte_D3
 		TAX
-		LDA		#$90 
-		JSR		_get_syscall0_data_byte_X
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#$10
 		BNE		loc_20B75
 		JSR		_sram_bank0_sub2A

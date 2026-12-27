@@ -1879,15 +1879,19 @@ _bD_s12:				; CODE XREF: sub_AD31+5C-P
 					; sub_142923+CB-p sub_142923+1F5-p
 					; sub_15881A+CC-P
 					; DATA XREF: BANKD:8024-o
-		LDA		#$92       ; code used at 8000
-		JSR		_get_syscall0_data_byte_X ; code used at 8000
+		BRK
+		.BYTE 1,$DF		; price,X
+		NOP
+		NOP
 		AND		#$7F       ; code used at 8000
 		STA		byte_C0		; code used at 8000
 		LDA		#0		; code used at 8000
 		STA		byte_C1		; code used at 8000
 		STA		byte_C2		; code used at 8000
-		LDA		#$90       ; code used at 8000
-		JSR		_get_syscall0_data_byte_X ; code used at 8000
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#3		; code used at 8000
 		TAX				; code used at 8000
 loc_141F3B:				; CODE XREF: _bD_s12+1D-j
@@ -2592,8 +2596,10 @@ loc_142303:				; CODE XREF: sub_1422E1+12-j
 		CMP		#$5E       ; code used at a000
 		BEQ		loc_142333	; code used at a000
 		TAX				; code used at a000
-		LDA		#$90       ; code used at a000
-		JSR		_get_syscall0_data_byte_X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#$10		; code used at a000
 		BEQ		loc_14233A	; code used at a000
 loc_14232D:				; CODE XREF: sub_1422E1+57-j
@@ -2654,8 +2660,10 @@ loc_142377:				; CODE XREF: sub_1422E1+8E-j
 		AND		#$80       ; code used at a000
 		BEQ		loc_1423AA	; code used at a000
 		LDX		byte_C5		; code used at a000
-		LDA		#$90       ; code used at a000
-		JSR		_get_syscall0_data_byte_X ; code used at a000
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#8		; code used at a000
 		BEQ		loc_1423AA	; code used at a000
 		BRK
@@ -3617,8 +3625,10 @@ loc_142A1B:				; CODE XREF: sub_142923+F0-j
 		BPL		loc_142A41
 		AND		#$7F 
 		TAX
-		LDA		#$90 
-		JSR		_get_syscall0_data_byte_X
+		BRK
+		.BYTE 0,$DF		; flags,X
+		NOP
+		NOP
 		AND		#8
 		BEQ		loc_142A41
 		BRK

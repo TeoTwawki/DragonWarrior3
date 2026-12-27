@@ -47,6 +47,8 @@ Item names and mentions of particular people are unchanged.
 * If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
 * Save RAM is expanded to 32K (NES 2.0 header, SXROM).
   Saves from the original game or from earlier builds are not supported.
+* Item properties and names are stored in their own ROM bank, with room for 254 items
+  and a type mask on each in place of fixed ID ranges.
 * The build is made from source and outputs a ROM plus BPS and IPS patches.
   The original ROM is only read.
 
@@ -126,3 +128,5 @@ Item names and mentions of particular people are unchanged.
 * Give whips the group sweep and boomerangs the all-enemy sweep, including existing whips,
   once the new whips and boomerangs are chosen.
 * Decide on a limit for Cleave repeats.
+* Let chests hold any item ID: byte values 0x7F and up currently mean gold or a special result,
+  so add a 193-bit "holds an item" map, along with full-byte item IDs.

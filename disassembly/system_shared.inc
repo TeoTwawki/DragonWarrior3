@@ -2702,14 +2702,9 @@ sub_174D39:				; CODE XREF: sub_174D1B+8-j
 sub_174D3F:				; CODE XREF: _b0_s16:loc_94FD-P
 					; _b0_s16:loc_9516-P _b0_s18+19-P
 					; _b0_s18+2A-P _b0_s18+3B-P
-		LDA		#9		; code used at c000
-		JSR		_mmc1_prg_set	; code used at c000
-		LDA		byte_E3990,Y	; code used at c000
-		PHA				; code used at c000
-		LDA		#0		; code used at c000
-		JSR		_mmc1_prg_set	; code used at c000
-		PLA				; code used at c000
-		RTS				; code used at c000
+		BRK
+		.BYTE 6,$DF		; _it_power_y
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_174D4F:				; CODE XREF: _b5_s5+3-P	_b6_s1B+1D-P

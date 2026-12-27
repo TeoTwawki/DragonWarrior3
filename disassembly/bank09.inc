@@ -10,10 +10,6 @@ _chr_terrain_bg_data1:
 					; DATA XREF: sub_176305+B6-o
 					; sub_176305+BA-o
 		.ROM	$241C0, 14304
-byte_E3990:
-					; DATA XREF: sub_174D3F+5-r
-		;	data used at a000
-		.ROM	$279A0, 71
 _unused_16:
 		.BYTE $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
