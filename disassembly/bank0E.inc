@@ -6155,6 +6155,31 @@ sub_15AE80:				; CODE XREF: sub_15AC41:loc_15ACB3-j
 ; As _get_msg_ptr, except that Sand, which runs Surround's code, prints its
 ; own line in place of message $02F. The text lives in this bank.
 _msg_ptr_skill:
+		CMP		#$01		; "attacks!"
+		BNE		.mp_not_attack
+		CPX		#0
+		BNE		.mp_normal
+		LDY		byte_51		; the party's Call-Army strikes
+		CPY		#4
+		BCS		.mp_normal
+		LDY		byte_49
+		CPY		#$FA
+		BNE		.mp_normal
+		PHA
+		LDA		byte_575
+		AND		#$40
+		TAY
+		PLA
+		CPY		#0
+		BEQ		.mp_normal
+		LDY		#<_msg_army
+		STY		word_72
+		LDY		#>_msg_army
+		STY		word_72+1
+		LDY		#$E
+		STY		word_7C
+		RTS
+.mp_not_attack:
 		CMP		#$2F		; "surrounded by a cloud of mirages"
 		BNE		.mp_normal
 		CPX		#0
@@ -6174,6 +6199,10 @@ _msg_ptr_skill:
 		RTS
 .mp_normal:
 		JMP		_get_msg_ptr
+
+_msg_army:	; "<name>'s mercenaries attack!"
+		.BYTE	$F5,$68,$1D,$60,$17,$0F,$1C,$0D,$0F,$18,$0B,$1C,$13,$0F,$1D
+		.BYTE	$60,$0B,$1E,$1E,$0B,$0D,$15,$70,$EE
 
 _msg_sand:	; "<name><-N> gets sand in its eyes!"
 		.ROM	$40EDB, 8

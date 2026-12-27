@@ -3619,7 +3619,8 @@ sub_695C6:				; CODE XREF: sub_6B0C1+17-j
 		LDA		word_4+1	; code used at 8000
 		STA		byte_6AAC,X	; code used at 8000
 loc_695DE:				; CODE XREF: sub_695C6+C-j
-		JSR		_sram_bank0_sub1E ; code used at 8000
+		BRK
+		.BYTE	$2D,$CF		; _army_weapon: the equipped items
 		LDA		word_4		; code used at 8000
 		AND		#$7F       ; code used at 8000
 		CMP		#$18		; code used at 8000
@@ -8228,7 +8229,8 @@ sub_6B0DB:				; CODE XREF: sub_6AE6C+33-p
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6B0E5:				; CODE XREF: sub_69604+E-p
-		JSR		_sram_bank0_sub1E ; code used at a000
+		BRK
+		.BYTE	$2D,$CF		; _army_weapon: the equipped items
 		LDY		#7		; code used at a000
 loc_6B0EA:				; CODE XREF: sub_6B0E5+D-j
 		DEY				; code used at a000
