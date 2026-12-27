@@ -1783,9 +1783,13 @@ loc_68AA4:				; CODE XREF: sub_68A52+4A-j
 		JSR		sub_6B2FE	; code used at 8000
 loc_68AAB:				; CODE XREF: sub_68A52+4F-j
 					; sub_68A52+54-j
-		LDA		byte_568	; code used at 8000
-		ORA		#8		; code used at 8000
-		STA		byte_568	; code used at 8000
+		BRK
+		.BYTE	$2C,$CF		; _taunt_redirect: byte_568 |= 8
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
 		LDA		byte_558,X	; code used at 8000
 		ASL		; code used at 8000
 		TAX				; code used at 8000

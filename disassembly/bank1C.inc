@@ -45,6 +45,7 @@
 		.WORD _crit_force	; $29
 		.WORD _crit_class	; $2A
 		.WORD _turn_priority	; $2B
+		.WORD _taunt_redirect	; $2C
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -536,7 +537,7 @@ _spell_info_y:
 
 _new_spell_mp:		; spells $3E-$51
 		.BYTE	$C3,$C6,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
-		.BYTE	$83,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
+		.BYTE	$83,$C1,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
 		LDA		byte_49
@@ -574,6 +575,12 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_pebbles:
+		CMP		#$49		; Taunt: mark a monster, nothing else
+		BNE		.fx_not_taunt
+		JSR		_taunt
+		SEC
+		RTS
+.fx_not_taunt:
 		CMP		#$48		; Slap: an attack on an ally, which
 		BEQ		.fx_melee	; _powr_guard turns into 1 damage
 		CMP		#$3E		; Mercurial: an ordinary attack, taken
@@ -1443,8 +1450,8 @@ _fire_eighths:
 
 ; Runs once a round, after the commands are chosen and Ironize has been moved
 ; to the front. byte_540 bits 3-6 are each actor's place in the turn order.
-; Party members using Mercurial move ahead of everyone but Ironize, and
-; everyone else keeps their order. Returns X = 0 and clears byte_52.
+; Order: Ironize, Mercurial users, Taunt users, then everyone else; each of
+; these keeps its own order. Returns X = 0 and clears byte_52.
 _turn_priority:
 		LDX		#11
 .tp_key:				; push a sort key for each actor:
@@ -1453,7 +1460,7 @@ _turn_priority:
 		LSR
 		LSR
 		LSR
-		ORA		#$20		; everyone else
+		ORA		#$30		; everyone else
 		CPX		#4
 		BCS		.tp_push	; enemy
 		PHA
@@ -1464,17 +1471,24 @@ _turn_priority:
 		LDA		byte_558,X
 		CMP		#$3E		; Mercurial
 		BEQ		.tp_merc
+		CMP		#$49		; Taunt: after Mercurial, before the rest
+		BEQ		.tp_taunt
 		CMP		#$2A		; Ironize, if it holds first place
 		BNE		.tp_keep
 		PLA
-		CMP		#$20
+		CMP		#$30
 		BNE		.tp_push
 		LDA		#0
 		BEQ		.tp_push
 .tp_merc:
 		PLA
-		AND		#$1F
+		AND		#$0F
 		ORA		#$10		; class 1
+		BNE		.tp_push
+.tp_taunt:
+		PLA
+		AND		#$0F
+		ORA		#$20		; class 2
 		BNE		.tp_push
 .tp_keep:
 		PLA
@@ -1616,6 +1630,105 @@ _slap:
 		STA		byte_6A9B,X
 .sl_done:
 		TXA
+		RTS
+
+; Taunt picks one monster of the chosen group, the healthiest as a melee
+; attack would, and records $C0+slot in place of the caster's skill id. That
+; lasts until the next commands overwrite it: one turn.
+_taunt:
+		LDA		#$FF
+		STA		S_TMP		; best slot so far
+		LDY		#0
+.ta_loop:
+		JSR		_slot_info
+		BCC		.ta_next
+		STA		S_WANT		; this one's group
+		LDX		byte_51
+		LDA		byte_54C,X
+		AND		#3
+		CMP		S_WANT
+		BNE		.ta_next
+		LDA		S_TMP
+		BMI		.ta_take
+		ASL
+		TAX			; X = best * 2
+		TYA
+		PHA
+		ASL
+		TAY
+		LDA		byte_500,X	; best < this ?
+		CMP		byte_500,Y
+		LDA		byte_501,X
+		SBC		byte_501,Y
+		PLA
+		TAY
+		BCS		.ta_next
+.ta_take:
+		STY		S_TMP
+.ta_next:
+		INY
+		CPY		#8
+		BNE		.ta_loop
+		LDA		S_TMP
+		BPL		.ta_mark
+		SEC			; group already gone
+		JSR		_by_hp
+		BCC		.ta_done
+		TYA
+.ta_mark:
+		ORA		#$C0
+		LDX		byte_51
+		STA		byte_558,X
+.ta_done:
+		RTS
+
+; In place of LDA byte_568 / ORA #8 / STA byte_568 as any actor is about to
+; act. A taunted monster (byte_64) aiming at one party member turns on the
+; taunter instead. Attacks on the whole party ignore the target.
+_taunt_redirect:
+		LDA		byte_568
+		ORA		#8
+		STA		byte_568
+		TYA
+		PHA
+		LDX		byte_51
+		CPX		#4
+		BCC		.tr_done	; party member acting
+		LDA		byte_54C,X
+		BMI		.tr_done	; aimed at its own side
+		LDA		byte_64
+		ORA		#$C0
+		STA		S_WANT
+		LDY		#6		; member * 2
+.tr_loop:
+		LDA		byte_73C,Y
+		AND		byte_73D,Y
+		BPL		.tr_next	; taunter is dead
+		TYA
+		LSR
+		TAX
+		LDA		byte_54C,X
+		AND		#$70
+		CMP		#$10
+		BNE		.tr_next
+		LDA		byte_558,X
+		CMP		S_WANT
+		BNE		.tr_next
+		STX		S_WANT
+		LDX		byte_51
+		LDA		byte_54C,X
+		AND		#$F8
+		ORA		S_WANT
+		STA		byte_54C,X
+		JMP		.tr_done
+.tr_next:
+		DEY
+		DEY
+		BPL		.tr_loop
+.tr_done:
+		PLA
+		TAY
+		LDX		byte_51
 		RTS
 
 ; byte_575 bit 7: Poison Needle. Bit 6 with byte_49 = $4B: Assassin.
