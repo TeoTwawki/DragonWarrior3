@@ -32,6 +32,10 @@
 		.WORD	_needle_fail	; $1C
 		.WORD _sand_mask	; $1D
 		.WORD _sand_resist	; $1E
+		.WORD _atk_filter	; $1F
+		.WORD _atk_retry	; $20
+		.WORD _atk_next	; $21
+		.WORD _crit_mark	; $22
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -522,7 +526,7 @@ _spell_info_y:
 		RTS
 
 _new_spell_mp:		; spells $3E-$51
-		.BYTE	$03,$06,$09,$0C,$04,$08,$10,$20,$02,$01
+		.BYTE	$03,$06,$C9,$0C,$04,$08,$10,$20,$02,$01
 		.BYTE	$03,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
@@ -535,6 +539,13 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_assassin:
+		CMP		#$40		; Cleave: an attack that repeats on a kill
+		BNE		.fx_not_cleave
+		JSR		_cleave_start
+		LDA		#$FF
+		CLC
+		RTS
+.fx_not_cleave:
 		CMP		#$4A		; Sand: Surround's effect
 		BNE		.fx_not_sand
 		LDA		#$C0		; marks Sand until the next action
@@ -555,7 +566,385 @@ _spell_effect_index:
 .fx_ret:
 		RTS
 
-; byte_575: bit 7 Poison Needle, bit 6 Assassin. Carry clear = roll to kill.
+CLEAVE_MAX	EQU	$7F		; strikes per Cleave
+S_FORCE		EQU	$6ADE		; slot the next strike must take, else >= 8
+S_POS		EQU	$6ADF		; sweep: slot of the current strike
+S_HITS		EQU	$6AE0		; strikes/hits so far; bit 7: this one is critical
+S_MASK		EQU	$6AE1		; living enemies at the last check
+S_ACTOR		EQU	$6AE2		; attacker (byte_CE)
+S_TMP		EQU	$6AE3		; 2 bytes
+S_WANT		EQU	$6AE5
+
+; Z set if no multi-strike is active, else A = mode.
+_strike_mode:
+		LDA		byte_575
+		AND		#$40
+		BEQ		.md_none
+		LDA		byte_49
+		CMP		#$40
+		BEQ		.md_ret
+		CMP		#$FE
+		BEQ		.md_ret
+		CMP		#$FD
+		BEQ		.md_ret
+.md_none:
+		LDA		#0
+		RTS
+.md_ret:
+		ORA		#0
+		RTS
+
+; A = bit set for each living enemy slot
+_living:
+		LDA		#0
+		LDY		#7
+.lv_loop:
+		PHA
+		TYA
+		ASL
+		TAX
+		LDA		byte_530,X
+		AND		byte_531,X
+		ASL				; carry = alive
+		PLA
+		ROL
+		DEY
+		BPL		.lv_loop
+		RTS
+
+; Carry set if slot Y is alive; A = its group
+_slot_info:
+		TYA
+		ASL
+		TAX
+		LDA		byte_530,X
+		AND		byte_531,X
+		CLC
+		BPL		.si_ret
+		LDA		byte_530,X
+		AND		#$C
+		LSR
+		LSR
+		SEC
+.si_ret:
+		RTS
+
+; Aim the attacker (byte_51) at slot Y's group and force slot Y.
+_aim:
+		STY		S_FORCE
+		JSR		_slot_info
+		STA		S_TMP
+		LDX		byte_51
+		LDA		byte_54C,X
+		AND		#$FC
+		ORA		S_TMP
+		STA		byte_54C,X
+		RTS
+
+; Y = living enemy with the lowest (carry clear) or highest (carry set) HP.
+; Carry clear on return if there is none.
+_by_hp:
+		LDA		#0
+		ROR
+		STA		S_WANT		; bit 7: highest
+		LDA		#$FF
+		STA		S_TMP+1		; best slot so far
+		LDY		#0
+.bh_loop:
+		JSR		_slot_info
+		BCC		.bh_next
+		LDA		S_TMP+1
+		BMI		.bh_take
+		ASL
+		TAX			; X = best * 2
+		TYA
+		ASL
+		STA		S_TMP
+		STY		S_POS
+		LDY		S_TMP		; Y = this * 2
+		BIT		S_WANT
+		BMI		.bh_high
+		LDA		byte_500,Y	; this < best ?
+		CMP		byte_500,X
+		LDA		byte_501,Y
+		SBC		byte_501,X
+		JMP		.bh_cmp
+.bh_high:
+		LDA		byte_500,X	; best < this ?
+		CMP		byte_500,Y
+		LDA		byte_501,X
+		SBC		byte_501,Y
+.bh_cmp:
+		LDY		S_POS
+		BCS		.bh_next
+.bh_take:
+		STY		S_TMP+1
+.bh_next:
+		INY
+		CPY		#8
+		BNE		.bh_loop
+		LDY		S_TMP+1
+		BMI		.bh_none
+		SEC
+		RTS
+.bh_none:
+		CLC
+		RTS
+
+; Y = first living enemy from slot Y up, in group A (A >= 4: any group).
+; Carry clear if there is none.
+_from_slot:
+		STA		S_WANT
+.fs_loop:
+		CPY		#8
+		BCS		.fs_none
+		JSR		_slot_info
+		BCC		.fs_next
+		LDX		S_WANT
+		CPX		#4
+		BCS		.fs_found
+		CMP		S_WANT
+		BEQ		.fs_found
+.fs_next:
+		INY
+		BNE		.fs_loop
+.fs_found:
+		SEC
+		RTS
+.fs_none:
+		CLC
+		RTS
+
+; --- starting a multi-strike action ----------------------------------------
+_cleave_start:
+		LDA		#$FF		; first strike: the chosen group, as usual
+		STA		S_FORCE
+		BNE		_strike_init
+_sweep_group:
+		LDA		#$FE
+		STA		byte_49
+		LDX		byte_51
+		LDA		byte_54C,X
+		AND		#3
+		LDY		#0
+		JSR		_from_slot
+		BCS		.sg_aim
+		SEC				; group already gone: the group holding
+		JSR		_by_hp		; the highest-HP enemy
+		BCC		.sg_none
+		JSR		_slot_info
+		LDY		#0
+		JSR		_from_slot
+.sg_aim:
+		STY		S_POS
+		JSR		_aim
+		JMP		_strike_init
+.sg_none:
+		LDA		#$FF
+		STA		S_FORCE
+		BNE		_strike_init
+_sweep_all:
+		LDA		#$FD
+		STA		byte_49
+		LDA		#4
+		LDY		#0
+		JSR		_from_slot
+		BCC		.sg_none
+		STY		S_POS
+		JSR		_aim
+_strike_init:
+		LDA		#$40
+		STA		byte_575
+		LDA		byte_CE
+		STA		S_ACTOR
+		LDA		#0
+		STA		S_HITS
+		JSR		_living
+		STA		S_MASK
+		RTS
+
+; --- hooks in bank 4 -------------------------------------------------------
+; In the target search, in place of LDX #0: keep only the forced slot.
+_atk_filter:
+		LDY		S_FORCE
+		CPY		#8
+		BCS		.af_done
+		LDA		byte_677,Y
+		CMP		#$FF
+		BEQ		.af_clear
+		STY		S_TMP
+		LDX		#7
+.af_loop:
+		CPX		S_TMP
+		BEQ		.af_next
+		LDA		#$FF
+		STA		byte_677,X
+.af_next:
+		DEX
+		BPL		.af_loop
+.af_clear:
+		LDA		#$FF
+		STA		S_FORCE
+.af_done:
+		LDX		#0
+		RTS
+
+; In place of "no target" (word_6 = $FF). A party member whose chosen group
+; is gone turns on the highest-HP enemy. Carry set: search again, A = target
+; byte.
+_atk_retry:
+		LDX		byte_51
+		LDA		byte_54C,X
+		BPL		.ar_none
+		LDA		S_FORCE
+		CMP		#8
+		BCC		.ar_none	; a retry already failed
+		SEC
+		JSR		_by_hp
+		BCC		.ar_none
+		JSR		_aim
+		LDX		byte_51
+		LDA		byte_54C,X
+		SEC
+		RTS
+.ar_none:
+		LDA		#$FF
+		STA		S_FORCE
+		STA		word_6
+		CLC
+		RTS
+
+; After each attack. Carry set: strike again.
+_atk_next:
+		JSR		_strike_mode
+		BEQ		.an_stop
+		CMP		#$40
+		BNE		.an_sweep
+		JSR		_living
+		STA		S_TMP
+		EOR		#$FF
+		AND		S_MASK		; anyone who was alive and now is not
+		PHP
+		LDA		S_TMP
+		STA		S_MASK
+		PLP
+		BEQ		.an_stop
+		INC		S_HITS
+		LDA		S_HITS
+		CMP		#CLEAVE_MAX
+		BCS		.an_stop
+		CLC
+		JSR		_by_hp
+		BCC		.an_stop
+		JSR		_aim
+		JMP		.an_go
+.an_sweep:
+		PHA
+		LDA		#4		; any group
+		STA		S_TMP
+		PLA
+		CMP		#$FE
+		BNE		.an_find
+		LDX		byte_51
+		LDA		byte_54C,X
+		AND		#3
+		STA		S_TMP
+.an_find:
+		LDY		S_POS
+		INY
+		LDA		S_TMP
+		JSR		_from_slot
+		BCC		.an_stop
+		STY		S_POS
+		JSR		_aim
+.an_go:
+		JSR		_delay_n	; let the last strike be read, then start
+		JSR		_delay_n	; a fresh message box, as the Falcon Sword
+		BRK				; does between its two strikes
+		.BYTE	2,7
+		BRK
+		.BYTE	5,7
+		LDA		S_ACTOR
+		STA		byte_CE
+		STA		byte_D2		; the name in "attacks!"
+		SEC
+		RTS
+.an_stop:
+		CLC
+		RTS
+
+; A critical hit, in place of word_4 += 1.
+_crit_mark:
+		INC		word_4
+		BNE		.cm_mode
+		INC		word_4+1
+.cm_mode:
+		JSR		_strike_mode
+		BEQ		.cm_done
+		CMP		#$40
+		BEQ		.cm_done
+		LDA		S_HITS
+		ORA		#$80
+		STA		S_HITS
+.cm_done:
+		RTS
+
+; Sweep damage falloff, applied to word_4 as a hit lands.
+_falloff:
+		JSR		_strike_mode
+		BEQ		.fo_done
+		CMP		#$40
+		BEQ		.fo_done
+		LDA		word_4
+		ORA		word_4+1
+		BEQ		.fo_done	; no damage: does not count
+		LDA		S_HITS
+		BMI		.fo_count	; critical: full damage
+		BEQ		.fo_count	; first hit
+		CMP		#7
+		BCC		.fo_n
+		LDA		#7
+.fo_n:
+		STA		S_TMP
+		LDA		#8
+		SEC
+		SBC		S_TMP
+		TAX			; X = eighths to keep
+		LDA		word_4
+		STA		S_TMP
+		LDA		word_4+1
+		STA		S_TMP+1
+.fo_mul:
+		DEX
+		BEQ		.fo_div
+		LDA		word_4
+		CLC
+		ADC		S_TMP
+		STA		word_4
+		LDA		word_4+1
+		ADC		S_TMP+1
+		STA		word_4+1
+		JMP		.fo_mul
+.fo_div:
+		LDX		#3
+.fo_shift:
+		LSR		word_4+1
+		ROR		word_4
+		DEX
+		BNE		.fo_shift
+		LDA		word_4
+		ORA		word_4+1
+		BNE		.fo_count
+		INC		word_4
+.fo_count:
+		LDA		S_HITS
+		AND		#$7F
+		CLC
+		ADC		#1
+		STA		S_HITS
+.fo_done:
+		RTS
+
 ; Sand is Surround cut down to one random enemy of the chosen group, with
 ; better odds. It is recognised by both its skill id and its byte_575 mark,
 ; since a Poison Needle Assassin also has $C0 there.
@@ -628,19 +1017,32 @@ _sand_resist:
 		CMP		#$FF
 		RTS
 
+; byte_575 bit 7: Poison Needle. Bit 6 with byte_49 = $4B: Assassin.
+; _needle_gate: carry clear = roll to kill. Also applies sweep falloff, since
+; every landing hit passes here.
 _needle_gate:
-		LDA		byte_575
-		AND		#$C0
-		BNE		.ng_roll
+		JSR		_falloff
+		BIT		byte_575
+		BMI		.ng_roll
+		BVC		.ng_no
+		LDA		byte_49
+		CMP		#$4B
+		BEQ		.ng_roll
+.ng_no:
 		SEC
 		RTS
 .ng_roll:
 		CLC
 		RTS
 
+; The roll failed: the needle does 1 damage, Assassin normal damage.
 _needle_fail:
 		BIT		byte_575
-		BVS		.nf_keep
+		BVC		.nf_one
+		LDA		byte_49
+		CMP		#$4B
+		BEQ		.nf_keep
+.nf_one:
 		LDA		#1
 		STA		word_4
 		LDA		#0
