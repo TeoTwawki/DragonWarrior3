@@ -2365,7 +2365,7 @@ _chr_font:
 		.BYTE $C3,$DB,$DB,$DB,	$DB,$DB,$66,  $00
 		.BYTE	$00,  $00,$6C,$7C,$60,$60,$60,  $00
 		.BYTE $FC,$C6,$C6,$FC,$C0,$C0,$C0,  0
-		.BYTE	0,  0,$D8,$F8,$C0,$C0,$C0,  0
+		.BYTE $C0,$C0,$F8,$CC,$CC,$CC,$CC,  0	; narrow h for Th (spare copy of r)
 		.BYTE $C6,$C6,$EE,$FE,$D6,$D6,$C6,  $00
 		.BYTE	$00,  $00,$70,$D8,$D8,$78,$18,  $70
 		.BYTE $FE,$C0,$C1,$FD,$C1,$C1,$C1,  0
