@@ -550,7 +550,9 @@ _other_learn:
 		AND		#$17
 		CMP		_other_reqs,Y
 		BNE		.learn_skip
-		LDA		byte_700,X
+		LDA		byte_700,X	; still the old level here
+		CLC
+		ADC		#1
 		CMP		_other_reqs+1,Y
 		BCC		.learn_skip
 		TYA
@@ -765,6 +767,10 @@ _other_reqs:		; class, level, block byte, bit
 		.BYTE	$07,$0A,$0F,$08
 		.BYTE	$07,$0F,$10,$04
 		.BYTE	$07,$1E,$10,$08
+		.BYTE	$10,$05,$0F,$10	; Thief: Sand
+		.BYTE	$10,$0F,$0F,$20	; Thief: Assassin
+		.BYTE	$10,$14,$10,$10	; Thief: Padfoot
+		.BYTE	$10,$19,$10,$20	; Thief: Find
 		.BYTE	$FF
 ; X = which lists party position byte_CE knows: bits 0-2 = Mage, Priest, Other
 _count_schools:
