@@ -42,6 +42,8 @@
 		.WORD _sure_dodge	; $26
 		.WORD _powr_guard	; $27
 		.WORD _powr_enemy	; $28
+		.WORD _crit_force	; $29
+		.WORD _crit_class	; $2A
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -532,7 +534,7 @@ _spell_info_y:
 		RTS
 
 _new_spell_mp:		; spells $3E-$51
-		.BYTE	$03,$06,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
+		.BYTE	$03,$C6,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
 		.BYTE	$03,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
@@ -561,10 +563,13 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_spin:
+		CMP		#$3F		; FireSlsh
+		BEQ		.fx_melee
 		CMP		#$41		; MetalSlsh, HawkeClaw, PowrPunch and
 		BCC		.fx_not_melee	; CritClaim: one attack, marked like
 		CMP		#$46		; Cleave but never repeated
 		BCS		.fx_not_melee
+.fx_melee:
 		JSR		_cleave_start
 		LDA		#$FF
 		CLC
@@ -1109,9 +1114,45 @@ _sure_dodge:				; nonzero skips the enemy's dodge
 		AND		#8
 .sd_done:
 		RTS
+; Z set if this attack is FireSlsh. Preserves X and Y.
+_is_fire:
+		LDA		byte_575
+		AND		#$40
+		EOR		#$40
+		BNE		.if_done
+		LDA		byte_49
+		CMP		#$3F
+.if_done:
+		RTS
+; FireSlsh is elemental, so none of the melee criticals apply to it.
+_crit_force:				; in place of LDA byte_567 / AND #$20
+		JSR		_is_fire
+		BEQ		.cf_fire
+		LDA		byte_567
+		AND		#$20
+		RTS
+.cf_fire:
+		LDA		#0
+		RTS
+_crit_class:				; X = byte_CE, A = class (0 skips the
+		LDX		byte_CE		; Fighter's level-based critical)
+		JSR		_is_fire
+		BEQ		.cc_fire
+		LDA		byte_718,X
+		AND		#7
+		RTS
+.cc_fire:
+		LDA		#0
+		RTS
+
 ; The critical roll, in place of JSR sub_6ACBE: 0 (always under the chance)
 ; for CritClaim, else the same random byte that routine gives.
 _crit_roll:
+		JSR		_is_fire
+		BNE		.cr_not_fire
+		LDA		#$FF		; never a critical
+		RTS
+.cr_not_fire:
 		LDA		byte_575
 		AND		#$40
 		BEQ		.cr_random
@@ -1121,6 +1162,9 @@ _crit_roll:
 		LDA		#0
 		RTS
 .cr_random:
+		JMP		_battle_rand
+; The random byte sub_6ACBE gives in bank 4. Preserves X and Y.
+_battle_rand:
 		TXA
 		PHA
 		TYA
@@ -1129,10 +1173,10 @@ _crit_roll:
 		AND		#$F
 		TAX
 		INX
-.cr_loop:
+.br_loop:
 		JSR		sub_1743B8
 		DEX
-		BNE		.cr_loop
+		BNE		.br_loop
 		PLA
 		TAY
 		PLA
@@ -1207,6 +1251,9 @@ _skill_damage:
 		BEQ		_half_again
 		CMP		#$FC
 		BEQ		.kd_spin
+		CMP		#$3F
+		BNE		.kd_done
+		JMP		_fire_damage
 .kd_done:
 		RTS
 .kd_metal:				; exactly 2, unless critical
@@ -1256,6 +1303,79 @@ _skill_damage:
 		STA		word_4+1
 		JMP		.kd_min
 
+; FireSlsh: 1.25 times a normal attack, cut by the target's fire resistance
+; on the scale breath attacks use (100/80/60/50%). In eighths: 10, 8, 6, 5.
+_fire_damage:
+		LDA		word_4
+		ORA		word_4+1
+		BEQ		.fd_done
+		LDA		byte_64		; target slot -> group -> monster id
+		ASL
+		TAX
+		LDA		byte_530,X
+		AND		#$C
+		LSR
+		LSR
+		TAX
+		LDY		byte_6A73,X
+		LDA		#$17		; size of a monster record
+		STA		word_4A
+		LDA		#0
+		STA		word_4A+1
+		LDX		#word_4A
+		TYA
+		JSR		_mul16_to_8
+		LDA		#$6A
+		LDX		#byte_5B
+		JSR		_get_syscall0_bank_ptr_no_prg_change
+		CLC
+		LDA		byte_5B
+		ADC		word_4A
+		STA		word_4A
+		LDA		byte_5C
+		ADC		word_4A+1
+		STA		word_4A+1
+		LDY		#$12		; bits 7-6: fire resistance
+		LDX		#word_4A
+		LDA		#0
+		JSR		_get_far_ptr_byte_safe
+		ASL
+		ROL
+		ROL
+		AND		#3
+		TAX
+		LDY		_fire_eighths,X
+		LDA		word_4
+		STA		S_TMP
+		LDA		word_4+1
+		STA		S_TMP+1
+.fd_mul:
+		DEY
+		BEQ		.fd_div
+		LDA		word_4
+		CLC
+		ADC		S_TMP
+		STA		word_4
+		LDA		word_4+1
+		ADC		S_TMP+1
+		STA		word_4+1
+		JMP		.fd_mul
+.fd_div:
+		LDY		#3
+.fd_shift:
+		LSR		word_4+1
+		ROR		word_4
+		DEY
+		BNE		.fd_shift
+		LDA		word_4
+		ORA		word_4+1
+		BNE		.fd_done
+		INC		word_4
+.fd_done:
+		RTS
+_fire_eighths:
+		.BYTE	10,8,6,5
+
 ; byte_575 bit 7: Poison Needle. Bit 6 with byte_49 = $4B: Assassin.
 ; _needle_gate: carry clear = roll to kill. Also applies sweep falloff, since
 ; every landing hit passes here.
@@ -1266,6 +1386,8 @@ _needle_gate:
 		BVC		.ng_check
 		LDA		byte_49
 		CMP		#$41		; MetalSlsh never kills outright
+		BEQ		.ng_no
+		CMP		#$3F		; nor does FireSlsh
 		BEQ		.ng_no
 .ng_check:
 		BIT		byte_575
