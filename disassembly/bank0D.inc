@@ -9,7 +9,7 @@
 		.WORD _bD_s5		; data used at 8000
 		.WORD _bD_s6		; data used at 8000
 		.WORD _bD_s7		; data used at 8000
-		.WORD 0
+		.WORD sub_142135	; call $87,7: a weapon shop (Call-Shop)
 		.WORD _bD_s9		; data used at 8000
 		.WORD _bD_sA		; data used at 8000
 		.WORD _bD_sB		; data used at 8000
@@ -38,7 +38,7 @@
 		.WORD _bD_s22		; data used at 8000
 		.WORD _bD_s23		; data used at 8000
 		.WORD _bD_s24		; data used at 8000
-		.WORD 0
+		.WORD loc_1421F5	; call $91,7: a tool shop (Call-Shop)
 		.WORD _bD_s26		; data used at 8000
 		.WORD _bD_s27
 		.WORD _bD_s28		; data used at 8000
@@ -5702,7 +5702,8 @@ sub_1434C1:				; CODE XREF: sub_1434BB+2-j
 ; =============== S U B	R O U T	I N E =======================================
 sub_1434C4:				; CODE XREF: _npc_hndl5A+2-j
 					; _npc_hndl63+9-j
-		STA		byte_6FF	; code used at a000
+		BRK
+		.BYTE	$2E,$CF		; _shop_note: byte_6FF = A
 		JMP		sub_142135	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
@@ -5723,7 +5724,8 @@ sub_1434D0:				; CODE XREF: sub_1434CA+2-j
 sub_1434D3:				; CODE XREF: _npc_hndl13+7-j
 					; _npc_hndl51+6-j _npc_hndl52+6-j
 					; _npc_hndl5B+2-j
-		STA		byte_6FF	; code used at a000
+		BRK
+		.BYTE	$2E,$CF		; _shop_note: byte_6FF = A
 		JMP		loc_1421F5	; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================

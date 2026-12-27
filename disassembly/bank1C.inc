@@ -47,6 +47,7 @@
 		.WORD _turn_priority	; $2B
 		.WORD _taunt_redirect	; $2C
 		.WORD _army_weapon	; $2D
+		.WORD _shop_note	; $2E
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -533,6 +534,14 @@ _spell_info_y:
 		JSR		_get_syscall0_data_byte_Y
 		RTS
 .info_new:
+		CPY		#$4D		; Call-Shop costs nothing where it
+		BNE		.info_table	; cannot be used
+		LDA		byte_2F
+		AND		#1
+		BEQ		.info_table
+		LDA		#0
+		RTS
+.info_table:
 		LDA		_new_spell_mp-$3E,Y
 		RTS
 
@@ -2207,6 +2216,18 @@ _field_effect:
 		STA		byte_49
 		BNE		.fe_ok
 .fe_find:
+		CMP		#$4D		; Call-Shop: overworld only
+		BNE		.fe_not_shop
+		LDA		byte_2F
+		LSR
+		BCS		.fe_no_shop	; carry set: no effect
+		JSR		_call_shop
+		LDA		#$51
+		STA		byte_49
+		BNE		.fe_ok
+.fe_no_shop:
+		RTS
+.fe_not_shop:
 		CMP		#$51		; Find
 		BNE		.fe_whistle
 		JSR		_find
@@ -2223,6 +2244,49 @@ _field_effect:
 		RTS
 .fe_none:
 		SEC
+		RTS
+
+; --- Call-Shop ---------------------------------------------------------------
+; The shop last visited, as its number + 1 (0: none yet). It lives in a spare
+; byte of the first character's block, which is saved with the adventure log.
+SHOP_LAST	EQU	$640A
+SHOP_DEFAULT	EQU	$17		; Aliahan's item shop
+SHOP_TOOLS	EQU	$14		; numbers below this sell weapons
+
+; A shop counter is being used: byte_6FF = A, and remember it. $07 and $1E
+; have dialog of their own and are left out.
+_shop_note:
+		STA		byte_6FF
+		CMP		#$07
+		BEQ		.sn_done
+		CMP		#$1E
+		BEQ		.sn_done
+		CMP		#$29		; Kol tools: turns into $2D, which sells the Sword of Kings
+		BEQ		.sn_done
+		PHA
+		CLC
+		ADC		#1
+		STA		SHOP_LAST
+		PLA
+.sn_done:
+		RTS
+
+_call_shop:
+		LDX		SHOP_LAST
+		DEX
+		CPX		#$2E		; none, or not a shop number
+		BCC		.cl_open
+		LDX		#SHOP_DEFAULT
+.cl_open:
+		STX		byte_6FF
+		CPX		#SHOP_TOOLS
+		BCS		.cl_tools
+		BRK
+		.BYTE	$87,7		; the weapon shop, as at its counter
+		RTS
+.cl_tools:
+		BRK
+		.BYTE	$91,7		; the tool shop
 		RTS
 
 ; --- Dig --------------------------------------------------------------------
