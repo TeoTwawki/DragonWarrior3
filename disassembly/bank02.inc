@@ -2828,7 +2828,7 @@ loc_3A3BC:				; CODE XREF: _b2_sB+64-j
 		ASL
 		ORA		#$80 
 		STA		byte_54C,X
-		BNE		loc_3A39B
+		BNE		loc_3A39B
 ; The first member asked for a command chooses BATTLE or RUN for the party.
 _battle_or_cmd:
 		LDA		byte_52
@@ -3078,10 +3078,11 @@ loc_3A5D5:				; CODE XREF: _b2_sB+281-j
 		LDA		#0		; code used at a000
 		STA		byte_46		; code used at a000
 		JSR		_sram_bank0_sub28 ; code used at a000
-		LDA		word_4+1	; code used at a000
-		AND		#$7F       ; code used at a000
-		STA		byte_CF		; code used at a000
-		STA		byte_45		; code used at a000
+		LDA		word_4+1
+		STA		byte_CF
+		NOP
+		NOP
+		STA		byte_45
 		STA		byte_D3		; code used at a000
 		BRK
 		.BYTE $A, $17		; ofs 0x000080c0, -> dst _b0_s60

@@ -1199,10 +1199,12 @@ loc_B29B0:				; CODE XREF: _begin_new_quest+41-j
 		LDA		#0		; code used at a000
 		STA		byte_CF		; code used at a000
 		JSR		_player_data_initialize	; code used at a000
-		LDA		#$82       ; code used at a000
-		STA		byte_624A	; code used at a000
-		LDA		#$A2       ; code used at a000
-		STA		byte_624B	; code used at a000
+		LDA		#$02
+		STA		byte_624A
+		LDA		#$22
+		STA		byte_624B
+		BRK			; the hero's gear starts out equipped (slot byte_D0 = 0)
+		.BYTE		$3C,$CF
 		LDX		#0		; code used at a000
 loc_B29D3:				; CODE XREF: _begin_new_quest+91-j
 		TXA				; code used at a000
@@ -2025,25 +2027,25 @@ loc_B2F0A:				; CODE XREF: sub_B2DBE+1A5-j
 		CMP		#4
 		BEQ		loc_B2F2E
 		CMP		#8
-		BEQ		_new_thief_bare
+		BEQ		_new_thief_armor
 		PLA
 		TAX
-		LDA		#$A0
+		LDA		#$20
 		BNE		loc_B2F32
-_new_thief_bare:
+_new_thief_armor:		; thieves start in Clothes
 		PLA
 		TAX
-		LDA		#$FF
+		LDA		#$20
 		BNE		loc_B2F32
 loc_B2F28:				; CODE XREF: sub_B2DBE+15E-j
-		PLA				; code used at a000
-		TAX				; code used at a000
-		LDA		#$B0       ; code used at a000
+		PLA
+		TAX
+		LDA		#$30
 		BNE		loc_B2F32	; code used at a000
 loc_B2F2E:				; CODE XREF: sub_B2DBE+162-j
-		PLA				; code used at a000
-		TAX				; code used at a000
-		LDA		#$A2       ; code used at a000
+		PLA
+		TAX
+		LDA		#$22
 loc_B2F32:				; CODE XREF: sub_B2DBE+168-j
 					; sub_B2DBE+16E-j
 		STA		byte_624B,X	; code used at a000
@@ -2054,19 +2056,26 @@ loc_B2F32:				; CODE XREF: sub_B2DBE+168-j
 		BEQ		loc_B2F48	; code used at a000
 		CMP		#6		; code used at a000
 		BCS		loc_B2F4E	; code used at a000
-		PLA				; code used at a000
-		TAX				; code used at a000
-		LDA		#$81       ; code used at a000
+		PLA
+		TAX
+		LDA		#$01
 		BNE		loc_B2F56	; code used at a000
 loc_B2F48:				; CODE XREF: sub_B2DBE+17E-j
 					; sub_B2DBE+192-j
-		PLA				; code used at a000
-		TAX				; code used at a000
-		LDA		#$80       ; code used at a000
-		BNE		loc_B2F56	; code used at a000
+		PLA
+		TAX
+		LDA		#$00
+		BEQ		loc_B2F56	; code used at a000
 loc_B2F4E:				; CODE XREF: sub_B2DBE+182-j
 		CMP		#7		; code used at a000
 		BEQ		loc_B2F48	; code used at a000
+		CMP		#8
+		BNE		_new_no_weapon
+		PLA
+		TAX
+		LDA		#$82		; thieves start with a Bronze knife
+		BNE		loc_B2F56
+_new_no_weapon:
 		PLA				; code used at a000
 		TAX				; code used at a000
 		LDA		#$FF		; code used at a000
@@ -2097,13 +2106,15 @@ loc_B2F5F:				; CODE XREF: sub_B2DBE+19C-j
 		ADC		#4		; code used at a000
 		TAY				; code used at a000
 loc_B2F7A:				; CODE XREF: sub_B2DBE+1B5-j
-		LDA		byte_B3266,X	; code used at a000
-		STA		byte_62AA,Y	; code used at a000
+		LDA		byte_B3266,X
+		STA		byte_62AA,Y
 		LDA		byte_B3267,X	; code used at a000
 		STA		byte_62AD,Y	; code used at a000
-loc_B2F86:				; CODE XREF: sub_B2DBE+1AF-j
-		JSR		_b7_s1D		; code used at a000
-		RTS				; code used at a000
+loc_B2F86:
+		BRK
+		.BYTE		$3C,$CF
+		JSR		_b7_s1D
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 _b7_s14:				; CODE XREF: sub_9BAB9+5-P

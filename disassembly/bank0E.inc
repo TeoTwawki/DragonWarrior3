@@ -1,4 +1,5 @@
 
+EQ_FLAG		EQU	$63FD
 		ORG $8000
 
 		.WORD _bE_s0		; data used at 8000
@@ -810,11 +811,11 @@ loc_158507:				; CODE XREF: sub_1584ED+8-j
 ; =============== S U B	R O U T	I N E =======================================
 sub_15850B:				; CODE XREF: sub_1584ED+A-p
 					; sub_1584ED+12-p
-		CMP		#$AA       ; code used at 8000
+		CMP		#$2A
 		BEQ		locret_158515	; code used at 8000
-		CMP		#$B1       ; code used at 8000
+		CMP		#$31
 		BEQ		locret_158515	; code used at 8000
-		CMP		#$B2       ; code used at 8000
+		CMP		#$32
 locret_158515:				; CODE XREF: sub_15850B+2-j
 					; sub_15850B+6-j
 		RTS				; code used at 8000
@@ -835,9 +836,8 @@ sub_158516:				; CODE XREF: sub_158409:loc_15842C-p
 sub_15851F:				; CODE XREF: sub_158409+4C-p
 					; sub_158409+79-p sub_158409+A6-p
 					; sub_158409+D3-p
-		LDA		word_4+1	; code used at 8000
-		AND		#$7F       ; code used at 8000
-		CMP		#$7F       ; code used at 8000
+		LDA		word_4+1
+		CMP		#$FF
 		BEQ		loc_15854E	; code used at 8000
 		STA		byte_D2		; code used at 8000
 		STA		byte_D3		; code used at 8000
@@ -928,9 +928,8 @@ sub_15858D:				; CODE XREF: sub_158409+44-p
 		JSR		_sram_bank0_sub1E ; code used at 8000
 		PLA				; code used at 8000
 		TAX				; code used at 8000
-		LDA		word_4,X	; code used at 8000
-		AND		#$7F       ; code used at 8000
-		STA		byte_D2		; code used at 8000
+		LDA		word_4,X
+		STA		byte_D2
 		TAX				; code used at 8000
 		BRK
 		.BYTE 0,$DF		; flags,X
@@ -1756,9 +1755,11 @@ byte_1589D8:
 					; DATA XREF: sub_15881A+1AD-r
 					; sub_15881A+1B3-r
 					; data used at 8000
-loc_1589E8:				; CODE XREF: sub_15881A:loc_158886-j
-		LDA		byte_6AC4	; code used at 8000
-		PHA				; code used as ind data	at 8000
+loc_1589E8:
+		LDA		#0
+		STA		EQ_FLAG
+		LDA		byte_6AC4
+		PHA
 		JSR		sub_158BA1	; code used at 8000
 		AND		#$F		; code used at 8000
 		TAX				; code used at 8000
@@ -1789,23 +1790,24 @@ loc_158A15:				; CODE XREF: sub_15881A+1E7-j
 		TAY				; code used at 8000
 		LDA		byte_158A76,X	; code used at 8000
 		TAX				; code used at 8000
-		LDA		byte_0,X	; code used at 8000
-		BPL		loc_158A31	; code used at 8000
-		CMP		#$FF		; code used at 8000
-		BEQ		loc_158A43	; code used at 8000
-		CPY		#1		; code used at 8000
-		BEQ		loc_158A31	; code used at 8000
-		PHA				; code used as ind data	at 8000
-		JSR		sub_158A80	; code used at 8000
-		PLA				; code used at 8000
+		LDA		byte_0,X
+		CMP		#$FF
+		BEQ		loc_158A43
+		CPY		#1
+		BEQ		loc_158A31
+		PHA
+		LDA		EQ_FLAG
+		BEQ		loc_158A30
+		JSR		sub_158A80
+loc_158A30:
+		PLA
 loc_158A31:				; CODE XREF: sub_15881A+208-j
 					; sub_15881A+210-j
 		PHA				; code used at 8000
 		TYA				; code used at 8000
 		TAX				; code used at 8000
-		PLA				; code used at 8000
-		AND		#$7F       ; code used at 8000
-		JSR		sub_158B9D	; code used at 8000
+		PLA
+		JSR		sub_158B9D
 		JMP		sub_158B55	; code used at 8000
 loc_158A3D:				; CODE XREF: sub_15881A+1EC-j
 		PLA
@@ -2913,7 +2915,7 @@ byte_159454:
 					; DATA XREF: BANKE:8FB2-o
 		;	ind data used at 8000
 		.ROM	$39464, 37
-byte_159479:
+byte_159479:
 		.BYTE $0E,$02,$92,$81,$40,$21,$22,$A3,$11,$52,$00,$26,$25,$38,$38,$30,$29,$00,$36,$39,$32,$FF,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; BATTLE / RUN, side by side
 byte_159499:
 					; DATA XREF: BANKE:8FB6-o
@@ -7867,9 +7869,9 @@ loc_15B957:				; CODE XREF: sub_15B920+28-j
 		JSR _spr_class
 		STA byte_6ABF
 		JSR		_sram_bank0_sub1E ; code used at a000
-		LDA		word_4+1	; code used at a000
-		CMP		#$AA       ; code used at a000
-		BNE		loc_15B976	; code used at a000
+		LDA		word_4+1
+		CMP		#$2A
+		BNE		loc_15B976
 		LDA		#$1F
 		STA		byte_6ABF
 		BNE		loc_15B99C
@@ -7880,10 +7882,10 @@ loc_15B979:				; code used at a000
 		BEQ		loc_15B99C	; code used at a000
 		JSR		_sram_bank0_sub1E ; code used at a000
 		LDA		word_4+1	; code used at a000
-		CMP		#$B1       ; code used at a000
-		BEQ		loc_15B98A	; code used at a000
-		CMP		#$B2       ; code used at a000
-		BNE		loc_15B991	; code used at a000
+		CMP		#$31
+		BEQ		loc_15B98A
+		CMP		#$32
+		BNE		loc_15B991
 loc_15B98A:				; CODE XREF: sub_15B920+64-j
 		LDA		#$30 
 		STA		byte_6ABF
@@ -8073,8 +8075,9 @@ _merch_vault_check:
 		JSR		$6BED		; _sram_b0_s28: word_4 = number of items he holds
 		LDX		#0
 .merch_count:
-		LDA		$600D,X		; vault item list
-		BMI		.merch_counted
+		LDA		$600D,X
+		CMP		#$FF
+		BEQ		.merch_counted
 		INX
 		CPX		#120
 		BNE		.merch_count
