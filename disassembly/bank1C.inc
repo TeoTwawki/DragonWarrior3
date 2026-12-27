@@ -591,7 +591,7 @@ _spell_effect_index:
 		RTS
 
 CLEAVE_MAX	EQU	$7F		; strikes per Cleave
-S_FORCE		EQU	$6ADE		; slot the next strike must take, else >= 8
+S_FORCE		EQU	$6ADE		; $A0+slot the next search must take, else anything
 S_POS		EQU	$6ADF		; sweep: slot of the current strike
 S_HITS		EQU	$6AE0		; strikes/hits so far; bit 7: this one is critical
 S_MASK		EQU	$6AE1		; living enemies at the last check
@@ -657,7 +657,9 @@ _slot_info:
 
 ; Aim the attacker (byte_51) at slot Y's group and force slot Y.
 _aim:
-		STY		S_FORCE
+		TYA				; tagged, so that save RAM which was
+		ORA		#$A0		; never written cannot force a target
+		STA		S_FORCE
 		JSR		_slot_info
 		STA		S_TMP
 		LDX		byte_51
@@ -792,9 +794,11 @@ _strike_init:
 ; --- hooks in bank 4 -------------------------------------------------------
 ; In the target search, in place of LDX #0: keep only the forced slot.
 _atk_filter:
-		LDY		S_FORCE
-		CPY		#8
+		LDA		S_FORCE
+		EOR		#$A0
+		CMP		#8
 		BCS		.af_done
+		TAY
 		LDA		byte_677,Y
 		CMP		#$FF
 		BEQ		.af_clear
@@ -823,6 +827,7 @@ _atk_retry:
 		LDA		byte_54C,X
 		BPL		.ar_none
 		LDA		S_FORCE
+		EOR		#$A0
 		CMP		#8
 		BCC		.ar_none	; a retry already failed
 		SEC
