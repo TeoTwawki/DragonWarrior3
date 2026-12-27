@@ -4737,7 +4737,7 @@ _bE_s6_msg_mFF:				; CODE XREF: _b1_s9+CC-P _b1_sC+26-P
 _msg_display:				; CODE XREF: _bE_s4_msg_m00+B-p
 					; _bE_s6_msg_mFF+B-p
 		STY		byte_78		; code used as ind data	at a000
-		JSR		_get_msg_ptr	; code used as ind data	at a000
+		JSR		_msg_ptr_skill	; code used as ind data	at a000
 		JSR		sub_15AB4F	; code used as ind data	at a000
 loc_15A6A7:				; CODE XREF: _msg_display+14-j
 		JSR		sub_15A6B6	; code used as ind data	at a000
@@ -6152,6 +6152,34 @@ sub_15AE80:				; CODE XREF: sub_15AC41:loc_15ACB3-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
+; As _get_msg_ptr, except that Sand, which runs Surround's code, prints its
+; own line in place of message $02F. The text lives in this bank.
+_msg_ptr_skill:
+		CMP		#$2F		; "surrounded by a cloud of mirages"
+		BNE		.mp_normal
+		CPX		#0
+		BNE		.mp_normal
+		LDY		byte_49
+		CPY		#$4A		; Sand
+		BNE		.mp_normal
+		LDY		byte_575
+		CPY		#$C0
+		BNE		.mp_normal
+		LDA		#<_msg_sand
+		STA		word_72
+		LDA		#>_msg_sand
+		STA		word_72+1
+		LDA		#$E
+		STA		word_7C
+		RTS
+.mp_normal:
+		JMP		_get_msg_ptr
+
+_msg_sand:	; "<name><-N> gets sand in its eyes!"
+		.ROM	$40EDB, 8
+		.BYTE	$1D,$0B,$18,$0E,$60,$13,$18,$60,$13,$1E,$1D,$60,$0F,$23,$0F,$1D
+		.BYTE	$70,$EE
+
 _get_msg_ptr:				; CODE XREF: _msg_display+2-p
 		NOP				; code used as ind data	at a000
 		TAY				; code used at a000

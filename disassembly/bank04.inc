@@ -5774,8 +5774,9 @@ sub_6A337:				; CODE XREF: sub_69931+5-p
 loc_6A345:				; CODE XREF: sub_6A337+5-j
 		JSR		sub_6B994	; code used at a000
 		BEQ		loc_6A358	; code used at a000
-		LDA		byte_59		; code used at a000
-		CMP		#$FF		; code used at a000
+		BRK
+		.BYTE	$1E,$CF		; _sand_resist: LDA byte_59 / CMP #$FF
+		DS		1,$EA
 		BEQ		loc_6A356	; code used at a000
 		JSR		sub_6ACBE	; code used at a000
 		CMP		byte_59		; code used at a000
@@ -5871,8 +5872,9 @@ sub_6A3B1:				; CODE XREF: sub_6934C+1B-j
 					; sub_6A0F5+C-j	sub_6A13C+C-p
 					; sub_6A1C9+14-j sub_6A202+C-j
 					; sub_6AF34+18-j sub_6B008+11-j
-		STA		byte_47		; code used at a000
-		LDY		#0		; code used at a000
+		BRK
+		.BYTE	$1D,$CF		; _sand_mask: STA byte_47 / LDY #0
+		DS		1,$EA
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6A3B5:				; CODE XREF: sub_6A3CB+5-j

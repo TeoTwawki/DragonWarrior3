@@ -30,6 +30,8 @@
 		.WORD	_growth_row	; $1A
 		.WORD	_needle_gate	; $1B
 		.WORD	_needle_fail	; $1C
+		.WORD _sand_mask	; $1D
+		.WORD _sand_resist	; $1E
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -521,7 +523,7 @@ _spell_info_y:
 
 _new_spell_mp:		; spells $3E-$51
 		.BYTE	$03,$06,$09,$0C,$04,$08,$10,$20,$02,$01
-		.BYTE	$03,$01,$01,$C4,$00,$0F,$00,$84,$00,$00
+		.BYTE	$03,$01,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:
 		LDA		byte_49
@@ -533,6 +535,14 @@ _spell_effect_index:
 		CLC
 		RTS
 .fx_not_assassin:
+		CMP		#$4A		; Sand: Surround's effect
+		BNE		.fx_not_sand
+		LDA		#$C0		; marks Sand until the next action
+		STA		byte_575
+		LDA		#$14
+		CLC
+		RTS
+.fx_not_sand:
 		CMP		#$3E
 		BCS		.fx_ret			; carry set
 		CMP		#$12
@@ -546,6 +556,78 @@ _spell_effect_index:
 		RTS
 
 ; byte_575: bit 7 Poison Needle, bit 6 Assassin. Carry clear = roll to kill.
+; Sand is Surround cut down to one random enemy of the chosen group, with
+; better odds. It is recognised by both its skill id and its byte_575 mark,
+; since a Poison Needle Assassin also has $C0 there.
+; A = the enemies to skip (bit set = not a living member of the group). Returns after the replaced
+; STA byte_47 / LDY #0.
+_sand_mask:
+		STA		byte_47
+		LDA		byte_49
+		CMP		#$4A
+		BNE		.sm_done
+		LDA		byte_575
+		CMP		#$C0
+		BNE		.sm_done
+		TXA
+		PHA
+		LDA		byte_47
+		EOR		#$FF		; the mask marks enemies to skip
+		STA		byte_47
+		BEQ		.sm_none
+		JSR		sub_1743B8
+		TAX			; step round the set bits X times
+		LDA		#1
+.sm_find:
+		BIT		byte_47
+		BEQ		.sm_shift
+		CPX		#0
+		BEQ		.sm_keep
+		DEX
+.sm_shift:
+		ASL
+		BNE		.sm_find
+		LDA		#1
+		BNE		.sm_find
+.sm_keep:
+		EOR		#$FF		; skip all but this one
+		STA		byte_47
+		BNE		.sm_end
+.sm_none:
+		LDA		#$FF
+		STA		byte_47
+.sm_end:
+		PLA
+		TAX
+.sm_done:
+		LDY		#0
+		RTS
+
+; Replaces LDA byte_59 / CMP #$FF in the resistance roll. byte_59 is the
+; roll's threshold: success if random >= byte_59. Surround is 100/70/30/0%,
+; Sand is 100/85/66/0%.
+_sand_resist:
+		LDA		byte_49
+		CMP		#$4A
+		BNE		.sr_done
+		LDA		byte_575
+		CMP		#$C0
+		BNE		.sr_done
+		LDA		byte_59
+		CMP		#$4D
+		BNE		.sr_high
+		LDA		#$26
+		STA		byte_59
+.sr_high:
+		CMP		#$B3
+		BNE		.sr_done
+		LDA		#$57
+		STA		byte_59
+.sr_done:
+		LDA		byte_59
+		CMP		#$FF
+		RTS
+
 _needle_gate:
 		LDA		byte_575
 		AND		#$C0
