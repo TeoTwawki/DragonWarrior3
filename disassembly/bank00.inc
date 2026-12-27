@@ -85,7 +85,7 @@ off_8072:
 		.WORD _b0_s48		; data used at 8000
 		.WORD _b0_s49		; data used at 8000
 		.WORD	  0
-		.WORD _b0_s4B
+		.WORD	  0		; XP table now in bank $1C
 		.WORD	  0
 		.WORD _b0_s4D		; data used at 8000
 		.WORD _b0_s4E		; data used at 8000
@@ -2748,10 +2748,20 @@ _b0_s2C:				; CODE XREF: _b0_s16-p
 					; _b0_s5D+40-p
 					; DATA XREF: BANK0:8058-o
 		LDX		byte_CE		; code used as ind data	at 8000
-		LDA		byte_718,X	; code used at 8000
-		AND		#7		; code used at 8000
-		STA		word_4		; code used at 8000
-		RTS				; code used at 8000
+		LDA byte_718,X
+_class_from_byte:
+		PHA
+		AND #$10		; thief bit
+		BEQ _class_low
+		PLA
+		LDA #8
+		BNE _class_done
+_class_low:
+		PLA
+		AND #7
+_class_done:
+		STA word_4
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s2D:				; DATA XREF: BANK0:805A-o
@@ -2763,10 +2773,8 @@ _b0_s2E:				; DATA XREF: BANK0:805C-o
 		LDX		byte_CE		; code used at 8000
 		LDA		word_4+1,X	; code used at 8000
 		TAX				; code used at 8000
-		LDA		byte_611E,X	; code used at 8000
-		AND		#7		; code used at 8000
-		STA		word_4		; code used at 8000
-		RTS				; code used at 8000
+		LDA		byte_611E,X
+		JMP		_class_from_byte
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s2F:				; CODE XREF: _b0_s5E:loc_9790-p
@@ -3509,7 +3517,7 @@ loc_9D84:				; CODE XREF: _b0_s56+17-j
 		BPL		loc_9D98	; code used at 8000
 		LDA		byte_718,X	; code used at 8000
 		STX		word_4		; code used at 8000
-		AND		#7		; code used at 8000
+		AND		#$17		; hero test: a thief is not class 0
 		BEQ		loc_9D9E	; code used at 8000
 loc_9D98:				; CODE XREF: _b0_s56+B-j
 		DEX				; code used at 8000
@@ -4380,7 +4388,7 @@ _b0_s64:				; CODE XREF: sub_174BB3+46-P
 		LDX		#0		; code used at a000
 loc_A292:				; CODE XREF: _b0_s64+F-j
 		LDA		byte_718,X	; code used at a000
-		AND		#7		; code used at a000
+		AND		#$17		; hero test: a thief is not class 0
 		BEQ		loc_A2A0	; code used at a000
 		INX
 		CPX		word_4
@@ -5046,22 +5054,10 @@ sub_A725:				; CODE XREF: sub_A36C+7-p sub_A3FB+64-p
 					; sub_A5A4+1-p sub_A5B9+5E-p
 		STA		_tmp12+1	; code used at a000
 		STX		byte_10		; code used at a000
-		TXA				; code used at a000
-		ASL		; code used at a000
-		TAY				; code used at a000
-		LDA		off_A7F4,Y	; code used at a000
-		LDX		off_A7F4+1,Y	; code used at a000
-		STA		word_3C		; code used at a000
-		STX		word_3C+1	; code used at a000
-		JSR		_b0_s2C		; code used at a000
-loc_A739:				; CODE XREF: sub_A725+1F-j
-		DEC		word_4		; code used as ind data	at a000
-		BMI		loc_A747	; code used as ind data	at a000
-		LDA		#5		; code used as ind data	at a000
-		LDX		#word_3C	; code used at a000
-		JSR		_add8_to_16	; code used at a000
-		JMP		loc_A739	; code used as ind data	at a000
-loc_A747:				; CODE XREF: sub_A725+16-j
+		TXA
+		BRK
+		.BYTE $1A,$CF		; _growth_row: word_3C -> this class's row
+loc_A747:
 		LDA		off_A800	; code used at a000
 		LDY		off_A800+1	; code used at a000
 		LDX		byte_10		; code used at a000
@@ -5164,14 +5160,6 @@ loc_A7EF:				; CODE XREF: sub_A725+9F-j
 		BNE		loc_A7BE	; code used at a000
 locret_A7F3:				; CODE XREF: sub_A725+97-j sub_A725+C4-j
 		RTS				; code used at a000
-off_A7F4:
-		.WORD _b0_s4B		; DATA XREF: sub_A725+7-r sub_A725+A-r
-					; data used at a000
-		.WORD byte_A8FE		; data used at a000
-		.WORD byte_A926		; data used at a000
-		.WORD byte_A94E		; data used at a000
-		.WORD byte_A976		; data used at a000
-		.WORD byte_A99E		; data used at a000
 off_A800:
 		.WORD byte_A806		; DATA XREF: sub_A725:loc_A747-r
 					; sub_A725+25-r
@@ -5324,37 +5312,6 @@ loc_A8D2:				; CODE XREF: sub_A8BB+11-j
 		PLA				; code used at a000
 		STA		byte_CE		; code used at a000
 		RTS				; code used at a000
-_b0_s4B:
-		.BYTE $81,$88,$84,$1C,$FF,  2,$88,$85,$9C,$FF,	2,$88,$86,$9A,$7F,$82
-					; DATA XREF: BANK0:8096-o
-					; BANK0:off_A7F4-o
-		.BYTE	8,$86,$19,$7F,	2,$88,$88,$16,$7F,  2,$88,  7,$99,$7F,$82,  8 ;	ind data used at a000
-		.BYTE	5,$9B,$7F,  2,$88,  8,$98,$FF
-byte_A8FE:
-		.BYTE $82,$20, $A,$80,$FF,  4,$28,  5,$31,$FF,	0,$12,$29,$A7,$7F,$80
-					; DATA XREF: BANK0:A7F6-o
-		.BYTE $25, $C,$82,$7F,$80,  9,$23,$80,$FF,$86,$17,  0,$80,$FF,$86,  8 ;	ind data used at a000
-		.BYTE $80,$23,$7F,$84,$2B,  0,$1B,$FF
-byte_A926:
-		.BYTE $82,$20, $C,$80,$7F,$8E,$10,  0,$93,$FF,$87,  7, $F,$80,$7F,$80
-					; DATA XREF: BANK0:A7F8-o
-		.BYTE $1B,$16,$86,$7F,$80,$62,	0,  0,$FF,$80,$3B,  0,$80,$7F,$80, $B ;	ind data used at a000
-		.BYTE $8D,$14,$7F,  0,	9,$46,$8A,$7F
-byte_A94E:
-		.BYTE $85,$1F,$88,  0,$7F,$83,	6,$28,$85,$7F,$81,  8, $F,$94,$7F,$80
-					; DATA XREF: BANK0:A7FA-o
-		.BYTE $2E,  8,$80,$FF,$84, $A,$8E, $B,$7F,  0,$24,$26,$98,$FF,$82,  9 ;	ind data used at a000
-		.BYTE $26,$80,$FF,$82,	3, $E,$85,$7F
-byte_A976:
-		.BYTE  $A,$27,$31,$80,$FF,$82,	9,$25,$80,$FF,$83,$1D, $E,$80,$FF,$80
-					; DATA XREF: BANK0:A7FC-o
-		.BYTE $27,$3B,$80,$7F,	0,$1D,$45,  0,$FF,$95,$1C, $A,$80,$7F,$84,  5 ;	ind data used at a000
-		.BYTE $1E,$8A,$FF,  0,$89, $A,$85,$7F
-byte_A99E:
-		.BYTE $8E,$23,	0,$80,$7F,$80,$18,$1E,$80,$FF,$80, $E,$37,$80,$7F,$80
-					; DATA XREF: BANK0:A7FE-o
-		.BYTE $18,$4A,$80,$7F,	4,$1E,$40,  0,$FF,$80, $D,  0,$42,$FF,$82,$43 ;	ind data used at a000
-		.BYTE	0,  0,$FF,  0,	5,$4A,$80,$FF
 byte_A9C6:
 		.BYTE	2,$3F,$3F, $A,$17,$3F,$3F,$1F,$3F,$3F,$3F,$3F,$3F,$3F,$3F,$3F
 					; DATA XREF: BANK0:9CB1-o

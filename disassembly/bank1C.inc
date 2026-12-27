@@ -27,6 +27,7 @@
 		.WORD	_field_effect	; $17
 		.WORD	_field_cast_sound	; $18
 		.WORD	_battle_cast_sound	; $19
+		.WORD	_growth_row	; $1A
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -371,7 +372,7 @@ _other_list_ptr:
 		BEQ		.olp_other
 		LDX		byte_CE
 		LDA		byte_718,X
-		AND		#7
+		AND		#$17		; class, thief bit kept
 		STA		word_4
 		CLC
 		RTS
@@ -546,7 +547,7 @@ _other_learn:
 		CMP		#$FF
 		BEQ		.learn_end
 		LDA		byte_718,X
-		AND		#7
+		AND		#$17
 		CMP		_other_reqs,Y
 		BNE		.learn_skip
 		LDA		byte_700,X
@@ -598,7 +599,7 @@ _spell_repair:
 		STA		_rep_base
 		LDY		#0		; Hero table
 		LDA		byte_718,X
-		AND		#7
+		AND		#$17		; class, thief bit kept
 		BEQ		.rep_next
 		LDY		#_rep_casters-_rep_hero
 .rep_next:
@@ -940,7 +941,7 @@ _school_bits:
 _mp_melee:
 		LDX		byte_CE
 		LDA		byte_718,X
-		AND		#7
+		AND		#$17		; class, thief bit kept
 		CMP		#4
 		BCC		.mpm_caster
 		TXA
@@ -972,6 +973,110 @@ _mp_melee:
 
 ; ---- Joker antics: 5 bytes per registry slot ----
 ; A = party position -> A:X = address (low:high) of that character's antics
+; Level-up tables, 9 classes x 5 bytes each: XP, STR, AGI, VIT, LUCK, INT.
+; Classes 0-7 as before, 8 = Thief (class byte bit 4).
+_growth_buf	=	$6580		; 5 bytes
+_growth_tmp	=	$6585
+_growth_row:				; A = table 0-5 -> word_3C points at a copy of the row
+		TAX
+		LDA		_growth_lo,X
+		STA		word_3C
+		LDA		_growth_hi,X
+		STA		word_3C+1
+		LDX		byte_CE
+		LDA		byte_718,X
+		AND		#$17
+		CMP		#$10
+		BCC		_growth_class
+		LDA		#8
+_growth_class:
+		STA		_growth_tmp
+		ASL
+		ASL
+		CLC
+		ADC		_growth_tmp		; class * 5
+		CLC
+		ADC		word_3C
+		STA		word_3C
+		BCC		_growth_copy
+		INC		word_3C+1
+_growth_copy:
+		LDY		#4
+_growth_next:
+		LDA		(word_3C),Y
+		STA		_growth_buf,Y
+		DEY
+		BPL		_growth_next
+		LDA		#<_growth_buf
+		STA		word_3C
+		LDA		#>_growth_buf
+		STA		word_3C+1
+		RTS
+_growth_lo:
+		.BYTE	<_growth_xp,<_growth_str,<_growth_agi,<_growth_vit,<_growth_luck,<_growth_int
+_growth_hi:
+		.BYTE	>_growth_xp,>_growth_str,>_growth_agi,>_growth_vit,>_growth_luck,>_growth_int
+_growth_xp:
+		.BYTE $81,$88,$84,$1C,$FF
+		.BYTE $02,$88,$85,$9C,$FF
+		.BYTE $02,$88,$86,$9A,$7F
+		.BYTE $82,$08,$86,$19,$7F
+		.BYTE $02,$88,$88,$16,$7F
+		.BYTE $02,$88,$07,$99,$7F
+		.BYTE $82,$08,$05,$9B,$7F
+		.BYTE $02,$88,$08,$98,$FF
+		.BYTE $01,$8A,$87,$16,$FF
+_growth_str:
+		.BYTE $82,$20,$0A,$80,$FF
+		.BYTE $04,$28,$05,$31,$FF
+		.BYTE $00,$12,$29,$A7,$7F
+		.BYTE $80,$25,$0C,$82,$7F
+		.BYTE $80,$09,$23,$80,$FF
+		.BYTE $86,$17,$00,$80,$FF
+		.BYTE $86,$08,$80,$23,$7F
+		.BYTE $84,$2B,$00,$1B,$FF
+		.BYTE $80,$25,$0C,$82,$7F
+_growth_agi:
+		.BYTE $82,$20,$0C,$80,$7F
+		.BYTE $8E,$10,$00,$93,$FF
+		.BYTE $87,$07,$0F,$80,$7F
+		.BYTE $80,$1B,$16,$86,$7F
+		.BYTE $80,$62,$00,$00,$FF
+		.BYTE $80,$3B,$00,$80,$7F
+		.BYTE $80,$0B,$8D,$14,$7F
+		.BYTE $00,$09,$46,$8A,$7F
+		.BYTE $80,$0B,$8D,$14,$7F
+_growth_vit:
+		.BYTE $85,$1F,$88,$00,$7F
+		.BYTE $83,$06,$28,$85,$7F
+		.BYTE $81,$08,$0F,$94,$7F
+		.BYTE $80,$2E,$08,$80,$FF
+		.BYTE $84,$0A,$8E,$0B,$7F
+		.BYTE $00,$24,$26,$98,$FF
+		.BYTE $82,$09,$26,$80,$FF
+		.BYTE $82,$03,$0E,$85,$7F
+		.BYTE $81,$08,$0F,$94,$7F
+_growth_luck:
+		.BYTE $0A,$27,$31,$80,$FF
+		.BYTE $82,$09,$25,$80,$FF
+		.BYTE $83,$1D,$0E,$80,$FF
+		.BYTE $80,$27,$3B,$80,$7F
+		.BYTE $00,$1D,$45,$00,$FF
+		.BYTE $95,$1C,$0A,$80,$7F
+		.BYTE $84,$05,$1E,$8A,$FF
+		.BYTE $00,$89,$0A,$85,$7F
+		.BYTE $84,$05,$9E,$0A,$7F
+_growth_int:
+		.BYTE $8E,$23,$00,$80,$7F
+		.BYTE $80,$18,$1E,$80,$FF
+		.BYTE $80,$0E,$37,$80,$7F
+		.BYTE $80,$18,$4A,$80,$7F
+		.BYTE $04,$1E,$40,$00,$FF
+		.BYTE $80,$0D,$00,$42,$FF
+		.BYTE $82,$43,$00,$00,$FF
+		.BYTE $00,$05,$4A,$80,$FF
+		.BYTE $82,$43,$00,$80,$7F
+
 _antic_address:
 		TAX
 		LDA		byte_7C1,X	; live party order: registry slot

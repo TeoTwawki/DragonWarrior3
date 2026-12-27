@@ -4025,6 +4025,7 @@ _str_lib5_classes:
 		.BYTE $31, $F,$1C, $D,$12, $B,$18,$1E,$FF ; ind	data used at a000
 		.BYTE $2A,$13,$11,$12,$1E, $F,$1C,$FF ;	ind data used at a000
 		.BYTE $2E,$19,$15, $F,$1C,$FF
+		.BYTE $38,$12,$13,$F,$10,$FF	; Thief
 _str_lib_erdrick:
 		.BYTE $29,$1C,	$E,$1C,$13, $D,$15,$FF
 					; DATA XREF: BANK2:_str_lib_erdrick_ofs-o

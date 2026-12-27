@@ -2260,9 +2260,17 @@ loc_20D64:				; CODE XREF: _b1_sE+9-j
 		LDX		byte_CE
 		LDA		#1
 		STA		byte_700,X
+		LDA		byte_CF
+		CMP		#8
+		BCC		_new_class_ok
+		LDA		#$10		; thief bit
+_new_class_ok:
+		PHA
 		LDA		byte_718,X
-		AND		#$F8 
-		ORA		byte_CF
+		AND		#$E8		; drop class and thief bit
+		STA		byte_718,X
+		PLA
+		ORA		byte_718,X
 		STA		byte_718,X
 		LSR		byte_704,X
 		LSR		byte_708,X
