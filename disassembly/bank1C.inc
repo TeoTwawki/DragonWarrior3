@@ -2036,6 +2036,13 @@ _field_effect:
 		STA		byte_49
 		BNE		.fe_ok
 .fe_other:
+		CMP		#$4C		; Dig: done here in full, then the
+		BNE		.fe_find	; silent handler Find uses
+		JSR		_dig
+		LDA		#$51
+		STA		byte_49
+		BNE		.fe_ok
+.fe_find:
 		CMP		#$51		; Find
 		BNE		.fe_whistle
 		JSR		_find
@@ -2052,6 +2059,522 @@ _field_effect:
 		RTS
 .fe_none:
 		SEC
+		RTS
+
+; --- Dig --------------------------------------------------------------------
+; 1 in 8: a buried chest holding any item dropped by any monster that could be
+; met here and now. Otherwise gold: 1 in 128 finds half as much as the party
+; holds, else 1 to 5. With no monsters here it is only ever 1 to 5.
+D_Y		EQU	S_POS		; list entry being looked at
+D_PREV		EQU	S_HITS		; highest roll threshold so far
+D_FLAGS		EQU	S_MASK		; bit 0: monsters, bit 1: mixed groups
+D_SET		EQU	S_ACTOR		; stack offset of the 16 byte item bitmap
+D_J		EQU	S_TMP
+D_ID		EQU	S_TMP+1
+D_N		EQU	S_WANT
+D_PTR		EQU	word_6C		; this area's encounter record
+D_TMP		EQU	word_6E
+
+_dig:
+		LDA		#0
+		LDX		#16
+.dg_clear:
+		PHA
+		DEX
+		BNE		.dg_clear
+		TSX
+		STX		D_SET		; bitmap at $101+D_SET
+		STA		D_FLAGS
+		JSR		_dig_scan
+		LDA		D_FLAGS
+		AND		#1
+		BEQ		.dg_small	; nothing lives here
+		JSR		sub_1743B8
+		AND		#7
+		BNE		.dg_no_item
+		JSR		_dig_pick	; carry clear: nothing to drop
+		BCS		.dg_item
+.dg_no_item:
+		JSR		sub_1743B8
+		AND		#$7F
+		BNE		.dg_small
+		LDA		byte_7BE	; half of the party's gold
+		LSR
+		STA		byte_D0
+		LDA		byte_7BD
+		ROR
+		STA		byte_CF
+		LDA		byte_7BC
+		ROR
+		STA		byte_CE
+		ORA		byte_CF
+		ORA		byte_D0
+		BEQ		.dg_small
+		LDA		byte_CE		; a big find is a buried chest too
+		PHA
+		LDA		byte_CF
+		PHA
+		LDA		byte_D0
+		PHA
+		LDA		byte_53
+		STA		byte_D2
+		BRK
+		.BYTE	$64,$67		; "... opens the treasure chest!"
+		PLA
+		STA		byte_D0
+		PLA
+		STA		byte_CF
+		PLA
+		STA		byte_CE
+		JMP		.dg_gold
+.dg_small:
+		JSR		sub_1743B8
+		SEC
+.dg_mod:
+		SBC		#5
+		BCS		.dg_mod
+		ADC		#6		; 1 to 5
+		STA		byte_CE
+		LDA		#0
+		STA		byte_CF
+		STA		byte_D0
+.dg_gold:
+		JSR		_dig_drop_set
+		LDA		byte_CE
+		STA		byte_63F
+		LDA		byte_CF
+		STA		byte_640
+		LDA		byte_D0
+		STA		byte_641
+		JSR		_sram_bank0_sub1C
+		BRK
+		.BYTE	$26,$67		; "You obtain N pieces of gold."
+		RTS
+.dg_item:				; A = item
+		STA		D_ID
+		JSR		_dig_drop_set
+		LDA		byte_53
+		STA		byte_D2
+		LDA		D_ID
+		STA		byte_D3
+		BRK
+		.BYTE	$64,$67		; "... opens the treasure chest!"
+		BRK
+		.BYTE	$65,$67		; "... finds the <item>!"
+		LDA		byte_D3
+		BRK
+		.BYTE	$77,$17		; _bC_s36: give item A, as a chest does
+		RTS
+
+_dig_drop_set:				; drop the 16 byte bitmap under the
+		PLA			; return address
+		STA		D_TMP
+		PLA
+		STA		D_TMP+1
+		LDX		#16
+.dd_loop:
+		PLA
+		DEX
+		BNE		.dd_loop
+		LDA		D_TMP+1
+		PHA
+		LDA		D_TMP
+		PHA
+		RTS
+
+; Carry set: A = one of the items in the bitmap, each equally likely.
+_dig_pick:
+		LDA		#0
+		STA		D_N		; how many
+		LDY		#0
+.pk_count:
+		JSR		_dig_has
+		BEQ		.pk_cn
+		INC		D_N
+.pk_cn:
+		INY
+		BPL		.pk_count
+		LDA		D_N
+		BEQ		.pk_none
+.pk_roll:				; 0 to D_N-1
+		JSR		sub_1743B8
+		AND		#$7F
+		CMP		D_N
+		BCS		.pk_roll
+		STA		D_J
+		LDY		#0
+.pk_find:
+		JSR		_dig_has
+		BEQ		.pk_next
+		DEC		D_J
+		BMI		.pk_got
+.pk_next:
+		INY
+		BPL		.pk_find
+.pk_none:
+		CLC
+		RTS
+.pk_got:
+		TYA
+		SEC
+		RTS
+
+; Y = item: X = its bitmap byte's offset from $101, A = its mask
+_dig_bit:
+		TYA
+		AND		#7
+		TAX
+		LDA		_rep_masks,X
+		PHA
+		TYA
+		LSR
+		LSR
+		LSR
+		CLC
+		ADC		D_SET
+		TAX
+		PLA
+		RTS
+_dig_has:
+		JSR		_dig_bit
+		AND		$101,X
+		RTS
+
+; A = byte at (D_TMP)+Y of bank 0
+_dig_tmp:
+		LDX		#D_TMP
+		LDA		#0
+		JMP		_get_far_ptr_byte_safe
+_dig_rec:				; same for the encounter record
+		LDX		#D_PTR
+		LDA		#0
+		JMP		_get_far_ptr_byte_safe
+
+; D_TMP += A
+_dig_add:
+		CLC
+		ADC		D_TMP
+		STA		D_TMP
+		BCC		.da_done
+		INC		D_TMP+1
+.da_done:
+		RTS
+
+; The monsters of the tile the party is on, chosen the way sub_8261 does.
+_dig_scan:
+		LDA		byte_2F
+		AND		#1
+		BEQ		.ds_world
+		LDA		#<byte_8377	; inside: the map id falls in one of
+		STA		D_TMP		; these ranges or nothing lives there
+		LDA		#>byte_8377
+		STA		D_TMP+1
+		LDA		#0
+		STA		D_N		; running total
+		STA		D_Y
+.ds_range:
+		LDY		D_Y
+		JSR		_dig_tmp
+		STA		D_J
+		LDA		byte_8B
+		CMP		D_J
+		BCS		.ds_above
+		RTS
+.ds_above:
+		LDA		D_N
+		SEC
+		SBC		D_J
+		STA		D_N
+		INC		D_Y
+		LDY		D_Y
+		JSR		_dig_tmp
+		STA		D_J
+		LDA		byte_8B
+		CMP		D_J
+		BCS		.ds_past
+		ADC		D_N
+		STA		D_J
+		LDA		#<byte_8A86
+		STA		D_TMP
+		LDA		#>byte_8A86
+		STA		D_TMP+1
+		LDY		D_J
+		JSR		_dig_tmp
+		JMP		.ds_list
+.ds_past:
+		LDA		D_N
+		CLC
+		ADC		D_J
+		STA		D_N
+		INC		D_Y
+		LDA		D_Y
+		CMP		#$16
+		BCC		.ds_range
+		RTS
+.ds_world:
+		LDA		byte_2F
+		AND		#2
+		BEQ		.ds_upper
+		LDA		byte_2A
+		SEC
+		SBC		#$F
+		AND		#$7F
+		LSR
+		LSR
+		LSR
+		LSR
+		STA		D_J
+		LDA		byte_2B
+		SEC
+		SBC		#5
+		AND		#$70
+		LSR
+		ORA		D_J
+		TAY
+		LDA		#<byte_8A46
+		STA		D_TMP
+		LDA		#>byte_8A46
+		STA		D_TMP+1
+		LDA		#$40
+		BNE		.ds_zone
+.ds_upper:
+		LDA		byte_2A
+		LSR
+		LSR
+		LSR
+		LSR
+		STA		D_J
+		LDA		byte_2B
+		AND		#$F0
+		ORA		D_J
+		TAY
+		LDA		#<byte_8946
+		STA		D_TMP
+		LDA		#>byte_8946
+		STA		D_TMP+1
+		LDA		#0
+.ds_zone:
+		STA		D_N		; first list of this world
+		JSR		_dig_tmp
+		CMP		#$FF
+		BEQ		.ds_nothing
+		LDX		byte_2C
+		BEQ		.ds_land
+		DEX
+		BNE		.ds_nothing
+		ASL				; at sea: top two bits of the zone
+		ROL
+		ROL
+		AND		#3
+		CLC
+		ADC		D_N
+		JMP		.ds_list
+.ds_land:
+		LDX		byte_92		; kind of ground
+		CPX		#8
+		BCC		.ds_ground
+		CPX		#$1E
+		BNE		.ds_nothing
+.ds_ground:
+		AND		#$3F
+.ds_list:				; A = encounter list
+		CMP		#$FF
+		BEQ		.ds_nothing
+		TAX
+		LDA		#<byte_8ADB
+		STA		D_PTR
+		LDA		#>byte_8ADB
+		STA		D_PTR+1
+		INX
+.ds_index:
+		DEX
+		BEQ		.ds_indexed
+		LDA		D_PTR
+		CLC
+		ADC		#$F
+		STA		D_PTR
+		BCC		.ds_index
+		INC		D_PTR+1
+		BCS		.ds_index
+.ds_nothing:
+		RTS
+.ds_indexed:
+		LDY		#0
+		JSR		_dig_rec
+		CMP		#0
+		BEQ		.ds_nothing
+		LSR				; which table of odds
+		LSR
+		AND		#7
+		TAX
+		LDA		#<byte_90F3
+		STA		D_TMP
+		LDA		#>byte_90F3
+		STA		D_TMP+1
+		INX
+.ds_odds:
+		DEX
+		BEQ		.ds_entries
+		LDA		#$11
+		JSR		_dig_add
+		JMP		.ds_odds
+.ds_entries:
+		LDA		#0
+		STA		D_PREV
+		STA		D_Y
+.ds_entry:
+		LDA		D_Y
+		CMP		#13
+		BEQ		.ds_possible
+		LDY		D_Y
+		JSR		_dig_tmp
+		CMP		D_PREV
+		BEQ		.ds_skip	; no odds of being rolled
+		BCC		.ds_skip
+		STA		D_PREV
+.ds_possible:
+		JSR		_dig_allowed
+		BCC		.ds_skip
+		LDA		D_Y
+		CMP		#6
+		BCS		.ds_one
+		LDA		D_FLAGS		; entries 0-5 are met in mixed groups
+		ORA		#2
+		STA		D_FLAGS
+		BNE		.ds_skip
+.ds_one:
+		LDA		D_TMP		; the odds pointer, which adding a
+		PHA				; monster overwrites
+		LDA		D_TMP+1
+		PHA
+		JSR		_dig_entry
+		PLA
+		STA		D_TMP+1
+		PLA
+		STA		D_TMP
+.ds_skip:
+		INC		D_Y
+		LDA		D_Y
+		CMP		#14
+		BNE		.ds_entry
+		LDA		D_FLAGS
+		AND		#2
+		BEQ		.ds_nothing
+		LDA		#0
+		STA		D_Y
+.ds_mixed:
+		JSR		_dig_allowed
+		BCC		.ds_mskip
+		JSR		_dig_entry
+.ds_mskip:
+		INC		D_Y
+		LDA		D_Y
+		CMP		#6
+		BNE		.ds_mixed
+		RTS
+
+; Carry set if list entry D_Y shows up at this time of day (sub_8595)
+_dig_allowed:
+		LDA		byte_2F
+		BNE		.al_yes
+		LDY		D_Y
+		LDA		byte_6DF
+		CMP		#$78
+		BCS		.al_night
+		CPY		#4
+		BEQ		.al_no
+		CPY		#10
+		BEQ		.al_no
+		CPY		#13
+		BEQ		.al_no
+.al_yes:
+		SEC
+		RTS
+.al_night:
+		CPY		#0
+		BEQ		.al_no
+		CPY		#6
+		BNE		.al_yes
+.al_no:
+		CLC
+		RTS
+
+; Add the monsters of list entry D_Y. From 12 up it names a preset group.
+_dig_entry:
+		LDY		D_Y
+		INY
+		JSR		_dig_rec
+		CMP		#$FF
+		BEQ		.de_done
+		LDX		D_Y
+		CPX		#12
+		BCS		.de_group
+		JMP		_dig_monster
+.de_group:
+		STA		D_J
+		LDA		#<byte_907B
+		STA		D_TMP
+		LDA		#>byte_907B
+		STA		D_TMP+1
+		LDA		D_J		; 6 bytes each
+		ASL
+		ADC		D_J
+		ASL
+		JSR		_dig_add
+		LDA		#2
+		STA		D_N
+.de_member:
+		LDA		D_TMP		; _dig_monster uses D_TMP
+		PHA
+		LDA		D_TMP+1
+		PHA
+		LDY		D_N
+		JSR		_dig_tmp
+		CMP		#$FF
+		BEQ		.de_next
+		JSR		_dig_monster
+.de_next:
+		PLA
+		STA		D_TMP+1
+		PLA
+		STA		D_TMP
+		INC		D_N
+		LDA		D_N
+		CMP		#6
+		BNE		.de_member
+.de_done:
+		RTS
+
+; A = monster id: note its drop
+_dig_monster:
+		CMP		#$8B
+		BCS		.dm_done
+		TAX
+		LDA		D_FLAGS
+		ORA		#1
+		STA		D_FLAGS
+		LDA		#<_b0_d43_enemies_lib
+		STA		D_TMP
+		LDA		#>_b0_d43_enemies_lib
+		STA		D_TMP+1
+		INX
+.dm_index:
+		DEX
+		BEQ		.dm_read
+		LDA		#$17
+		JSR		_dig_add
+		JMP		.dm_index
+.dm_read:
+		LDY		#9
+		JSR		_dig_tmp
+		AND		#$7F
+		CMP		#$7F
+		BEQ		.dm_done
+		TAY
+		JSR		_dig_bit
+		ORA		$101,X
+		STA		$101,X
+.dm_done:
 		RTS
 
 _other_reqs:		; class, level, block byte, bit
