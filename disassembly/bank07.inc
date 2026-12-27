@@ -2022,12 +2022,19 @@ loc_B2F0A:				; CODE XREF: sub_B2DBE+1A5-j
 		JSR		sub_B31E2	; code used at a000
 		CMP		#2		; code used at a000
 		BEQ		loc_B2F28	; code used at a000
-		CMP		#4		; code used at a000
-		BEQ		loc_B2F2E	; code used at a000
-		PLA				; code used at a000
-		TAX				; code used at a000
-		LDA		#$A0       ; code used at a000
-		BNE		loc_B2F32	; code used at a000
+		CMP		#4
+		BEQ		loc_B2F2E
+		CMP		#8
+		BEQ		_new_thief_bare
+		PLA
+		TAX
+		LDA		#$A0
+		BNE		loc_B2F32
+_new_thief_bare:
+		PLA
+		TAX
+		LDA		#$FF
+		BNE		loc_B2F32
 loc_B2F28:				; CODE XREF: sub_B2DBE+15E-j
 		PLA				; code used at a000
 		TAX				; code used at a000
@@ -2480,9 +2487,13 @@ sub_B31E2:				; CODE XREF: sub_B2DBE+126-p
 					; sub_B2DBE+159-p sub_B2DBE+179-p
 					; sub_B2DBE+1AA-p sub_B31D7-p
 		LDX		byte_D0		; code used at a000
-		LDA		byte_611E,X	; code used at a000
-		AND		#7		; code used at a000
-		RTS				; code used at a000
+		LDA		byte_611E,X
+		AND		#$17
+		CMP		#$10
+		BCC		_new_class_index
+		LDA		#8		; thief
+_new_class_index:
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_B31EA:				; CODE XREF: sub_B304F+58-p
@@ -2554,20 +2565,19 @@ off_B322A:
 		.WORD byte_6106		; ind data used	at a000
 		.WORD byte_B3280	; ind data used	at a000
 byte_B323E:
-		;	DATA XREF: BANK7:B218-o
 		.ROM	$1F24E, 8
+		.BYTE	$03
 byte_B3246:
-		;	DATA XREF: BANK7:B21C-o
 		.ROM	$1F256, 8
+		.BYTE	$08
 byte_B324E:
-		;	DATA XREF: BANK7:B220-o
 		.ROM	$1F25E, 8
+		.BYTE	$03
 byte_B3256:
-		;	DATA XREF: BANK7:B224-o
-		.ROM	$1F266, 8
+		.ROM	$1F266, 9
 byte_B325E:
-		;	DATA XREF: BANK7:B228-o
 		.ROM	$1F26E, 8
+		.BYTE	$06
 byte_B3266:
 		.BYTE	0		; DATA XREF: sub_B2DBE:loc_B2F7A-r
 					; data used at a000

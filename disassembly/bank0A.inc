@@ -668,7 +668,7 @@ loc_F8416:				; CODE XREF: _bA_sA+C-j
 		LDX		byte_CE
 		LDA		byte_718,X
 		LDX		#$DF 
-		AND		#7
+		AND		#$17
 		BEQ		loc_F843F
 		INX
 loc_F843F:				; CODE XREF: _bA_sA+3A-j

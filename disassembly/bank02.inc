@@ -3764,10 +3764,11 @@ _str_lib5_classes:
 ; [00000008 BYTES: END OF AREA BANK2:AA41. PRESS KEYPAD	"-" TO COLLAPSE]
 		; ind	data used at a000
 		;	ind data used at a000
+		; Thief
 		.BYTE	$2C,$0F,$1C,$19,$FF,$31,$0B,$11,$0F,$FF,$34,$1C,$13,$0F,$1D,$1E
 		.BYTE	$FF,$37,$0B,$11,$0F,$FF,$3B,$0B,$1C,$1C,$13,$19
 		.ROM	$0AA57, 19
-		.BYTE	$2E,$19,$15,$0F,$1C,$FF
+		.BYTE	$2E,$19,$15,$0F,$1C,$FF,$38,$12,$13,$0F,$10,$FF
 _str_lib_erdrick:
 		.ROM	$0AA73, 8
 					; DATA XREF: BANK2:_str_lib_erdrick_ofs-o

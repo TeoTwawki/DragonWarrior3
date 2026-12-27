@@ -3979,7 +3979,7 @@ loc_142C60:				; CODE XREF: sub_142C17+3A-j
 		BRK
 		.BYTE $45, $87		; _msg_m00_arg2
 		JSR		sub_142CBB
-		LDX		#$13
+		LDX		#$14
 		JSR		_bD_s10
 		CMP		#$FF
 		BEQ		loc_142C59
@@ -4054,8 +4054,7 @@ loc_142CD8:				; CODE XREF: sub_142CBB+4-j
 		.BYTE $47, $D7		; _syscall0D
 		JMP		loc_142CCF
 byte_142CDE:
-		.BYTE	4,  2,	1,  6,	5,  7,  3 ;	DATA XREF: sub_142CBB+19-r
-		DS		1,$EA		; keeps later addresses unchanged
+		.BYTE	4,  2,  1,  6,  5,  7,  8,  3
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_142CE4:				; DATA XREF: BANKD:off_1433DF-o

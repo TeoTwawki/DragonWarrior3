@@ -1742,7 +1742,7 @@ sub_9BBED:				; CODE XREF: sub_9BB26+5-p
 		.BYTE $84, $17		; ofs 0x00140020, -> dst _bD_s10
 		JMP		sub_174DF2	; code used at a000
 byte_9BBF5:
-		.BYTE	4,  2,	1,  6,	5,  7 ;	DATA XREF: sub_9BB26+5C-r
+		.BYTE	4,  2,  1,  6,  5,  7,$10
 					; data used at a000
 
 ; =============== S U B	R O U T	I N E =======================================

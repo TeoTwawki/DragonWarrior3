@@ -1391,13 +1391,88 @@ loc_1587DB:				; CODE XREF: sub_1587CF+1E-j
 		JSR		sub_158DDD	; code used at 8000
 		JSR		sub_158E26	; code used at 8000
 		JSR		sub_1587F0	; code used at 8000
-		JSR		sub_17474C	; code used as ind data	at 8000
+		JSR		_class_row_out	; code used as ind data	at 8000
 		JSR		sub_158E57	; code used at 8000
 		DEC		byte_6AEA	; code used at 8000
 		BNE		loc_1587DB	; code used at 8000
 		RTS				; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
+; The Dharma class menu with Sage ($47) sits one tile lower than its position
+; byte allows: each two-row strip is sent with its rows swapped.
+_is_class_menu:
+		LDA		byte_7E
+		CMP		#$47
+		RTS
+
+_class_row_out:
+		JSR		_is_class_menu
+		BNE		_class_send
+		LDX		byte_6AE9
+		LDY		#0
+_class_move:
+		LDA		byte_400,Y
+		STA		byte_400,X
+		LDA		#0
+		STA		byte_400,Y
+		INX
+		INY
+		CPY		byte_6AE9
+		BNE		_class_move
+		LDY		#1
+		LDA		(word_6C),Y
+		CMP		byte_6AEA		; first strip: blank row above the title
+		BEQ		_class_send
+		LDA		#$77			; side borders
+		STA		byte_400
+		LDX		byte_6AE9
+		DEX
+		LDA		#$7C
+		STA		byte_400,X
+_class_send:
+		JSR		sub_17474C
+		JSR		_is_class_menu
+		BNE		_class_sent
+		LDA		byte_6AEA		; after the last strip, draw the bottom edge
+		CMP		#1			; over the text box, one tile row at a time
+		BNE		_class_sent
+		LDA		byte_6AC8		; window position, high nibble y, low x
+		AND		#$F
+		ASL
+		STA		word_4
+		LDY		#1
+		LDA		(word_6C),Y		; strip count; two tile rows each
+		ASL
+		STA		word_4+1
+		LDX		#0
+_class_edge:
+		LDA		#$7B			; left corner
+		CPX		#0
+		BEQ		_class_edge_put
+		LDA		#$7F			; right corner
+		INX
+		CPX		byte_6AE9
+		PHP
+		DEX
+		PLP
+		BEQ		_class_edge_put
+		LDA		#$7E
+_class_edge_put:
+		JSR		_bE_s38
+		INC		word_4
+		INX
+		CPX		byte_6AE9
+		BNE		_class_edge
+_class_sent:
+		RTS
+
+_class_cursor_row:
+		JSR		_is_class_menu
+		BNE		_class_cursor_done
+		INC		word_4+1
+		INC		byte_6ACB
+_class_cursor_done:
+		RTS
 sub_1587F0:				; CODE XREF: sub_1587CF+12-p
 		LDA		byte_6AEA	; code used at 8000
 		CMP		#1		; code used at 8000
@@ -1672,7 +1747,9 @@ loc_1589D2:				; CODE XREF: sub_15881A+1A8-j
 loc_1589D5:				; CODE XREF: sub_15881A+19F-j
 		JMP		sub_158B52	; code used at 8000
 byte_1589D8:
+		; Th
 		.ROM	$389E8, 16
+		.BYTE	$50,$51
 					; DATA XREF: sub_15881A+1AD-r
 					; sub_15881A+1B3-r
 					; data used at 8000
@@ -2979,11 +3056,12 @@ byte_1597A1:
 		; ind	data used at 8000
 		.ROM	$397B1, 23
 byte_1597B8:
-		.ROM	$397C8, 11
+		.BYTE	$0C,$08
+		.ROM	$397CA, 9
 		.BYTE	$3B,$0B,$1C,$1C,$13,$19,$1C,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$31
 		.BYTE	$0B,$11,$0F
 		.ROM	$397E9, 18
-		.BYTE	$2E,$19,$15,$0F,$1C,$FF
+		.BYTE	$2E,$19,$15,$0F,$1C,$FF,$38,$12,$13,$0F,$10,$FF
 byte_1597F4:
 					; DATA XREF: BANKE:900C-o
 		;	ind data used at 8000
@@ -2997,12 +3075,13 @@ byte_15981D:
 		;	ind data used at 8000
 		.ROM	$3982D, 44
 byte_159849:
-		.BYTE	$0C,$08
-		.ROM	$3985B, 9
+		.BYTE	$0C,$09,$08
+		.ROM	$397CB, 8
 		.BYTE	$3B,$0B,$1C,$1C,$13,$19,$1C,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$31
 		.BYTE	$0B,$11,$0F
 		.ROM	$397E9, 18
-		.BYTE	$2E,$19,$15,$0F,$1C,$FF,$37,$0B,$11,$0F,$FF
+		.BYTE	$2E,$19,$15,$0F,$1C,$FF,$38,$12,$13,$0F,$10,$FF,$37,$0B,$11,$0F
+		.BYTE	$FF
 byte_159881:
 		.ROM	$39891, 15
 					; DATA XREF: BANKE:9014-o BANKE:9016-o
@@ -3021,11 +3100,12 @@ byte_1598DD:
 					; DATA XREF: BANKE:9020-o
 					; ind data used	at 8000
 byte_1598EB:
-		.ROM	$39859, 11
+		.BYTE	$0C,$08
+		.ROM	$3985B, 9
 		.BYTE	$3B,$0B,$1C,$1C,$13,$19,$1C,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$31
 		.BYTE	$0B,$11,$0F
 		.ROM	$397E9, 18
-		.BYTE	$2E,$19,$15,$0F,$1C,$FF
+		.BYTE	$2E,$19,$15,$0F,$1C,$FF,$38,$12,$13,$0F,$10,$FF
 byte_15991E:
 					; DATA XREF: BANKE:9024-o
 		.ROM	$3992E, 27
@@ -3749,6 +3829,7 @@ loc_15A0F1:				; CODE XREF: sub_15A0AC+2A-j
 		ADC		word_4+1	; code used at a000
 		STA		word_4+1	; code used at a000
 		STA		byte_6ACB	; code used at a000
+		JSR		_class_cursor_row
 		LDA		(word_6C),Y	; code used at a000
 		AND		#$70       ; code used at a000
 		LSR		; code used at a000
@@ -4091,6 +4172,11 @@ sub_15A2B0:				; CODE XREF: sub_15A1AA-p
 
 ; =============== S U B	R O U T	I N E =======================================
 _bE_sB:					; CODE XREF: sub_9E92+2-P _b0_s46+5F-P
+		CMP		#$14		; class menu: erase its top row, then the usual area
+		BNE		_close_window
+		JSR		_close_window
+		LDA		#$13
+_close_window:
 					; _b6_s10+5A-P _b6_s1E+12-P
 					; sub_9BE69+39-P sub_9BE69+66-P
 					; sub_9BE69+98-P sub_12911A+2-P
@@ -4183,7 +4269,8 @@ byte_15A346:
 					; DATA XREF: sub_15A325+4-r
 					; sub_15A325+D-r sub_15A325+1A-r
 		;	data used at a000
-		.ROM	$3A356, 40
+		; $14: top row of the Dharma class menu
+		.ROM	$3A356, 42, 40:$16, 41:$08
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_15A36E:				; CODE XREF: sub_15A38D+F-j
@@ -7718,9 +7805,9 @@ loc_15B957:				; CODE XREF: sub_15B920+28-j
 		BIT		byte_60B7	; code used at a000
 		LDA		#$F		; code used at a000
 		BVS		loc_15B952	; code used at a000
-		JSR		_sram_b0_s2C	; code used at a000
-		LDA		word_4		; code used at a000
-		STA		byte_6ABF	; code used at a000
+		JSR _sram_b0_s2C
+		JSR _spr_class
+		STA byte_6ABF
 		JSR		_sram_bank0_sub1E ; code used at a000
 		LDA		word_4+1	; code used at a000
 		CMP		#$AA       ; code used at a000
@@ -7744,11 +7831,10 @@ loc_15B98A:				; CODE XREF: sub_15B920+64-j
 		STA		byte_6ABF
 		BNE		loc_15B99C
 loc_15B991:				; CODE XREF: sub_15B920+68-j
-		LDA		byte_6ABF	; code used at a000
-		BEQ		loc_15B99C	; code used at a000
-		CLC
-		ADC		#7
-		STA		byte_6ABF
+		LDA byte_6ABF
+		BEQ loc_15B99C
+		JSR _spr_female
+		STA byte_6ABF
 loc_15B99C:				; CODE XREF: sub_15B920+35-j
 					; sub_15B920+54-j sub_15B920+5B-j
 					; sub_15B920+6F-j sub_15B920+74-j
@@ -7817,6 +7903,24 @@ sub_15B9FA:				; CODE XREF: sub_15B920:loc_15B9B3-p
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
+; party sprite records: class 0-7 male, +7 female; thief has $36 (m) and $37 (f)
+_spr_class:
+		LDA		word_4
+		CMP		#8
+		BCC		_spr_class_done
+		LDA		#$36
+_spr_class_done:
+		RTS
+_spr_female:
+		CMP		#$36
+		BNE		_spr_female_other
+		LDA		#$37
+		RTS
+_spr_female_other:
+		CLC
+		ADC		#7
+		RTS
+
 _bE_s18:				; CODE XREF: _bE_sF+6-j	sub_174C62+19-P
 					; sub_174C62:loc_174C84-P
 					; DATA XREF: BANKE:8030-o
