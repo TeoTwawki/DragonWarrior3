@@ -1,0 +1,122 @@
+# Enhancements
+
+Changes on the `hack-1` branch compared with the original US release of Dragon Warrior III.
+Build instructions are in [disassembly/BUILD.md](disassembly/BUILD.md).
+
+## New content
+
+### Names
+
+| Original | Now |
+|---|---|
+| Spell | Skill (cast messages say "uses") |
+| Soldier | Warrior (`Wr`) |
+| Pilgrim | Priest |
+| Wizard | Mage (`Mg`) |
+| Goof-off | Joker (`Jk`) |
+
+Item names and mentions of particular people are unchanged.
+
+### Thief class
+
+* A new class with its own male and female sprites and stats.
+* Available at character creation and at Dharma. Shown as `Th`.
+
+### Class changes
+
+* Characters can change class to Joker at Dharma.
+* Learned spells are kept through every class change. Jokers can use them.
+* Warriors, Fighters, Merchants, Jokers and Thieves learn their own skills and gain MP.
+  Those skills are listed separately from the Mage and Priest lists.
+* Mages gain INT faster.
+
+### Menus
+
+* Each round of battle starts with a side-by-side **BATTLE / RUN** menu.
+  B on the first character's commands returns to it.
+* RUN is no longer in a character's command menu, so the leader keeps PARRY even with skills.
+
+### Other
+
+* Locked doors open when you walk into them, if someone in the party holds a key that fits.
+* The Hero can be given any name at a new game, including Erdrick.
+* The King gives 100 gold at the start instead of 50.
+* If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
+* Save RAM is expanded to 32K (NES 2.0 header, SXROM).
+  Saves from the original game or from earlier builds are not supported.
+* The build is made from source and outputs a ROM plus BPS and IPS patches.
+  The original ROM is only read.
+
+## Skills
+
+"Normal attack" means what choosing FIGHT would do.
+
+### Warrior
+
+| Skill | Level | MP | Use | Effect |
+|---|---|---|---|---|
+| Mercurial | 9 | 3 | Battle | A normal attack made before the monsters move. |
+| FireSlsh | 20 | 6 | Battle | Fire attack with 1.25x base damage, reduced by fire resistance. No critical hits. |
+| Cleave | 30 | 9 | Battle | A normal attack that repeats each time it kills, moving to the weakest enemy. |
+| MetalSlsh | 40 | 12 | Battle | Cannot miss. Exactly 2 damage unless it is a critical hit. |
+
+### Fighter
+
+| Skill | Level | MP | Use | Effect |
+|---|---|---|---|---|
+| HawkeClaw | 10 | 4 | Battle | A normal attack that cannot miss. |
+| PowrPunch | 20 | 8 | Battle | 1.5x damage, but regular attacks against the user also do 1.5x that turn. |
+| SpinKick | 30 | 16 | Battle | Hits one enemy group for 2/3 damage. |
+| CritClaim | 40 | 32 | Battle | Always a critical hit and cannot be dodged. It can still miss from surround or the weapon. |
+
+### Merchant
+
+| Skill | Level | MP | Use | Effect |
+|---|---|---|---|---|
+| Pebbles | 5 | 2 | Battle | Hits every enemy 1 to 3 times at 20% of normal attack damage. |
+| Dig | 25 | 0 | Field | Finds 1 to 5 gold. 1 in 8 chance of an item dropped by monsters of that area instead. When it finds gold, a 1 in 128 chance of half the party's current gold. With no monsters there, only the small amounts. |
+| Call-Shop | 25 | 15 | Field | On the overworld, opens the last shop visited. Aliahan's item shop if none. Inns and churches do not count. The Assaram haggling shops and Kol's item shop are not remembered. |
+| Call-Army | 40 | 1 | Battle | Costs 50 gold per level. Mercenaries strike random enemies 4 times at 2x the Merchant's attack, or 1.5x against higher-level monsters. The Merchant's weapon effects do not apply. Without enough gold, the Merchant makes one attack on a random enemy and keeps the gold. |
+
+### Joker
+
+| Skill | Level | MP | Use | Effect |
+|---|---|---|---|---|
+| Slap | 8 | 3 | Battle | 1 damage to an ally; removes confusion, sleep, surround and numbness. |
+| Taunt | 10 | 1 | Battle | One monster's single-target actions are aimed at the user for that turn. Ironize and Mercurial go first. |
+| Whistle | 15 | 0 | Field | Calls monsters. |
+| NoseHonk | 30 | 4 | Field | Works as Vivify. |
+
+### Thief
+
+| Skill | Level | MP | Use | Effect |
+|---|---|---|---|---|
+| Sand | 5 | 1 | Battle | Surrounds one random enemy of a group, with better odds than Surround. |
+| Assassin | 15 | 4 | Battle | A normal attack with a Poison Needle style chance to kill. No instant kill in scripted battles. |
+| Padfoot | 20 | 0 | Field | Works as Repel. |
+| Find | 25 | 0 | Field | Plays the Echo Flute's tune, which echoes if the area still has an unopened chest. |
+
+## Bugs fixed
+
+* Creating characters could overflow the inventory and corrupt the Hero's first spell byte.
+* The level-up stat baseline wrapped around past 255.
+* Stat seeds used from the menu could push a stat past 255.
+* Max HP and MP are now capped at 999.
+* Gold could pass the 99999 limit.
+* Mages (Wizards) and Sages now learn Icespears at level 26 and Snowstorm at level 32.
+* Female fighter and old man sprite frames (source version of Chicken Knife's Sprite Bugfix 1.0).
+* Leftover dialogue in the fortune scene (source version of Hamikon's Fortune Scene Fix).
+* A dead or numb member in go-alone events is restored before setting out and after returning.
+* Dying to poison or damaging floors during a go-alone challenge now restores the party correctly.
+* Luisa no longer allows a removal that leaves only dead members.
+* Walking damage is skipped when no member is alive.
+* A Merchant can no longer stay in the new town if the vault cannot hold his items.
+
+## TODO
+
+* Thief equipment.
+* New items.
+* Changes to existing items, which will need new bits or bytes of item data.
+* Items that use the group and all-enemy sweep attacks. The attack code exists, with damage
+  falling off by 1/8 per hit, but no item uses it yet.
+* Decide on a limit for Cleave repeats.
