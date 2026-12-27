@@ -130,3 +130,10 @@ Item names and mentions of particular people are unchanged.
 * Decide on a limit for Cleave repeats.
 * Let chests hold any item ID: byte values 0x7F and up currently mean gold or a special result,
   so add a 193-bit "holds an item" map, along with full-byte item IDs.
+* Mini medals as a counter instead of an item (no inventory slot), capped at 255:
+  * Each monster on a boss list awards one medal, the first time only. The list is still to be chosen.
+  * Man-Eater Chests and Mimics award one only when they come from a treasure chest.
+    Check that an opened trap chest stays opened, so it can't be farmed.
+  * Orochi: award on the second win, from the script that places the orb chest.
+    If that is awkward, award on the first fight.
+  * Shown only in the status menu, with no after-battle message. An NPC added later checks the count.
