@@ -1529,8 +1529,9 @@ loc_688D8:				; CODE XREF: sub_6889C+37-j
 		LDA		word_4+1
 		STA		byte_540,Y
 loc_688E7:				; CODE XREF: sub_6889C+11-j
-		LDX		#0		; code used at 8000
-		STX		byte_52		; code used at 8000
+		BRK
+		.BYTE	$2B,$CF		; _turn_priority: X = byte_52 = 0
+		NOP
 loc_688EB:				; CODE XREF: sub_6889C+80-j
 		LDX		#0		; code used at 8000
 		STX		byte_51		; code used at 8000
