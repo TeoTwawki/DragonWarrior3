@@ -2129,29 +2129,16 @@ loc_142076:				; CODE XREF: sub_141FF1+73-j
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-_bD_s15:				; CODE XREF: sub_142135+29-p
-					; sub_142135+113-p sub_1423CC+1E-p
-					; sub_15881A+C8-P sub_15881A+1E2-P
-					; DATA XREF: BANKD:802A-o
-		TXA				; code used at a000
-		TAY				; code used at a000
-		JSR		sub_1420A8	; code used at a000
-		LDA		(byte_BE),Y	; code used at a000
-		AND		#$7F       ; code used as ind data at a000
-		RTS				; code used at a000
+_bD_s15:				; X = position -> A = item sold by shop byte_6FF
+		BRK
+		.BYTE 8,$DF		; _it_shop_item
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-_bD_s14:				; CODE XREF: sub_158D3C:loc_158D60-P
-					; DATA XREF: BANKD:8028-o
-		JSR		sub_1420A8	; code used at a000
-		LDY		#$FF		; code used at a000
-loc_142093:				; CODE XREF: _bD_s14+8-j
-		INY				; code used at a000
-		LDA		(byte_BE),Y	; code used at a000
-		BPL		loc_142093	; code used at a000
-		INY				; code used at a000
-		TYA				; code used at a000
-		RTS				; code used at a000
+_bD_s14:				; A = number of items shop byte_6FF sells
+		BRK
+		.BYTE 9,$DF		; _it_shop_count
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 _bD_s1F:				; CODE XREF: sub_20122+6-P sub_20325+3-P
@@ -2168,16 +2155,6 @@ loc_1420A5:				; CODE XREF: _bD_s1F+5-j
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_1420A8:				; CODE XREF: _bD_s15+2-p _bD_s14-p
-		LDA		byte_6FF	; code used at a000
-		ASL		; code used at a000
-		TAX				; code used at a000
-		LDA		off_1427CC,X	; code used at a000
-		STA		byte_BE		; code used at a000
-		LDA		off_1427CC+1,X	; code used at a000
-		STA		byte_BF		; code used at a000
-		RTS				; code used at a000
-
 ; =============== S U B	R O U T	I N E =======================================
 _bD_s17:				; CODE XREF: _b0_s4D+7-P sub_129A69+C-P
 					; DATA XREF: BANKD:802E-o
@@ -3319,161 +3296,7 @@ sub_1427A8:				; CODE XREF: sub_142589+53-p
 byte_1427B1:
 					; DATA XREF: sub_142486+13-r
 		.ROM	$367C1, 27
-off_1427CC:
-		.WORD byte_142859	; DATA XREF: sub_1420A8+5-r
-					; sub_1420A8+A-r
-					; data used at a000
-		.WORD byte_14288A
-		.WORD byte_142828	; data used at a000
-		.WORD byte_14284B	; data used at a000
-		.WORD byte_142883	; data used at a000
-		.WORD byte_142852
-		.WORD byte_142852
-		.WORD byte_142864	; data used at a000
-		.WORD byte_14285E	; data used at a000
-		.WORD byte_142836	; data used at a000
-		.WORD byte_142891
-		.WORD byte_142870
-		.WORD byte_142897
-		.WORD byte_14283D
-		.WORD byte_142844
-		.WORD byte_14289E
-		.WORD byte_14287D
-		.WORD byte_142877	; data used at a000
-		.WORD byte_14286A
-		.WORD byte_14282F	; data used at a000
-		.WORD byte_1428DC	; data used at a000
-		.WORD byte_142904
-		.WORD byte_1428BA
-		.WORD byte_1428A4	; data used at a000
-		.WORD byte_1428C6	; data used at a000
-		.WORD byte_1428FE	; data used at a000
-		.WORD byte_1428D0
-		.WORD byte_1428D2
-		.WORD byte_1428D6
-		.WORD byte_1428D6
-		.WORD byte_1428E4	; data used at a000
-		.WORD byte_1428E2	; data used at a000
-		.WORD byte_1428AE	; data used at a000
-		.WORD byte_1428AE	; data used at a000
-		.WORD byte_1428CB
-		.WORD byte_1428EF
-		.WORD byte_1428B4
-		.WORD byte_14290A
-		.WORD byte_1428F5
-		.WORD byte_142910
-		.WORD byte_1428C0
-		.WORD byte_142917
-		.WORD byte_1428F8
-		.WORD byte_1428EA
-		.WORD byte_1428A7	; data used at a000
-		.WORD byte_14291B
-byte_142828:
-		.BYTE	0,  1,	2,$20,$30,$22,$B8 ; DATA XREF: BANKD:A7D0-o
-					; ind data used	at a000
-byte_14282F:
-		.BYTE  $C,  4,	6,$22,$33,$2F,$BD ; DATA XREF: BANKD:A7F2-o
-					; ind data used	at a000
-byte_142836:
-		.BYTE	6,  5, $B,$24,$27,$25,$B9 ; DATA XREF: BANKD:A7DE-o
-					; ind data used	at a000
-byte_14283D:
-		.BYTE	9,$1F,$17,$1E,$26,$3E,$87 ; DATA XREF: BANKD:A7E6-o
-byte_142844:
-		.BYTE	7,$1F,$1E,$18,$2C,$35,$B7 ; DATA XREF: BANKD:A7E8-o
-byte_14284B:
-		.BYTE	3, $A, $C,$21,$22,$38,$C5 ; DATA XREF: BANKD:A7D2-o
-					; ind data used	at a000
-byte_142852:
-		.BYTE $17,$1E,$1F,$26,$2C,$35,$BE ; DATA XREF: BANKD:A7D6-o
-					; BANKD:A7D8-o
-byte_142859:
-		.BYTE	3, $C,	4,  6,$85 ; DATA XREF: BANKD:off_1427CC-o
-					; ind data used	at a000
-byte_14285E:
-		.BYTE $2F,$24,$3D,$39,$29,$B1 ;	DATA XREF: BANKD:A7DC-o
-					; ind data used	at a000
-byte_142864:
-		.BYTE	5, $B,$27,$43,$40,$95 ;	DATA XREF: BANKD:A7DA-o
-					; ind data used	at a000
-byte_14286A:
-		.BYTE	5,$19,$25,$26,$39,$C6 ;	DATA XREF: BANKD:A7F0-o
-byte_142870:
-		.BYTE	3,  4,	5,$19,$27,$2C,$C6 ; DATA XREF: BANKD:A7E2-o
-byte_142877:
-		.BYTE $18,$13,$27,$26,$3E,$C6 ;	DATA XREF: BANKD:A7EE-o
-					; ind data used	at a000
-byte_14287D:
-		.BYTE $17,$1F,$2C,$35,$3A,$B1 ;	DATA XREF: BANKD:A7EC-o
-byte_142883:
-		.BYTE	4,  6,	9,$24,$2B,$3D,$B9 ; DATA XREF: BANKD:A7D4-o
-					; ind data used	at a000
-byte_14288A:
-		.BYTE $15,$19,$17,$26,$2C,$3D,$C6 ; DATA XREF: BANKD:A7CE-o
-byte_142891:
-		.BYTE $1F,$19,$25,$27,$2B,$C6 ;	DATA XREF: BANKD:A7E0-o
-byte_142897:
-		.BYTE	0,  1,	8, $A,$20,$23,$AB ; DATA XREF: BANKD:A7E4-o
-byte_14289E:
-		.BYTE	6,$19,$35,$2E,$3E,$C6 ;	DATA XREF: BANKD:A7EA-o
-byte_1428A4:
-		.BYTE $65,$66,$E8	; DATA XREF: BANKD:A7FA-o
-					; ind data used	at a000
-byte_1428A7:
-		.BYTE $65,$66,$67,$68,$6C,$29,$C5 ; DATA XREF: BANKD:A824-o
-					; ind data used	at a000
-byte_1428AE:
-		.BYTE $65,$66,$67,$68,$6C,$C5 ;	DATA XREF: BANKD:A80C-o
-					; BANKD:A80E-o
-					; ind data used	at a000
-byte_1428B4:
-		.BYTE $65,$66,$67,$68,$6C,$A9 ;	DATA XREF: BANKD:A814-o
-byte_1428BA:
-		.BYTE $65,$66,$67,$68,$6C,$F3 ;	DATA XREF: BANKD:A7F8-o
-byte_1428C0:
-		.BYTE $65,$66,$67,$68,$6C,$D6 ;	DATA XREF: BANKD:A81C-o
-byte_1428C6:
-		.BYTE $65,$66,$67,$68,$C3 ; DATA XREF: BANKD:A7FC-o
-					; ind data used	at a000
-byte_1428CB:
-		.BYTE $65,$66,$67,$68,$EC ; DATA XREF: BANKD:A810-o
-byte_1428D0:
-		.BYTE $65,$C5		; DATA XREF: BANKD:A800-o
-byte_1428D2:
-		.BYTE $65,$67,$68,$C5	; DATA XREF: BANKD:A802-o
-byte_1428D6:
-		.BYTE $65,$67,$68,$73,$74,$D6 ;	DATA XREF: BANKD:A804-o
-					; BANKD:A806-o
-byte_1428DC:
-		.BYTE $67,$68,$6C,$74,	7,$A7 ;	DATA XREF: BANKD:A7F4-o
-					; ind data used	at a000
-byte_1428E2:
-		.BYTE $66,$EC		; DATA XREF: BANKD:A80A-o
-					; ind data used	at a000
-byte_1428E4:
-		.BYTE $65,$66,$67,$68,$6C,$F4 ;	DATA XREF: BANKD:A808-o
-					; ind data used	at a000
-byte_1428EA:
-		.BYTE $65,$66,$67,$68,$EC ; DATA XREF: BANKD:A822-o
-byte_1428EF:
-		.BYTE $65,$66,$67,$68,$6C,$F4 ;	DATA XREF: BANKD:A812-o
-byte_1428F5:
-		.BYTE $67,$68,$D6	; DATA XREF: BANKD:A818-o
-byte_1428F8:
-		.BYTE $65,$66,$67,$68,$6C,$F3 ;	DATA XREF: BANKD:A820-o
-byte_1428FE:
-		.BYTE $65,$66,$67,$68,$6C,$A9 ;	DATA XREF: BANKD:A7FE-o
-					; ind data used	at a000
-byte_142904:
-		.BYTE $4E,$56,$68,$73,$74,$B7 ;	DATA XREF: BANKD:A7F6-o
-byte_14290A:
-		.BYTE $65,$66,$67,$68,$6C,$F3 ;	DATA XREF: BANKD:A816-o
-byte_142910:
-		.BYTE $65,$66,$67,$68,$6C,$73,$D6 ; DATA XREF: BANKD:A81A-o
-byte_142917:
-		.BYTE $65,$67,$68,$EC	; DATA XREF: BANKD:A81E-o
-byte_14291B:
-		.BYTE $65,$67,$68,$6C,$9C ; DATA XREF: BANKD:A826-o
+; Shop lists are in bank $1D (_it_shop_lists)
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_142920:				; DATA XREF: BANKD:B3E1-o

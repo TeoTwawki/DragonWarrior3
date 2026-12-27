@@ -9,6 +9,8 @@
 		.WORD	_it_can_use	; 5: same, for using the item
 		.WORD	_it_power_y	; 6: A = power[Y]
 		.WORD	_it_name		; 7: A = id, X = 0/1 (first/second line)
+		.WORD	_it_shop_item	; 8: X = position -> A = item sold by shop byte_6FF
+		.WORD	_it_shop_count	; 9: A = Y = number of items shop byte_6FF sells
 
 _it_flags_x:
 		LDA		_it_flags_tbl,X
@@ -120,6 +122,167 @@ _it_name:
 		LDA		#$60
 		STA		word_4+1,X
 		RTS
+
+_it_shop_ptr:
+		LDA		byte_6FF
+		ASL
+		TAY
+		LDA		_it_shop_lists,Y
+		STA		byte_BE
+		LDA		_it_shop_lists+1,Y
+		STA		byte_BF
+		RTS
+_it_shop_item:
+		JSR		_it_shop_ptr
+		TXA
+		TAY
+		LDA		(byte_BE),Y
+		RTS
+_it_shop_count:
+		JSR		_it_shop_ptr
+		LDY		#$FF
+.count:
+		INY
+		LDA		(byte_BE),Y
+		CMP		#$FF
+		BNE		.count
+		TYA
+		RTS
+
+; Shop stock, by shop number (below $14 sells weapons). Each list ends with $FF
+_it_shop_lists:
+		.WORD	_it_shop_00
+		.WORD	_it_shop_01
+		.WORD	_it_shop_02
+		.WORD	_it_shop_03
+		.WORD	_it_shop_04
+		.WORD	_it_shop_05
+		.WORD	_it_shop_05
+		.WORD	_it_shop_07
+		.WORD	_it_shop_08
+		.WORD	_it_shop_09
+		.WORD	_it_shop_0A
+		.WORD	_it_shop_0B
+		.WORD	_it_shop_0C
+		.WORD	_it_shop_0D
+		.WORD	_it_shop_0E
+		.WORD	_it_shop_0F
+		.WORD	_it_shop_10
+		.WORD	_it_shop_11
+		.WORD	_it_shop_12
+		.WORD	_it_shop_13
+		.WORD	_it_shop_14
+		.WORD	_it_shop_15
+		.WORD	_it_shop_16
+		.WORD	_it_shop_17
+		.WORD	_it_shop_18
+		.WORD	_it_shop_19
+		.WORD	_it_shop_1A
+		.WORD	_it_shop_1B
+		.WORD	_it_shop_1C
+		.WORD	_it_shop_1C
+		.WORD	_it_shop_1E
+		.WORD	_it_shop_1F
+		.WORD	_it_shop_20
+		.WORD	_it_shop_20
+		.WORD	_it_shop_22
+		.WORD	_it_shop_23
+		.WORD	_it_shop_24
+		.WORD	_it_shop_25
+		.WORD	_it_shop_26
+		.WORD	_it_shop_27
+		.WORD	_it_shop_28
+		.WORD	_it_shop_29
+		.WORD	_it_shop_2A
+		.WORD	_it_shop_2B
+		.WORD	_it_shop_2C
+		.WORD	_it_shop_2D
+_it_shop_00:	; Magic Knife, Chain Sickle, Iron Spear, Broad Sword, Battle Axe
+		.BYTE	$03,$0C,$04,$06,$05,$FF
+_it_shop_01:	; Staff of Force, Sledge Hammer, Zombie Slasher, Magic Armor, Sacred Robe, Bronze Shield, Iron Mask
+		.BYTE	$15,$19,$17,$26,$2C,$3D,$46,$FF
+_it_shop_02:	; Cypress Stick, Club, Copper Sword, Clothes, Wayfarer's Clothes, Leather Armor, Leather Shield
+		.BYTE	$00,$01,$02,$20,$30,$22,$38,$FF
+_it_shop_03:	; Magic Knife, Thorn Whip, Chain Sickle, Training Suit, Leather Armor, Leather Shield, Leather Helmet
+		.BYTE	$03,$0A,$0C,$21,$22,$38,$45,$FF
+_it_shop_04:	; Iron Spear, Broad Sword, Iron Claw, Half Plate Armor, Fighting Suit, Bronze Shield, Iron Shield
+		.BYTE	$04,$06,$09,$24,$2B,$3D,$39,$FF
+_it_shop_05:	; Zombie Slasher, Dragon Killer, Staff of Judgment, Magic Armor, Sacred Robe, Dragon Mail, Silver Shield
+		.BYTE	$17,$1E,$1F,$26,$2C,$35,$3E,$FF
+_it_shop_07:	; Battle Axe, Giant Shears, Cloak of Evasion, Turban, Iron Helmet, Staff of Force
+		.BYTE	$05,$0B,$27,$43,$40,$15,$FF
+_it_shop_08:	; Chain Mail, Half Plate Armor, Bronze Shield, Iron Shield, Iron Apron, Revealing Swimsuit
+		.BYTE	$2F,$24,$3D,$39,$29,$31,$FF
+_it_shop_09:	; Broad Sword, Battle Axe, Giant Shears, Half Plate Armor, Cloak of Evasion, Full Plate Armor, Iron Shield
+		.BYTE	$06,$05,$0B,$24,$27,$25,$39,$FF
+_it_shop_0A:	; Staff of Judgment, Sledge Hammer, Full Plate Armor, Cloak of Evasion, Fighting Suit, Iron Mask
+		.BYTE	$1F,$19,$25,$27,$2B,$46,$FF
+_it_shop_0B:	; Magic Knife, Iron Spear, Battle Axe, Sledge Hammer, Cloak of Evasion, Sacred Robe, Iron Mask
+		.BYTE	$03,$04,$05,$19,$27,$2C,$46,$FF
+_it_shop_0C:	; Cypress Stick, Club, Poison Needle, Thorn Whip, Clothes, Flashy Clothes, Fighting Suit
+		.BYTE	$00,$01,$08,$0A,$20,$23,$2B,$FF
+_it_shop_0D:	; Iron Claw, Staff of Judgment, Zombie Slasher, Dragon Killer, Magic Armor, Silver Shield, Wizard's Wand
+		.BYTE	$09,$1F,$17,$1E,$26,$3E,$07,$FF
+_it_shop_0E:	; Wizard's Wand, Staff of Judgment, Dragon Killer, Falcon Sword, Sacred Robe, Dragon Mail, Angel's Robe
+		.BYTE	$07,$1F,$1E,$18,$2C,$35,$37,$FF
+_it_shop_0F:	; Broad Sword, Sledge Hammer, Dragon Mail, Water Flying Cloth, Silver Shield, Iron Mask
+		.BYTE	$06,$19,$35,$2E,$3E,$46,$FF
+_it_shop_10:	; Zombie Slasher, Staff of Judgment, Sacred Robe, Dragon Mail, Shield of Strength, Revealing Swimsuit
+		.BYTE	$17,$1F,$2C,$35,$3A,$31,$FF
+_it_shop_11:	; Falcon Sword, Sword of Destruction, Cloak of Evasion, Magic Armor, Silver Shield, Iron Mask
+		.BYTE	$18,$13,$27,$26,$3E,$46,$FF
+_it_shop_12:	; Battle Axe, Sledge Hammer, Full Plate Armor, Magic Armor, Iron Shield, Iron Mask
+		.BYTE	$05,$19,$25,$26,$39,$46,$FF
+_it_shop_13:	; Chain Sickle, Iron Spear, Broad Sword, Leather Armor, Shell Armor, Chain Mail, Bronze Shield
+		.BYTE	$0C,$04,$06,$22,$33,$2F,$3D,$FF
+_it_shop_14:	; Fairy Water, Wing of Wyvern, Full Moon Herb, Spider's Web, Wizard's Wand, Cloak of Evasion
+		.BYTE	$67,$68,$6C,$74,$07,$27,$FF
+_it_shop_15:	; Wizard's Ring, Invisibility Herb, Wing of Wyvern, Poison Moth Powder, Spider's Web, Angel's Robe
+		.BYTE	$4E,$56,$68,$73,$74,$37,$FF
+_it_shop_16:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Poison Moth Powder
+		.BYTE	$65,$66,$67,$68,$6C,$73,$FF
+_it_shop_17:	; Medical Herb, Antidote Herb, Wing of Wyvern
+		.BYTE	$65,$66,$68,$FF
+_it_shop_18:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Turban
+		.BYTE	$65,$66,$67,$68,$43,$FF
+_it_shop_19:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Iron Apron
+		.BYTE	$65,$66,$67,$68,$6C,$29,$FF
+_it_shop_1A:	; Medical Herb, Leather Helmet
+		.BYTE	$65,$45,$FF
+_it_shop_1B:	; Medical Herb, Fairy Water, Wing of Wyvern, Leather Helmet
+		.BYTE	$65,$67,$68,$45,$FF
+_it_shop_1C:	; Medical Herb, Fairy Water, Wing of Wyvern, Poison Moth Powder, Spider's Web, Invisibility Herb
+		.BYTE	$65,$67,$68,$73,$74,$56,$FF
+_it_shop_1E:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Spider's Web
+		.BYTE	$65,$66,$67,$68,$6C,$74,$FF
+_it_shop_1F:	; Antidote Herb, Full Moon Herb
+		.BYTE	$66,$6C,$FF
+_it_shop_20:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Leather Helmet
+		.BYTE	$65,$66,$67,$68,$6C,$45,$FF
+_it_shop_22:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb
+		.BYTE	$65,$66,$67,$68,$6C,$FF
+_it_shop_23:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Spider's Web
+		.BYTE	$65,$66,$67,$68,$6C,$74,$FF
+_it_shop_24:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Iron Apron
+		.BYTE	$65,$66,$67,$68,$6C,$29,$FF
+_it_shop_25:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Poison Moth Powder
+		.BYTE	$65,$66,$67,$68,$6C,$73,$FF
+_it_shop_26:	; Fairy Water, Wing of Wyvern, Invisibility Herb
+		.BYTE	$67,$68,$56,$FF
+_it_shop_27:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Poison Moth Powder, Invisibility Herb
+		.BYTE	$65,$66,$67,$68,$6C,$73,$56,$FF
+_it_shop_28:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Invisibility Herb
+		.BYTE	$65,$66,$67,$68,$6C,$56,$FF
+_it_shop_29:	; Medical Herb, Fairy Water, Wing of Wyvern, Full Moon Herb
+		.BYTE	$65,$67,$68,$6C,$FF
+_it_shop_2A:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Poison Moth Powder
+		.BYTE	$65,$66,$67,$68,$6C,$73,$FF
+_it_shop_2B:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb
+		.BYTE	$65,$66,$67,$68,$6C,$FF
+_it_shop_2C:	; Medical Herb, Antidote Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Iron Apron, Leather Helmet
+		.BYTE	$65,$66,$67,$68,$6C,$29,$45,$FF
+_it_shop_2D:	; Medical Herb, Fairy Water, Wing of Wyvern, Full Moon Herb, Sword of Kings
+		.BYTE	$65,$67,$68,$6C,$1C,$FF
 
 _it_classbit:
 		; class 8 (thief) is bit 0 of the high byte
