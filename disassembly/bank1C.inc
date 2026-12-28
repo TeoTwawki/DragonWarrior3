@@ -1645,8 +1645,16 @@ _magic_shield:
 		CMP		#$2E
 		BEQ		.ms_out
 		LDA		word_6
-		CMP		#$A2
+		CMP		#$A2		; Magic shield: any spell
+		BEQ		.ms_cut
+		CMP		#$A4		; Tempest shield: Bang, Boom and Explodet
 		BNE		.ms_out
+		LDA		byte_49		; the spell being cast, whatever action it came from
+		CMP		#6		; Bang, Boom, Explodet
+		BCC		.ms_out
+		CMP		#9
+		BCS		.ms_out
+.ms_cut:
 		LDA		byte_5A		; damage -= damage / 4
 		LSR
 		STA		word_4+1
