@@ -1564,6 +1564,10 @@ _army_weapon:
 		BEQ		.aw_group
 		CMP		#$85		; Chain whip
 		BEQ		.aw_group
+		CMP		#$87		; Spiked whip
+		BEQ		.aw_group
+		CMP		#$88		; Flamerang
+		BEQ		.aw_all
 		CMP		#$83		; Boomerang
 		BEQ		.aw_all
 		CMP		#$84		; Bladerang
