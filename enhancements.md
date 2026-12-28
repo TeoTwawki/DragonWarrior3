@@ -33,6 +33,7 @@ Item names and mentions of particular people are unchanged.
 
 ### Menus
 
+* STATUS has a new MILESTONES screen: mini medal total and the bosses defeated. Unbeaten bosses show as question marks. Medals and defeats are not recorded yet.
 * Each round of battle starts with a side-by-side **BATTLE / RUN** menu.
   B on the first character's commands returns to it.
 * RUN is no longer in a character's command menu, so the leader keeps PARRY even with skills.
