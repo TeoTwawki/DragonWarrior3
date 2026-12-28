@@ -68,6 +68,9 @@
 		.WORD	_seed_restore	; $40
 		.WORD	_use_step	; $41
 		.WORD	_magic_shield	; $42
+		.WORD	_ortega_step	; $43
+		.WORD	_ortega_scene	; $44
+		.WORD	_ortega_search	; $45
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1638,6 +1641,118 @@ _magic_shield:
 		STA		word_4+1
 		PLA
 		TAY
+		RTS
+
+; --- Ortega's helm ----------------------------------------------------------
+; Castle of Zoma B4. When Ortega's dying words end, his helm goes to whoever
+; has room. If nobody has, his body stays until the party searches it.
+; Taken is a spare bit of the opened-chest flags, so a declined "cannot
+; carry" prompt clears it the same way it re-closes a chest.
+OH_ITEM		EQU	$DE
+OH_FLAGNUM	EQU	207
+OH_FLAG		EQU	byte_608E+25	; bit 0
+OH_X		EQU	$0D
+OH_Y		EQU	$1D
+
+; In place of the map's "LDA byte_60B9 / AND #$10": returns that, after
+; putting the body back while the helm is still on it.
+		SUBROUTINE
+_ortega_step:
+		LDA		byte_60B9
+		AND		#$10
+		BEQ		.os_out
+		LDA		OH_FLAG
+		AND		#1
+		BNE		.os_done
+		LDA		byte_118+1
+		CMP		#OH_Y
+		BEQ		.os_done
+		LDA		#OH_X
+		STA		byte_118
+		LDA		#OH_Y
+		STA		byte_118+1
+		LDA		#$06
+		STA		byte_118+2
+		LDA		#$81
+		STA		byte_118+3
+		JSR		sub_174CBD	; rebuild the screen, as the scene does
+.os_done:
+		LDA		#$10
+.os_out:
+		RTS
+
+; Carry set = nobody has room, so the body stays.
+_ortega_scene:
+		BRK
+		.BYTE	$68,7		; _b0_s3C: carry set if anyone has room
+		BCC		.oc_full
+		JSR		_ortega_give
+		LDA		#$80
+		STA		byte_118
+		CLC
+		RTS
+.oc_full:
+		LDA		#OH_Y
+		STA		byte_118+1
+		SEC
+		RTS
+
+; In place of "but nothing was found": searching on or beside the body.
+_ortega_search:
+		LDA		byte_8B
+		CMP		#$CB
+		BNE		.or_nothing
+		LDA		byte_60B9
+		AND		#$10
+		BEQ		.or_nothing
+		LDA		OH_FLAG
+		AND		#1
+		BNE		.or_nothing
+		LDA		byte_30
+		SEC
+		SBC		#OH_X-1
+		CMP		#3
+		BCS		.or_nothing
+		LDA		byte_31
+		SEC
+		SBC		#OH_Y-1
+		CMP		#3
+		BCS		.or_nothing
+		JSR		_ortega_give
+		LDA		OH_FLAG
+		AND		#1
+		BEQ		.or_out		; declined: he keeps it
+		LDA		#$80
+		STA		byte_118
+		JMP		_ortega_draw
+.or_nothing:
+		BRK
+		.BYTE	$46,$77		; "But nothing can be found!"
+.or_out:
+		RTS
+
+_ortega_give:
+		LDA		#OH_FLAGNUM
+		STA		byte_60A8
+		LDA		OH_FLAG
+		ORA		#1
+		STA		OH_FLAG
+		LDA		byte_53
+		STA		byte_D2
+		LDA		#OH_ITEM
+		STA		byte_D3
+		BRK
+		.BYTE	$65,$67		; "... finds the <item>!"
+		LDA		#OH_ITEM
+		BRK
+		.BYTE	$77,$17		; _bC_s36: give item A, as a chest does
+		RTS
+
+_ortega_draw:
+		LDA		#$18
+		STA		word_6C
+		BRK
+		.BYTE	$FA,7		; _bC_s38: redraw the sprite at $100 + word_6C
 		RTS
 
 ; A mercenary's blow: the merchant's own, doubled, or half again against a
