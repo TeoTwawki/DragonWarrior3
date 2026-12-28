@@ -322,7 +322,7 @@ _pak_data87:
 _pak_data_banks_list:
 		.BYTE $D7,$EF,$FF,$DD,$77,$F6,$DD,$DF,$DF,$3F,$F6,$EF,$5E,$FF,$EF,$F7
 					; DATA XREF: _get_pak_data_bank+14-r
-		.BYTE $FE,$E0		; data used at 8000
+		.BYTE $FE,$F8		; data used at 8000
 _pak_data_lib:
 		.BYTE	4		; DATA XREF: BANK2:_pak_data_lib_ofs-o
 					; ind data used	at 8000
@@ -742,6 +742,14 @@ _pak_data_lib:
 		.BYTE $19		; ind data used	at 8000
 		.WORD _pak_data1B	; ind data used	at 8000
 		.WORD _pak_param8A	; ind data used	at 8000
+		.BYTE	4
+		.WORD	_pak_data0
+		.WORD	_pak_param_gold
+		.BYTE	6
+		.WORD	_pak_data6
+		.WORD	_pak_param_gold
+_pak_param_gold:	; Gold Basher colors
+		.BYTE	$10,$30,$27,$37
 _pak_param0:
 		.BYTE $10,$30,$15,$1C	; DATA XREF: BANK2:9115-o
 					; ind data used	at 8000
@@ -4459,6 +4467,8 @@ _str_libA_enemy_hi0:
 		.BYTE $FF		; ind data used	at a000
 		.BYTE $2F, $B,$18, $E, $B,$1C ;	ind data used at a000
 		.BYTE $FF		; ind data used	at a000
+		.BYTE	$2B,$19,$16,$0E,$00,$37,$16,$13,$17,$0F,$A5,$FF	; Gold Slime
+		.BYTE	$2B,$19,$16,$0E,$00,$26,$0B,$0C,$0C,$16,$0F,$A5,$FF	; Gold Babble
 _str_lib3_enemy_low1:
 		.BYTE $FF		; DATA XREF: BANK2:AA14-o
 					; ind data used	at a000

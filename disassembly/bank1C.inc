@@ -77,6 +77,9 @@
 		.WORD		_bolero_cost	; $49
 		.WORD		_bolero_menu	; $4A
 		.WORD		_milestones	; $4B
+		.WORD		_gold_cast	; $4C
+		.WORD		_gold_dmg	; $4D
+		.WORD		_gold_pay	; $4E
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -368,6 +371,115 @@ _ms_n19:	.BYTE	$37,$0B,$20,$0F,$0E,$00,$36,$1F,$0C,$13,$1D,$FF	; Saved Rubis
 _ms_n20:	.BYTE	$26,$13,$10,$1C,$19,$1D,$1E,$FF	; Bifrost
 _ms_n21:	.BYTE	$2D,$18,$1E,$19,$00,$1E,$12,$0F,$00,$30,$0F,$11,$0F,$18,$0E,$FF	; Into the Legend
 _ms_n22:	.BYTE	$37,$21,$19,$1C,$0E,$00,$19,$10,$00,$30,$13,$11,$12,$1E,$FF	; Sword of Light
+
+; ---- Gold Slime ($8B) and Gold Babble ($8C) ----
+_GOLD_SLIME	=	$8B
+_GOLD_BABBLE	=	$8C
+
+; A = ID of the monster acting now (byte_64). Uses X
+_gold_caster:
+		LDA		byte_64
+		ASL
+		TAX
+		LDA		byte_530,X
+		AND		#$0C
+		LSR
+		LSR
+		TAX
+		LDA		byte_6A73,X
+		RTS
+
+; A = spell the action would cast. The gold slimes cast their own instead
+_gold_cast:
+		PHA
+		TXA
+		PHA
+		JSR		_gold_caster
+		CMP		#_GOLD_SLIME
+		BEQ		.gc_zap
+		CMP		#_GOLD_BABBLE
+		BEQ		.gc_lightning
+		PLA
+		TAX
+		PLA
+		JMP		.gc_store
+.gc_zap:
+		PLA
+		TAX
+		PLA
+		LDA		#$10		; Zap
+		BNE		.gc_store
+.gc_lightning:
+		PLA
+		TAX
+		PLA
+		LDA		#$11		; Lightning
+.gc_store:
+		STA		byte_D3
+		STA		byte_49
+		RTS
+
+; word_4 = damage already rolled for the action; same ranges as the Hero's
+_gold_dmg:
+		LDA		byte_49
+		CMP		#$10
+		BCC		.gd_done
+		CMP		#$12
+		BCS		.gd_done
+		JSR		_gold_caster
+		CMP		#_GOLD_SLIME
+		BEQ		.gd_zap
+		CMP		#_GOLD_BABBLE
+		BNE		.gd_done
+		LDA		#50		; 175-224
+		JSR		sub_1743F1
+		CLC
+		ADC		#175
+		STA		word_4
+		BNE		.gd_done
+.gd_zap:
+		LDA		#20		; 70-89
+		JSR		sub_1743F1
+		CLC
+		ADC		#70
+		STA		word_4
+.gd_done:
+		LDA		#0
+		STA		word_4+1
+		RTS
+
+; finish adding this kill's gold to word_60. The gold slimes add the rest of
+; their value: 1833 and 4125, which pay 2200 and 4950 after the 1/5 bonus
+_gold_pay:
+		ADC		word_60+1
+		STA		word_60+1
+		PHA
+		TXA
+		PHA
+		JSR		_gold_caster
+		CMP		#_GOLD_SLIME
+		BEQ		.gp_slime
+		CMP		#_GOLD_BABBLE
+		BNE		.gp_done
+		LDX		#1
+		BNE		.gp_add
+.gp_slime:
+		LDX		#0
+.gp_add:
+		CLC
+		LDA		word_60
+		ADC		_gp_lo,X
+		STA		word_60
+		LDA		word_60+1
+		ADC		_gp_hi,X
+		STA		word_60+1
+.gp_done:
+		PLA
+		TAX
+		PLA
+		RTS
+_gp_lo:		.BYTE	<1633,<3675
+_gp_hi:		.BYTE	>1633,>3675
 
 ; ---- Seed bonus storage ----
 _bx_tmp_a	=	$656B
@@ -3481,7 +3593,7 @@ _dig_entry:
 
 ; A = monster id: note its drop
 _dig_monster:
-		CMP		#$8B
+		CMP		#$8D
 		BCS		.dm_done
 		TAX
 		LDA		D_FLAGS

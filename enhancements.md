@@ -125,6 +125,13 @@ Item names and mentions of particular people are unchanged.
 * A Golden Apple gives its user 53600 experience points, and any level-ups happen at once.
 * Apples can only be used from the menu, not in battle.
 
+### New monsters
+
+* Gold Slime and Gold Babble: gold-colored slimes built on Metal Slime and Metal Babble. They are not placed in any area yet.
+  * Gold Slime casts Zap; 9999 experience and 2200 gold.
+  * Gold Babble casts Lightning on the whole party; 65000 experience and 4950 gold.
+  * Their Zap and Lightning do the same damage as the Hero's. Both drop Shoes of Happiness for now.
+
 ### Monster drops
 
 | Monster | Drop | Rate | Before |
