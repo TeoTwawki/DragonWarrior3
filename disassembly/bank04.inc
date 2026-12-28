@@ -8268,7 +8268,7 @@ loc_6B154:				; CODE XREF: sub_6B0E5+67-j
 		CLC				; code used at a000
 		RTS				; code used at a000
 byte_6B156:
-		.BYTE $93,$95,$88,$8F,$94,$97,$9E ; DATA XREF: sub_6B0E5+A-r
+		.BYTE $13,$15,$08,$0F,$14,$17,$1E ; DATA XREF: sub_6B0E5+A-r
 					; data used at a000
 byte_6B15D:
 		.BYTE	2,  0,$80, $A,	4 ; DATA XREF: sub_6B0E5+F-r
