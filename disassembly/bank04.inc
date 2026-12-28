@@ -10706,8 +10706,9 @@ sub_6BEA4:				; CODE XREF: sub_69840+3E-p
 		CLC				; code used at a000
 		ADC		word_6B4A1,Y	; code used at a000
 		STA		word_4		; code used at a000
-		LDA		#0		; code used at a000
-		STA		word_4+1	; code used at a000
+		BRK
+		.BYTE	$50,$CF	; _magic_cut: clears word_4+1, reduces the damage
+		NOP
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
