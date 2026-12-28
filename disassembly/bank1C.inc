@@ -1540,12 +1540,44 @@ _army_weapon:
 		JSR		_sram_bank0_sub1E
 		LDA		byte_575
 		AND		#$40
-		BEQ		.aw_done
+		BEQ		.aw_plain
 		LDA		byte_49
 		CMP		#$FA
 		BNE		.aw_done
 		LDA		#$FF
 		STA		word_4
+		BNE		.aw_done
+; A plain attack at the enemy side with a whip sweeps the chosen group, with a
+; boomerang every enemy. Skills and needle kills set byte_575 and keep theirs.
+.aw_plain:
+		LDA		byte_575
+		BNE		.aw_done
+		TXA
+		PHA
+		TYA
+		PHA
+		LDX		byte_51
+		LDA		byte_54C,X
+		BPL		.aw_back	; a confused attack on an ally
+		LDA		word_4
+		CMP		#$0A		; Thorn Whip
+		BEQ		.aw_group
+		CMP		#$85		; Chain whip
+		BEQ		.aw_group
+		CMP		#$83		; Boomerang
+		BEQ		.aw_all
+		CMP		#$84		; Bladerang
+		BNE		.aw_back
+.aw_all:
+		JSR		_sweep_all
+		JMP		.aw_back
+.aw_group:
+		JSR		_sweep_group
+.aw_back:
+		PLA
+		TAY
+		PLA
+		TAX
 .aw_done:
 		RTS
 
