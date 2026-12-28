@@ -63,8 +63,8 @@ Item names and mentions of particular people are unchanged.
 | Bronze knife | `0x82` | Weapon | 8 | 34 | Aliahan and Reeve weapon shops |
 | Pot lid | `0x9E` | Shield | 2 | 2 | Aliahan and Reeve item shops |
 | Mystic Nut | `0x7D` | Item | | 200 | Dropped by Slime Snails and Sky Dragons (1/32) |
-| Silver Apple | `0x7E` | Item | | 400 | Not yet placed |
-| Golden Apple | `0x7F` | Item | | 500 | Not yet placed |
+| Silver Apple | `0x7E` | Item | | 400 | Dropped by Mimics (1/8) |
+| Golden Apple | `0x7F` | Item | | 500 | Dropped by Man-Eater Chests (1/8) |
 
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.

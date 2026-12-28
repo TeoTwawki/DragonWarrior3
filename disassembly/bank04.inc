@@ -9522,7 +9522,7 @@ _b4_s17:				; CODE XREF: _b1_sD+CE-P
 		LDY		#9		; code used at a000
 		JSR		sub_6BB36	; code used at a000
 		AND		#$7F       ; code used at a000
-		CMP		#$7F       ; code used at a000
+		CMP		#$FF		; every ID is a drop now: $7F is the Golden Apple
 		BEQ		loc_6B874	; code used at a000
 		STA		byte_59		; code used at a000
 		LDY		#$16		; code used at a000
