@@ -1957,7 +1957,7 @@ loc_20B5E:				; CODE XREF: _b1_sD+150-j
 		BEQ		loc_20B87
 loc_20B6F:				; CODE XREF: _b1_sD+169-j
 		LDA		byte_48
-		CMP		#$80
+		CMP		#$7D		; $77-$7C are the orbs
 		BCS		loc_20B7D
 		CMP		#$77
 		BCC		loc_20B7D
@@ -2259,7 +2259,7 @@ _b1_sE:					; CODE XREF: sub_142C17:loc_142C96-P
 		BNE		loc_20D64
 		BRK
 		.BYTE	$0B,$CF		; _antic_wipe (bank $1C)
-		DS		13,$EA		; keeps later addresses unchanged
+		DS		7,$EA		; keeps later addresses unchanged
 loc_20D64:				; CODE XREF: _b1_sE+9-j
 		LDX		byte_CE
 		LDA		#1
@@ -2276,6 +2276,8 @@ _new_class_ok:
 		PLA
 		ORA		byte_718,X
 		STA		byte_718,X
+		BRK
+		.BYTE	$3F,$CF		; _seed_strip
 		LSR		byte_704,X
 		LSR		byte_708,X
 		LSR		byte_70C,X
@@ -2290,6 +2292,8 @@ _new_class_ok:
 		ROR		byte_734,X
 		LSR		byte_725,X
 		ROR		byte_724,X
+		BRK
+		.BYTE	$40,$CF		; _seed_restore
 		LDA		byte_725,X
 		STA		byte_71D,X
 		LDA		byte_724,X

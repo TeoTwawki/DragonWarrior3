@@ -62,6 +62,10 @@
 		.WORD	_inv_equip_id	; $3A
 		.WORD	_inv_slot_of	; $3B
 		.WORD	_inv_new_gear	; $3C
+		.WORD	_seed_record	; $3D
+		.WORD	_seed_max	; $3E
+		.WORD	_seed_strip	; $3F
+		.WORD	_seed_restore	; $40
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -152,7 +156,7 @@ _xram_sig:
 _bx_tmp_a	=	$656B
 _bx_tmp_ret	=	$656C
 ; Working copy: bank 0, $63EB, 32 bytes per registry slot (12 slots).
-; 0-4 STR AGI VIT INT LUCK seeds, 5-6 HP, 7-8 MP, 9-13 Joker antics, rest spare.
+; 0-4 STR AGI INT LUCK VIT seeds, 5-6 HP, 7-8 MP, 9-13 Joker antics, rest spare.
 ; Saved copy of adventure log block k (0 = the active one): bank 3, $6100+k*$200.
 ; All of these keep A, X, Y, word_3C, word_3E, byte_1C and byte_1D.
 
@@ -3138,6 +3142,323 @@ _growth_int:
 		.BYTE	$8E,$23,$00,$80,$7F,$80,$18,$1E,$80,$FF
 		.ROM	$029B8, 30
 		.BYTE	$82,$43,$00,$80,$7F
+
+; ---- Seed, Acorn and Mystic Nut gains: kept in the save block, survive class change ----
+; block bytes 0-4 STR AGI INT LUCK VIT (RAM order), 5-6 max HP, 7-8 max MP
+_seed_stat_of:		; items $5F-$63
+		.BYTE	0,1,4,3,2
+
+		SUBROUTINE
+_seed_open:			; X = party position -> word_3C = that member's block
+		LDA		byte_7C1,X	; registry slot
+		AND		#$F
+		LDX		#$63
+		CMP		#8
+		BCC		.low
+		INX
+.low:
+		ASL
+		ASL
+		ASL
+		ASL
+		ASL
+		CLC
+		ADC		#$EB
+		STA		word_3C
+		BCC		.done
+		INX
+.done:
+		STX		word_3C+1
+		RTS
+
+; $3D: before a seed. A = old stat, X = party position, Y = item ID
+		SUBROUTINE
+_seed_record:
+		PHA			; far calls hand A, X and Y back to the caller
+		TXA
+		PHA
+		TYA
+		PHA
+		TSX
+		LDA		$103,X		; A
+		PHA
+		LDA		$102,X		; X
+		TAX
+		PLA
+		JSR		_seed_record_body
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA
+		RTS
+
+		SUBROUTINE
+_seed_record_body:
+		PHA
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		JSR		_seed_open
+		LDA		_seed_stat_of-$5F,Y
+		TAY
+		TSX
+		LDA		$103,X		; old stat
+		CMP		#$FE
+		BCC		.two
+		EOR		#$FF		; only what fits under 255
+		BCS		.add
+.two:
+		LDA		#2
+.add:
+		CLC
+		ADC		(word_3C),Y
+		BCC		.store
+		LDA		#$FF
+.store:
+		STA		(word_3C),Y
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		PLA
+		RTS
+
+; $3E: add A to max HP or MP (X = position*2, plus $10 for MP), and record it
+		SUBROUTINE
+_seed_max:
+		PHA			; far calls hand A, X and Y back to the caller
+		TXA
+		PHA
+		TYA
+		PHA
+		TSX
+		LDA		$103,X		; A
+		PHA
+		LDA		$102,X		; X
+		TAX
+		PLA
+		JSR		_seed_max_body
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA
+		RTS
+
+		SUBROUTINE
+_seed_max_body:
+		TAY
+		LDA		byte_724,X
+		PHA
+		TYA
+		JSR		_max_add
+		PLA
+		EOR		#$FF
+		SEC
+		ADC		byte_724,X	; what was really gained after the 999 cap
+		PHA
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		LDY		#5
+		TXA
+		AND		#$10
+		BEQ		.hp
+		LDY		#7
+.hp:
+		TXA
+		AND		#$F
+		LSR
+		TAX
+		JSR		_seed_open
+		TSX
+		LDA		$103,X
+		CLC
+		ADC		(word_3C),Y
+		STA		(word_3C),Y
+		INY
+		LDA		(word_3C),Y
+		ADC		#0
+		STA		(word_3C),Y
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		PLA
+		RTS
+
+		SUBROUTINE
+_max_add:			; A onto the max stat at X, capped at 999
+		CLC
+		ADC		byte_724,X
+		STA		byte_724,X
+		BCC		.check
+		INC		byte_725,X
+.check:
+		LDA		byte_724,X
+		CMP		#$E8
+		LDA		byte_725,X
+		SBC		#3
+		BCC		.done
+		LDA		#$E7
+		STA		byte_724,X
+		LDA		#3
+		STA		byte_725,X
+.done:
+		RTS
+
+; $3F: class change, before halving: take the gains of member byte_CE out
+		SUBROUTINE
+_seed_strip:
+		PHA			; far calls hand A, X and Y back to the caller
+		TXA
+		PHA
+		TYA
+		PHA
+		TSX
+		LDA		$103,X		; A
+		PHA
+		LDA		$102,X		; X
+		TAX
+		PLA
+		JSR		_seed_strip_body
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA
+		RTS
+
+		SUBROUTINE
+_seed_strip_body:
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		LDX		byte_CE
+		JSR		_seed_open
+		LDX		byte_CE
+		LDY		#0
+.stat:
+		LDA		byte_704,X
+		SEC
+		SBC		(word_3C),Y
+		BCS		.keep
+		LDA		#0
+.keep:
+		STA		byte_704,X
+		INX
+		INX
+		INX
+		INX
+		INY
+		CPY		#5
+		BNE		.stat
+		LDA		byte_CE
+		ASL
+		TAX
+		JSR		.max		; HP, then Y is at the MP bytes
+		TXA
+		ORA		#$10
+		TAX
+		JSR		.max
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		RTS
+.max:
+		LDA		byte_724,X
+		SEC
+		SBC		(word_3C),Y
+		STA		byte_724,X
+		INY
+		LDA		byte_725,X
+		SBC		(word_3C),Y
+		STA		byte_725,X
+		INY
+		BCS		.fine
+		LDA		#0
+		STA		byte_724,X
+		STA		byte_725,X
+.fine:
+		RTS
+
+; $40: class change, after halving: put the gains back
+		SUBROUTINE
+_seed_restore:
+		PHA			; far calls hand A, X and Y back to the caller
+		TXA
+		PHA
+		TYA
+		PHA
+		TSX
+		LDA		$103,X		; A
+		PHA
+		LDA		$102,X		; X
+		TAX
+		PLA
+		JSR		_seed_restore_body
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA
+		RTS
+
+		SUBROUTINE
+_seed_restore_body:
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		LDX		byte_CE
+		JSR		_seed_open
+		LDX		byte_CE
+		LDY		#0
+.stat:
+		LDA		byte_704,X
+		CLC
+		ADC		(word_3C),Y
+		BCC		.keep
+		LDA		#$FF
+.keep:
+		STA		byte_704,X
+		INX
+		INX
+		INX
+		INX
+		INY
+		CPY		#5
+		BNE		.stat
+		LDA		byte_CE
+		ASL
+		TAX
+		JSR		.max
+		TXA
+		ORA		#$10
+		TAX
+		JSR		.max
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		RTS
+.max:
+		LDA		byte_724,X
+		CLC
+		ADC		(word_3C),Y
+		STA		byte_724,X
+		INY
+		LDA		byte_725,X
+		ADC		(word_3C),Y
+		STA		byte_725,X
+		INY
+		LDA		#0
+		JMP		_max_add	; applies the cap
 
 _antic_address:
 		TAX
