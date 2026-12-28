@@ -6311,7 +6311,7 @@ _b0_d43_enemies_lib:
 					; DATA XREF: BANK0:8086-o
 					; BANK0:_enemies_lib_ofs-o
 		; ind	data used at a000
-		.ROM	$032E3, 3197, 1320:$7D
+		.ROM	$032E3, 3197, 1320:$7D, 1343:$7D, 1356:$03
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s65:				; CODE XREF: _RESET+59-P
