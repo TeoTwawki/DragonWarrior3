@@ -1631,7 +1631,35 @@ _magic_shield:
 		TYA
 		PHA
 		CPY		#$13
+		BCS		.ms_magic
+		CPY		#$0A		; breath: $0A-$0C fire, $0D-$0F ice
 		BCC		.ms_out
+		CPY		#$10
+		BCS		.ms_out
+		JSR		_sram_bank0_sub1E
+		LDA		word_6
+		CMP		#$A3		; Dragon shield
+		BNE		.ms_out
+		LDA		word_4+1	; armor that already cuts this breath more wins
+		CMP		#$28
+		BEQ		.ms_out
+		CMP		#$2E
+		BEQ		.ms_out
+		CMP		#$35		; Dragon Mail: fire only
+		BNE		.ms_barrier
+		PLA
+		PHA
+		CMP		#$0D
+		BCC		.ms_out
+.ms_barrier:				; the game gives armor no cut under this status either
+		LDA		byte_CE
+		ASL
+		TAY
+		LDA		byte_73C,Y
+		AND		#4
+		BNE		.ms_out
+		BEQ		.ms_cut
+.ms_magic:
 		JSR		_sram_bank0_sub1E	; word_6 = shield
 		LDA		word_4+1	; armor that already cuts spells more wins
 		CMP		#$26
