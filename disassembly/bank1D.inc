@@ -321,7 +321,7 @@ _it_typemask:
 		.BYTE	$20,$20,$04,$20,$20,$20,$20,$20,$02,$20,$20,$20,$20,$20,$20,$20	; $A0
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20	; $B0
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20	; $C0
-		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$08,$20,$20,$20,$20	; $D0
+		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$08,$20,$20,$08,$20	; $D0
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20	; $E0
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20	; $F0
 _it_equip_lo:
@@ -351,7 +351,7 @@ _it_equip_lo:
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$11
-		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+		.BYTE	$00,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00
 _it_equip_hi:
@@ -449,7 +449,7 @@ _it_power_tbl:
 		.BYTE	$00,$0E,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-		.BYTE	$00,$00,$00,$00,$1E,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+		.BYTE	$00,$00,$00,$00,$1E,$00,$00,$1E,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00
 _it_price_tbl:
@@ -497,7 +497,7 @@ _it_flags_tbl:
 		; $E0
 		; $F0
 		.ROM	$011BE, 125
-		.ROM	$6882E, 131, 0:$86, 1:$06, 2:$06, 6:$01, 7:$02, 8:$01, 9:$02, 10:$02, 11:$02, 12:$E2, 13:$00, 14:$00, 15:$00, 34:$01, 37:$02, 55:$00, 56:$00, 57:$00, 58:$00, 59:$00, 69:$00, 70:$00, 74:$00, 75:$00, 79:$00, 80:$00, 81:$00, 94:$03, 121:$00, 122:$00, 123:$00
+		.ROM	$6882E, 131, 0:$86, 1:$06, 2:$06, 6:$01, 7:$02, 8:$01, 9:$02, 10:$02, 11:$02, 12:$E2, 13:$00, 14:$00, 15:$00, 34:$01, 37:$02, 55:$00, 56:$00, 57:$00, 58:$00, 59:$00, 69:$00, 70:$00, 74:$00, 75:$00, 79:$00, 80:$00, 81:$00, 94:$03, 97:$10, 121:$00, 122:$00, 123:$00
 _it_new0:
 		; $00
 		; $10
@@ -595,7 +595,7 @@ _it_name0_lo:
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
-		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n0_DB,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
+		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n0_DB,<_it_n_empty,<_it_n_empty,<_it_n0_DE,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
@@ -628,7 +628,7 @@ _it_name0_hi:
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
-		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n0_DB,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
+		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n0_DB,>_it_n_empty,>_it_n_empty,>_it_n0_DE,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
@@ -661,7 +661,7 @@ _it_name1_lo:
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
-		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n1_DB,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
+		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n1_DB,<_it_n_empty,<_it_n_empty,<_it_n1_DE,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
@@ -694,7 +694,7 @@ _it_name1_hi:
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
-		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n1_DB,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
+		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n1_DB,>_it_n_empty,>_it_n_empty,>_it_n1_DE,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
@@ -1254,6 +1254,10 @@ _it_n1_A2:	; Magic shield
 _it_n0_DB:	; Mythril helm
 		.BYTE	$31,$23,$1E,$12,$1C,$13,$16,$FF
 _it_n1_DB:	; Mythril helm
+		.BYTE	$12,$0F,$16,$17,$FF
+_it_n0_DE:	; Ortega's helm
+		.BYTE	$33,$1C,$1E,$0F,$11,$0B,$67,$1D,$FF
+_it_n1_DE:	; Ortega's helm
 		.BYTE	$12,$0F,$16,$17,$FF
 _it_n0_9E:	; Pot lid
 		.BYTE	$34,$19,$1E,$FF

@@ -3512,7 +3512,7 @@ loc_129742:				; CODE XREF: sub_129616+3-j
 					; _bC_s1D+14B-j	_bC_s1D+16C-j
 					; _bC_s1D:loc_129804-j
 		BRK
-		.BYTE $46, $77		; _msg_m00_arg1
+		.BYTE	$45,$CF		; _ortega_search, else "nothing can be found"
 loc_129745:				; CODE XREF: sub_129610+3-j _bC_s1D+9E-j
 					; _bC_s1D+A4-j _bC_s1D+C9-j _bC_s1D+D6-j
 					; _bC_s1D+198-j	_bC_s1D+1A8-j
@@ -8238,8 +8238,10 @@ locret_12B517:				; CODE XREF: sub_12B518+5-j
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_12B518:				; DATA XREF: BANKC:B002-o
-		LDA		byte_60B9	; ind code used	at a000
-		AND		#$10		; code used at a000
+		BRK
+		.BYTE	$43,$CF		; _ortega_step
+		NOP
+		NOP
 		BNE		locret_12B517	; code used at a000
 		LDA		byte_30		; code used at a000
 		CMP		#$E		; code used at a000
@@ -8279,8 +8281,9 @@ loc_12B564:				; CODE XREF: sub_12B518+47-j
 		.BYTE $7D, $17		; ofs 0x00140016, -> dst _bD_sB
 		BRK
 		.BYTE $8C, $77		; _msg_m00_arg1
-		LDA		#$80       ; code used at a000
-		STA		byte_118	; code used at a000
+		BRK
+		.BYTE	$44,$CF		; _ortega_scene
+		BCS		oh_keep_body
 		LDA		#1		; code used at a000
 		STA		word_6C+1	; code used at a000
 		LDA		#$18		; code used at a000
@@ -8304,6 +8307,7 @@ loc_12B564:				; CODE XREF: sub_12B518+47-j
 		LDA		#$1C		; code used at a000
 		STA		word_6C		; code used at a000
 		JSR		_bC_s38		; code used at a000
+oh_keep_body:
 		LDA		byte_60B9	; code used at a000
 		ORA		#$10		; code used at a000
 		STA		byte_60B9	; code used at a000

@@ -76,6 +76,7 @@ Item names and mentions of particular people are unchanged.
 | Leather dress | `0xA8` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
 | Magic shield | `0xA2` | Shield, all but Fighter | 25 | 2000 | Hauksness and Rimuldar armor shops |
 | Mythril helm | `0xDB` | Helmet, Hero/Warrior/Thief | 30 | 15000 | Hauksness armor shop |
+| Ortega's helm | `0xDE` | Helmet, Hero | 30 | cannot sell or drop | From Ortega in Zoma's castle |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
@@ -85,6 +86,8 @@ Item names and mentions of particular people are unchanged.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
 * A Magic shield cuts spell damage by 1/4, but not on top of armor that
   already reduces it: only the larger reduction applies. It does not affect breath.
+* Ortega's helm is found on Ortega after his dying words. If nobody has room, he stays there
+  until the party searches him.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
