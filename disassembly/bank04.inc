@@ -7857,7 +7857,7 @@ loc_6AEA6:				; CODE XREF: sub_6AE6C+46-j
 		BMI		loc_6AEBA	; code used at a000
 loc_6AEAF:				; CODE XREF: sub_6AE6C+51-j
 		INX				; code used at a000
-		CPX		#$80		; item IDs run to $7F
+		CPX		#$FF		; item IDs run to $FE
 		BNE		loc_6AEA6	; code used at a000
 		BRK
 		.BYTE 3, $F7		; _syscall0F

@@ -71,11 +71,13 @@ Item names and mentions of particular people are unchanged.
 | Metal Knuckles | `0x86` | Weapon | 40 | 1800 | Muor weapon shop |
 | Spiked whip | `0x87` | Weapon | 40 | 3100 | Samanao weapon shop |
 | Flamerang | `0x88` | Weapon | 42 | 6500 | Soo weapon shop |
+| Flame Sword | `0x89` | Weapon | 68 | 12000 | Tedanki and Kol weapon shops |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
   Skills keep their own targeting.
 * A Fighter gets the full attack power of Metal Knuckles, as with the Iron Claw.
+* Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
