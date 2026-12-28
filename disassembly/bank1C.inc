@@ -1583,6 +1583,12 @@ _army_weapon:
 		PLA
 		TAX
 .aw_done:
+		LDA		word_4
+		CMP		#$89		; Flame Sword: the Zombie Slasher's monster bonus
+		BNE		.aw_ret
+		LDA		#$17
+		STA		word_4
+.aw_ret:
 		RTS
 
 ; A mercenary's blow: the merchant's own, doubled, or half again against a
