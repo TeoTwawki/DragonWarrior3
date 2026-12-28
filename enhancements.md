@@ -86,6 +86,8 @@ Item names and mentions of particular people are unchanged.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
 * A Magic shield cuts spell damage by 1/4, but not on top of armor that
   already reduces it: only the larger reduction applies. It does not affect breath.
+* Ortega's helm halves the chance of the Sleep, Surround, Sap and Defence spells
+  taking hold on its wearer. Sleep from attacks or breath is not affected.
 * Ortega's helm is found on Ortega after his dying words. If nobody has room, he stays there
   until the party searches him.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.

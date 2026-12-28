@@ -4735,7 +4735,7 @@ sub_69CA7:				; CODE XREF: sub_69C9D+3-j sub_69C9D+5-j
 		AND		#8		; code used at 8000
 		BNE		locret_69D1C	; code used at 8000
 		LDA		#$60       ; code used at 8000
-		JSR		sub_6A84F	; code used at 8000
+		JSR		sub_6A84F_ward	; code used at 8000
 		BCS		loc_69CDD	; code used at 8000
 		LDA		byte_6A9B,Y	; code used at 8000
 		ORA		#8		; code used at 8000
@@ -4946,7 +4946,7 @@ loc_69E00:				; CODE XREF: sub_69DF6+3-j sub_69DF6+5-j
 		AND		#$10		; code used at 8000
 		BNE		locret_69E24	; code used at 8000
 		LDA		#$A0       ; code used at 8000
-		JSR		sub_6A84F	; code used at 8000
+		JSR		sub_6A84F_ward	; code used at 8000
 		BCS		loc_69E25	; code used at 8000
 		LDA		byte_73C,X	; code used at 8000
 		ORA		#$10		; code used at 8000
@@ -6418,7 +6418,7 @@ loc_6A6E9:				; CODE XREF: sub_6A6DF+3-j sub_6A6DF+5-j
 		STA		word_4		; code used at a000
 loc_6A708:				; CODE XREF: sub_6A6DF+1B-j
 		LDA		#$BE       ; code used at a000
-		JSR		sub_6A84F	; code used at a000
+		JSR		sub_6A84F_ward	; code used at a000
 		BCS		sub_6A748	; code used at a000
 		JSR		sub_6A823	; code used at a000
 		JSR		sub_6A71B	; code used at a000
@@ -6625,6 +6625,10 @@ sub_6A844:				; CODE XREF: sub_6A74B+39-p
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
+; As sub_6A84F, for a status rolled against a party member.
+sub_6A84F_ward:
+		BRK
+		.BYTE	$46,$CF		; _ortega_ward: may halve the chance in A
 sub_6A84F:				; CODE XREF: sub_68E1E+14-p
 					; sub_68E69+14-p sub_68F21+3A-p
 					; sub_69173+2D-p sub_691DF+14-p
@@ -8351,9 +8355,6 @@ loc_6B1DB:				; CODE XREF: sub_6B170+32-j
 					; sub_6B170+4F-j sub_6B170+5F-j
 		BRK
 		.BYTE	$42,$CF		; _magic_shield: word_4 = the reduced damage
-		NOP
-		NOP
-		NOP
 		NOP
 		NOP
 		RTS
