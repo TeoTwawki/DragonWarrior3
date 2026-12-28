@@ -658,16 +658,7 @@ loc_8437:				; CODE XREF: sub_8261+1CF-j
 		CPY		#$B		; code used at 8000
 		BCC		loc_84B0	; code used at 8000
 		BEQ		loc_84B6	; code used at 8000
-		LDA		(word_4A+1),Y	; code used at 8000
-		STA		byte_4F		; code used at 8000
-		LDA		#0		; code used at 8000
-		STA		byte_50		; code used at 8000
-		LDA		#6		; code used at 8000
-		LDX		#byte_4F	; code used at 8000
-		JSR		_mul16_to_8	; code used at 8000
-		LDA		off_864C	; code used at 8000
-		LDY		off_864C+1	; code used at 8000
-		JSR		_add_16_to_16	; code used at 8000
+		JSR		_form_ptr
 		LDX		#0		; code used at 8000
 		STX		byte_53		; code used at 8000
 		STX		byte_52		; code used at 8000
@@ -845,6 +836,29 @@ loc_857E:				; CODE XREF: sub_8261+32C-j
 		JMP		loc_857E	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
+; byte_4F = address of the formation record for zone entry Y
+_form_ptr:
+		LDA		(word_4A+1),Y
+		CMP		#_GOLD_MARK
+		BEQ		.gold
+		JSR		.times6
+		LDA		off_864C
+		LDY		off_864C+1
+		JMP		_add_16_to_16
+.gold:					; one of the gold formations, equal odds
+		LDA		#_GOLD_FORMS
+		JSR		sub_1743F1
+		JSR		.times6
+		LDA		#<_gold_formations
+		LDY		#>_gold_formations
+		JMP		_add_16_to_16
+.times6:
+		STA		byte_4F
+		LDA		#0
+		STA		byte_50
+		LDA		#6
+		LDX		#byte_4F
+		JMP		_mul16_to_8
 sub_8595:				; CODE XREF: sub_8261:loc_8437-p
 					; sub_8261+270-p sub_8261+2E0-p
 		LDA		byte_2F		; code used at 8000
@@ -1403,11 +1417,21 @@ byte_8A86:
 		.ROM	$00A96, 85
 byte_8ADB:
 					; DATA XREF: BANK0:off_8648-o
-		.ROM	$00AEB, 1440
+		.ROM	$00AEB, 928
+		.BYTE $FF,$FF,$64,$7B,$7A,$79,$FF,$7B,$67,$7B,$79,$7A,$FF,$7B,$77,_GOLD_MARK
+		.ROM	$00E9B, 496
 byte_907B:
 					; DATA XREF: BANK0:off_864C-o
 		;	ind data used at 8000
 		.ROM	$0108B, 120
+_GOLD_MARK	= $FE			; formation entry in a zone record
+_GOLD_FORMS	= 5
+_gold_formations:
+		.BYTE	$04,$00,$8B,$FF,$FF,$FF	; 1 Gold Slime
+		.BYTE	$06,$00,$8B,$FF,$FF,$FF	; 3 Gold Slimes
+		.BYTE	$04,$00,$8C,$FF,$FF,$FF	; 1 Gold Babble
+		.BYTE	$24,$00,$8B,$8C,$FF,$FF	; 1 Gold Slime, 1 Gold Babble
+		.BYTE	$05,$00,$8C,$FF,$FF,$FF	; 2 Gold Babbles
 byte_90F3:
 					; DATA XREF: BANK0:off_864A-o
 		; ind	data used at 8000

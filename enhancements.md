@@ -127,7 +127,7 @@ Item names and mentions of particular people are unchanged.
 
 ### New monsters
 
-* Gold Slime and Gold Babble: gold-colored slimes built on Metal Slime and Metal Babble. They are not placed in any area yet.
+* Gold Slime and Gold Babble: gold-colored slimes built on Metal Slime and Metal Babble. They appear in the Cave Northwest of Tantegel (B2 and B3), about 1 battle in 14, as one of five groups with equal odds: 1 Gold Slime; 3 Gold Slimes; 1 Gold Babble; 1 of each; 2 Gold Babbles.
   * Gold Slime casts Zap; 9999 experience and 2200 gold.
   * Gold Babble casts Lightning on the whole party; 65000 experience and 4950 gold.
   * Their Zap and Lightning do the same damage as the Hero's. Both drop Shoes of Happiness for now.
