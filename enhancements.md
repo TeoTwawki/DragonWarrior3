@@ -72,6 +72,8 @@ Item names and mentions of particular people are unchanged.
 | Spiked whip | `0x87` | Weapon | 40 | 3100 | Samanao weapon shop |
 | Flamerang | `0x88` | Weapon | 42 | 6500 | Soo weapon shop |
 | Flame Sword | `0x89` | Weapon | 68 | 12000 | Tedanki and Kol weapon shops |
+| Scale shield | `0x9F` | Shield | 9 | 600 | Kanave armor shop |
+| Leather dress | `0xA8` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
