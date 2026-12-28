@@ -74,6 +74,7 @@ Item names and mentions of particular people are unchanged.
 | Flame Sword | `0x89` | Weapon | 68 | 12000 | Tedanki and Kol weapon shops |
 | Scale shield | `0x9F` | Shield | 9 | 600 | Kanave armor shop |
 | Leather dress | `0xA8` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
+| Magic shield | `0xA2` | Shield, all but Fighter | 25 | 2000 | Hauksness and Rimuldar armor shops |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
@@ -81,6 +82,8 @@ Item names and mentions of particular people are unchanged.
 * A Fighter gets the full attack power of Metal Knuckles, as with the Iron Claw.
 * A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
+* A Magic shield cuts spell damage by 1/4, but not on top of armor that
+  already reduces it: only the larger reduction applies. It does not affect breath.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.

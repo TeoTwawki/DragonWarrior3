@@ -67,6 +67,7 @@
 		.WORD	_seed_strip	; $3F
 		.WORD	_seed_restore	; $40
 		.WORD	_use_step	; $41
+		.WORD	_magic_shield	; $42
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1589,6 +1590,54 @@ _army_weapon:
 		LDA		#$17
 		STA		word_4
 .aw_ret:
+		RTS
+
+; The end of the damage reduction for a party member hit by a spell or breath:
+; byte_59 = damage so far, Y = the attack. A Magic shield takes a further
+; quarter off spells (Y $13 and up) unless the armor already reduces them. Returns the damage in word_4.
+		SUBROUTINE
+_magic_shield:
+		TYA
+		PHA
+		CPY		#$13
+		BCC		.ms_out
+		JSR		_sram_bank0_sub1E	; word_6 = shield
+		LDA		word_4+1	; armor that already cuts spells more wins
+		CMP		#$26
+		BEQ		.ms_out
+		CMP		#$28
+		BEQ		.ms_out
+		CMP		#$2C
+		BEQ		.ms_out
+		CMP		#$2D
+		BEQ		.ms_out
+		CMP		#$2E
+		BEQ		.ms_out
+		LDA		word_6
+		CMP		#$A2
+		BNE		.ms_out
+		LDA		byte_5A		; damage -= damage / 4
+		LSR
+		STA		word_4+1
+		LDA		byte_59
+		ROR
+		LSR		word_4+1
+		ROR
+		STA		word_4
+		LDA		byte_59
+		SEC
+		SBC		word_4
+		STA		byte_59
+		LDA		byte_5A
+		SBC		word_4+1
+		STA		byte_5A
+.ms_out:
+		LDA		byte_59
+		STA		word_4
+		LDA		byte_5A
+		STA		word_4+1
+		PLA
+		TAY
 		RTS
 
 ; A mercenary's blow: the merchant's own, doubled, or half again against a
