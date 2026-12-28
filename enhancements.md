@@ -33,7 +33,7 @@ Item names and mentions of particular people are unchanged.
 
 ### Menus
 
-* STATUS has a new MILESTONES screen: mini medal total and the bosses defeated. Unbeaten bosses show as question marks. Medals and defeats are not recorded yet.
+* STATUS has a new MILESTONES screen: mini medal total, bosses defeated and story events, on three pages. Anything not yet reached shows as question marks. Nothing is recorded yet.
 * Each round of battle starts with a side-by-side **BATTLE / RUN** menu.
   B on the first character's commands returns to it.
 * RUN is no longer in a character's command menu, so the leader keeps PARRY even with skills.
@@ -207,6 +207,17 @@ Item names and mentions of particular people are unchanged.
 * Decide on a limit for Cleave repeats.
 * Let chests hold any item ID: byte values 0x7F and up currently mean gold or a special result,
   so add a 193-bit "holds an item" map.
+* Record the Milestones story events:
+  * On a Boat: acquiring the ship.
+  * Final Key.
+  * Each orb.
+  * On a Bird: obtaining Ramia.
+  * Another World: first arrival in Alefgard.
+  * Sword of Kings: the sword is forged in Kol.
+  * Saved Rubis: Rubis is freed from the statue.
+  * Bifrost: the rainbow bridge to Zoma's Castle is made.
+  * Into the Legend: first load of the save after the Hero's class name becomes Erdrick.
+  * Sword of Light: the Sword of Kings is reforged.
 * Mini medals as a counter instead of an item (no inventory slot), capped at 255:
   * Each monster on a boss list awards one medal, the first time only. The list is still to be chosen.
   * Man-Eater Chests and Mimics award one only when they come from a treasure chest.

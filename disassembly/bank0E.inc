@@ -8130,10 +8130,25 @@ _wnd_three_schools:		; Mage / Priest / Special
 _wnd_milestones:		; the window itself is built in save RAM
 		.BYTE	$80,$33,$10,$67
 _ms_open:
+		LDA		#0
+.ms_page:
+		PHA
 		BRK
-		.BYTE	$4B,$CF		; _milestones (bank $1C)
+		.BYTE	$4B,$CF		; _milestones (bank $1C), A = page
 		LDA		#$6D
 		JSR		_bE_sC
+		PLA
+		CMP		#2		; last of three pages
+		BEQ		.ms_last
+		PHA
+		JSR		__pause_or_skip
+		BRK
+		.BYTE	$85,$2F		; _syscall12
+		PLA
+		CLC
+		ADC		#1
+		BNE		.ms_page
+.ms_last:
 		JMP		_bE_s33
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]
 

@@ -167,11 +167,14 @@ _MS_COLON	=	$75
 _MS_UNKNOWN	=	$6F
 ; ---- Milestones screen (STATUS menu) ----
 _ms_count	=	$6700		; mini medals, 0-255
-_ms_flags	=	$6701		; 2 bytes, one bit per entry of _ms_names
+_ms_flags	=	$6701		; 3 bytes, one bit per entry of _ms_names
 _ms_buf		=	$6710		; window $6D, rebuilt on each visit
-_MS_TOTAL	=	8
+_MS_TOTAL	=	23
+_MS_PER_PAGE	=	8
+_ms_bit		=	$67F0
+_ms_end		=	$67F1
 
-_milestones:
+_milestones:			; A = page, 0 first
 		PHA
 		TXA
 		PHA
@@ -231,26 +234,37 @@ _milestones:
 		LDA		#$FF
 		STA		_ms_buf,Y
 		INY
-		; X = entry, byte_CF = read position in _ms_names
+		; byte_CF = entry, _ms_end = one past this page's last
 		LDA		byte_CF
 		PHA
-		LDX		#0
-		STX		byte_CF
-.ms_entry:
-		TXA
+		LDA		word_3C
 		PHA
+		LDA		word_3C+1
+		PHA
+		TSX
+		LDA		$0106,X		; the page passed in A
+		ASL
+		ASL
+		ASL
+		STA		byte_CF
+		CLC
+		ADC		#_MS_PER_PAGE
+		STA		_ms_end
+.ms_entry:
+		LDA		byte_CF
+		CMP		#_MS_TOTAL
+		BCS		.ms_blank	; pad the last page
 		AND		#7
 		TAX
 		LDA		_ms_bits,X
-		STA		_ms_buf+$E0
-		PLA
-		PHA
+		STA		_ms_bit
+		LDA		byte_CF
 		LSR
 		LSR
 		LSR
 		TAX
 		LDA		_ms_flags,X
-		AND		_ms_buf+$E0
+		AND		_ms_bit
 		BNE		.ms_beaten
 		LDA		#_MS_UNKNOWN
 		LDX		#6
@@ -259,30 +273,39 @@ _milestones:
 		INY
 		DEX
 		BNE		.ms_unknown
+.ms_blank:
 		LDA		#$FF
 		STA		_ms_buf,Y
 		INY
-.ms_skip:
-		LDX		byte_CF
-		INC		byte_CF
-		LDA		_ms_names,X
-		CMP		#$FF
-		BNE		.ms_skip
-		BEQ		.ms_next
+		BNE		.ms_next
 .ms_beaten:
-		LDX		byte_CF
-		INC		byte_CF
-		LDA		_ms_names,X
+		LDA		byte_CF
+		ASL
+		TAX
+		LDA		_ms_ptrs,X
+		STA		word_3C
+		LDA		_ms_ptrs+1,X
+		STA		word_3C+1
+		LDX		#0
+.ms_copy:
+		LDA		(word_3C,X)
 		STA		_ms_buf,Y
 		INY
+		INC		word_3C
+		BNE		.ms_same_page
+		INC		word_3C+1
+.ms_same_page:
 		CMP		#$FF
-		BNE		.ms_beaten
+		BNE		.ms_copy
 .ms_next:
-		PLA
-		TAX
-		INX
-		CPX		#_MS_TOTAL
+		INC		byte_CF
+		LDA		byte_CF
+		CMP		_ms_end
 		BNE		.ms_entry
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
 		PLA
 		STA		byte_CF
 		PLA
@@ -299,24 +322,81 @@ _ms_head:		; width, rows, -, not selectable, one column, then the title
 		.ROM	$393DA, 8
 		.BYTE	$31,$13,$18,$13,$00,$31,$0F,$0E,$0B,$16,$1D,_MS_COLON,$00
 _ms_head_end:
-_ms_names:
-		; Kandar
-		; Orochi
-		; Boss Troll
+_ms_ptrs:
+		.WORD	_ms_n0
+		.WORD	_ms_n1
+		.WORD	_ms_n2
+		.WORD	_ms_n3
+		.WORD	_ms_n4
+		.WORD	_ms_n5
+		.WORD	_ms_n6
+		.WORD	_ms_n7
+		.WORD	_ms_n8
+		.WORD	_ms_n9
+		.WORD	_ms_n10
+		.WORD	_ms_n11
+		.WORD	_ms_n12
+		.WORD	_ms_n13
+		.WORD	_ms_n14
+		.WORD	_ms_n15
+		.WORD	_ms_n16
+		.WORD	_ms_n17
+		.WORD	_ms_n18
+		.WORD	_ms_n19
+		.WORD	_ms_n20
+		.WORD	_ms_n21
+		.WORD	_ms_n22
+_ms_n0:
+		.BYTE	$2F,$0B,$18,$0E,$0B,$1C,$FF	; Kandar
+_ms_n1:
+		.BYTE	$33,$1C,$19,$0D,$12,$13,$FF	; Orochi
+_ms_n2:
+		.BYTE	$26,$19,$1D,$1D,$00,$38,$1C,$19,$16,$16,$FF	; Boss Troll
+_ms_n3:
 		; Baramos
-		; King Hydra
-		; Baramos Bomus
-		; Baramos Gonus
-		; Zoma
-		.BYTE	$2F,$0B,$18,$0E,$0B,$1C
-		.ROM	$0ADEA, 8
-		.BYTE	$26,$19,$1D,$1D,$00,$38,$1C,$19,$16,$16
-		.ROM	$0B88A, 9
-		.BYTE	$2F,$13,$18,$11,$00,$2C,$23,$0E,$1C,$0B
-		.ROM	$0B88A, 8
-		.BYTE	$00,$26,$19,$17,$1F
-		.ROM	$0B891, 9
-		.BYTE	$00,$2B,$19,$18,$1F,$1D,$FF,$3E,$19,$17,$0B,$FF
+		.ROM	$0B88B, 8
+_ms_n4:
+		.BYTE	$2F,$13,$18,$11,$00,$2C,$23,$0E,$1C,$0B,$FF	; King Hydra
+_ms_n5:
+		.BYTE	$26,$0B,$1C,$0B,$17,$19,$1D,$00,$26,$19,$17,$1F,$1D,$FF	; Baramos Bomus
+_ms_n6:
+		.BYTE	$26,$0B,$1C,$0B,$17,$19,$1D,$00,$2B,$19,$18,$1F,$1D,$FF	; Baramos Gonus
+_ms_n7:
+		.BYTE	$3E,$19,$17,$0B,$FF	; Zoma
+_ms_n8:
+		.BYTE	$33,$18,$00,$0B,$00,$26,$19,$0B,$1E,$FF	; On a Boat
+_ms_n9:
+		.BYTE	$2A,$13,$18,$0B,$16,$00,$2F,$0F,$23,$FF	; Final Key
+_ms_n10:
+		.BYTE	$37,$13,$16,$20,$0F,$1C,$00,$33,$1C,$0C,$FF	; Silver Orb
+_ms_n11:
+		.BYTE	$36,$0F,$0E,$00,$33,$1C,$0C,$FF	; Red Orb
+_ms_n12:
+		.BYTE	$3D,$0F,$16,$16,$19,$21,$00,$33,$1C,$0C,$FF	; Yellow Orb
+_ms_n13:
+		.BYTE	$34,$1F,$1C,$1A,$16,$0F,$00,$33,$1C,$0C,$FF	; Purple Orb
+_ms_n14:
+		.BYTE	$26,$16,$1F,$0F,$00,$33,$1C,$0C,$FF	; Blue Orb
+_ms_n15:
+		.BYTE	$2B,$1C,$0F,$0F,$18,$00,$33,$1C,$0C,$FF	; Green Orb
+_ms_n16:
+		.BYTE	$33,$18,$00,$0B,$00,$26,$13,$1C,$0E,$FF	; On a Bird
+_ms_n17:
+		.BYTE	$25,$18,$19,$1E,$12,$0F,$1C,$00,$3B,$19,$1C,$16,$0E,$FF	; Another World
+_ms_n18:
+		; Sword of Kings
+		.ROM	$296D5, 8
+		.BYTE	$00,$2F,$13,$18,$11,$1D,$FF
+_ms_n19:
+		.BYTE	$37,$0B,$20,$0F,$0E,$00,$36,$1F,$0C,$13,$1D,$FF	; Saved Rubis
+_ms_n20:
+		.BYTE	$26,$13,$10,$1C,$19,$1D,$1E,$FF	; Bifrost
+_ms_n21:
+		.BYTE	$2D,$18,$1E,$19,$00,$1E,$12,$0F,$00,$30,$0F,$11,$0F,$18,$0E,$FF	; Into the Legend
+_ms_n22:
+		; Sword of Light
+		.ROM	$296D5, 8
+		.BYTE	$00,$30,$13,$11,$12,$1E,$FF
 
 ; ---- Seed bonus storage ----
 _bx_tmp_a	=	$656B
