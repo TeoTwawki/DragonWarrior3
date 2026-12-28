@@ -66,6 +66,7 @@
 		.WORD	_seed_max	; $3E
 		.WORD	_seed_strip	; $3F
 		.WORD	_seed_restore	; $40
+		.WORD	_use_step	; $41
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -3459,6 +3460,169 @@ _seed_restore_body:
 		INY
 		LDA		#0
 		JMP		_max_add	; applies the cap
+
+; ---- Acorns of Life, Mystic Nut and the apples ----
+; $41: A = item ID, X = party position, Y = step. Does that step and returns
+; A = message to print (number in byte_63F) with carry clear, or carry set when done.
+; Steps: 0-4 a stat (block order), 5 max HP, 7 max MP, 9 experience
+_use_list:
+_use_acorn:
+		.BYTE	5,$FF
+_use_nut:
+		.BYTE	7,$FF
+_use_silver:
+		.BYTE	0,1,4,3,2,5,7,$FF
+_use_golden:
+		.BYTE	9,$FF
+_use_msg:
+		.BYTE	$A0,$A1,$A4,$A3,$A2,$A8,0,$BD,0,$21
+XP_GOLDEN	=	53600
+
+		SUBROUTINE
+_use_step:
+		STA		$656B		; item
+		TXA
+		PHA			; X, Y go back unchanged
+		TYA
+		PHA
+		STX		$656C		; party position
+		LDX		#_use_acorn-_use_list
+		LDA		$656B
+		CMP		#$64
+		BEQ		.found
+		LDX		#_use_nut-_use_list
+		CMP		#$7D
+		BEQ		.found
+		LDX		#_use_silver-_use_list
+		CMP		#$7E
+		BEQ		.found
+		LDX		#_use_golden-_use_list
+.found:
+		STX		byte_63F
+		TYA
+		CLC
+		ADC		byte_63F
+		TAX
+		LDA		_use_list,X
+		CMP		#$FF
+		BEQ		.done		; carry is set
+		PHA			; step
+		TAY
+		LDA		#0
+		STA		byte_640
+		STA		byte_641
+		LDA		#1
+		STA		byte_63F	; the Silver Apple raises everything by 1
+		CPY		#9
+		BEQ		.xp
+		CPY		#5
+		BCS		.max
+		JSR		_use_stat
+		JMP		.msg
+.max:
+		LDA		$656B
+		CMP		#$7E
+		BEQ		.amount
+		LDA		#4		; Acorns of Life and Mystic Nut
+		STA		byte_63F
+.amount:
+		LDA		$656C
+		ASL
+		CPY		#5
+		BEQ		.hp
+		ORA		#$10		; max MP is $10 after max HP
+.hp:
+		TAX
+		LDA		byte_63F
+		BRK
+		.BYTE	$3E,$CF		; _seed_max
+		JMP		.msg
+.xp:
+		LDA		#<XP_GOLDEN
+		STA		byte_63F
+		LDA		#>XP_GOLDEN
+		STA		byte_640
+		JSR		_use_xp
+.msg:
+		PLA
+		TAX
+		LDA		_use_msg,X
+		CLC
+.done:
+		STA		$656B
+		PLA
+		TAY
+		PLA
+		TAX
+		LDA		$656B
+		RTS
+
+; add XP_GOLDEN to the experience of position $656C, capped at 9999999 as battles do
+		SUBROUTINE
+_use_xp:
+		LDA		$656C
+		ASL
+		ADC		$656C
+		TAX			; 3 bytes per member
+		CLC
+		LDA		byte_744,X
+		ADC		#<XP_GOLDEN
+		STA		byte_744,X
+		LDA		byte_745,X
+		ADC		#>XP_GOLDEN
+		STA		byte_745,X
+		LDA		byte_746,X
+		ADC		#0
+		STA		byte_746,X
+		LDA		byte_744,X
+		CMP		#$80		; 9999999 = $98967F
+		LDA		byte_745,X
+		SBC		#$96
+		LDA		byte_746,X
+		SBC		#$98
+		BCC		.fits
+		LDA		#$7F
+		STA		byte_744,X
+		LDA		#$96
+		STA		byte_745,X
+		LDA		#$98
+		STA		byte_746,X
+.fits:
+		RTS
+
+; +1 to stat Y of position $656C, up to 255, and record it
+		SUBROUTINE
+_use_stat:
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		TYA
+		ASL
+		ASL
+		CLC
+		ADC		$656C
+		PHA			; stat offset: 4 bytes per stat
+		LDX		$656C
+		JSR		_seed_open
+		PLA
+		TAX
+		LDA		byte_704,X
+		CMP		#$FF
+		BEQ		.full
+		INC		byte_704,X
+		LDA		(word_3C),Y
+		CMP		#$FF
+		BEQ		.full
+		CLC
+		ADC		#1
+		STA		(word_3C),Y
+.full:
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		RTS
 
 _antic_address:
 		TAX
