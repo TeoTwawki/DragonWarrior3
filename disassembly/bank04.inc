@@ -2431,8 +2431,9 @@ sub_68E96:				; DATA XREF: BANK4:BDD0-o BANK4:BDD2-o
 		SBC		#$13		; code used at 8000
 		TAX				; code used at 8000
 		LDA		byte_6B490,X	; code used at 8000
-		STA		byte_D3		; code used at 8000
-		STA		byte_49		; code used at 8000
+		BRK
+		.BYTE	$4C,$CF		; _gold_cast: stores byte_D3 and byte_49
+		NOP
 		BRK
 		.BYTE 2, $F7		; _syscall0F
 		JSR		sub_6A35F	; code used at 8000
@@ -2461,8 +2462,9 @@ sub_68EC7:				; DATA XREF: BANK4:BDD8-o BANK4:BDDA-o
 		SBC		#$17		; code used at 8000
 		TAX				; code used at 8000
 		LDA		byte_6B494,X	; code used at 8000
-		STA		byte_49		; code used at 8000
-		STA		byte_D3		; code used at 8000
+		BRK
+		.BYTE	$4C,$CF		; _gold_cast: stores byte_D3 and byte_49
+		NOP
 		BRK
 		.BYTE 2, $F7		; _syscall0F
 		JSR		sub_6A35F	; code used at 8000
@@ -9518,8 +9520,9 @@ sub_6B81D:				; CODE XREF: sub_6ADEC-p
 		JSR		sub_6BB36	; code used at a000
 		AND		#3		; code used at a000
 		PLP				; code used at a000
-		ADC		word_60+1	; code used at a000
-		STA		word_60+1	; code used at a000
+		BRK
+		.BYTE	$4E,$CF		; _gold_pay: add high byte, then any extra
+		NOP
 locret_6B83C:				; CODE XREF: sub_6B81D+3-j
 		RTS				; code used at a000
 
@@ -10726,8 +10729,9 @@ loc_6BEC4:				; CODE XREF: sub_6BEB9+7-j
 		CLC				; code used at a000
 		ADC		word_6B4C5,Y	; code used at a000
 		STA		word_4		; code used at a000
-		LDA		#0		; code used at a000
-		STA		word_4+1	; code used at a000
+		BRK
+		.BYTE	$4D,$CF		; _gold_dmg: word_4+1 = 0
+		NOP
 		LDX		byte_51		; code used at a000
 		LDA		byte_558,X	; code used at a000
 		CMP		#$10		; code used at a000

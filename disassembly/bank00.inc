@@ -995,7 +995,7 @@ sub_8650:				; CODE XREF: sub_80D4+38-p
 loc_8654:				; CODE XREF: sub_8650+1E-j
 		LDA		_enemy_roster_index_list,X ; code used at 8000
 		STA		word_4A		; code used at 8000
-		CMP		#$8B       ; code used at 8000
+		CMP		#$8D		; $8B/$8C are the gold slimes
 		BCS		loc_866B	; code used at 8000
 		LDA		byte_571,X	; code used at 8000
 		BEQ		loc_866B	; code used at 8000
@@ -6330,7 +6330,9 @@ _b0_d43_enemies_lib:
 					; DATA XREF: BANK0:8086-o
 					; BANK0:_enemies_lib_ofs-o
 		; ind	data used at a000
-		.ROM	$032E3, 3197, 1251:$7F, 1264:$71, 1274:$05, 1320:$7D, 1343:$7D, 1356:$03, 1780:$8F, 2263:$FE, 2276:$A1
+		; $8B Gold Slime (rest of gold in _gold_pay)
+		; $8C Gold Babble (rest of gold in _gold_pay)
+		.ROM	$032E3, 3243, 1251:$7F, 1264:$71, 1274:$05, 1320:$7D, 1343:$7D, 1356:$03, 1780:$8F, 2263:$FE, 2276:$A1, 3197:$17, 3198:$0F, 3199:$27, 3200:$5A, 3201:$C8, 3202:$32, 3203:$FF, 3204:$19, 3205:$20, 3206:$49, 3207:$02, 3208:$07, 3209:$13, 3210:$07, 3211:$02, 3212:$13, 3213:$07, 3214:$13, 3215:$FC, 3216:$FC, 3217:$FF, 3218:$F4, 3219:$F3, 3220:$58, 3221:$E8, 3222:$FD, 3223:$7D, 3224:$C2, 3225:$4B, 3226:$FF, 3227:$3C, 3228:$FF, 3229:$C9, 3230:$07, 3231:$02, 3232:$07, 3233:$17, 3234:$07, 3235:$07, 3236:$17, 3237:$07, 3238:$FD, 3239:$FC, 3240:$FF, 3241:$FC, 3242:$F4
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s65:				; CODE XREF: _RESET+59-P
