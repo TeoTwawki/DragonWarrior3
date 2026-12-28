@@ -72,6 +72,13 @@ Item names and mentions of particular people are unchanged.
 * A Golden Apple gives its user 53600 experience points, and any level-ups happen at once.
 * Apples can only be used from the menu, not in battle.
 
+### Monster drops
+
+| Monster | Drop | Rate | Before |
+|---|---|---|---|
+| Avenger | Demon Axe | 1/256 | Battle Axe |
+| Eliminator | Battle Axe | 1/128 | Chain Sickle |
+
 ## Skills
 
 "Normal attack" means what choosing FIGHT would do.
