@@ -1125,6 +1125,21 @@ _falloff:
 ; STA byte_47 / LDY #0.
 _sand_mask:
 		STA		byte_47
+		TXA				; Shining helm: Expel reaches every group
+		PHA
+		LDX		byte_51
+		LDA		byte_54C,X
+		AND		#$70
+		CMP		#$30		; using an item
+		BNE		.sm_group
+		LDA		byte_49
+		CMP		#$15		; Expel
+		BNE		.sm_group
+		LDA		#0		; no enemy left out
+		STA		byte_47
+.sm_group:
+		PLA
+		TAX
 		LDA		byte_49
 		CMP		#$4A
 		BNE		.sm_done
@@ -1793,6 +1808,8 @@ _ortega_ward:
 		DEX
 		BPL		.ow_load
 		CPY		#OH_ITEM
+		BEQ		.ow_half
+		CPY		#$DF		; the Shining helm keeps the resistance
 		BEQ		.ow_half
 		PLA
 		TAY
