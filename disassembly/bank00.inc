@@ -5062,6 +5062,8 @@ loc_AB65:				; CODE XREF: _b0_s5D+6E-j
 		LDA		byte_48
 		CMP		#$80       ; new items ($80 up) are ordinary items here
 		BCS		.plain_item
+		CMP		#$7D		; $77-$7C are the orbs
+		BCS		.plain_item
 		CMP		#$77
 		BCS		loc_AB8B
 .plain_item:
@@ -6143,6 +6145,8 @@ off_B0C6:
 		.WORD sub_B0BA		; data used at a000
 		.BYTE $C7
 		.WORD sub_B0C1
+		.BYTE $A7		; $7D Mystic Nut
+		.WORD sub_AF4F
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_B143:				; CODE XREF: sub_AE82-p
@@ -6251,6 +6255,9 @@ sub_B1D9:				; CODE XREF: sub_B198+5-p sub_B1A5+5-p
 		DS		5,$EA
 		JSR		sub_B2AD	; code used at a000
 		PLA				; code used at a000
+		LDY		byte_48
+		BRK
+		.BYTE	$3D,$CF		; _seed_record
 		JSR		_add_stat_capped
 		DS		1,$EA		; NOP, keeps later addresses unchanged
 		PHA				; code used at a000
@@ -6263,21 +6270,26 @@ sub_B1D9:				; CODE XREF: sub_B198+5-p sub_B1A5+5-p
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_B1F6:				; CODE XREF: sub_AF4F-j
-		LDA		#4		; fixed gain, was random
-		DS		6,$EA
-		STA		word_4		; code used at a000
+sub_B1F6:				; Acorns of Life; Mystic Nut ($7D) raises max MP
+		LDA		byte_48
+		CMP		#$7D
 		LDA		byte_45		; code used at a000
-		ASL		; code used at a000
-		TAX				; code used at a000
-		LDA		word_4
+		BCC		.nutf_hp
+		ORA		#$08		; max MP follows max HP by $10 bytes
+.nutf_hp:
+		ASL
+		TAX
+		LDA		#4		; fixed gain, was random
 		BRK
-		.BYTE	$3D,$17		; _max_stat_add
-		DS		9,$EA
-loc_B212:				; CODE XREF: sub_B1F6+17-j
-		LDA		word_4		; code used at a000
+		.BYTE	$3E,$CF		; _seed_max
+		LDA		#4
 		JSR		sub_B2AD	; code used at a000
-		LDA		#$A8       ; code used at a000
+		LDA		byte_48
+		CMP		#$7D
+		LDA		#$A8		; max HP goes up
+		BCC		.nutf_msg
+		LDA		#$BD		; max MP goes up
+.nutf_msg:
 		JSR		sub_B2CB	; code used at a000
 		SEC				; code used at a000
 		RTS				; code used at a000
@@ -6473,7 +6485,7 @@ _b0_d43_enemies_lib:
 		.BYTE $59,$89,	0,$43,$19,$C8,$37,$78,	0,  0,	3,$10,	2,  2,	2,  2,	2,$10,$94,$60,$B4,$B4,$77
 		.BYTE $18,$78,	1,$20,$35,$4B,$32,$78,	6, $C,$A3,  7,$A3,  2,	2,$23,	3,  2,$50,$10,$54,$54,$75
 		.BYTE $12,$AF,	0,$18,$1E,$32,$2B,$2B,	0,$63,	2,  2,	2,  2,$82,$82,	2,  2,	0,$10,$74,$70,$74
-		.BYTE $13,$D2,	0,$23,$12,$17,$C8,$14, $F,  0,$87,$3B,$96,$3B,$16,$3B,$22,$16,$FC,$D0,$D8,$3C,$13
+		.BYTE $13,$D2,	0,$23,$12,$17,$C8,$14, $F,$7D,$87,$3B,$96,$3B,$16,$3B,$22,$16,$FC,$D0,$D8,$3C,$13
 		.BYTE $19,$20,	3,$28,$B4,$50,$3C,$50,	0,$64, $B,  2, $B,  2,	2, $B,	2, $B,$C0,$10,$B4,$78,	4
 		.BYTE $14,$EB,	0,$1C,$2A,$4F,$43,$3A, $C,$B0,$82,$23,	2,$82,	2,$23,	2,$32,$40,$10,$A4,$A4,$14
 		.BYTE $15,$31,	1,$1E,$34,$33,$32,$36,$18,$56,$82,$18,$18,$32,$32,  2,	2,$18,$80,$10,$94,$68,$36

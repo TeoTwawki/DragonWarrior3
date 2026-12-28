@@ -41,7 +41,8 @@ Item names and mentions of particular people are unchanged.
 
 * Seeds always raise their stat by 2 (originally 1 to 3), and Acorns of Life always raise
   max HP by 4 (originally 2 to 5).
-* Seed and Acorn gains are stored separately from base stats and are kept through class changes.
+* Seed, Acorn and Mystic Nut gains are also recorded separately from base stats. A class change
+  halves only the base stat; the gains are kept in full.
 * Locked doors open when you walk into them, if someone in the party holds a key that fits.
 * The Hero can be given any name at a new game, including Erdrick.
 * The King gives 100 gold at the start instead of 50.
@@ -61,6 +62,9 @@ Item names and mentions of particular people are unchanged.
 |---|---|---|---|---|---|
 | Bronze knife | `0x82` | Weapon | 8 | 34 | Aliahan and Reeve weapon shops |
 | Pot lid | `0x9E` | Shield | 2 | 2 | Aliahan and Reeve item shops |
+| Mystic Nut | `0x7D` | Item | | 200 | Dropped by Slime Snails (1/32) |
+
+* A Mystic Nut raises max MP by 4, used from the menu or in battle.
 
 ## Skills
 
@@ -132,7 +136,6 @@ Item names and mentions of particular people are unchanged.
 * Thief equipment.
 * The rest of the new items.
 * Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
-* Add Mystic Nuts: the MP mirror of Acorns of Life, always raising max MP by 4.
 * Changes to existing items, which will need new bits or bytes of item data.
 * Items that use the group and all-enemy sweep attacks. The attack code exists, with damage
   falling off by 1/8 per hit, but no item uses it yet.

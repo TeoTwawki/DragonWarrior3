@@ -11,7 +11,30 @@
 		.WORD	_it_name		; 7: A = id, X = 0/1 (first/second line)
 		.WORD	_it_shop_item	; 8: X = position -> A = item sold by shop byte_6FF
 		.WORD	_it_shop_count	; 9: A = Y = number of items shop byte_6FF sells
+		.WORD	_it_battle_msg	; 10: A = message for battle item number Y
+		.WORD	_it_battle_fx	; 11: A = effect for battle item number Y
 
+_it_battle_msg:
+		LDA		_it_battle_msg_tbl,Y
+		RTS
+_it_battle_fx:
+		LDA		_it_battle_fx_tbl,Y
+		RTS
+; one entry per item usable in battle, in item ID order
+_it_battle_msg_tbl:
+		.BYTE	$8E,$8E,$8E,$8E,$8E,$8E,$8E,$8E
+		.BYTE	$8E,$94,$8E,$9A,$9F,$9F,$9F,$9F
+		.BYTE	$9F,$A5,$9B,$9A,$9E,3,3,3
+		.BYTE	3,3,$A7,3,3,$9B,$AA,$AB
+		.BYTE	$AC,3,$AE,$AF,3,$9B,$B3,$9A
+		.BYTE	$A7
+_it_battle_fx_tbl:
+		.BYTE	0,5,$A,$24,$30,$27,7,4
+		.BYTE	$F,$2C,$D,$1B,$37,$37,$37,$37
+		.BYTE	$37,$38,$39,$1E,$3A,$3B,$3C,$3D
+		.BYTE	$3E,$3F,$40,$41,$34,$45,$26,$21
+		.BYTE	$42,$35,$22,$43,$44,$27,$18,$36
+		.BYTE	$40
 _it_flags_x:
 		LDA		_it_flags_tbl,X
 		RTS
@@ -402,7 +425,7 @@ _it_price_tbl:
 		.BYTE	$0A,$08,$00,$10,$02,$08,$23,$80,$80,$81,$8F,$80,$80,$00,$99,$80	; $40
 		.BYTE	$00,$80,$80,$80,$80,$00,$83,$80,$80,$80,$80,$80,$80,$80,$1E,$98	; $50
 		.BYTE	$88,$8C,$86,$90,$82,$88,$8A,$82,$99,$85,$81,$80,$83,$82,$80,$80	; $60
-		.BYTE	$80,$81,$00,$05,$23,$00,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00	; $70
+		.BYTE	$80,$81,$00,$05,$23,$00,$80,$80,$00,$00,$00,$00,$00,$82,$00,$00	; $70
 		.BYTE	$00,$00,$22,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $80
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00	; $90
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $A0
@@ -419,7 +442,7 @@ _it_flags_tbl:
 		.BYTE	$02,$00,$18,$01,$08,$01,$02,$90,$90,$82,$83,$90,$14,$02,$82,$B0	; $40
 		.BYTE	$90,$10,$13,$10,$10,$10,$06,$14,$10,$10,$10,$90,$14,$10,$13,$85	; $50
 		.BYTE	$85,$85,$85,$85,$86,$C4,$C4,$E5,$84,$C4,$81,$14,$C5,$01,$10,$10	; $60
-		.BYTE	$F0,$A1,$B0,$E6,$E4,$90,$14,$14,$14,$14,$14,$14,$14,$00,$00,$00	; $70
+		.BYTE	$F0,$A1,$B0,$E6,$E4,$90,$14,$14,$14,$14,$14,$14,$14,$86,$00,$00	; $70
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $80
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $90
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $A0
@@ -512,7 +535,7 @@ _it_name0_lo:
 		.BYTE	<_it_n0_60,<_it_n0_61,<_it_n0_62,<_it_n0_63,<_it_n0_64,<_it_n0_65,<_it_n0_66,<_it_n0_67
 		.BYTE	<_it_n0_68,<_it_n0_69,<_it_n0_6A,<_it_n0_6B,<_it_n0_6C,<_it_n0_6D,<_it_n0_6E,<_it_n0_6F
 		.BYTE	<_it_n0_70,<_it_n0_71,<_it_n0_72,<_it_n0_73,<_it_n0_74,<_it_n0_75,<_it_n0_76,<_it_n0_77
-		.BYTE	<_it_n0_78,<_it_n0_79,<_it_n0_7A,<_it_n0_7B,<_it_n0_7C,<_it_n_empty,<_it_n_empty,<_it_n_empty
+		.BYTE	<_it_n0_78,<_it_n0_79,<_it_n0_7A,<_it_n0_7B,<_it_n0_7C,<_it_n0_7D,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n0_82,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
@@ -545,7 +568,7 @@ _it_name0_hi:
 		.BYTE	>_it_n0_60,>_it_n0_61,>_it_n0_62,>_it_n0_63,>_it_n0_64,>_it_n0_65,>_it_n0_66,>_it_n0_67
 		.BYTE	>_it_n0_68,>_it_n0_69,>_it_n0_6A,>_it_n0_6B,>_it_n0_6C,>_it_n0_6D,>_it_n0_6E,>_it_n0_6F
 		.BYTE	>_it_n0_70,>_it_n0_71,>_it_n0_72,>_it_n0_73,>_it_n0_74,>_it_n0_75,>_it_n0_76,>_it_n0_77
-		.BYTE	>_it_n0_78,>_it_n0_79,>_it_n0_7A,>_it_n0_7B,>_it_n0_7C,>_it_n_empty,>_it_n_empty,>_it_n_empty
+		.BYTE	>_it_n0_78,>_it_n0_79,>_it_n0_7A,>_it_n0_7B,>_it_n0_7C,>_it_n0_7D,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n0_82,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
@@ -578,7 +601,7 @@ _it_name1_lo:
 		.BYTE	<_it_n1_60,<_it_n1_61,<_it_n1_62,<_it_n1_63,<_it_n1_64,<_it_n1_65,<_it_n1_66,<_it_n1_67
 		.BYTE	<_it_n1_68,<_it_n1_69,<_it_n1_6A,<_it_n1_6B,<_it_n1_6C,<_it_n1_6D,<_it_n1_6E,<_it_n1_6F
 		.BYTE	<_it_n1_70,<_it_n1_71,<_it_n1_72,<_it_n1_73,<_it_n1_74,<_it_n1_75,<_it_n1_76,<_it_n1_77
-		.BYTE	<_it_n1_78,<_it_n1_79,<_it_n1_7A,<_it_n1_7B,<_it_n1_7C,<_it_n_empty,<_it_n_empty,<_it_n_empty
+		.BYTE	<_it_n1_78,<_it_n1_79,<_it_n1_7A,<_it_n1_7B,<_it_n1_7C,<_it_n1_7D,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n1_82,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
@@ -611,7 +634,7 @@ _it_name1_hi:
 		.BYTE	>_it_n1_60,>_it_n1_61,>_it_n1_62,>_it_n1_63,>_it_n1_64,>_it_n1_65,>_it_n1_66,>_it_n1_67
 		.BYTE	>_it_n1_68,>_it_n1_69,>_it_n1_6A,>_it_n1_6B,>_it_n1_6C,>_it_n1_6D,>_it_n1_6E,>_it_n1_6F
 		.BYTE	>_it_n1_70,>_it_n1_71,>_it_n1_72,>_it_n1_73,>_it_n1_74,>_it_n1_75,>_it_n1_76,>_it_n1_77
-		.BYTE	>_it_n1_78,>_it_n1_79,>_it_n1_7A,>_it_n1_7B,>_it_n1_7C,>_it_n_empty,>_it_n_empty,>_it_n_empty
+		.BYTE	>_it_n1_78,>_it_n1_79,>_it_n1_7A,>_it_n1_7B,>_it_n1_7C,>_it_n1_7D,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n1_82,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
@@ -878,6 +901,8 @@ _it_n0_7A:	; Purple Orb
 		.BYTE	$34,$1F,$1C,$1A,$16,$0F,$FF
 _it_n0_7B:	; Blue Orb
 		.BYTE	$26,$16,$1F,$0F,$FF
+_it_n0_7D:	; Mystic Nut
+		.BYTE	$31,$23,$1D,$1E,$13,$0D,$FF
 _it_n0_7C:	; Green Orb
 		.BYTE	$2B,$1C,$0F,$0F,$18,$FF
 _it_n1_00:	; Cypress Stick
@@ -1128,6 +1153,8 @@ _it_n1_7A:	; Purple Orb
 		.BYTE	$33,$1C,$0C,$FF
 _it_n1_7B:	; Blue Orb
 		.BYTE	$33,$1C,$0C,$FF
+_it_n1_7D:	; Mystic Nut
+		.BYTE	$32,$1F,$1E,$FF
 _it_n1_7C:	; Green Orb
 		.BYTE	$33,$1C,$0C,$FF
 _it_n0_82:	; Bronze knife

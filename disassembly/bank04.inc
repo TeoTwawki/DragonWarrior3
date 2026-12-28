@@ -7868,7 +7868,8 @@ loc_6AEBA:				; CODE XREF: sub_6AE6C+41-j
 		CPX		word_4		; code used at a000
 		BNE		loc_6AEAF	; code used at a000
 		DEY				; code used at a000
-		LDA		byte_6B23D,Y	; code used at a000
+		BRK
+		.BYTE	10,$DF		; battle message for item number Y
 		JSR		_b4_s8		; code used at a000
 		CPY		#$B		; code used at a000
 		BCS		loc_6AED0	; code used at a000
@@ -7879,7 +7880,8 @@ loc_6AED0:				; CODE XREF: sub_6AE6C+5C-j
 		BNE		loc_6AED7	; code used at a000
 		JSR		_b4_sB
 loc_6AED7:				; CODE XREF: sub_6AE6C+66-j
-		LDA		byte_6B270,Y	; code used at a000
+		BRK
+		.BYTE	11,$DF		; battle effect for item number Y
 		STA		byte_49		; code used at a000
 		BRK
 		.BYTE 0,$DF		; flags,X
@@ -8025,8 +8027,10 @@ sub_6AFB3:				; CODE XREF: sub_6AF6D+7-p sub_6AF7B+7-p
 					; sub_6AF89+7-p	sub_6AF97+7-p
 					; sub_6AFA5+7-p
 		PHA
+		LDY		byte_D3
+		BRK
+		.BYTE	$3D,$CF		; _seed_record
 		LDA		#2		; fixed gain, was random
-		DS		5,$EA
 		JSR		sub_6B2CF
 		PLA
 		CLC
@@ -8043,22 +8047,31 @@ loc_6AFC7:				; CODE XREF: sub_6AFB3+10-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AFD2:				; DATA XREF: BANK4:BE98-o
+sub_6AFD2:				; Acorns of Life; Mystic Nut ($7D) raises max MP
 		LDA		#4		; fixed gain, was random
-		DS		6,$EA
 		STA		word_4
 		JSR		sub_6B2B3
+		LDX		byte_D3
+		CPX		#$7D
+		BCC		.nutb_hp
+		ORA		#$08		; max MP follows max HP by $10 bytes
+.nutb_hp:
 		ASL
 		TAX
-		LDA		word_4
+		LDA		#4
 		BRK
-		.BYTE	$3D,$17		; _max_stat_add
-		DS		9,$EA
-loc_6AFEF:				; CODE XREF: sub_6AFD2+18-j
-		LDA		word_4
+		.BYTE	$3E,$CF		; _seed_max
+		LDA		#4
 		JSR		sub_6B2CF
+		LDX		byte_D3
+		CPX		#$7D
+		BCS		.nutb_mp
 		BRK
 		.BYTE $A8, $F		; _syscall10
+.nutb_mp:
+		BRK
+		.BYTE $BD, $F		; _syscall10
+		DS		2,$EA
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6AFF7:				; DATA XREF: BANK4:BE9A-o
@@ -8408,19 +8421,8 @@ loc_6B235:				; CODE XREF: sub_6B1E8+17-j
 		LDA		#$20 
 		JSR		sub_6B168
 		JMP		loc_6B201
-byte_6B23D:
-		.BYTE $8E,$8E,$8E,$8E,$8E,$8E,$8E,$8E,$8E,$94,$8E,$9A,$9F,$9F,$9F,$9F
-					; DATA XREF: sub_6AE6C+54-r
-		.BYTE $9F,$A5,$9B,$9A,$9E,  3,	3,  3,	3,  3,$A7,  3,	3,$9B,$AA,$AB
-		.BYTE $AC,  3,$AE,$AF,	3,$9B,$B3,$9A
 byte_6B265:
 		.BYTE $8F,$90,$91,$97,$98,$99,$92,$93,$90,$95,$96 ; DATA XREF: sub_6AE6C+5E-r
-byte_6B270:
-		.BYTE	0,  5, $A,$24,$30,$27,	7,  4, $F,$2C, $D,$1B,$37,$37,$37,$37
-					; DATA XREF: sub_6AE6C:loc_6AED7-r
-		.BYTE $37,$38,$39,$1E,$3A,$3B,$3C,$3D,$3E,$3F,$40,$41,$34,$45,$26,$21
-		.BYTE $42,$35,$22,$43,$44,$27,$18,$36
-
 ; =============== S U B	R O U T	I N E =======================================
 _b4_s1A:				; CODE XREF: sub_A172+3-P _b4_s0+5-p
 					; sub_68FF8+4D-p sub_69973+24-p
