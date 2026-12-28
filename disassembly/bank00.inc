@@ -5995,7 +5995,7 @@ off_B0C6:
 		.WORD sub_AF49		; data used at a000
 		.BYTE $53		; data used at a000
 		.WORD sub_AF4C		; data used at a000
-		.BYTE $A7		; data used at a000
+		.BYTE $53		; data used at a000
 		.WORD sub_AF4F		; data used at a000
 		.BYTE $53		; data used at a000
 		.WORD loc_AF52		; data used at a000
@@ -6027,11 +6027,11 @@ off_B0C6:
 		.WORD sub_B0BA		; data used at a000
 		.BYTE $C7
 		.WORD sub_B0C1
-		.BYTE $A7		; $7D Mystic Nut
+		.BYTE $53		; $7D Mystic Nut
 		.WORD sub_AF4F
-		.BYTE $A7		; $7E Silver Apple
+		.BYTE $53		; $7E Silver Apple
 		.WORD sub_AF4F
-		.BYTE $A7		; $7F Golden Apple
+		.BYTE $53		; $7F Golden Apple
 		.WORD sub_AF4F
 
 ; =============== S U B	R O U T	I N E =======================================

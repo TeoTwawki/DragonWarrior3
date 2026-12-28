@@ -22,7 +22,7 @@ _it_battle_fx:
 		RTS
 ; one entry per item usable in battle, in item ID order
 _it_battle_msg_tbl:
-		.ROM	$1324D, 43, 40:$A7, 41:$A7, 42:$A7
+		.ROM	$1324D, 43, 26:$03, 40:$03, 41:$03, 42:$03
 _it_battle_fx_tbl:
 		.ROM	$13280, 43, 40:$40, 41:$40, 42:$40
 _it_flags_x:
