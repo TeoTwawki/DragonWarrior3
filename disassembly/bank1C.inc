@@ -71,6 +71,7 @@
 		.WORD	_ortega_step	; $43
 		.WORD	_ortega_scene	; $44
 		.WORD	_ortega_search	; $45
+		.WORD	_ortega_ward	; $46
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1753,6 +1754,62 @@ _ortega_draw:
 		STA		word_6C
 		BRK
 		.BYTE	$FA,7		; _bC_s38: redraw the sprite at $100 + word_6C
+		RTS
+
+; A = chance of sleep, surround or sap taking hold on member byte_CE. Ortega's
+; helm halves the odds of it from a spell. Everything else is preserved: sap holds its amount in word_4.
+		SUBROUTINE
+_ortega_ward:
+		PHA
+		TXA
+		PHA
+		TYA
+		PHA
+		LDX		#0
+.ow_save:
+		LDA		word_4,X
+		PHA
+		INX
+		CPX		#4
+		BNE		.ow_save
+		JSR		_sram_bank0_sub1E	; word_6+1 = helmet
+		LDY		word_6+1
+		LDX		#3
+.ow_load:
+		PLA
+		STA		word_4,X
+		DEX
+		BPL		.ow_load
+		CPY		#OH_ITEM
+		BEQ		.ow_half
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA
+		RTS
+.ow_half:
+		LDX		byte_51
+		LDA		byte_558,X	; spells are $13 and up: attacks and breath are not
+		CMP		#$13
+		BCS		.ow_flip
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA
+		RTS
+.ow_flip:
+		JSR		sub_1743B8	; a fair coin, so the odds halve exactly
+		ASL
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA		; PLA/TAY/TAX leave the carry alone
+		BCC		.ow_keep
+		LDA		#0		; no roll can be under zero
+.ow_keep:
 		RTS
 
 ; A mercenary's blow: the merchant's own, doubled, or half again against a
