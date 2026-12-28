@@ -87,6 +87,7 @@ Item names and mentions of particular people are unchanged.
 | Shining Ore | `0xFC` | Item |  | cannot sell | Not yet obtainable |
 | Dragon shield | `0xA3` | Shield, Hero/Warrior/Thief | 30 | 3500 | Not yet obtainable |
 | Tempest shield | `0xA4` | Shield, Hero/Sage/Warrior/Joker | 33 | cannot sell | Not yet obtainable |
+| Bandit mail | `0xAD` | Armor, Thief | 66 | cannot sell | Not yet obtainable |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
@@ -109,6 +110,7 @@ Item names and mentions of particular people are unchanged.
   of the shield's and armor's reductions applies.
 * The Dragon shield reduces fire and ice breath damage by 25%. Only the larger of the shield's and armor's
   reductions applies.
+* Bandit mail gives its wearer the Fighter's level-based critical hit chance.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.

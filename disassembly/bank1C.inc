@@ -1291,6 +1291,33 @@ _crit_class:				; X = byte_CE, A = class (0 skips the
 		LDX		byte_CE		; Fighter's level-based critical)
 		JSR		_is_fire
 		BEQ		.cc_fire
+		TYA				; Bandit mail: the wearer criticals like a Fighter
+		PHA
+		LDX		#0
+.cc_save:
+		LDA		word_4,X
+		PHA
+		INX
+		CPX		#4
+		BNE		.cc_save
+		JSR		_sram_bank0_sub1E	; word_4+1 = armor
+		LDY		word_4+1
+		LDX		#3
+.cc_load:
+		PLA
+		STA		word_4,X
+		DEX
+		BPL		.cc_load
+		LDX		byte_CE
+		CPY		#$AD
+		BNE		.cc_class
+		PLA
+		TAY
+		LDA		#6		; Fighter
+		RTS
+.cc_class:
+		PLA
+		TAY
 		LDA		byte_718,X
 		AND		#7
 		RTS
