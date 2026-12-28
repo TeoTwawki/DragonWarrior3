@@ -2976,8 +2976,9 @@ loc_3A473:				; CODE XREF: _b2_sB+DD-j _b2_sB+253-j
 loc_3A534:				; CODE XREF: _b2_sB+1E0-j
 		STA		byte_CF
 loc_3A536:				; CODE XREF: _b2_sB+1D7-j
-		LDA		#0		; code used at a000
-		STA		byte_D0		; code used at a000
+		BRK
+		.BYTE	$4A,$CF		; _bolero_menu
+		NOP
 		TYA				; code used at a000
 		PHA				; code used at a000
 		LDA		byte_CE		; code used at a000
