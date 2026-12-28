@@ -65,7 +65,13 @@ Item names and mentions of particular people are unchanged.
 | Mystic Nut | `0x7D` | Item | | 200 | Dropped by Slime Snails and Sky Dragons (1/32) |
 | Silver Apple | `0x7E` | Item | | 400 | Dropped by Mimics (1/8) |
 | Golden Apple | `0x7F` | Item | | 500 | Dropped by Man-Eater Chests (1/8) |
+| Boomerang | `0x83` | Weapon | 19 | 350 | Isis weapon shop |
+| Bladerang | `0x84` | Weapon | 24 | 1200 | Lancel weapon shop |
+| Chain whip | `0x85` | Weapon | 27 | 1000 | Assaram weapon shop, at night |
 
+* A plain attack with a Thorn Whip or Chain whip hits the whole chosen group, and with a
+  Boomerang or Bladerang every enemy. Each hit after the first does 1/8 less damage.
+  Skills keep their own targeting.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
@@ -151,10 +157,6 @@ Item names and mentions of particular people are unchanged.
 * The rest of the new items.
 * Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
 * Changes to existing items, which will need new bits or bytes of item data.
-* Items that use the group and all-enemy sweep attacks. The attack code exists, with damage
-  falling off by 1/8 per hit, but no item uses it yet.
-* Give whips the group sweep and boomerangs the all-enemy sweep, including existing whips,
-  once the new whips and boomerangs are chosen.
 * Decide on a limit for Cleave repeats.
 * Let chests hold any item ID: byte values 0x7F and up currently mean gold or a special result,
   so add a 193-bit "holds an item" map.
