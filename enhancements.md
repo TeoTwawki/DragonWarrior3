@@ -81,6 +81,10 @@ Item names and mentions of particular people are unchanged.
 | Dragon claw | `0x8D` | Weapon, Warrior/Fighter/Thief | 90 | cannot sell | Not yet obtainable |
 | Gringham whip | `0x8E` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 105 | cannot sell | Not yet obtainable |
 | Thunderang | `0x91` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 99 | cannot sell | Not yet obtainable |
+| Shining Claw | `0x9B` | Weapon, Warrior/Fighter/Thief | 120 | cannot sell | Not yet obtainable |
+| Sword of Light | `0x9C` | Weapon, Hero | 150 | cannot sell | Not yet obtainable |
+| Shining helm | `0xDF` | Helmet, Hero | 36 | cannot sell | Not yet obtainable |
+| Shining Ore | `0xFC` | Item |  | cannot sell | Not yet obtainable |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
@@ -97,6 +101,8 @@ Item names and mentions of particular people are unchanged.
 * Dragontail and Gringham whip attacks sweep a group; the Thunderang sweeps all enemies and casts
   Boom when used in battle.
 * A Fighter keeps the Dragon claw's full power. It also has the Dragon Killer's monster bonus.
+* The Sword of Light casts Lightning and the Shining helm casts Expel on every enemy when used in battle. The helm also
+  halves the chance of Sleep, Surround, Sap and Defence spells. A Fighter keeps the Shining Claw's full power.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
