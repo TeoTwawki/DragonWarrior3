@@ -74,6 +74,8 @@
 		.WORD	_ortega_ward	; $46
 		.WORD		_dodge_armor	; $47
 		.WORD		_dodge_roll	; $48
+		.WORD		_bolero_cost	; $49
+		.WORD		_bolero_menu	; $4A
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1904,6 +1906,60 @@ _ortega_ward:
 		BCC		.ow_keep
 		LDA		#0		; no roll can be under zero
 .ow_keep:
+		RTS
+
+; Mystery Bolero: spells cost half, rounded up. It does not add to the Mysterious
+; Hat's discount. _bolero_cost: A = cost, replaces JSR _sram_bank0_sub1E.
+_bolero_cost:
+		PHA
+		JSR		_sram_bank0_sub1E
+		LDA		word_4+1
+		CMP		#$AA
+		BNE		_bc_keep
+		LDA		#0		; skip the hat
+		STA		word_6+1
+		PLA
+		CLC
+		ADC		#1
+		LSR
+		RTS
+_bc_keep:
+		PLA
+		RTS
+
+; The battle menu's own check: replaces LDA #0 / STA byte_D0. Y = spell, byte_CF = cost
+_bolero_menu:
+		TXA
+		PHA
+		TYA
+		PHA
+		LDA		byte_CE
+		PHA
+		LDA		byte_CF
+		PHA
+		LDA		byte_51		; the caster
+		STA		byte_CE
+		JSR		_sram_bank0_sub1E
+		PLA
+		STA		byte_CF
+		PLA
+		STA		byte_CE
+		PLA
+		TAY
+		LDA		word_4+1
+		CMP		#$AA
+		BNE		_bm_done
+		JSR		_spell_info_y
+		AND		#$3F
+		CLC
+		ADC		#1
+		LSR
+		STA		byte_CF
+_bm_done:
+		PLA
+		TAX
+		LDA		#0
+		STA		byte_D0
 		RTS
 
 ; Armor with the Cloak of Evasion's dodge. _dodge_armor replaces LDA word_4+1 /

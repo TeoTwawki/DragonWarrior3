@@ -326,7 +326,7 @@ _it_typemask:
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20	; $70
 		.BYTE	$20,$20,$01,$01,$01,$01,$01,$01,$01,$01,$20,$20,$01,$01,$01,$20	; $80
 		.BYTE	$20,$01,$20,$20,$20,$20,$20,$20,$20,$20,$20,$01,$01,$20,$04,$04	; $90
-		.BYTE	$20,$20,$04,$04,$04,$20,$20,$20,$02,$02,$20,$02,$02,$02,$20,$20	; $A0
+		.BYTE	$20,$20,$04,$04,$04,$20,$20,$20,$02,$02,$02,$02,$02,$02,$20,$20	; $A0
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20	; $B0
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20	; $C0
 		.BYTE	$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$08,$20,$20,$08,$08	; $D0
@@ -343,7 +343,7 @@ _it_equip_lo:
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $70
 		.BYTE	$00,$00,$FF,$F1,$F1,$B1,$71,$B1,$B1,$31,$00,$00,$B1,$50,$B1,$00	; $80
 		.BYTE	$00,$B1,$00,$00,$00,$00,$00,$00,$00,$00,$00,$50,$01,$00,$BF,$3D	; $90
-		.BYTE	$00,$00,$BF,$11,$99,$00,$00,$00,$7F,$C0,$00,$40,$C2,$00,$00,$00	; $A0
+		.BYTE	$00,$00,$BF,$11,$99,$00,$00,$00,$7F,$C0,$FF,$40,$C2,$00,$00,$00	; $A0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $B0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $C0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$11,$00,$00,$01,$01	; $D0
@@ -360,7 +360,7 @@ _it_equip_hi:
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $70
 		.BYTE	$00,$00,$01,$01,$01,$01,$01,$01,$01,$00,$00,$00,$01,$01,$01,$00	; $80
 		.BYTE	$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$00,$01,$01	; $90
-		.BYTE	$00,$00,$01,$01,$00,$00,$00,$00,$01,$01,$00,$01,$01,$01,$00,$00	; $A0
+		.BYTE	$00,$00,$01,$01,$00,$00,$00,$00,$01,$01,$01,$01,$01,$01,$00,$00	; $A0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $B0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $C0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$00,$00,$00	; $D0
@@ -411,7 +411,7 @@ _it_power_tbl:
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $70
 		.BYTE	$00,$00,$08,$13,$18,$1B,$28,$28,$2A,$44,$00,$00,$34,$5A,$69,$00	; $80
 		.BYTE	$00,$63,$00,$00,$00,$00,$00,$00,$00,$00,$00,$78,$96,$00,$02,$09	; $90
-		.BYTE	$00,$00,$19,$1E,$21,$00,$00,$00,$0E,$1D,$00,$3C,$3A,$42,$00,$00	; $A0
+		.BYTE	$00,$00,$19,$1E,$21,$00,$00,$00,$0E,$1D,$1E,$3C,$3A,$42,$00,$00	; $A0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $B0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $C0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$1E,$00,$00,$1E,$24	; $D0
@@ -445,7 +445,7 @@ _it_flags_tbl:
 		.BYTE	$F0,$A1,$B0,$E6,$E4,$90,$14,$14,$14,$14,$14,$14,$14,$86,$06,$06	; $70
 		.BYTE	$00,$00,$00,$01,$02,$01,$02,$02,$02,$E2,$00,$00,$10,$10,$10,$00	; $80
 		.BYTE	$00,$B0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$10,$B0,$00,$00,$01	; $90
-		.BYTE	$00,$00,$02,$02,$F0,$00,$00,$00,$01,$02,$00,$02,$03,$10,$00,$00	; $A0
+		.BYTE	$00,$00,$02,$02,$F0,$00,$00,$00,$01,$02,$10,$02,$03,$10,$00,$00	; $A0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $B0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $C0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$00,$10,$B0	; $D0
@@ -541,7 +541,7 @@ _it_name0_lo:
 		.BYTE	<_it_n_empty,<_it_n0_91,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n0_9B,<_it_n0_9C,<_it_n_empty,<_it_n0_9E,<_it_n0_9F
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n0_A2,<_it_n0_A3,<_it_n0_A4,<_it_n_empty,<_it_n_empty,<_it_n_empty
-		.BYTE	<_it_n0_A8,<_it_n0_A9,<_it_n_empty,<_it_n0_AB,<_it_n0_AC,<_it_n0_AD,<_it_n_empty,<_it_n_empty
+		.BYTE	<_it_n0_A8,<_it_n0_A9,<_it_n0_AA,<_it_n0_AB,<_it_n0_AC,<_it_n0_AD,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
@@ -574,7 +574,7 @@ _it_name0_hi:
 		.BYTE	>_it_n_empty,>_it_n0_91,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n0_9B,>_it_n0_9C,>_it_n_empty,>_it_n0_9E,>_it_n0_9F
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n0_A2,>_it_n0_A3,>_it_n0_A4,>_it_n_empty,>_it_n_empty,>_it_n_empty
-		.BYTE	>_it_n0_A8,>_it_n0_A9,>_it_n_empty,>_it_n0_AB,>_it_n0_AC,>_it_n0_AD,>_it_n_empty,>_it_n_empty
+		.BYTE	>_it_n0_A8,>_it_n0_A9,>_it_n0_AA,>_it_n0_AB,>_it_n0_AC,>_it_n0_AD,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
@@ -607,7 +607,7 @@ _it_name1_lo:
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n1_9B,<_it_n1_9C,<_it_n_empty,<_it_n1_9E,<_it_n1_9F
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n1_A2,<_it_n1_A3,<_it_n1_A4,<_it_n_empty,<_it_n_empty,<_it_n_empty
-		.BYTE	<_it_n1_A8,<_it_n1_A9,<_it_n_empty,<_it_n1_AB,<_it_n1_AC,<_it_n1_AD,<_it_n_empty,<_it_n_empty
+		.BYTE	<_it_n1_A8,<_it_n1_A9,<_it_n1_AA,<_it_n1_AB,<_it_n1_AC,<_it_n1_AD,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty
@@ -640,7 +640,7 @@ _it_name1_hi:
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n1_9B,>_it_n1_9C,>_it_n_empty,>_it_n1_9E,>_it_n1_9F
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n1_A2,>_it_n1_A3,>_it_n1_A4,>_it_n_empty,>_it_n_empty,>_it_n_empty
-		.BYTE	>_it_n1_A8,>_it_n1_A9,>_it_n_empty,>_it_n1_AB,>_it_n1_AC,>_it_n1_AD,>_it_n_empty,>_it_n_empty
+		.BYTE	>_it_n1_A8,>_it_n1_A9,>_it_n1_AA,>_it_n1_AB,>_it_n1_AC,>_it_n1_AD,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty
@@ -1263,6 +1263,10 @@ _it_n0_AC:	; Dark robe
 		.BYTE	$28,$0B,$1C,$15,$FF
 _it_n1_AC:	; Dark robe
 		.BYTE	$1C,$19,$0C,$0F,$FF
+_it_n0_AA:	; Mystery Bolero
+		.BYTE	$31,$23,$1D,$1E,$0F,$1C,$23,$FF
+_it_n1_AA:	; Mystery Bolero
+		.BYTE	$26,$19,$16,$0F,$1C,$19,$FF
 _it_n0_9E:	; Pot lid
 		.BYTE	$34,$19,$1E,$FF
 _it_n1_9E:	; Pot lid

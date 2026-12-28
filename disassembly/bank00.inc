@@ -3877,8 +3877,9 @@ sub_A197:				; CODE XREF: sub_A039-p
 _b0_s67:				; CODE XREF: sub_9E9C+6A-p sub_9E9C+AB-p
 					; sub_69782+12-P
 					; DATA XREF: BANK0:80CE-o
-		PHA				; code used at a000
-		JSR		_sram_bank0_sub1E ; code used at a000
+		BRK
+		.BYTE	$49,$CF		; _bolero_cost
+		PHA
 		LDA		word_6+1	; code used at a000
 		CMP		#$41
 		BNE		loc_A1C8	; code used at a000
