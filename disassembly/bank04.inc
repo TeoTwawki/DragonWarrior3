@@ -8349,11 +8349,14 @@ loc_6B1D2:				; CODE XREF: sub_6B170+1C-j
 loc_6B1DB:				; CODE XREF: sub_6B170+32-j
 					; sub_6B170+3C-j sub_6B170+40-j
 					; sub_6B170+4F-j sub_6B170+5F-j
-		LDA		byte_59		; code used at a000
-		STA		word_4		; code used at a000
-		LDA		byte_5A		; code used at a000
-		STA		word_4+1	; code used at a000
-		RTS				; code used at a000
+		BRK
+		.BYTE	$42,$CF		; _magic_shield: word_4 = the reduced damage
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6B1E4:				; CODE XREF: sub_6A57F-p
