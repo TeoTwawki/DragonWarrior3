@@ -77,6 +77,7 @@ Item names and mentions of particular people are unchanged.
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
   Skills keep their own targeting.
 * A Fighter gets the full attack power of Metal Knuckles, as with the Iron Claw.
+* A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
