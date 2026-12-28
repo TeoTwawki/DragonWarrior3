@@ -77,6 +77,10 @@ Item names and mentions of particular people are unchanged.
 | Magic shield | `0xA2` | Shield, all but Fighter | 25 | 2000 | Hauksness and Rimuldar armor shops |
 | Mythril helm | `0xDB` | Helmet, Hero/Warrior/Thief | 30 | 15000 | Hauksness armor shop |
 | Ortega's helm | `0xDE` | Helmet, Hero | 30 | cannot sell or drop | From Ortega in Zoma's castle |
+| Dragontail | `0x8C` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 52 | cannot sell | Not yet obtainable |
+| Dragon claw | `0x8D` | Weapon, Warrior/Fighter/Thief | 90 | cannot sell | Not yet obtainable |
+| Gringham whip | `0x8E` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 105 | cannot sell | Not yet obtainable |
+| Thunderang | `0x91` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 99 | cannot sell | Not yet obtainable |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
@@ -90,6 +94,9 @@ Item names and mentions of particular people are unchanged.
   taking hold on its wearer. Sleep from attacks or breath is not affected.
 * Ortega's helm is found on Ortega after his dying words. If nobody has room, he stays there
   until the party searches him.
+* Dragontail and Gringham whip attacks sweep a group; the Thunderang sweeps all enemies and casts
+  Boom when used in battle.
+* A Fighter keeps the Dragon claw's full power. It also has the Dragon Killer's monster bonus.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
