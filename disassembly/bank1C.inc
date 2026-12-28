@@ -76,6 +76,7 @@
 		.WORD		_dodge_roll	; $48
 		.WORD		_bolero_cost	; $49
 		.WORD		_bolero_menu	; $4A
+		.WORD		_milestones	; $4B
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -161,6 +162,161 @@ _xram_select:
 
 _xram_sig:
 		.BYTE	$58, $52, $41, $31	; "XRA1"
+
+_MS_COLON	=	$75
+_MS_UNKNOWN	=	$6F
+; ---- Milestones screen (STATUS menu) ----
+_ms_count	=	$6700		; mini medals, 0-255
+_ms_flags	=	$6701		; 2 bytes, one bit per entry of _ms_names
+_ms_buf		=	$6710		; window $6D, rebuilt on each visit
+_MS_TOTAL	=	8
+
+_milestones:
+		PHA
+		TXA
+		PHA
+		TYA
+		PHA
+		LDY		#0
+.ms_head:
+		LDA		_ms_head,Y
+		STA		_ms_buf,Y
+		INY
+		CPY		#[_ms_head_end-_ms_head]
+		BNE		.ms_head
+		LDA		_ms_count
+		LDX		#0
+.ms_100:
+		CMP		#100
+		BCC		.ms_100_done
+		SBC		#100
+		INX
+		BNE		.ms_100
+.ms_100_done:
+		PHA
+		TXA
+		BEQ		.ms_no_100
+		CLC
+		ADC		#1
+		STA		_ms_buf,Y
+		INY
+.ms_no_100:
+		PLA
+		LDX		#0
+.ms_10:
+		CMP		#10
+		BCC		.ms_10_done
+		SBC		#10
+		INX
+		BNE		.ms_10
+.ms_10_done:
+		PHA
+		TXA
+		BNE		.ms_put_10
+		LDA		_ms_count	; 100-109 keep the middle zero
+		CMP		#100
+		BCC		.ms_no_10
+.ms_put_10:
+		TXA
+		CLC
+		ADC		#1
+		STA		_ms_buf,Y
+		INY
+.ms_no_10:
+		PLA
+		CLC
+		ADC		#1
+		STA		_ms_buf,Y
+		INY
+		LDA		#$FF
+		STA		_ms_buf,Y
+		INY
+		; X = entry, byte_CF = read position in _ms_names
+		LDA		byte_CF
+		PHA
+		LDX		#0
+		STX		byte_CF
+.ms_entry:
+		TXA
+		PHA
+		AND		#7
+		TAX
+		LDA		_ms_bits,X
+		STA		_ms_buf+$E0
+		PLA
+		PHA
+		LSR
+		LSR
+		LSR
+		TAX
+		LDA		_ms_flags,X
+		AND		_ms_buf+$E0
+		BNE		.ms_beaten
+		LDA		#_MS_UNKNOWN
+		LDX		#6
+.ms_unknown:
+		STA		_ms_buf,Y
+		INY
+		DEX
+		BNE		.ms_unknown
+		LDA		#$FF
+		STA		_ms_buf,Y
+		INY
+.ms_skip:
+		LDX		byte_CF
+		INC		byte_CF
+		LDA		_ms_names,X
+		CMP		#$FF
+		BNE		.ms_skip
+		BEQ		.ms_next
+.ms_beaten:
+		LDX		byte_CF
+		INC		byte_CF
+		LDA		_ms_names,X
+		STA		_ms_buf,Y
+		INY
+		CMP		#$FF
+		BNE		.ms_beaten
+.ms_next:
+		PLA
+		TAX
+		INX
+		CPX		#_MS_TOTAL
+		BNE		.ms_entry
+		PLA
+		STA		byte_CF
+		PLA
+		TAY
+		PLA
+		TAX
+		PLA
+		RTS
+
+_ms_bits:
+		.ROM	$00830, 8
+_ms_head:		; width, rows, -, not selectable, one column, then the title
+		.BYTE	$14,$0A,$33
+		.ROM	$393DA, 8
+		.BYTE	$31,$13,$18,$13,$00,$31,$0F,$0E,$0B,$16,$1D,_MS_COLON,$00
+_ms_head_end:
+_ms_names:
+		; Kandar
+		; Orochi
+		; Boss Troll
+		; Baramos
+		; King Hydra
+		; Baramos Bomus
+		; Baramos Gonus
+		; Zoma
+		.BYTE	$2F,$0B,$18,$0E,$0B,$1C
+		.ROM	$0ADEA, 8
+		.BYTE	$26,$19,$1D,$1D,$00,$38,$1C,$19,$16,$16
+		.ROM	$0B88A, 9
+		.BYTE	$2F,$13,$18,$11,$00,$2C,$23,$0E,$1C,$0B
+		.ROM	$0B88A, 8
+		.BYTE	$00,$26,$19,$17,$1F
+		.ROM	$0B891, 9
+		.BYTE	$00,$2B,$19,$18,$1F,$1D,$FF,$3E,$19,$17,$0B,$FF
 
 ; ---- Seed bonus storage ----
 _bx_tmp_a	=	$656B

@@ -555,6 +555,10 @@ loc_158385:				; CODE XREF: sub_158377+3-j
 		.BYTE $1E, $D7		; _syscall0D
 		CMP		#$FF		; code used at 8000
 		BEQ		sub_158374	; code used at 8000
+		CMP		#3
+		BNE		_ms_not
+		JMP		_ms_open
+_ms_not:
 		CMP		#1		; code used at 8000
 		BEQ		sub_1583C2	; code used at 8000
 		CMP		#2		; code used at 8000
@@ -2822,6 +2826,7 @@ _windows_lib:
 		.WORD byte_159D0A
 		.WORD byte_159D18	; data used at 8000
 		.WORD	_wnd_three_schools	; $6C
+		.WORD	_wnd_milestones		; $6D
 byte_15905C:
 					; DATA XREF: BANKE:_windows_lib-o
 					; BANKE:910Co
@@ -2938,9 +2943,10 @@ byte_1594FB:
 		; ind data used	at 8000
 		.ROM	$3950B, 18
 byte_15950D:
-					; DATA XREF: BANKE:8FC0-o
-		;	ind data used at 8000
-		.ROM	$3951D, 36
+		; STATUS submenu
+		.BYTE	$0E,$05
+		.ROM	$3951F, 34
+		.BYTE	$31,$2D,$30,$29,$37,$38,$33,$32,$29,$37,$FF
 byte_159531:
 					; DATA XREF: BANKE:8FC2-o
 		; ind	data used at 8000
@@ -8121,6 +8127,14 @@ _wnd_three_schools:		; Mage / Priest / Special
 		.ROM	$39587, 8
 		.BYTE	$31,$0B,$11,$0F,$FF,$34,$1C,$13,$0F,$1D,$1E,$FF,$37,$1A,$0F,$0D
 		.BYTE	$13,$0B,$16,$FF
+_wnd_milestones:		; the window itself is built in save RAM
+		.BYTE	$80,$33,$10,$67
+_ms_open:
+		BRK
+		.BYTE	$4B,$CF		; _milestones (bank $1C)
+		LDA		#$6D
+		JSR		_bE_sC
+		JMP		_bE_s33
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]
 
 		ORG $BFD8
