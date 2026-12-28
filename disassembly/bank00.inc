@@ -1943,6 +1943,8 @@ loc_9508:				; CODE XREF: _b0_s16+2A-j
 		LDX		#word_4		; code used at 8000
 		CPY		#9		; code used at 8000
 		BEQ		loc_94FD	; code used at 8000
+		CPY		#$86		; Metal Knuckles: full power, like the Iron Claw
+		BEQ		loc_94FD
 		CPY		#$4A       ; code used at 8000
 		BNE		loc_9516	; code used at 8000
 		LDA		#$37 
