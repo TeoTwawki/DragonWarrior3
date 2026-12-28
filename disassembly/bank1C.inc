@@ -1571,6 +1571,12 @@ _army_weapon:
 		BEQ		.aw_group
 		CMP		#$87		; Spiked whip
 		BEQ		.aw_group
+		CMP		#$8C		; Dragontail
+		BEQ		.aw_group
+		CMP		#$8E		; Gringham whip
+		BEQ		.aw_group
+		CMP		#$91		; Thunderang
+		BEQ		.aw_all
 		CMP		#$88		; Flamerang
 		BEQ		.aw_all
 		CMP		#$83		; Boomerang
@@ -1589,6 +1595,12 @@ _army_weapon:
 		TAX
 .aw_done:
 		LDA		word_4
+		CMP		#$8D		; Dragon claw: the Dragon Killer's monster bonus
+		BNE		.aw_flame
+		LDA		#$1E
+		STA		word_4
+		RTS
+.aw_flame:
 		CMP		#$89		; Flame Sword: the Zombie Slasher's monster bonus
 		BNE		.aw_ret
 		LDA		#$17
