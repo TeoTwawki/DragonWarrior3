@@ -81,6 +81,7 @@
 		.WORD		_gold_dmg	; $4D
 		.WORD		_gold_pay	; $4E
 		.WORD	_statue_check	; $4F
+		.WORD	_magic_cut		; $50
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1615,6 +1616,65 @@ _statue_bang:
 		PLA
 		TAX
 .sb_done:
+		RTS
+
+; ---- Magic damage reduction, by monster ----
+MAGIC_HALF	=	1		; takes 1/2 of spell damage
+MAGIC_34	=	2		; takes 3/4 of spell damage
+_magic_list:			; monster ID, reduction
+		.BYTE	_GSTATUE,MAGIC_34
+		.BYTE	$FF
+
+; ends the spell damage roll: a party member's spell does less to a listed
+; monster (byte_64). Resistances still apply. Keeps X, Y and the flags
+_magic_cut:
+		PHP
+		LDA		#0
+		STA		word_4+1
+		TXA
+		PHA
+		TYA
+		PHA
+		LDX		byte_51
+		LDA		byte_54C,X
+		BPL		.mc_out		; a monster is casting
+		LDA		byte_64
+		ASL
+		TAX
+		LDA		byte_530,X
+		AND		#$0C
+		LSR
+		LSR
+		TAY
+		LDA		byte_6A73,Y
+		LDY		#0
+.mc_find:
+		LDX		_magic_list,Y
+		CPX		#$FF
+		BEQ		.mc_out
+		CMP		_magic_list,Y
+		BEQ		.mc_got
+		INY
+		INY
+		BNE		.mc_find
+.mc_got:
+		LDX		_magic_list+1,Y
+		LDA		word_4
+.mc_shift:
+		LSR
+		DEX
+		BNE		.mc_shift
+		EOR		#$FF
+		SEC
+		ADC		word_4
+		STA		word_4
+.mc_out:
+		PLA
+		TAY
+		PLA
+		TAX
+		PLP
+		LDA		#0
 		RTS
 
 ; A != 0 if this attack cannot miss: MetalSlsh, HawkeClaw.
