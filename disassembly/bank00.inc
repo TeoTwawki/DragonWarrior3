@@ -658,16 +658,7 @@ loc_8437:				; CODE XREF: sub_8261+1CF-j
 		CPY		#$B		; code used at 8000
 		BCC		loc_84B0	; code used at 8000
 		BEQ		loc_84B6	; code used at 8000
-		LDA		(word_4A+1),Y	; code used at 8000
-		STA		byte_4F		; code used at 8000
-		LDA		#0		; code used at 8000
-		STA		byte_50		; code used at 8000
-		LDA		#6		; code used at 8000
-		LDX		#byte_4F	; code used at 8000
-		JSR		_mul16_to_8	; code used at 8000
-		LDA		off_864C	; code used at 8000
-		LDY		off_864C+1	; code used at 8000
-		JSR		_add_16_to_16	; code used at 8000
+		JSR		_form_ptr
 		LDX		#0		; code used at 8000
 		STX		byte_53		; code used at 8000
 		STX		byte_52		; code used at 8000
@@ -845,6 +836,29 @@ loc_857E:				; CODE XREF: sub_8261+32C-j
 		JMP		loc_857E	; code used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
+; byte_4F = address of the formation record for zone entry Y
+_form_ptr:
+		LDA		(word_4A+1),Y
+		CMP		#_GOLD_MARK
+		BEQ		.gold
+		JSR		.times6
+		LDA		off_864C
+		LDY		off_864C+1
+		JMP		_add_16_to_16
+.gold:					; one of the gold formations, equal odds
+		LDA		#_GOLD_FORMS
+		JSR		sub_1743F1
+		JSR		.times6
+		LDA		#<_gold_formations
+		LDY		#>_gold_formations
+		JMP		_add_16_to_16
+.times6:
+		STA		byte_4F
+		LDA		#0
+		STA		byte_50
+		LDA		#6
+		LDX		#byte_4F
+		JMP		_mul16_to_8
 sub_8595:				; CODE XREF: sub_8261:loc_8437-p
 					; sub_8261+270-p sub_8261+2E0-p
 		LDA		byte_2F		; code used at 8000
@@ -1480,7 +1494,7 @@ byte_8ADB:
 		.BYTE $63,$74,$70, $E, $E,$68,$64,$5A,$74,$63,$64,$5E,$74,$63,$5A,$69
 		.BYTE $74,$FF,$FF,$FF,$68,$74,$53,$69,$FF,$74,$6C,$74,$71,$74,$6C,$74
 		.BYTE $FF,$FF,$FF,$68,$6D,$71,$FF,$69,$6D,$79,$6D,$71,$69,$79,$6D,$71
-		.BYTE $FF,$FF,$64,$7B,$7A,$79,$FF,$7B,$67,$7B,$79,$7A,$FF,$7B,$77,$FF
+		.BYTE $FF,$FF,$64,$7B,$7A,$79,$FF,$7B,$67,$7B,$79,$7A,$FF,$7B,$77,_GOLD_MARK
 		.BYTE $FF,$68,$7C,$7B,$7A,$FF,$7C,$6B,$7B,$7A,$FF,$7C,$7C,$FF, $B, $B
 		.BYTE $64,$72,$73,$3F,$40,$72,$64,$73,$60,$72,$5D,$73,$FF,$FF,$FF,$60
 		.BYTE $FF,  2,	0,  1,$FF,$FF,	2,  0,	1,  3,	2,$FF,$FF,$FF,$60,  0
@@ -1522,6 +1536,14 @@ byte_907B:
 		.BYTE $75,$77,$FF,$FF,$2C,  0,$70,$57,$FF,$FF,$2E,  0,$26,$1C,$FF,$FF
 		.BYTE $35,  0,$35,$48,$FF,$FF, $D,  0,$4C,$2B,$FF,$FF,$2E,$25,	0,  9
 		.BYTE $39,$6C,$25,  4,$5C,$50,$2B,$FF
+_GOLD_MARK	= $FE			; formation entry in a zone record
+_GOLD_FORMS	= 5
+_gold_formations:
+		.BYTE	$04,$00,$8B,$FF,$FF,$FF	; 1 Gold Slime
+		.BYTE	$06,$00,$8B,$FF,$FF,$FF	; 3 Gold Slimes
+		.BYTE	$04,$00,$8C,$FF,$FF,$FF	; 1 Gold Babble
+		.BYTE	$24,$00,$8B,$8C,$FF,$FF	; 1 Gold Slime, 1 Gold Babble
+		.BYTE	$05,$00,$8C,$FF,$FF,$FF	; 2 Gold Babbles
 byte_90F3:
 		.BYTE $1C,$38,$46,$54,$70,$84,$92,$A0,$AE,$BC,$D8,$E3,$F1,  0,	0,$B6,	2
 					; DATA XREF: BANK0:off_864A-o

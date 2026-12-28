@@ -3557,6 +3557,8 @@ _dig_entry:
 		BCS		.de_group
 		JMP		_dig_monster
 .de_group:
+		CMP		#_GOLD_MARK	; gold slimes are not part of digging
+		BEQ		.de_done
 		STA		D_J
 		LDA		#<byte_907B
 		STA		D_TMP
