@@ -8371,8 +8371,9 @@ sub_6B1E8:				; CODE XREF: sub_68B3B+16-p
 		LDA		word_4+1	; code used at a000
 		PHA				; code used at a000
 		JSR		_sram_bank0_sub1E ; code used at a000
-		LDA		word_4+1	; code used as ind data	at a000
-		CMP		#$27       ; code used as ind data at a000
+		BRK
+		.BYTE	$47,$CF		; _dodge_armor
+		NOP
 		BEQ		loc_6B209	; code used as ind data	at a000
 		CMP		#$36       ; code used as ind data at a000
 		BEQ		loc_6B211	; code used as ind data	at a000
@@ -8390,8 +8391,10 @@ loc_6B202:				; CODE XREF: sub_6B1E8+26-j
 		STA		word_4		; code used as ind data	at a000
 		RTS				; code used as ind data	at a000
 loc_6B209:				; CODE XREF: sub_6B1E8+D-j
-		JSR		sub_1743B8	; code used at a000
-		CMP		#$CC       ; code used at a000
+		BRK
+		.BYTE	$48,$CF		; _dodge_roll
+		NOP
+		NOP
 		JMP		loc_6B202	; code used at a000
 loc_6B211:				; CODE XREF: sub_6B1E8+11-j
 		JSR		sub_6B2B3

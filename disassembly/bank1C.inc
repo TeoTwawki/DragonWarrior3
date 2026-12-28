@@ -72,6 +72,8 @@
 		.WORD	_ortega_scene	; $44
 		.WORD	_ortega_search	; $45
 		.WORD	_ortega_ward	; $46
+		.WORD		_dodge_armor	; $47
+		.WORD		_dodge_roll	; $48
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1904,6 +1906,41 @@ _ortega_ward:
 .ow_keep:
 		RTS
 
+; Armor with the Cloak of Evasion's dodge. _dodge_armor replaces LDA word_4+1 /
+; CMP #$27 and passes these off as the cloak; _dodge_roll replaces its roll.
+_dodge_armor:
+		LDA		word_4+1
+		CMP		#$AB		; Stealth suit
+		BEQ		_dg_yes
+		CMP		#$AC		; Dark robe
+		BNE		_dg_done
+_dg_yes:
+		LDA		#$27
+_dg_done:
+		CMP		#$27
+		RTS
+
+; carry set = dodged
+_dodge_roll:
+		JSR		sub_1743B8
+		PHA
+		LDA		word_4+1
+		CMP		#$AB
+		BEQ		_dr_suit
+		CMP		#$AC
+		BEQ		_dr_robe
+		PLA
+		CMP		#$CC		; the cloak, as before
+		RTS
+_dr_suit:
+		PLA
+		CMP		#$E0		; 32 in 256
+		RTS
+_dr_robe:
+		PLA
+		CMP		#$C0		; 64 in 256
+		RTS
+
 ; A mercenary's blow: the merchant's own, doubled, or half again against a
 ; monster of a higher level than the merchant.
 _army_damage:
@@ -2889,9 +2926,9 @@ _dig_add:
 		CLC
 		ADC		D_TMP
 		STA		D_TMP
-		BCC		.da_done
+		BCC		_da_done
 		INC		D_TMP+1
-.da_done:
+_da_done:
 		RTS
 
 ; The monsters of the tile the party is on, chosen the way sub_8261 does.
