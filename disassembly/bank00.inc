@@ -1006,7 +1006,7 @@ sub_8650:				; CODE XREF: sub_80D4+38-p
 loc_8654:				; CODE XREF: sub_8650+1E-j
 		LDA		_enemy_roster_index_list,X ; code used at 8000
 		STA		word_4A		; code used at 8000
-		CMP		#$8D		; $8B/$8C are the gold slimes
+		CMP		#$8E		; $8B/$8C gold slimes, $8D statue
 		BCS		loc_866B	; code used at 8000
 		LDA		byte_571,X	; code used at 8000
 		BEQ		loc_866B	; code used at 8000
@@ -1392,11 +1392,13 @@ byte_88DE:
 					; _b0_s1:loc_8606-r
 		.BYTE $FF,$7D,$FF,$83,$FF,$85,$FF,$82,$FF,$7F,$FF,$20,$FF,$62,$FF,$5F ;	data used at 8000
 		.BYTE $FF,$75,$FF,$81,$FF,$6F,$FF,$84,$FF,$36,$FF
+		.BYTE $8D,$FF		; 19: two Guardian Statues
 byte_8909:
 		.BYTE	1,  1,	0,  1,	0,  1,	1,  1,	1,  0,	1,  2,	0,  5,	0,  1
 					; DATA XREF: _b0_s1+20-r
 		.BYTE	0,  2,	0,  1,	0,  1,	0,  1,	0,  2,	0,  8,	0,  1,	0,  1 ;	data used at 8000
 		.BYTE	0,  2,	0,  2,	0,  1,	0,  1,	0,  1,	0
+		.BYTE	2,  0
 byte_8934:
 		.BYTE	4, $F, $A, $F,$12,$19,$54,$12, $A ; DATA XREF: sub_8261:loc_83C1-r
 					; data used at 8000
@@ -6610,6 +6612,7 @@ _b0_d43_enemies_lib:
 		.BYTE $3F,$50,	0,$14,	0,$37,$1F,$3C,	0,$80,	2,  2,	2,  2,	2,  2,	2,  2,$40,$3C,$74,$7C,$F7
 		.BYTE	$17,$0F,$27,$5A,$C8,$32,$FF,$19,$20,$49,$02,$07,$13,$07,$02,$13,$07,$13,$FC,$FC,$FF,$F4,$F4	; $8B Gold Slime (rest of gold in _gold_pay)
 		.BYTE	$58,$E8,$FD,$7D,$C2,$4B,$FF,$3C,$FF,$C9,$07,$02,$07,$17,$07,$07,$17,$07,$FD,$FC,$FF,$FC,$F4	; $8C Gold Babble (rest of gold in _gold_pay)
+		.BYTE	$25,$DC,$05,$14,$00,$24,$6E,$C8,$00,$34,$02,$02,$02,$02,$02,$02,$02,$02,$64,$00,$C0,$00,$00	; $8D Guardian Statue
 
 ; =============== S U B	R O U T	I N E =======================================
 _b0_s65:				; CODE XREF: _RESET+59-P

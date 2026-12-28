@@ -80,6 +80,7 @@
 		.WORD		_gold_cast	; $4C
 		.WORD		_gold_dmg	; $4D
 		.WORD		_gold_pay	; $4E
+		.WORD	_statue_check	; $4F
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -480,6 +481,29 @@ _gold_pay:
 		RTS
 _gp_lo:		.BYTE	<1633,<3675
 _gp_hi:		.BYTE	>1633,>3675
+
+; ---- Guardian Statues (Navel of the Earth B3) ----
+_GSTATUE	= $8D
+GS_FLAG		= $6409			; byte 30 of the first block, saved per log
+; Carry set: the party just stepped between the statues and has not won yet.
+_statue_check:
+		LDA		GS_FLAG
+		BNE		.gc_no
+		LDA		byte_30		; x 28-29
+		CMP		#28
+		BCC		.gc_no
+		CMP		#30
+		BCS		.gc_no
+		LDA		byte_31		; y 13-14
+		CMP		#13
+		BCC		.gc_no
+		CMP		#15
+		BCS		.gc_no
+		SEC
+		RTS
+.gc_no:
+		CLC
+		RTS
 
 ; ---- Seed bonus storage ----
 _bx_tmp_a	=	$656B
@@ -1507,6 +1531,7 @@ _sand_mask:
 ; roll's threshold: success if random >= byte_59. Surround is 100/70/30/0%,
 ; Sand is 100/85/66/0%.
 _sand_resist:
+		JSR		_statue_bang
 		LDA		byte_49
 		CMP		#$4A
 		BNE		.sr_done
@@ -1526,6 +1551,41 @@ _sand_resist:
 .sr_done:
 		LDA		byte_59
 		CMP		#$FF
+		RTS
+
+; The statue resists fire but not Bang, Boom or Explodet, which share the
+; fire setting. byte_65 = resistance type, byte_59 = threshold (0 = always).
+_statue_bang:
+		LDA		byte_65
+		BNE		.sb_done
+		LDA		byte_49
+		CMP		#6
+		BCC		.sb_done
+		CMP		#9
+		BCS		.sb_done
+		TXA
+		PHA
+		TYA
+		PHA
+		LDA		byte_64
+		ASL
+		TAX
+		LDA		byte_530,X
+		AND		#$0C
+		LSR
+		LSR
+		TAY
+		LDA		byte_6A73,Y
+		CMP		#_GSTATUE
+		BNE		.sb_out
+		LDA		#0
+		STA		byte_59
+.sb_out:
+		PLA
+		TAY
+		PLA
+		TAX
+.sb_done:
 		RTS
 
 ; A != 0 if this attack cannot miss: MetalSlsh, HawkeClaw.

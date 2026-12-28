@@ -322,7 +322,7 @@ _pak_data87:
 _pak_data_banks_list:
 		.BYTE $D7,$EF,$FF,$DD,$77,$F6,$DD,$DF,$DF,$3F,$F6,$EF,$5E,$FF,$EF,$F7
 					; DATA XREF: _get_pak_data_bank+14-r
-		.BYTE $FE,$F8		; data used at 8000
+		.BYTE $FE,$FC		; data used at 8000
 _pak_data_lib:
 		.BYTE	4		; DATA XREF: BANK2:_pak_data_lib_ofs-o
 					; ind data used	at 8000
@@ -748,6 +748,9 @@ _pak_data_lib:
 		.BYTE	6
 		.WORD	_pak_data6
 		.WORD	_pak_param_gold
+		.BYTE $33	; Guardian Statue: Stone Hulk art
+		.WORD _pak_data66
+		.WORD _pak_param66
 _pak_param_gold:	; Gold Basher colors
 		.BYTE	$10,$30,$27,$37
 _pak_param0:
@@ -4469,6 +4472,7 @@ _str_libA_enemy_hi0:
 		.BYTE $FF		; ind data used	at a000
 		.BYTE	$2B,$19,$16,$0E,$00,$37,$16,$13,$17,$0F,$A5,$FF	; Gold Slime
 		.BYTE	$2B,$19,$16,$0E,$00,$26,$0B,$0C,$0C,$16,$0F,$A5,$FF	; Gold Babble
+		.BYTE	$2B,$1F,$0B,$1C,$0E,$13,$0B,$18,$A5,$FF	; Guardian Statue
 _str_lib3_enemy_low1:
 		.BYTE $FF		; DATA XREF: BANK2:AA14-o
 					; ind data used	at a000
@@ -4652,7 +4656,7 @@ _str_libB_enemy_hi1:
 		.BYTE $FF		; ind data used	at a000
 		.BYTE $FF		; ind data used	at a000
 		.BYTE $FF		; ind data used	at a000
-		.BYTE $FF		; ind data used	at a000
+		.BYTE	$37,$1E,$0B,$1E,$1F,$0F,$A5,$FF	; Guardian Statue (second line)
 		.BYTE $FF		; ind data used	at a000
 		.BYTE $FF		; ind data used	at a000
 		.BYTE $FF		; ind data used	at a000

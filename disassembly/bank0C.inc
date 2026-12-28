@@ -5741,6 +5741,20 @@ sub_12A488:				; CODE XREF: _bC_s2C+4-j
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_12A4B6:				; DATA XREF: BANKC:off_12AFEE-o
+		BRK
+		.BYTE	$4F,$CF		; _statue_check: carry set if they wake
+		BCC		_faces
+		LDA		#$6E		; "We warned you to turn back!"
+		BRK
+		.BYTE	$20,7		; _bE_sC
+		JSR		__pause_or_skip
+		LDA		#19		; two Guardian Statues
+		BRK
+		.BYTE	$4E,$17		; _b0_s1: scripted fight
+		LDA		#1
+		STA		$6409		; GS_FLAG: beaten
+		JMP		sub_174CBD
+_faces:
 		LDA		byte_31
 		AND		#$FE 
 		STA		word_3C+1
