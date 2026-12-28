@@ -68,10 +68,12 @@ Item names and mentions of particular people are unchanged.
 | Boomerang | `0x83` | Weapon | 19 | 350 | Isis weapon shop |
 | Bladerang | `0x84` | Weapon | 24 | 1200 | Lancel weapon shop |
 | Chain whip | `0x85` | Weapon | 27 | 1000 | Assaram weapon shop, at night |
+| Metal Knuckles | `0x86` | Weapon | 40 | 1800 | Muor weapon shop |
 
 * A plain attack with a Thorn Whip or Chain whip hits the whole chosen group, and with a
   Boomerang or Bladerang every enemy. Each hit after the first does 1/8 less damage.
   Skills keep their own targeting.
+* A Fighter gets the full attack power of Metal Knuckles, as with the Iron Claw.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
