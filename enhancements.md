@@ -63,8 +63,13 @@ Item names and mentions of particular people are unchanged.
 | Bronze knife | `0x82` | Weapon | 8 | 34 | Aliahan and Reeve weapon shops |
 | Pot lid | `0x9E` | Shield | 2 | 2 | Aliahan and Reeve item shops |
 | Mystic Nut | `0x7D` | Item | | 200 | Dropped by Slime Snails and Sky Dragons (1/32) |
+| Silver Apple | `0x7E` | Item | | 400 | Not yet placed |
+| Golden Apple | `0x7F` | Item | | 500 | Not yet placed |
 
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
+* A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
+* A Golden Apple gives its user 53600 experience points. From the menu, level-ups happen at once;
+  in battle, they happen after the next victory.
 
 ## Skills
 

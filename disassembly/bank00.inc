@@ -6147,6 +6147,10 @@ off_B0C6:
 		.WORD sub_B0C1
 		.BYTE $A7		; $7D Mystic Nut
 		.WORD sub_AF4F
+		.BYTE $A7		; $7E Silver Apple
+		.WORD sub_AF4F
+		.BYTE $A7		; $7F Golden Apple
+		.WORD sub_AF4F
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_B143:				; CODE XREF: sub_AE82-p
@@ -6270,29 +6274,37 @@ sub_B1D9:				; CODE XREF: sub_B198+5-p sub_B1A5+5-p
 		RTS				; code used at a000
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_B1F6:				; Acorns of Life; Mystic Nut ($7D) raises max MP
+sub_B1F6:				; Acorns of Life, Mystic Nut and the apples
+		LDY		#0
+.apple_next:
+		LDX		byte_45
 		LDA		byte_48
-		CMP		#$7D
-		LDA		byte_45		; code used at a000
-		BCC		.nutf_hp
-		ORA		#$08		; max MP follows max HP by $10 bytes
-.nutf_hp:
-		ASL
-		TAX
-		LDA		#4		; fixed gain, was random
 		BRK
-		.BYTE	$3E,$CF		; _seed_max
-		LDA		#4
-		JSR		sub_B2AD	; code used at a000
+		.BYTE	$41,$CF		; _use_step
+		BCS		.apple_done
+		PHA
+		TYA
+		PHA
+		TSX
+		LDA		$102,X
+		JSR		sub_B2CB	; print it
+		PLA
+		TAY
+		PLA
+		INY
+		BNE		.apple_next
+.apple_done:
 		LDA		byte_48
-		CMP		#$7D
-		LDA		#$A8		; max HP goes up
-		BCC		.nutf_msg
-		LDA		#$BD		; max MP goes up
-.nutf_msg:
-		JSR		sub_B2CB	; code used at a000
-		SEC				; code used at a000
-		RTS				; code used at a000
+		CMP		#$7F
+		BNE		.apple_ret
+		JSR		sub_B2C6	; let the experience line be read before levelling
+		BRK
+		.BYTE	$AA,7		; _b0_s47: next-level thresholds
+		BRK
+		.BYTE	$A9,7		; _b0_s46: level up whoever has enough
+.apple_ret:
+		SEC
+		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_B21E:				; CODE XREF: BANK0:loc_AF52-j

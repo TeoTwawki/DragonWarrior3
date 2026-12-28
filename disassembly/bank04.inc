@@ -7857,7 +7857,7 @@ loc_6AEA6:				; CODE XREF: sub_6AE6C+46-j
 		BMI		loc_6AEBA	; code used at a000
 loc_6AEAF:				; CODE XREF: sub_6AE6C+51-j
 		INX				; code used at a000
-		CPX		#$7F       ; code used at a000
+		CPX		#$80		; item IDs run to $7F
 		BNE		loc_6AEA6	; code used at a000
 		BRK
 		.BYTE 3, $F7		; _syscall0F
@@ -8047,31 +8047,27 @@ loc_6AFC7:				; CODE XREF: sub_6AFB3+10-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AFD2:				; Acorns of Life; Mystic Nut ($7D) raises max MP
-		LDA		#4		; fixed gain, was random
-		STA		word_4
+sub_6AFD2:				; Acorns of Life, Mystic Nut and the apples
 		JSR		sub_6B2B3
-		LDX		byte_D3
-		CPX		#$7D
-		BCC		.nutb_hp
-		ORA		#$08		; max MP follows max HP by $10 bytes
-.nutb_hp:
-		ASL
 		TAX
-		LDA		#4
+		LDY		#0
+.appleb_next:
+		TYA			; the window holds two more messages: clear it
+		BEQ		.appleb_say	; before every even step after the first
+		AND		#1
+		BNE		.appleb_say
+		JSR		_b4_sB
+.appleb_say:
+		LDA		byte_D3
 		BRK
-		.BYTE	$3E,$CF		; _seed_max
-		LDA		#4
-		JSR		sub_6B2CF
-		LDX		byte_D3
-		CPX		#$7D
-		BCS		.nutb_mp
-		BRK
-		.BYTE $A8, $F		; _syscall10
-.nutb_mp:
-		BRK
-		.BYTE $BD, $F		; _syscall10
-		DS		2,$EA
+		.BYTE	$41,$CF		; _use_step
+		BCS		.appleb_done
+		JSR		_b4_s8
+		INY
+		BNE		.appleb_next
+.appleb_done:
+		RTS
+		DS		9,$EA		; keeps later addresses unchanged
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6AFF7:				; DATA XREF: BANK4:BE9A-o
