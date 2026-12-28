@@ -133,7 +133,7 @@ Item names and mentions of particular people are unchanged.
   * Their Zap and Lightning do the same damage as the Hero's. Both drop Shoes of Happiness for now, at the Metal Babble drop rate (1 in 64).
 
 * Guardian Statues: two wait beside the chests on B3 of the Navel of the Earth. Stepping between them brings "We warned you to turn back!" and a fight, once per adventure log.
-  * Each has 250 HP, 50 attack, 120 defense and 1500 experience, and attacks once a round, sometimes with a critical hit. They resist ice strongly, fire and wind a little, and are immune to sleep. They take 3/4 damage from spells.
+  * Each has 250 HP, 50 attack, 120 defense and 1500 experience, and attacks once a round, sometimes with a critical hit. Each recovers 16 to 23 HP a round. They resist ice strongly, fire and wind a little, and are immune to sleep. They take 3/4 damage from spells.
   * Winning always gives an Armor of Terrafirma.
 
 ### Monster drops
