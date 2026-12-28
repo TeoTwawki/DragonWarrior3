@@ -69,9 +69,11 @@ Item names and mentions of particular people are unchanged.
 | Bladerang | `0x84` | Weapon | 24 | 1200 | Lancel weapon shop |
 | Chain whip | `0x85` | Weapon | 27 | 1000 | Assaram weapon shop, at night |
 | Metal Knuckles | `0x86` | Weapon | 40 | 1800 | Muor weapon shop |
+| Spiked whip | `0x87` | Weapon | 40 | 3100 | Samanao weapon shop |
+| Flamerang | `0x88` | Weapon | 42 | 6500 | Soo weapon shop |
 
-* A plain attack with a Thorn Whip or Chain whip hits the whole chosen group, and with a
-  Boomerang or Bladerang every enemy. Each hit after the first does 1/8 less damage.
+* A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
+  Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
   Skills keep their own targeting.
 * A Fighter gets the full attack power of Metal Knuckles, as with the Iron Claw.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
