@@ -62,7 +62,7 @@ Item names and mentions of particular people are unchanged.
 |---|---|---|---|---|---|
 | Bronze knife | `0x82` | Weapon | 8 | 34 | Aliahan and Reeve weapon shops |
 | Pot lid | `0x9E` | Shield | 2 | 2 | Aliahan and Reeve item shops |
-| Mystic Nut | `0x7D` | Item | | 200 | Dropped by Slime Snails (1/32) |
+| Mystic Nut | `0x7D` | Item | | 200 | Dropped by Slime Snails and Sky Dragons (1/32) |
 
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 
