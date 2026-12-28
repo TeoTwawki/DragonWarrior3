@@ -67,6 +67,7 @@ Item names and mentions of particular people are unchanged.
 | Golden Apple | `0x7F` | Item | | 500 | Not yet placed |
 
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
+* Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
 * A Golden Apple gives its user 53600 experience points. From the menu, level-ups happen at once;
   in battle, they happen after the next victory.
@@ -139,6 +140,7 @@ Item names and mentions of particular people are unchanged.
 ## TODO
 
 * Thief equipment.
+* Message `0x0A7` (the old Acorns of Life "peels" line) is no longer used and can be reused.
 * The rest of the new items.
 * Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
 * Changes to existing items, which will need new bits or bytes of item data.

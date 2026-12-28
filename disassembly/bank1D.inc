@@ -25,9 +25,9 @@ _it_battle_msg_tbl:
 		.BYTE	$8E,$8E,$8E,$8E,$8E,$8E,$8E,$8E
 		.BYTE	$8E,$94,$8E,$9A,$9F,$9F,$9F,$9F
 		.BYTE	$9F,$A5,$9B,$9A,$9E,3,3,3
-		.BYTE	3,3,$A7,3,3,$9B,$AA,$AB
+		.BYTE	3,3,3,3,3,$9B,$AA,$AB
 		.BYTE	$AC,3,$AE,$AF,3,$9B,$B3,$9A
-		.BYTE	$A7,$A7,$A7
+		.BYTE	3,3,3
 _it_battle_fx_tbl:
 		.BYTE	0,5,$A,$24,$30,$27,7,4
 		.BYTE	$F,$2C,$D,$1B,$37,$37,$37,$37
