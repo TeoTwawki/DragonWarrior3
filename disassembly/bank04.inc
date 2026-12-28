@@ -8047,17 +8047,11 @@ loc_6AFC7:				; CODE XREF: sub_6AFB3+10-j
 		RTS
 
 ; =============== S U B	R O U T	I N E =======================================
-sub_6AFD2:				; Acorns of Life, Mystic Nut and the apples
+sub_6AFD2:				; Acorns of Life and Mystic Nut
 		JSR		sub_6B2B3
 		TAX
 		LDY		#0
 .appleb_next:
-		TYA			; the window holds two more messages: clear it
-		BEQ		.appleb_say	; before every even step after the first
-		AND		#1
-		BNE		.appleb_say
-		JSR		_b4_sB
-.appleb_say:
 		LDA		byte_D3
 		BRK
 		.BYTE	$41,$CF		; _use_step
@@ -8067,7 +8061,7 @@ sub_6AFD2:				; Acorns of Life, Mystic Nut and the apples
 		BNE		.appleb_next
 .appleb_done:
 		RTS
-		DS		9,$EA		; keeps later addresses unchanged
+		DS		19,$EA		; keeps later addresses unchanged
 
 ; =============== S U B	R O U T	I N E =======================================
 sub_6AFF7:				; DATA XREF: BANK4:BE9A-o

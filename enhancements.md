@@ -69,8 +69,8 @@ Item names and mentions of particular people are unchanged.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.
 * A Silver Apple raises every stat, max HP and max MP by 1. The gains are recorded like seed gains.
-* A Golden Apple gives its user 53600 experience points. From the menu, level-ups happen at once;
-  in battle, they happen after the next victory.
+* A Golden Apple gives its user 53600 experience points, and any level-ups happen at once.
+* Apples can only be used from the menu, not in battle.
 
 ## Skills
 
