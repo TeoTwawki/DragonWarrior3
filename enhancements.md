@@ -87,6 +87,7 @@ Item names and mentions of particular people are unchanged.
 | Shining Ore | `0xFC` | Item |  | cannot sell | Not yet obtainable |
 | Dragon shield | `0xA3` | Shield, Hero/Warrior/Thief | 30 | 3500 | Not yet obtainable |
 | Tempest shield | `0xA4` | Shield, Hero/Sage/Warrior/Joker | 33 | cannot sell | Not yet obtainable |
+| Black Coat | `0xA9` | Armor, Fighter/Joker/Thief | 29 | 2400 | Not yet obtainable |
 | Bandit mail | `0xAD` | Armor, Thief | 66 | cannot sell | Not yet obtainable |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
