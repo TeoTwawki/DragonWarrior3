@@ -1621,8 +1621,9 @@ _statue_bang:
 ; ---- Magic damage reduction, by monster ----
 MAGIC_HALF	=	1		; takes 1/2 of spell damage
 MAGIC_34	=	2		; takes 3/4 of spell damage
+MAGIC_23	=	$80		; takes 2/3 of spell damage
 _magic_list:			; monster ID, reduction
-		.BYTE	_GSTATUE,MAGIC_34
+		.BYTE	_GSTATUE,MAGIC_23
 		.BYTE	$FF
 
 ; ends the spell damage roll: a party member's spell does less to a listed
@@ -1659,11 +1660,13 @@ _magic_cut:
 		BNE		.mc_find
 .mc_got:
 		LDX		_magic_list+1,Y
+		BMI		.mc_third
 		LDA		word_4
 .mc_shift:
 		LSR
 		DEX
 		BNE		.mc_shift
+.mc_take:
 		EOR		#$FF
 		SEC
 		ADC		word_4
@@ -1676,6 +1679,16 @@ _magic_cut:
 		PLP
 		LDA		#0
 		RTS
+.mc_third:
+		LDA		word_4
+		LDX		#$FF
+		SEC
+.mc_div:
+		INX
+		SBC		#3
+		BCS		.mc_div
+		TXA
+		JMP		.mc_take
 
 ; A != 0 if this attack cannot miss: MetalSlsh, HawkeClaw.
 _sure:
