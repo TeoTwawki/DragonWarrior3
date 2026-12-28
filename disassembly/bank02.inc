@@ -65,7 +65,7 @@ _pak_data87:
 _pak_data_banks_list:
 					; DATA XREF: _get_pak_data_bank+14-r
 		; data used at 8000
-		.ROM	$09110, 18, 17:$F8
+		.ROM	$09110, 18, 17:$FC
 _pak_data_lib:
 		.BYTE	4		; DATA XREF: BANK2:_pak_data_lib_ofs-o
 					; ind data used	at 8000
@@ -491,6 +491,9 @@ _pak_data_lib:
 		.BYTE	6
 		.WORD	_pak_data6
 		.WORD	_pak_param_gold
+		.BYTE $33	; Guardian Statue: Stone Hulk art
+		.WORD _pak_data66
+		.WORD _pak_param66
 _pak_param_gold:	; Gold Basher colors
 		.BYTE	$10,$30,$27,$37
 _pak_param0:
@@ -4190,7 +4193,8 @@ _str_libA_enemy_hi0:
 		; ind data used	at a000
 		; Gold Slime
 		; Gold Babble
-		.ROM	$0B62E, 698, 673:$2B, 674:$19, 675:$16, 676:$0E, 677:$00, 678:$37, 679:$16, 680:$13, 681:$17, 682:$0F, 683:$A5, 684:$FF, 685:$2B, 686:$19, 687:$16, 688:$0E, 689:$00, 690:$26, 691:$0B, 692:$0C, 693:$0C, 694:$16, 695:$0F, 696:$A5, 697:$FF
+		; Guardian Statue
+		.ROM	$0B62E, 708, 673:$2B, 674:$19, 675:$16, 676:$0E, 677:$00, 678:$37, 679:$16, 680:$13, 681:$17, 682:$0F, 683:$A5, 684:$FF, 685:$2B, 686:$19, 687:$16, 688:$0E, 689:$00, 690:$26, 691:$0B, 692:$0C, 693:$0C, 694:$16, 695:$0F, 696:$A5, 697:$FF, 698:$2B, 699:$1F, 700:$0B, 701:$1C, 702:$0E, 703:$13, 704:$0B, 706:$A5, 707:$FF
 _str_lib3_enemy_low1:
 		; DATA XREF: BANK2:AA14-o
 					; ind data used	at a000
@@ -4375,6 +4379,7 @@ _str_libB_enemy_hi1:
 		; ind data used	at a000
 		; ind data used	at a000
 		; ind data used	at a000
+		; Guardian Statue (second line)
 		; ind data used	at a000
 		; ind data used	at a000
 		; ind data used	at a000
@@ -4450,8 +4455,7 @@ _str_libB_enemy_hi1:
 		; ind data used	at a000
 		; ind data used	at a000
 		; ind data used	at a000
-		; ind data used	at a000
-		.ROM	$0B98A, 286
+		.ROM	$0B98A, 293, 210:$37, 211:$1E, 212:$0B, 213:$1E, 214:$1F, 215:$0F, 216:$A5
 
 		ECHO "bank 02 size", [.-$8000], "free space", [$BFD8-.]
 

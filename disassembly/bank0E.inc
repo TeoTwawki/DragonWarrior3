@@ -2827,6 +2827,7 @@ _windows_lib:
 		.WORD byte_159D18	; data used at 8000
 		.WORD	_wnd_three_schools	; $6C
 		.WORD	_wnd_milestones		; $6D
+		.WORD _wnd_statues	; $6E
 byte_15905C:
 					; DATA XREF: BANKE:_windows_lib-o
 					; BANKE:910Co
@@ -8150,6 +8151,13 @@ _ms_open:
 		BNE		.ms_page
 .ms_last:
 		JMP		_bE_s33
+_wnd_statues:
+		.BYTE	$80,$93,<_wnd_st_data,>_wnd_st_data
+_wnd_st_data:		; width, rows, position, not selectable, one column
+		.BYTE	$14,$03,$93
+		.ROM	$393DA, 8
+		.BYTE	$66,$3B,$0F,$00,$21,$0B,$1C,$18,$0F,$0E,$00,$23,$19,$1F,$FF,$00
+		.BYTE	$1E,$19,$00,$1E,$1F,$1C,$18,$00,$0C,$0B,$0D,$15,$70,$67,$FF
 		ECHO "bank 0E size", [.-$8000], "free space", [$BFD8-.]
 
 		ORG $BFD8
