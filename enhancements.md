@@ -119,7 +119,7 @@ Item names and mentions of particular people are unchanged.
   the first two and last two digits of the party's gold.
   FireSlsh, MetalSlsh, PowrPunch, SpinKick, Pebbles and Call-Army use STR + 40 instead.
   The Staff of Force and the Magic Abacus spend MP on normal attacks only. A skill costs just its own MP.
-* Using the Magic Abacus as an item in battle makes the Merchant say "Carry the 1... N!", N being its
+* Using the Magic Abacus as an item, in or out of battle, makes the Merchant say "Carry the 1... N!", N being its
   real attack value (INT plus the gold bonus).
 * A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.

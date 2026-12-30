@@ -5284,6 +5284,13 @@ sub_AC7D:				; CODE XREF: _b0_s5D+122-j
 ; =============== S U B	R O U T	I N E =======================================
 sub_AC8A:				; CODE XREF: _b0_s5D:loc_ABE4-j
 		LDA		byte_48
+		CMP		#$8B		; Magic Abacus
+		BNE		.ab_other
+		BRK
+		.BYTE	$56,$CF		; _abacus_field
+		BCS		sub_AC9F
+		LDA		byte_48
+.ab_other:
 		CMP		#$68
 		BEQ		loc_ACA2	; code used at a000
 		LDX		#3		; code used at a000

@@ -87,6 +87,7 @@
 		.WORD	_trend_hp	; $53
 		.WORD	_trend_mp	; $54
 		.WORD	_abacus_attack	; $55
+		.WORD	_abacus_field	; $56
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -2176,6 +2177,20 @@ _abacus_strike:
 		TAY
 		PLA
 		TAX
+		RTS
+; Used outside battle. Carry set = a Merchant used it and the line was said.
+_abacus_field:
+		LDX		byte_45		; the user
+		LDA		byte_718,X
+		AND		#7
+		CMP		#5
+		BEQ		.af_say
+		CLC
+		RTS
+.af_say:
+		STX		byte_CE
+		JSR		_abacus_say
+		SEC
 		RTS
 ; "Carry the 1... N!", N the weapon value the gold gives right now.
 _abacus_say:
