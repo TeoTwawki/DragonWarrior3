@@ -89,6 +89,8 @@
 		.WORD	_abacus_attack	; $55
 		.WORD	_abacus_field	; $56
 		.WORD	_added_shop	; $57
+		.WORD	_rename_erdrick	; $58
+		.WORD	_rename_taken	; $59
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -3516,6 +3518,88 @@ _added_shop:
 		JSR		_shop_note
 		SEC
 		RTS
+; The name checks for the renaming NPC (bank0D).
+; carry set if the name at byte_6AB4 is Erdrick, by the same rules as for recruits:
+; either case per letter, one leading blank allowed, nothing after it
+		SUBROUTINE
+_rename_erdrick:
+		LDX		#0
+		LDA		byte_6AB4
+		BNE		.start
+		INX
+.start:
+		LDY		#0
+.letter:
+		LDA		byte_6AB4,X
+		CMP		_erdrick_upper,Y
+		BEQ		.match
+		CMP		_erdrick_lower,Y
+		BNE		.no
+.match:
+		INX
+		INY
+		CPY		#7
+		BNE		.letter
+.tail:
+		CPX		#8
+		BEQ		.yes
+		LDA		byte_6AB4,X
+		BNE		.no
+		INX
+		BNE		.tail
+.yes:
+		SEC
+		RTS
+.no:
+		CLC
+		RTS
+_erdrick_upper:
+		.BYTE	$29,$36,$28,$36,$2D,$27,$2F
+_erdrick_lower:
+		.BYTE	$0F,$1C,$0E,$1C,$13,$0D,$15
+
+; carry set if a registered character other than slot A has the name at byte_9
+		SUBROUTINE
+_rename_taken:
+		STA		byte_C3
+		LDA		byte_630D
+		STA		word_4
+		LDA		byte_630E
+		STA		word_4+1
+		LDX		#0
+.slot:
+		LSR		word_4+1
+		ROR		word_4
+		BCC		.next
+		CPX		byte_C3
+		BEQ		.next
+		TXA
+		ASL
+		ASL
+		ASL
+		TAY
+		STX		word_6
+		LDX		#0
+.char:
+		LDA		_character_names,Y
+		CMP		byte_6AB4,X
+		BNE		.differ
+		INY
+		INX
+		CPX		#8
+		BNE		.char
+		SEC
+		RTS
+.differ:
+		LDX		word_6
+.next:
+		INX
+		CPX		#12
+		BNE		.slot
+		CLC
+		RTS
+
+		SUBROUTINE
 _call_shop:
 		LDX		SHOP_LAST
 		DEX
