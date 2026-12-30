@@ -27,14 +27,14 @@ _it_battle_msg_tbl:
 		.BYTE	$9F,$A5,$9B,$9A,$9E,3,3,3
 		.BYTE	3,3,3,3,3,$9B,$AA,$AB
 		.BYTE	$AC,3,$AE,$AF,3,$9B,$B3,$9A
-		.BYTE	3,$8E,$8E,$8E,$8E,$8E
+		.BYTE	3,$8E,$8E,$8E,$8E,$8E,$8E
 _it_battle_fx_tbl:
 		.BYTE	0,5,$A,$24,$30,$27,7,4
 		.BYTE	$F,$2C,$D,$1B,$37,$37,$37,$37
 		.BYTE	$37,$38,$39,$1E,$3A,$3B,$3C,$3D
 		.BYTE	$3E,$3F,$40,$41,$34,$45,$26,$21
 		.BYTE	$42,$35,$22,$43,$44,$27,$18,$36
-		.BYTE	$40,4,7,$11,$0E,$15
+		.BYTE	$40,4,$4F,7,$11,$0E,$15
 _it_flags_x:
 		LDA		_it_flags_tbl,X
 		RTS
@@ -387,7 +387,7 @@ _it_use_lo:
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $50
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $60
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $70
-		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$31,$FF,$FF,$FF,$FF,$FF,$FF	; $80
+		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$31,$FF,$20,$FF,$FF,$FF,$FF	; $80
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$FF,$FF,$FF	; $90
 		.BYTE	$FF,$FF,$FF,$11,$99,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $A0
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $B0
@@ -404,7 +404,7 @@ _it_use_hi:
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $50
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $60
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $70
-		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $80
+		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$00,$FF,$FF,$FF,$FF	; $80
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$00,$FF,$FF,$FF	; $90
 		.BYTE	$FF,$FF,$FF,$01,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $A0
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $B0
@@ -455,7 +455,7 @@ _it_flags_tbl:
 		.BYTE	$90,$10,$13,$10,$10,$10,$06,$14,$10,$10,$10,$90,$14,$10,$13,$85	; $50
 		.BYTE	$85,$85,$85,$85,$86,$C4,$C4,$E5,$84,$C4,$81,$14,$C5,$01,$10,$10	; $60
 		.BYTE	$F0,$A1,$B0,$E6,$E4,$90,$14,$14,$14,$14,$14,$14,$14,$86,$06,$06	; $70
-		.BYTE	$00,$00,$00,$01,$02,$01,$02,$02,$02,$E2,$00,$02,$10,$10,$10,$00	; $80
+		.BYTE	$00,$00,$00,$01,$02,$01,$02,$02,$02,$E2,$00,$82,$10,$10,$10,$00	; $80
 		.BYTE	$00,$B0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$10,$B0,$00,$00,$01	; $90
 		.BYTE	$00,$00,$02,$02,$F0,$00,$00,$00,$01,$02,$10,$02,$03,$10,$00,$00	; $A0
 		.BYTE	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00	; $B0
