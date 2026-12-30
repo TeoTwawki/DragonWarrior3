@@ -25,10 +25,10 @@ _it_battle_msg_tbl:
 		.ROM	$1324D, 26
 		.BYTE	$03
 		.ROM	$13268, 13
-		.BYTE	$03,$8E,$8E,$8E,$8E,$8E
+		.BYTE	$03,$8E,$8E,$8E,$8E,$8E,$8E
 _it_battle_fx_tbl:
 		.ROM	$13280, 40
-		.BYTE	$40,$04,$07,$11,$0E,$15
+		.BYTE	$40,$04,$4F,$07,$11,$0E,$15
 _it_flags_x:
 		LDA		_it_flags_tbl,X
 		RTS
@@ -412,7 +412,7 @@ _it_use_lo:
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$31,$FF,$FF,$FF,$FF,$FF
+		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$31,$FF,$20,$FF,$FF,$FF
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$FF,$FF
 		.BYTE	$FF,$FF,$FF,$FF,$11,$99,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -430,7 +430,7 @@ _it_use_hi:
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $50
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $60
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $70
-		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $80
+		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$00,$FF,$FF,$FF,$FF	; $80
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$00,$FF,$FF,$FF	; $90
 		.BYTE	$FF,$FF,$FF,$01,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $A0
 		.BYTE	$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF	; $B0
@@ -513,7 +513,7 @@ _it_flags_tbl:
 		; $E0
 		; $F0
 		.ROM	$011BE, 125
-		.BYTE	$86,$06,$06,$00,$00,$00,$01,$02,$01,$02,$02,$02,$E2,$00,$02,$10
+		.BYTE	$86,$06,$06,$00,$00,$00,$01,$02,$01,$02,$02,$02,$E2,$00,$82,$10
 		.BYTE	$10,$10,$00,$00,$B0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$10,$B0
 		.BYTE	$00,$00,$01,$00,$00,$02,$02,$F0,$00,$00,$00,$01,$02,$10,$02,$03
 		.BYTE	$10,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00

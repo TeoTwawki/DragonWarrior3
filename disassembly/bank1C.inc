@@ -962,6 +962,12 @@ _spell_effect_index:
 		CMP		#$30		; using an item? Its effect codes overlap the
 		BNE		.fx_skill	; new skill ids, so index as the game did
 		LDA		byte_49
+		CMP		#$4F		; the Magic Abacus only talks
+		BNE		.fx_not_abacus
+		JSR		_abacus_say
+		SEC
+		RTS
+.fx_not_abacus:
 		SEC
 		SBC		#$11
 		BCS		.fx_item
@@ -2199,6 +2205,27 @@ _abacus_strike:
 		TAY
 		PLA
 		TAX
+		RTS
+; "Carry the 1... N!", N the weapon value the gold gives right now.
+_abacus_say:
+		JSR		_abacus_bonus
+		LDX		byte_CE		; the user
+		CLC
+		ADC		byte_70C,X	; + INT: the real attack value
+		STA		byte_63F
+		LDA		#0
+		STA		byte_641
+		ROL
+		STA		byte_640
+		LDA		#7
+		LDX		#$7F
+		BRK
+		.BYTE	4,7				; the string in _appello_msgs
+		LDX		#15			; let it be read
+.as_wait:
+		JSR		_delay_n
+		DEX
+		BNE		.as_wait
 		RTS
 ; Carry set: FireSlsh, MetalSlsh, PowrPunch, SpinKick, Pebbles or Call-Army.
 _abacus_skill:
