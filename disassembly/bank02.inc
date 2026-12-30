@@ -3923,7 +3923,9 @@ byte_3ABF6:
 		; ind	data used at a000
 		; ind data used	at a000
 ; spells $3E-$51
-		.ROM	$0AC06, 267
+		.ROM	$0AC06, 67
+		.BYTE	$15,$13
+		.ROM	$0AC4B, 198
 		.BYTE	$31,$0F,$1C,$0D,$1F,$1C,$13,$0B,$16,$FF,$2A,$13,$1C,$0F,$37,$16
 		.BYTE	$1D,$12,$FF,$27,$16,$0F,$0B,$20,$0F,$FF,$31,$0F,$1E,$0B,$16,$37
 		.BYTE	$16,$1D,$12,$FF,$2C,$0B,$21,$15,$0F,$27,$16,$0B,$21,$FF,$34,$19
