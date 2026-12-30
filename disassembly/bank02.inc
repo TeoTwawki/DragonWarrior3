@@ -4135,7 +4135,7 @@ byte_3ABF6:
 		.BYTE $36, $F,$20,$13,$20, $F,$FF ; ind	data used at a000
 		.BYTE $37,$16, $F, $F,$1A,$FF ;	ind data used at a000
 		.BYTE $25,$21, $B,$15, $F,$FF ;	ind data used at a000
-		.BYTE $37,$1E,$19,$1A,$37,$1A, $F,$16,$16,$FF ;	ind data used at a000
+		.BYTE $37,$1E,$19,$1A,$37,$15,$13,$16,$16,$FF ;	ind data used at a000
 		.BYTE $37,$1F,$1C,$1C,$19,$1F,$18, $E,$FF ; ind	data used at a000
 		.BYTE $36, $F,$1E,$1F,$1C,$18,$FF ; ind	data used at a000
 		.BYTE $27,$12, $B,$19,$1D,$FF ;	ind data used at a000
