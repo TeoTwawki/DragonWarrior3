@@ -466,10 +466,10 @@ _bD_d1_ofs:
 _bD_d1:
 					; DATA XREF: BANKD:_bD_d1_ofs-o
 		;	ind data used at 8000
-		; green merchant: message $3FD is shop $2E,0,$F8,$A,$34,$92,$A5,0
+		; green merchant: message $3FD is shop $2E
 		.ROM	$341AA, 2025
 		.BYTE	$D8,$2E,$FE,$81,$85,$D8,$1E,$FD,$98,$A3
-		.ROM	$3499A, 3094
+		.ROM	$34993, 3101
 
 ; =============== S U B	R O U T	I N E =======================================
 _bD_s28:				; CODE XREF: _b0_s64+3F-P _b4_s1A-P
