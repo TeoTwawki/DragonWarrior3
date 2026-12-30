@@ -86,6 +86,7 @@
 		.WORD	_all_weapon	; $52
 		.WORD	_trend_hp	; $53
 		.WORD	_trend_mp	; $54
+		.WORD	_abacus_attack	; $55
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -2142,8 +2143,127 @@ _random_foe:
 
 ; The equipped items, as _sram_bank0_sub1E gives them, except that the
 ; mercenaries do not carry the merchant's weapon: none of its effects apply.
+; ---- Magic Abacus ($8B) ----
+; word_4 = the attack value shown: INT + 40, in place of STR + 40.
+_abacus_attack:
+		LDX		byte_CE
+		LDA		byte_70C,X	; INT
+		CLC
+		ADC		#40
+		STA		word_4
+		LDA		#0
+		ADC		#0
+		STA		word_4+1
+		RTS
+; As the Abacus strikes, the saved attack value becomes INT + 25 to 75.
+_abacus_strike:
+		TXA
+		PHA
+		TYA
+		PHA
+		LDA		word_4+1	; the armor, for the caller
+		PHA
+		LDA		word_6
+		PHA
+		LDA		word_6+1
+		PHA
+		JSR		_abacus_bonus
+		LDY		byte_CE
+		CLC
+		ADC		byte_70C,Y	; INT
+		PHA
+		TYA
+		ASL
+		TAX
+		PLA
+		STA		byte_6AAB,X
+		LDA		#0
+		ADC		#0
+		STA		byte_6AAC,X
+		PLA
+		STA		word_6+1
+		PLA
+		STA		word_6
+		PLA
+		STA		word_4+1
+		PLA
+		TAY
+		PLA
+		TAX
+		RTS
+_abacus_bonus:				; A = 25 to 75
+		LDA		byte_7BC	; a copy of the gold
+		STA		S_TMP
+		LDA		byte_7BD
+		STA		S_TMP+1
+		LDA		byte_7BE
+		STA		word_6
+		LDY		#0		; the last two digits
+		JSR		_ab_div10
+		STA		word_6+1
+		JSR		_ab_div10
+		ASL
+		STA		S_TMP
+		ASL
+		ASL
+		CLC
+		ADC		S_TMP		; tens * 10
+		ADC		word_6+1
+		STA		word_4+1	; = last two digits
+		LDA		byte_7BC	; the first two: drop digits until < 100
+		STA		S_TMP
+		LDA		byte_7BD
+		STA		S_TMP+1
+		LDA		byte_7BE
+		STA		word_6
+.ab_first:
+		LDA		word_6
+		ORA		S_TMP+1
+		BNE		.ab_drop
+		LDA		S_TMP
+		CMP		#100
+		BCC		.ab_both
+.ab_drop:
+		JSR		_ab_div10
+		JMP		.ab_first
+.ab_both:
+		CMP		word_4+1
+		BCS		.ab_higher
+		LDA		word_4+1
+.ab_higher:
+		CLC
+		ADC		#1
+		LSR
+		CLC
+		ADC		#25
+		RTS
+; word_6:S_TMP+1:S_TMP /= 10, A = remainder
+_ab_div10:
+		LDA		#0
+		LDY		#24
+.ab_bit:
+		ASL		S_TMP
+		ROL		S_TMP+1
+		ROL		word_6
+		ROL
+		CMP		#10
+		BCC		.ab_next
+		SBC		#10
+		INC		S_TMP
+.ab_next:
+		DEY
+		BNE		.ab_bit
+		RTS
+
 _army_weapon:
 		JSR		_sram_bank0_sub1E
+		LDA		word_4
+		CMP		#$8B		; the Abacus: its own attack value, and from
+		BNE		.aw_not_abacus	; here it spends MP as the Staff of Force does
+		JSR		_abacus_strike
+		LDA		#$15
+		STA		word_4
+.aw_not_abacus:
 		LDA		byte_575
 		AND		#$40
 		BEQ		.aw_plain

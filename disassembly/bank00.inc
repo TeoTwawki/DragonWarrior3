@@ -1833,6 +1833,12 @@ loc_94E1:				; CODE XREF: _b0_s16+C-j
 		RTS				; code used at 8000
 loc_94EB:				; CODE XREF: _b0_s16+10-j
 		TAY
+		CPY		#$8B		; Magic Abacus: INT in place of STR
+		BNE		.not_abacus
+		BRK
+		.BYTE	$55,$CF		; _abacus_attack
+		JMP		loc_9503
+.not_abacus:
 		JSR		_b0_s11		; code used at 8000
 		LDA		#0		; code used at 8000
 		STA		word_4+1	; code used at 8000
