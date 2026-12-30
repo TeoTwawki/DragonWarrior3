@@ -56,7 +56,7 @@ Item names and mentions of particular people are unchanged.
 * A traveling merchant on the first floor of the Shrine of Dhama sells from three lists:
   * Tools: Wing of Wyvern, Medical Herb, Antidote Herb, Full Moon Herb
   * Weapons: Iron Spear, Iron Claw, Chain whip, Bladerang, Wizard's Wand
-  * Armors: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor
+  * Armors: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor, Black Coat
 * The merchant in Baharata who talked about Black Pepper now runs a weapon shop: Staff of Force,
   Giant Shears, Magic Abacus, Iron Shield, Dark Hood, Full Plate Armor.
 * If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
@@ -102,7 +102,7 @@ Item names and mentions of particular people are unchanged.
 | Shining Ore | `0xFC` | Item |  | cannot sell | Not yet obtainable |
 | Dragon shield | `0xA3` | Shield, Hero/Warrior/Thief | 30 | 3500 | Not yet obtainable |
 | Tempest shield | `0xA4` | Shield, Hero/Sage/Warrior/Joker | 33 | cannot sell | Not yet obtainable |
-| Black Coat | `0xA9` | Armor, Fighter/Joker/Thief | 29 | 2400 | Not yet obtainable |
+| Black Coat | `0xA9` | Armor, Fighter/Joker/Thief | 29 | 2400 | Shrine of Dhama merchant |
 | Mystery Bolero | `0xAA` | Armor, all classes | 30 | cannot sell | Not yet obtainable |
 | Stealth suit | `0xAB` | Armor, Fighter/Thief | 60 | 4200 | Not yet obtainable |
 | Dark robe | `0xAC` | Armor, Mage/Fighter/Joker/Thief | 58 | 16000 | Not yet obtainable |
