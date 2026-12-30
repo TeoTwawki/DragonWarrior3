@@ -4377,7 +4377,8 @@ loc_A4FA:				; CODE XREF: sub_A3FB+E9-j sub_A3FB+F4-j
 		BMI		loc_A52C	; code used at a000
 		BEQ		loc_A52C	; code used at a000
 loc_A50D:				; CODE XREF: sub_A3FB+FD-j
-		JSR		sub_A8AD	; code used at a000
+		BRK
+		.BYTE	$53,$CF		; _trend: level-up gain
 		JSR		sub_A8A8	; code used at a000
 		LDA		byte_63F	; code used at a000
 		BRK
@@ -4431,7 +4432,8 @@ loc_A55B:				; CODE XREF: sub_A3FB+14A-j
 		BMI		loc_A58D	; code used at a000
 		BEQ		loc_A58D	; code used at a000
 loc_A56E:				; CODE XREF: sub_A3FB+15E-j
-		JSR		sub_A8AD	; code used at a000
+		BRK
+		.BYTE	$54,$CF		; _trend: level-up gain
 		JSR		sub_A8A8	; code used at a000
 		LDA		byte_63F	; code used at a000
 		PHA

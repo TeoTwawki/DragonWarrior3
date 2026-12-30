@@ -84,6 +84,8 @@
 		.WORD	_magic_cut		; $50
 		.WORD	_swing_msg	; $51
 		.WORD	_all_weapon	; $52
+		.WORD	_trend_hp	; $53
+		.WORD	_trend_mp	; $54
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -4026,66 +4028,32 @@ _battle_spell_select:
 _school_bits:
 		.BYTE	1,2,4
 
-; Non-casters aim for max MP = INT + INT/3. Carry clear: caster, nothing done.
-; Carry set: A = gain, the larger of half of what is still missing and this
-; level's INT gain plus a third (never past the target); 0 if already there.
+; Non-casters' MP roll: this level's INT gain plus a third, give or take 2.
+; Carry clear: caster, nothing done. Carry set: A = roll (0 with no INT gain).
 _mp_melee:
-		LDX	byte_CE
-		LDA	byte_718,X
-		AND	#$17		; class, thief bit kept
-		CMP	#4
-		BCC	.mpm_caster
-		TXA
-		ASL
-		TAY			; party position * 2
-		LDA	byte_70C,X
-		JSR	_mpm_third
-		LDX	byte_CE
+		LDX		byte_CE
+		LDA		byte_718,X
+		AND		#$17		; class, thief bit kept
+		CMP		#4
+		BCC		.mpm_caster
+		LDA		byte_58
+		BEQ		.mpm_done
 		CLC
-		ADC	byte_70C,X
-		STA	_growth_tmp	; target, low
-		LDA	#0
-		ROL
-		STA	_growth_buf	; target, high
-		LDA	_growth_tmp
+		ADC		#2
+		JSR		_mpm_third	; INT gain / 3, rounded up
+		CLC
+		ADC		byte_58
+		STA		_tr_roll
+		LDA		#5
+		BRK
+		.BYTE	$7C,7		; _b4_sF: 0-4
+		CLC
+		ADC		_tr_roll
 		SEC
-		SBC	byte_734,Y
-		STA	_growth_tmp	; missing, low
-		LDA	_growth_buf
-		SBC	byte_735,Y
-		BCC	.mpm_full
-		BNE	.mpm_big
-		LDA	_growth_tmp
-		BEQ	.mpm_full
-		LDA	byte_58
-		CLC
-		ADC	#2
-		JSR	_mpm_third	; INT gain / 3, rounded up
-		CLC
-		ADC	byte_58
-		CMP	_growth_tmp
-		BCC	.mpm_step
-		LDA	_growth_tmp
-.mpm_step:
-		STA	_growth_buf
-		LDA	_growth_tmp
-		LSR
-		ADC	#0		; half missing, rounded up
-		CMP	_growth_buf
-		BCS	.mpm_done
-		LDA	_growth_buf
-		BCC	.mpm_done
-.mpm_big:			; 256 or more missing
-		LDA	_growth_tmp
-		CLC
-		ADC	#1
-		SEC
-		ROR
-		BNE	.mpm_done
-.mpm_full:
-		LDA	#0
+		SBC		#2
+		BCS		.mpm_done
+		LDA		#0
 .mpm_done:
-		LDX	byte_CE
 		SEC
 		RTS
 .mpm_caster:
@@ -4100,6 +4068,157 @@ _mpm_third:			; A = A / 3, X used
 		SBC	#3
 		BCS	.mpm_sub
 		TXA
+		RTS
+
+; ---- Level-up HP and MP trend toward a target ----
+; $53 HP, $54 MP. A = the normal roll; stores the gain in byte_63F. Below the
+; target (seed, nut and apple gains left out of both sides) up to half the roll
+; is added, without passing the target, or 38 HP / 28 MP.
+; Targets: HP 2 x VIT, MP 2 x INT, non-casters INT + INT/3.
+_tr_lo		=	$6580		; shares the growth row's scratch
+_tr_hi		=	$6581
+_tr_roll	=	$6582
+_tr_stat	=	$6583		; offset from byte_70C
+_tr_rec		=	$6584		; stat index in the gains block
+_tr_max		=	$6585		; offset from byte_724
+		SUBROUTINE
+_trend_hp:
+		STA		_tr_roll
+		TXA
+		PHA
+		TYA
+		PHA
+		LDA		byte_51
+		CLC
+		ADC		#8			; VIT is 8 past INT
+		STA		_tr_stat
+		LDA		#4
+		STA		_tr_rec
+		LDA		byte_51
+		ASL
+		STA		_tr_max
+		LDY		#38
+		BNE		_trend
+_trend_mp:
+		STA		_tr_roll
+		TXA
+		PHA
+		TYA
+		PHA
+		LDA		byte_51
+		STA		_tr_stat
+		LDA		#2
+		STA		_tr_rec
+		LDA		byte_51
+		ASL
+		ORA		#$10
+		STA		_tr_max
+		LDY		#28
+_trend:
+		TYA
+		PHA					; cap
+		LDA		word_3C
+		PHA
+		LDA		word_3C+1
+		PHA
+		LDX		byte_51
+		JSR		_seed_open
+		LDX		_tr_stat
+		LDY		_tr_rec
+		LDA		byte_70C,X
+		SEC
+		SBC		(word_3C),Y
+		BCS		.base
+		LDA		#0
+.base:
+		STA		_tr_lo
+		LDA		#0
+		STA		_tr_hi
+		LDA		_tr_rec
+		CMP		#2
+		BNE		.double
+		LDX		byte_51
+		LDA		byte_718,X
+		AND		#$17
+		CMP		#4
+		BCC		.double
+		LDA		_tr_lo
+		JSR		_mpm_third
+		CLC
+		ADC		_tr_lo
+		STA		_tr_lo
+		ROL		_tr_hi
+		JMP		.record
+.double:
+		ASL		_tr_lo
+		ROL		_tr_hi
+.record:
+		LDY		#5			; max HP gains, then max MP gains
+		LDX		_tr_max
+		CPX		#$10
+		BCC		.hp
+		LDY		#7
+.hp:
+		LDA		_tr_lo		; target + recorded - current max
+		CLC
+		ADC		(word_3C),Y
+		STA		_tr_lo
+		INY
+		LDA		_tr_hi
+		ADC		(word_3C),Y
+		STA		_tr_hi
+		LDA		_tr_lo
+		SEC
+		SBC		byte_724,X
+		STA		_tr_lo
+		LDA		_tr_hi
+		SBC		byte_725,X
+		STA		_tr_hi
+		PLA
+		STA		word_3C+1
+		PLA
+		STA		word_3C
+		PLA
+		TAY					; cap
+		BCC		.plain
+		LDA		_tr_lo		; less the roll: room for a bonus
+		SEC
+		SBC		_tr_roll
+		STA		_tr_lo
+		LDA		_tr_hi
+		SBC		#0
+		BCC		.plain
+		BNE		.half
+		LDA		_tr_roll
+		LSR
+		CMP		_tr_lo
+		BCC		.add
+		LDA		_tr_lo
+		BCS		.add
+.half:
+		LDA		_tr_roll
+		LSR
+.add:
+		CLC
+		ADC		_tr_roll
+		STY		_tr_lo
+		CMP		_tr_lo
+		BCC		.done
+		TYA					; over the cap
+		CMP		_tr_roll
+		BCS		.done
+.plain:
+		LDA		_tr_roll
+.done:
+		STA		byte_63F
+		LDA		#0
+		STA		byte_640
+		STA		byte_641
+		PLA
+		TAY
+		PLA
+		TAX
+		LDA		byte_63F
 		RTS
 
 ; ---- Joker antics: 5 bytes per registry slot ----
