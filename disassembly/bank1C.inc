@@ -3299,12 +3299,12 @@ _shop_note:
 _call_shop:
 		LDX		SHOP_LAST
 		DEX
-		CPX		#$31		; none, or not a shop number
+		CPX		#$32		; none, or not a shop number
 		BCC		.cl_open
 		LDX		#SHOP_DEFAULT
 .cl_open:
 		STX		byte_6FF
-		CPX		#$2F		; Dhama merchant's weapons and armor
+		CPX		#$2F		; the Dhama merchant's and Baharata's weapons
 		BCS		.cl_weapons
 		CPX		#SHOP_TOOLS
 		BCS		.cl_tools
