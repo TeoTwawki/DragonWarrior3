@@ -57,6 +57,8 @@ Item names and mentions of particular people are unchanged.
   * Tools: Wing of Wyvern, Medical Herb, Antidote Herb, Full Moon Herb
   * Weapons: Iron Spear, Iron Claw, Chain whip, Bladerang, Wizard's Wand
   * Armors: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor
+* The merchant in Baharata who talked about Black Pepper now runs a weapon shop: Staff of Force,
+  Giant Shears, Iron Shield, Dark Hood, Full Plate Armor.
 * If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
 * Save RAM is expanded to 32K (NES 2.0 header, SXROM).
   Saves from the original game or from earlier builds are not supported.
