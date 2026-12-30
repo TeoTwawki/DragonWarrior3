@@ -2126,7 +2126,9 @@ _abacus_attack:
 		ADC		#0
 		STA		word_4+1
 		RTS
-; As the Abacus strikes, the saved attack value becomes INT + 25 to 75.
+; As the Abacus strikes, the saved attack value becomes INT + 25 to 75. A skill
+; that changes damage itself works from STR + 40 instead, as with any 40 power
+; weapon. Carry set: that was one.
 _abacus_strike:
 		TXA
 		PHA
@@ -2138,19 +2140,27 @@ _abacus_strike:
 		PHA
 		LDA		word_6+1
 		PHA
+		LDA		byte_CE
+		ASL
+		TAX
+		JSR		_abacus_skill
+		BCS		.as_plain
 		JSR		_abacus_bonus
 		LDY		byte_CE
 		CLC
 		ADC		byte_70C,Y	; INT
-		PHA
-		TYA
-		ASL
-		TAX
-		PLA
+		JMP		.as_store
+.as_plain:
+		LDY		byte_CE
+		LDA		byte_704,Y	; STR
+		CLC
+		ADC		#40
+.as_store:
 		STA		byte_6AAB,X
 		LDA		#0
 		ADC		#0
 		STA		byte_6AAC,X
+		JSR		_abacus_skill	; the carry for the caller
 		PLA
 		STA		word_6+1
 		PLA
@@ -2161,6 +2171,29 @@ _abacus_strike:
 		TAY
 		PLA
 		TAX
+		RTS
+; Carry set: FireSlsh, MetalSlsh, PowrPunch, SpinKick, Pebbles or Call-Army.
+_abacus_skill:
+		LDA		byte_575
+		AND		#$40
+		BEQ		.sk_no
+		LDA		byte_49
+		CMP		#$3F		; FireSlsh
+		BEQ		.sk_yes
+		CMP		#$41		; MetalSlsh
+		BEQ		.sk_yes
+		CMP		#$43		; PowrPunch
+		BEQ		.sk_yes
+		CMP		#$FA		; Call-Army
+		BCS		.sk_range
+.sk_no:
+		CLC
+		RTS
+.sk_range:				; $FA Call-Army, $FB Pebbles, $FC SpinKick
+		CMP		#$FD
+		BCS		.sk_no
+.sk_yes:
+		SEC
 		RTS
 _abacus_bonus:				; A = 25 to 75
 		LDA		byte_7BC	; a copy of the gold
@@ -2232,6 +2265,7 @@ _army_weapon:
 		CMP		#$8B		; the Abacus: its own attack value, and from
 		BNE		.aw_not_abacus	; here it spends MP as the Staff of Force does
 		JSR		_abacus_strike
+		BCS		.aw_not_abacus	; a skill with its own damage: no MP
 		LDA		#$15
 		STA		word_4
 .aw_not_abacus:
