@@ -98,6 +98,8 @@ Item names and mentions of particular people are unchanged.
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
   Skills keep their own targeting.
+  "Attacks!" is announced once, and each enemy's result replaces the one before it. The
+  boomerang weapons do not ask for a target.
 * A Fighter gets the full attack power of Metal Knuckles, as with the Iron Claw.
 * A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.

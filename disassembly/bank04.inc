@@ -3656,9 +3656,11 @@ sub_69604:				; CODE XREF: sub_695C6+26-p
 		JMP		sub_696E8	; code used at 8000
 loc_6960C:				; CODE XREF: sub_69604+3-j
 		BRK
-		.BYTE $89, $2F		; _syscall12
+		.BYTE	$51,$CF		; _swing_msg
+		BCS		_swung
 		BRK
 		.BYTE 1, $F7		; _syscall0F
+_swung:
 		JSR		sub_6B0E5	; code used at 8000
 		BCC		loc_6961A	; code used at 8000
 		BRK
@@ -3680,8 +3682,6 @@ loc_6962A:				; CODE XREF: sub_69604+23-j
 		TAX				; code used at 8000
 		BRK
 		.BYTE	$23,$CF		; _sure_surround
-		NOP
-		NOP
 		BEQ		loc_69647	; code used at 8000
 		JSR		sub_6ACBE	; code used at 8000
 		CMP		#$A0       ; code used at 8000
