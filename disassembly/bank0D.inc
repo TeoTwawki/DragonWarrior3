@@ -57,14 +57,11 @@ _rename_hook:
 		PLA
 		JMP		_merchant
 .other:
-		LDA		word_4
-		CMP		#$FC			; $3FC: the Baharata weapon shop, shop $31
-		BNE		.other2
-		PLA
-		PLA
-		LDA		#$31
 		BRK
-		.BYTE	$2E,$CF			; _shop_note: byte_6FF = A
+		.BYTE	$57,$CF			; _added_shop: carry set = byte_6FF chosen
+		BCC		.other2
+		PLA
+		PLA
 		JMP		sub_142135
 .other2:
 		CMP		#$FE
@@ -531,7 +528,7 @@ _bD_d1:
 		.BYTE $9C,  6,$2C,$90,$1E, $D,$8E,$29,$90, $D,$9F,$14,$28,$50,$1F,$F3
 		.BYTE $98,$29,$90,$2C,$9D,$19,$30,$90, $E,$9E,$14,$31,	0,$F8, $B,$1B
 		.BYTE  $F,  1,$F8, $B,$1D,$19, $C,$78,$1E,$E3,$8A,$84,$18,$95,$52,$9D
-		.BYTE $95,$F8,$22,$1E,$91,$90,$F8,$22,$1F,$90,$9E,$F8,$2A,$1C,$8D,$85
+		.BYTE $95,$F8,$22,$1E,$91,$90,$F8,$22,$1F,$90,$9E,$F8,$2A,$1C,$8D,$85,$D8,$1F,$FB,$98,$8F
 		.BYTE	0,$F8,$2E,$28,$AE,$80,$F8,$15,$2F,$80,$91,$F8,$23,$2B,$93,$8E
 		.BYTE $F8,$22,$DC,$90,$85,$78,$1D,$E4,$A0,$95,$F8,$15,$2D,$90,$98,$F8
 		.BYTE  $F,$2E,$22,$1D,$F8,$20,$25,$98,$89,$F8,$2C,$26,$9C,$89,$F8,$35
