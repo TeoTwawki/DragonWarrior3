@@ -82,6 +82,8 @@
 		.WORD		_gold_pay	; $4E
 		.WORD	_statue_check	; $4F
 		.WORD	_magic_cut		; $50
+		.WORD	_swing_msg	; $51
+		.WORD	_all_weapon	; $52
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1374,6 +1376,80 @@ _atk_next:
 		STY		S_POS
 		JSR		_aim
 .an_go:
+		JMP		_strike_again
+.an_stop:
+		CLC
+		RTS
+
+; In place of the "attacks!" message. Carry set: already announced, so the
+; caller leaves out the sound as well.
+_swing_msg:
+		JSR		_strike_mode
+		CMP		#$FD
+		BEQ		.sm_sweep
+		CMP		#$FE
+		BNE		.sm_say
+.sm_sweep:
+		BIT		S_ACTOR
+		BMI		.sm_quiet
+.sm_say:
+		BRK
+		.BYTE	$89,$2F		; "attacks!"
+		CLC
+		RTS
+.sm_quiet:
+		SEC
+		RTS
+
+; X = $80 (the enemy side, no group asked) and carry set if the weapon of
+; the character being given orders (byte_51) strikes every enemy.
+_all_weapon:
+		LDA		byte_CE
+		PHA
+		LDA		byte_51
+		STA		byte_CE
+		JSR		_sram_bank0_sub1E
+		PLA
+		STA		byte_CE
+		LDA		word_4
+		CMP		#$83		; Boomerang
+		BEQ		.al_yes
+		CMP		#$84		; Bladerang
+		BEQ		.al_yes
+		CMP		#$88		; Flamerang
+		BEQ		.al_yes
+		CMP		#$91		; Thunderang
+		BEQ		.al_yes
+		CLC
+		RTS
+.al_yes:
+		LDX		#$80
+		SEC
+		RTS
+
+; Carry set, ready for the next strike.
+_strike_again:
+		JSR		_strike_mode
+		CMP		#$FD		; whip or boomerang: the next enemy goes
+		BEQ		.an_same	; under the same "attacks!"
+		CMP		#$FE
+		BNE		.an_fresh
+.an_same:
+		JSR		_delay_n	; let the last result be read, then go back
+		JSR		_delay_n	; to the line under "attacks!" and write the
+		LDA		#1		; next one over it, as multi-target spells do
+		STA		byte_6ACB
+		BRK
+		.BYTE	3,7
+		LDA		S_ACTOR
+		AND		#$7F
+		STA		byte_CE
+		STA		byte_D2
+		ORA		#$80		; bit 7: already announced
+		STA		S_ACTOR
+		SEC
+		RTS
+.an_fresh:
 		JSR		_delay_n	; let the last strike be read, then start
 		JSR		_delay_n	; a fresh message box, as the Falcon Sword
 		BRK				; does between its two strikes
@@ -1385,10 +1461,6 @@ _atk_next:
 		STA		byte_D2		; the name in "attacks!"
 		SEC
 		RTS
-.an_stop:
-		CLC
-		RTS
-
 ; Pebbles: aim at the next hit's target. Carry clear: none left.
 _next_pebble:
 		DEC		S_MASK		; hits left on this enemy

@@ -2921,7 +2921,7 @@ loc_3A43C:				; CODE XREF: _b2_sB+E8-j
 		JSR		loc_3A675	; code used at a000
 		RTS				; code used at a000
 loc_3A44A:				; CODE XREF: _b2_sB+D9-j
-		JSR		loc_3A457	; code used at a000
+		JSR		_pick_group	; code used at a000
 		CPX		#$FF		; code used at a000
 		BEQ		loc_3A454	; code used at a000
 		JMP		loc_3A677	; code used at a000
@@ -2947,6 +2947,15 @@ loc_3A46F:				; CODE XREF: _b2_sB+10F-j _b2_sB+113-j
 		TAX				; code used at a000
 		LDA		byte_53		; code used at a000
 		RTS				; code used at a000
+
+_pick_group:			; ask which group, unless the weapon hits them all
+		BRK
+		.BYTE	$52,$CF		; _all_weapon
+		BCS		.pk_done
+		JMP		loc_3A457
+.pk_done:
+		LDA		byte_53		; as loc_3A457 returns it
+		RTS
 loc_3A473:				; CODE XREF: _b2_sB+DD-j _b2_sB+253-j
 		BRK
 		.BYTE	$0E,$CF		; _battle_spell_select
@@ -3143,7 +3152,7 @@ loc_3A631:				; CODE XREF: _b2_sB+2DD-j
 		CMP		#0		; code used at a000
 		BEQ		loc_3A642	; code used at a000
 loc_3A635:				; CODE XREF: _b2_sB+2D0-j
-		JSR		loc_3A457	; code used at a000
+		JSR		_pick_group	; code used at a000
 		CPX		#$FF		; code used at a000
 		BEQ		loc_3A62E	; code used at a000
 		LDY		byte_45		; code used at a000
