@@ -176,6 +176,8 @@ _npc_rename:
 		INY
 		CPY		#8
 		BNE		.shown
+		BRK					; names are in the adventure log: redo its
+		.BYTE	$95,$17			; checksum (_b7_s1D), or it is erased on load
 		LDA		#3
 		JMP		_rename_say
 .cancel:
