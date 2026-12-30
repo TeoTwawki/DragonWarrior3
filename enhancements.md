@@ -58,7 +58,7 @@ Item names and mentions of particular people are unchanged.
   * Weapons: Iron Spear, Iron Claw, Chain whip, Bladerang, Wizard's Wand
   * Armors: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor
 * The merchant in Baharata who talked about Black Pepper now runs a weapon shop: Staff of Force,
-  Giant Shears, Iron Shield, Dark Hood, Full Plate Armor.
+  Giant Shears, Magic Abacus, Iron Shield, Dark Hood, Full Plate Armor.
 * If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
 * Save RAM is expanded to 32K (NES 2.0 header, SXROM).
   Saves from the original game or from earlier builds are not supported.
@@ -85,6 +85,7 @@ Item names and mentions of particular people are unchanged.
 | Spiked whip | `0x87` | Weapon | 40 | 3100 | Samanao weapon shop |
 | Flamerang | `0x88` | Weapon | 42 | 6500 | Soo weapon shop |
 | Flame Sword | `0x89` | Weapon | 68 | 12000 | Tedanki and Kol weapon shops |
+| Magic Abacus | `0x8B` | Weapon, Merchant | 40 | 7700 | Baharata shop and the Assaram day shop |
 | Scale shield | `0x9F` | Shield | 9 | 600 | Kanave armor shop |
 | Leather dress | `0xA8` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
 | Magic shield | `0xA2` | Shield, all but Fighter | 25 | 2000 | Hauksness and Rimuldar armor shops |
@@ -113,6 +114,9 @@ Item names and mentions of particular people are unchanged.
   "Attacks!" is announced once, and each enemy's result replaces the one before it. The
   boomerang weapons do not ask for a target.
 * A Fighter gets the full attack power of Metal Knuckles, as with the Iron Claw.
+* A Magic Abacus uses INT in place of STR and spends 3 MP a swing, as the Staff of Force does.
+  The status screen shows INT + 40. In battle it is INT + 25 to 75: 25 plus half (rounded up) of the higher of
+  the first two and last two digits of the party's gold.
 * A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
 * A Magic shield cuts spell damage by 1/4, but not on top of armor that
