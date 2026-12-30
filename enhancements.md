@@ -30,6 +30,7 @@ Item names and mentions of particular people are unchanged.
 * Warriors, Fighters, Merchants, Jokers and Thieves learn their own skills and gain MP. Their max MP grows toward INT plus one third.
   Those skills are listed separately from the Mage and Priest lists.
 * Mages gain INT faster.
+* The Hero's INT starts growing faster at level 8 instead of 15.
 
 ### Menus
 
