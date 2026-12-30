@@ -949,7 +949,7 @@ _spell_info_y:
 		RTS
 
 _new_spell_mp:		; spells $3E-$51
-		.BYTE	$C3,$C6,$C9,$CC,$C4,$C8,$D0,$E0,$02,$01
+		.BYTE	$C2,$C4,$C6,$C8,$C3,$C6,$CC,$D8,$02,$01
 		.BYTE	$83,$C1,$C1,$C4,$00,$0F,$00,$84,$00,$00
 ; spell effect table index for byte_49. Carry set = no effect yet.
 _spell_effect_index:

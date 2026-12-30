@@ -153,19 +153,19 @@ Item names and mentions of particular people are unchanged.
 
 | Skill | Level | MP | Use | Effect |
 |---|---|---|---|---|
-| Mercurial | 9 | 3 | Battle | A normal attack made before the monsters move. |
-| FireSlsh | 20 | 6 | Battle | Fire attack with 1.25x base damage, reduced by fire resistance. No critical hits. |
-| Cleave | 30 | 9 | Battle | A normal attack that repeats each time it kills, moving to the weakest enemy. |
-| MetalSlsh | 40 | 12 | Battle | Cannot miss. Exactly 2 damage unless it is a critical hit. |
+| Mercurial | 9 | 2 | Battle | A normal attack made before the monsters move. |
+| FireSlsh | 20 | 4 | Battle | Fire attack with 1.25x base damage, reduced by fire resistance. No critical hits. |
+| Cleave | 30 | 6 | Battle | A normal attack that repeats each time it kills, moving to the weakest enemy. |
+| MetalSlsh | 40 | 8 | Battle | Cannot miss. Exactly 2 damage unless it is a critical hit. |
 
 ### Fighter
 
 | Skill | Level | MP | Use | Effect |
 |---|---|---|---|---|
-| HawkeClaw | 10 | 4 | Battle | A normal attack that cannot miss. |
-| PowrPunch | 20 | 8 | Battle | 1.5x damage, but regular attacks against the user also do 1.5x that turn. |
-| SpinKick | 30 | 16 | Battle | Hits one enemy group for 2/3 damage. |
-| CritClaim | 40 | 32 | Battle | Always a critical hit and cannot be dodged. It can still miss from surround or the weapon. |
+| HawkeClaw | 10 | 3 | Battle | A normal attack that cannot miss. |
+| PowrPunch | 20 | 6 | Battle | 1.5x damage, but regular attacks against the user also do 1.5x that turn. |
+| SpinKick | 30 | 12 | Battle | Hits one enemy group for 2/3 damage. |
+| CritClaim | 40 | 24 | Battle | Always a critical hit and cannot be dodged. It can still miss from surround or the weapon. |
 
 ### Merchant
 
