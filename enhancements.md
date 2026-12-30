@@ -27,10 +27,12 @@ Item names and mentions of particular people are unchanged.
 
 * Characters can change class to Joker at Dharma.
 * Learned spells are kept through every class change. Jokers can use them.
-* Warriors, Fighters, Merchants, Jokers and Thieves learn their own skills and gain MP. Their max MP grows toward INT plus one third.
+* Warriors, Fighters, Merchants, Jokers and Thieves learn their own skills and gain MP.
   Those skills are listed separately from the Mage and Priest lists.
 * Mages gain INT faster.
 * The Hero's INT starts growing faster at level 8 instead of 15.
+* Level-up HP and MP gains lean toward a target: HP 2 x VIT, MP 2 x INT for the Hero, Mage, Priest and Sage, and INT plus one third for
+  other classes. Below target, a gain gets up to 50% more, up to 38 HP or 28 MP. Seed, nut and apple gains are not counted.
 
 ### Menus
 
