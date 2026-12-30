@@ -4026,40 +4026,80 @@ _battle_spell_select:
 _school_bits:
 		.BYTE	1,2,4
 
-; Non-casters aim for max MP = INT. Carry clear: caster, nothing done.
-; Carry set: A = gain, the larger of this level's INT gain (byte_58) and half
-; of what is still missing; 0 if max MP already reaches INT.
+; Non-casters aim for max MP = INT + INT/3. Carry clear: caster, nothing done.
+; Carry set: A = gain, the larger of half of what is still missing and this
+; level's INT gain plus a third (never past the target); 0 if already there.
 _mp_melee:
-		LDX		byte_CE
-		LDA		byte_718,X
-		AND		#$17		; class, thief bit kept
-		CMP		#4
-		BCC		.mpm_caster
+		LDX	byte_CE
+		LDA	byte_718,X
+		AND	#$17		; class, thief bit kept
+		CMP	#4
+		BCC	.mpm_caster
 		TXA
 		ASL
-		TAY				; party position * 2
-		LDA		byte_735,Y
-		BNE		.mpm_full
-		LDA		byte_70C,X
-		SEC
-		SBC		byte_734,Y
-		BCC		.mpm_full
-		BEQ		.mpm_full
+		TAY			; party position * 2
+		LDA	byte_70C,X
+		JSR	_mpm_third
+		LDX	byte_CE
 		CLC
-		ADC		#1
-		ROR				; half, rounded up
-		CMP		byte_58
-		BCS		.mpm_done
-		LDA		byte_58
-.mpm_done:
+		ADC	byte_70C,X
+		STA	_growth_tmp	; target, low
+		LDA	#0
+		ROL
+		STA	_growth_buf	; target, high
+		LDA	_growth_tmp
 		SEC
-		RTS
+		SBC	byte_734,Y
+		STA	_growth_tmp	; missing, low
+		LDA	_growth_buf
+		SBC	byte_735,Y
+		BCC	.mpm_full
+		BNE	.mpm_big
+		LDA	_growth_tmp
+		BEQ	.mpm_full
+		LDA	byte_58
+		CLC
+		ADC	#2
+		JSR	_mpm_third	; INT gain / 3, rounded up
+		CLC
+		ADC	byte_58
+		CMP	_growth_tmp
+		BCC	.mpm_step
+		LDA	_growth_tmp
+.mpm_step:
+		STA	_growth_buf
+		LDA	_growth_tmp
+		LSR
+		ADC	#0		; half missing, rounded up
+		CMP	_growth_buf
+		BCS	.mpm_done
+		LDA	_growth_buf
+		BCC	.mpm_done
+.mpm_big:			; 256 or more missing
+		LDA	_growth_tmp
+		CLC
+		ADC	#1
+		SEC
+		ROR
+		BNE	.mpm_done
 .mpm_full:
-		LDA		#0
+		LDA	#0
+.mpm_done:
+		LDX	byte_CE
 		SEC
 		RTS
 .mpm_caster:
 		CLC
+		RTS
+
+_mpm_third:			; A = A / 3, X used
+		LDX	#$FF
+		SEC
+.mpm_sub:
+		INX
+		SBC	#3
+		BCS	.mpm_sub
+		TXA
 		RTS
 
 ; ---- Joker antics: 5 bytes per registry slot ----

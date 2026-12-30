@@ -27,7 +27,7 @@ Item names and mentions of particular people are unchanged.
 
 * Characters can change class to Joker at Dharma.
 * Learned spells are kept through every class change. Jokers can use them.
-* Warriors, Fighters, Merchants, Jokers and Thieves learn their own skills and gain MP.
+* Warriors, Fighters, Merchants, Jokers and Thieves learn their own skills and gain MP. Their max MP grows toward INT plus one third.
   Those skills are listed separately from the Mage and Priest lists.
 * Mages gain INT faster.
 
