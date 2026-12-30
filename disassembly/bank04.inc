@@ -8683,12 +8683,19 @@ loc_6B35E:				; CODE XREF: sub_6B347+11-j
 		JSR		sub_6B3D2	; code used at a000
 		ASL		; code used at a000
 		TAX				; code used at a000
-		LDA		byte_73D,X	; code used at a000
-		AND		#$F		; code used at a000
-		BEQ		loc_6B3C5	; code used at a000
-		LDA		byte_73C,X
-		AND		byte_73D,X
-		BPL		loc_6B3C5
+		BRK
+		.BYTE	$5A,$CF	; _reflect_check: carry set to reflect
+		BCC		loc_6B3C5
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
+		NOP
 loc_6B372:				; CODE XREF: sub_6B398+2B-j
 		LDA		#$40 
 		JSR		sub_6B2F7

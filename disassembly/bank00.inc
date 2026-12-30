@@ -1948,7 +1948,7 @@ loc_94E1:				; CODE XREF: _b0_s16+C-j
 		RTS				; code used at 8000
 loc_94EB:				; CODE XREF: _b0_s16+10-j
 		TAY
-		CPY		#$8B		; Magic Abacus: INT in place of STR
+		CPY		#$8C		; Magic Abacus: INT in place of STR
 		BNE		.not_abacus
 		BRK
 		.BYTE	$55,$CF		; _abacus_attack
@@ -1973,11 +1973,11 @@ loc_9508:				; CODE XREF: _b0_s16+2A-j
 		LDX		#word_4		; code used at 8000
 		CPY		#9		; code used at 8000
 		BEQ		loc_94FD	; code used at 8000
-		CPY		#$9B		; Shining Claw: full power too
+		CPY		#$A3		; Shining Claw: full power too
 		BEQ		loc_94FD
-		CPY		#$8D		; Dragon claw: full power too
+		CPY		#$9F		; Dragon claw: full power too
 		BEQ		loc_94FD
-		CPY		#$86		; Metal Knuckles: full power, like the Iron Claw
+		CPY		#$8D		; Metal Knuckles: full power, like the Iron Claw
 		BEQ		loc_94FD
 		CPY		#$4A       ; code used at 8000
 		BNE		loc_9516	; code used at 8000
@@ -5284,7 +5284,7 @@ sub_AC7D:				; CODE XREF: _b0_s5D+122-j
 ; =============== S U B	R O U T	I N E =======================================
 sub_AC8A:				; CODE XREF: _b0_s5D:loc_ABE4-j
 		LDA		byte_48
-		CMP		#$8B		; Magic Abacus
+		CMP		#$8C		; Magic Abacus
 		BNE		.ab_other
 		BRK
 		.BYTE	$56,$CF		; _abacus_field

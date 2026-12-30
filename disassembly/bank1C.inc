@@ -91,6 +91,7 @@
 		.WORD	_added_shop	; $57
 		.WORD	_rename_erdrick	; $58
 		.WORD	_rename_taken	; $59
+		.WORD	_reflect_check	; $5A
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -1400,9 +1401,9 @@ _all_weapon:
 		BEQ		.al_yes
 		CMP		#$84		; Bladerang
 		BEQ		.al_yes
-		CMP		#$88		; Flamerang
+		CMP		#$90		; Flamerang
 		BEQ		.al_yes
-		CMP		#$91		; Thunderang
+		CMP		#$A0		; Thunderang
 		BEQ		.al_yes
 		CLC
 		RTS
@@ -1728,6 +1729,7 @@ _magic_cut:
 		ADC		word_4
 		STA		word_4
 .mc_out:
+		JSR		_spell_crit
 		PLA
 		TAY
 		PLA
@@ -1745,6 +1747,73 @@ _magic_cut:
 		BCS		.mc_div
 		TXA
 		JMP		.mc_take
+
+; Thinking Cap and Shining helm: a party member's damage spell has a 1 in 8
+; chance per target to do 1.5 times damage. Spells are ids below $3E (skills
+; start there); spells cast by using an item do not count.
+_spell_crit:
+		LDX		byte_51
+		LDA		byte_54C,X
+		BPL		.sc_done
+		AND		#$70
+		CMP		#$30		; using an item
+		BEQ		.sc_done
+		LDA		byte_49
+		CMP		#$3E
+		BCS		.sc_done
+		LDA		byte_CE
+		PHA
+		LDX		#0
+.sc_save:
+		LDA		word_4,X
+		PHA
+		INX
+		CPX		#4
+		BNE		.sc_save
+		LDA		byte_51
+		STA		byte_CE
+		JSR		_sram_bank0_sub1E	; word_6+1 = helmet
+		LDY		word_6+1
+		LDX		#3
+.sc_load:
+		PLA
+		STA		word_4,X
+		DEX
+		BPL		.sc_load
+		PLA
+		STA		byte_CE
+		CPY		#$D5		; Thinking Cap
+		BEQ		.sc_roll
+		CPY		#$DF		; Shining helm
+		BNE		.sc_done
+.sc_roll:
+		LDA		#8
+		JSR		sub_1743F1
+		CMP		#0
+		BNE		.sc_done
+		LDA		word_4
+		PHA
+		LDA		byte_64
+		PHA
+		BRK
+		.BYTE	$88,$2F		; critical hit sound
+		LDA		#8		; "Critical hit!" in _appello_msgs
+		LDX		#$7F
+		BRK
+		.BYTE	4,7
+		PLA
+		STA		byte_64
+		PLA
+		STA		word_4
+		LSR
+		CLC
+		ADC		word_4
+		STA		word_4
+		LDA		#0
+		ADC		#0
+		STA		word_4+1
+.sc_done:
+		RTS
 
 ; A != 0 if this attack cannot miss: MetalSlsh, HawkeClaw.
 _sure:
@@ -1850,7 +1919,7 @@ _crit_class:				; X = byte_CE, A = class (0 skips the
 		DEX
 		BPL		.cc_load
 		LDX		byte_CE
-		CPY		#$AD
+		CPY		#$C0
 		BNE		.cc_class
 		PLA
 		TAY
@@ -2306,7 +2375,7 @@ _ab_div10:
 _army_weapon:
 		JSR		_sram_bank0_sub1E
 		LDA		word_4
-		CMP		#$8B		; the Abacus: its own attack value, and from
+		CMP		#$8C		; the Abacus: its own attack value, and from
 		BNE		.aw_not_abacus	; here it spends MP as the Staff of Force does
 		JSR		_abacus_strike
 		LDA		#$15
@@ -2342,17 +2411,19 @@ _army_weapon:
 		LDA		word_4
 		CMP		#$0A		; Thorn Whip
 		BEQ		.aw_group
+		CMP		#$87		; Morning star
+		BEQ		.aw_group
 		CMP		#$85		; Chain whip
 		BEQ		.aw_group
-		CMP		#$87		; Spiked whip
+		CMP		#$8F		; Spiked whip
 		BEQ		.aw_group
-		CMP		#$8C		; Dragontail
+		CMP		#$93		; Dragontail
 		BEQ		.aw_group
-		CMP		#$8E		; Gringham whip
+		CMP		#$A1		; Gringham whip
 		BEQ		.aw_group
-		CMP		#$91		; Thunderang
+		CMP		#$A0		; Thunderang
 		BEQ		.aw_all
-		CMP		#$88		; Flamerang
+		CMP		#$90		; Flamerang
 		BEQ		.aw_all
 		CMP		#$83		; Boomerang
 		BEQ		.aw_all
@@ -2370,15 +2441,21 @@ _army_weapon:
 		TAX
 .aw_done:
 		LDA		word_4
-		CMP		#$8D		; Dragon claw: the Dragon Killer's monster bonus
+		CMP		#$9F		; Dragon claw: the Dragon Killer's monster bonus
 		BNE		.aw_flame
 		LDA		#$1E
 		STA		word_4
 		RTS
 .aw_flame:
-		CMP		#$89		; Flame Sword: the Zombie Slasher's monster bonus
-		BNE		.aw_ret
+		CMP		#$97		; Flame Sword: the Zombie Slasher's monster bonus
+		BNE		.aw_falcon
 		LDA		#$17
+		STA		word_4
+		RTS
+.aw_falcon:
+		CMP		#$94		; Uber Falcon Sword: two strikes
+		BNE		.aw_ret
+		LDA		#$18
 		STA		word_4
 .aw_ret:
 		RTS
@@ -2393,32 +2470,45 @@ _magic_shield:
 		CPY		#$13
 		BCS		.ms_magic
 		CPY		#$0A		; breath: $0A-$0C fire, $0D-$0F ice
-		BCC		.ms_out
+		BCC		.ms_far
 		CPY		#$10
-		BCS		.ms_out
+		BCS		.ms_far
 		JSR		_sram_bank0_sub1E
 		LDA		word_6
-		CMP		#$A3		; Dragon shield
-		BNE		.ms_out
+		CMP		#$AA		; Dragon shield: fire and ice breath
+		BEQ		.ms_breath
+		CMP		#$AB		; Ice shield: fire breath
+		BNE		.ms_not_ice
+		CPY		#$0D
+		BCC		.ms_breath
+		BCS		.ms_far
+.ms_not_ice:
+		CMP		#$AC		; Flame shield: ice breath
+		BNE		.ms_far
+		CPY		#$0D
+		BCC		.ms_far
+.ms_breath:
 		LDA		word_4+1	; armor that already cuts this breath more wins
 		CMP		#$28
-		BEQ		.ms_out
+		BEQ		.ms_far
 		CMP		#$2E
-		BEQ		.ms_out
+		BEQ		.ms_far
 		CMP		#$35		; Dragon Mail: fire only
 		BNE		.ms_barrier
 		PLA
 		PHA
 		CMP		#$0D
-		BCC		.ms_out
+		BCC		.ms_far
 .ms_barrier:				; the game gives armor no cut under this status either
 		LDA		byte_CE
 		ASL
 		TAY
 		LDA		byte_73C,Y
 		AND		#4
-		BNE		.ms_out
+		BNE		.ms_far
 		BEQ		.ms_cut
+.ms_far:
+		JMP		.ms_out
 .ms_magic:
 		JSR		_sram_bank0_sub1E	; word_6 = shield
 		LDA		word_4+1	; armor that already cuts spells more wins
@@ -2433,9 +2523,25 @@ _magic_shield:
 		CMP		#$2E
 		BEQ		.ms_out
 		LDA		word_6
-		CMP		#$A2		; Magic shield: any spell
+		CMP		#$A9		; Magic shield: any spell
 		BEQ		.ms_cut
-		CMP		#$A4		; Tempest shield: Bang, Boom and Explodet
+		CMP		#$AB		; Ice shield: Blaze and Firebal spells
+		BNE		.ms_not_fire
+		LDA		byte_49
+		CMP		#6
+		BCC		.ms_cut
+		BCS		.ms_out
+.ms_not_fire:
+		CMP		#$AC		; Flame shield: IceBolt to IceSpears
+		BNE		.ms_not_cold
+		LDA		byte_49
+		CMP		#9
+		BCC		.ms_out
+		CMP		#$0D
+		BCC		.ms_cut
+		BCS		.ms_out
+.ms_not_cold:
+		CMP		#$AD		; Tempest shield: Bang, Boom and Explodet
 		BNE		.ms_out
 		LDA		byte_49		; the spell being cast, whatever action it came from
 		CMP		#6		; Bang, Boom, Explodet
@@ -2465,6 +2571,56 @@ _magic_shield:
 		STA		word_4+1
 		PLA
 		TAY
+		RTS
+
+; Replaces the Bounce test in the reflect routine. X = target*2, byte_CE =
+; target. Carry set: reflect. A Mirror shield reflects a monster's spell 1 time
+; in 5 without Bounce.
+_reflect_check:
+		LDA		byte_73D,X
+		AND		#$0F
+		BEQ		.rc_mirror
+		LDA		byte_73C,X
+		AND		byte_73D,X
+		BPL		.rc_mirror
+		SEC
+		RTS
+.rc_mirror:
+		LDX		byte_51
+		LDA		byte_54C,X
+		BMI		.rc_no		; a party member is casting
+		TYA
+		PHA
+		LDX		#0
+.rc_save:
+		LDA		word_4,X
+		PHA
+		INX
+		CPX		#4
+		BNE		.rc_save
+		JSR		_sram_bank0_sub1E	; word_6 = shield
+		LDY		word_6
+		LDX		#3
+.rc_load:
+		PLA
+		STA		word_4,X
+		DEX
+		BPL		.rc_load
+		CPY		#$AF		; Mirror shield
+		BNE		.rc_pull
+		LDA		#5
+		JSR		sub_1743F1
+		CMP		#0
+		BNE		.rc_pull
+		PLA
+		TAY
+		SEC
+		RTS
+.rc_pull:
+		PLA
+		TAY
+.rc_no:
+		CLC
 		RTS
 
 ; --- Ortega's helm ----------------------------------------------------------
@@ -2643,7 +2799,7 @@ _bolero_cost:
 		PHA
 		JSR		_sram_bank0_sub1E
 		LDA		word_4+1
-		CMP		#$AA
+		CMP		#$B7
 		BNE		_bc_keep
 		LDA		#0		; skip the hat
 		STA		word_6+1
@@ -2676,7 +2832,7 @@ _bolero_menu:
 		PLA
 		TAY
 		LDA		word_4+1
-		CMP		#$AA
+		CMP		#$B7
 		BNE		_bm_done
 		JSR		_spell_info_y
 		AND		#$3F
@@ -2691,14 +2847,20 @@ _bm_done:
 		STA		byte_D0
 		RTS
 
-; Armor with the Cloak of Evasion's dodge. _dodge_armor replaces LDA word_4+1 /
+; Armor with the Cloak of Evasion's dodge, and the Phantom Mask (the armor's
+; chance counts if it has one; none is lower than the mask's). _dodge_armor replaces LDA word_4+1 /
 ; CMP #$27 and passes these off as the cloak; _dodge_roll replaces its roll.
 _dodge_armor:
 		LDA		word_4+1
-		CMP		#$AB		; Stealth suit
+		CMP		#$BD		; Stealth suit
 		BEQ		_dg_yes
-		CMP		#$AC		; Dark robe
-		BNE		_dg_done
+		CMP		#$BC		; Dark robe
+		BEQ		_dg_yes
+		LDA		word_6+1
+		CMP		#$D8		; Phantom Mask
+		BEQ		_dg_yes
+		LDA		word_4+1
+		JMP		_dg_done
 _dg_yes:
 		LDA		#$27
 _dg_done:
@@ -2710,10 +2872,12 @@ _dodge_roll:
 		JSR		sub_1743B8
 		PHA
 		LDA		word_4+1
-		CMP		#$AB
+		CMP		#$BD
 		BEQ		_dr_suit
-		CMP		#$AC
+		CMP		#$BC
 		BEQ		_dr_robe
+		CMP		#$27
+		BNE		_dr_suit	; the Phantom Mask alone: as the suit
 		PLA
 		CMP		#$CC		; the cloak, as before
 		RTS

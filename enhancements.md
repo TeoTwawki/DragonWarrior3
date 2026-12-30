@@ -75,40 +75,67 @@ Item names and mentions of particular people are unchanged.
 
 | Item | ID | Kind | Power | Price | Sold in |
 |---|---|---|---|---|---|
-| Bronze knife | `0x82` | Weapon | 8 | 34 | Aliahan and Reeve weapon shops |
-| Pot lid | `0x9E` | Shield | 2 | 2 | Aliahan and Reeve item shops |
+| Bronze knife | `0x82` | Weapon | 8 | 40 | Aliahan and Reeve weapon shops |
+| Pot lid | `0xA6` | Shield | 2 | 20 | Aliahan and Reeve item shops |
 | Mystic Nut | `0x7D` | Item | | 200 | Dropped by Slime Snails and Sky Dragons (1/32) |
 | Silver Apple | `0x7E` | Item | | 400 | Dropped by Mimics (1/8) |
 | Golden Apple | `0x7F` | Item | | 500 | Dropped by Man-Eater Chests (1/8) |
 | Boomerang | `0x83` | Weapon | 19 | 350 | Isis weapon shop |
 | Bladerang | `0x84` | Weapon | 24 | 1200 | Lancel weapon shop |
 | Chain whip | `0x85` | Weapon | 27 | 1000 | Assaram weapon shop, at night |
-| Metal Knuckles | `0x86` | Weapon | 40 | 1800 | Muor weapon shop |
-| Spiked whip | `0x87` | Weapon | 40 | 3100 | Samanao weapon shop |
-| Flamerang | `0x88` | Weapon | 42 | 6500 | Soo weapon shop |
-| Flame Sword | `0x89` | Weapon | 68 | 12000 | Tedanki, Kol and Cantlin weapon shops |
-| Magic Abacus | `0x8B` | Weapon, Merchant | 40 | 7700 | Baharata shop and the Assaram day shop |
-| Scale shield | `0x9F` | Shield | 9 | 600 | Kanave armor shop |
-| Leather dress | `0xA8` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
-| Magic shield | `0xA2` | Shield, all but Fighter | 25 | 2000 | Hauksness and Rimuldar armor shops |
+| Staff of antimagic | `0x86` | Weapon, Mage/Priest/Sage | 30 | 3300 | Not yet obtainable |
+| Morning star | `0x87` | Weapon, Priest/Sage | 30 | 1700 | Not yet obtainable |
+| Snooze stick | `0x88` | Weapon, Mage/Sage | 30 | 4200 | Not yet obtainable |
+| Rod of Life | `0x8A` | Weapon, Priest/Sage | 33 | cannot sell | Not yet obtainable |
+| Silver lance | `0x8B` | Weapon, Priest/Sage | 35 | 2300 | Not yet obtainable |
+| Rune staff | `0x8E` | Weapon, Mage/Priest/Sage | 40 | cannot sell | Not yet obtainable |
+| Sage's staff | `0x92` | Weapon, Mage/Priest/Sage | 50 | 15000 | Not yet obtainable |
+| Uber Falcon Sword | `0x94` | Weapon, Hero/Warrior | 54 | cannot sell | Not yet obtainable |
+| Great axe | `0x95` | Weapon, Warrior | 56 | 8700 | Not yet obtainable |
+| War hammer | `0x96` | Weapon, Warrior | 64 | 9500 | Not yet obtainable |
+| Slapstick | `0x89` | Weapon, Merchant/Joker | 31 | 1300 | Muor weapon shop |
+| Metal Knuckles | `0x8D` | Weapon | 40 | 1800 | Muor weapon shop |
+| Spiked whip | `0x8F` | Weapon | 40 | 3100 | Samanao weapon shop |
+| Flamerang | `0x90` | Weapon | 42 | 6500 | Soo weapon shop |
+| Flame Sword | `0x97` | Weapon | 68 | 12000 | Tedanki, Kol and Cantlin weapon shops |
+| Magic Abacus | `0x8C` | Weapon, Merchant | 40 | 7700 | Baharata shop and the Assaram day shop |
+| Scale shield | `0xA7` | Shield | 9 | 600 | Kanave armor shop |
+| Leather dress | `0xB2` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
+| Magic shield | `0xA9` | Shield, all but Fighter | 25 | 2000 | Hauksness and Rimuldar armor shops, Soo weapon shop |
 | Mythril helm | `0xDB` | Helmet, Hero/Warrior/Thief | 30 | 15000 | Hauksness armor shop |
-| Dark Hood | `0xCC` | Helmet, Fighter/Thief | 18 | 1200 | Shrine of Dhama merchant |
+| Dark Hood | `0xD0` | Helmet, Fighter/Thief | 18 | 1200 | Shrine of Dhama merchant |
+| Wooden Hat | `0xCC` | Helmet, Hero/Pilgrim/Sage/Warrior/Merchant/Joker/Thief | 6 | 140 | Not yet obtainable |
+| Feathered Cap | `0xCD` | Helmet, Hero/Mage/Pilgrim/Sage/Thief | 6 | 300 | Not yet obtainable |
+| Fur Hood | `0xCE` | Helmet, all classes, female only | 10 | 250 | Not yet obtainable |
+| Bunny Ears | `0xCF` | Helmet, Merchant/Joker, female only | 15 | 520 | Not yet obtainable |
+| Silver Barrette | `0xD1` | Helmet, all classes, female only | 20 | 760 | Not yet obtainable |
+| Silk Hat | `0xD2` | Helmet, Merchant/Joker, male only | 20 | 1200 | Not yet obtainable |
+| Horned Hat | `0xD3` | Helmet, Pilgrim/Sage/Joker | 21 | 2300 | Not yet obtainable |
+| Thinking Cap | `0xD5` | Helmet, Hero/Mage/Priest/Sage/Merchant/Joker/Thief | 22 | cannot sell | Not yet obtainable |
+| Phantom Mask | `0xD8` | Helmet, Mage/Fighter/Joker/Thief | 25 | 4400 | Not yet obtainable |
+| Thief's Turban | `0xD9` | Helmet, Mage/Sage/Merchant/Joker/Thief | 26 | 5700 | Not yet obtainable |
+| Great Helm | `0xDD` | Helmet, Hero/Warrior | 40 | 35000 | Not yet obtainable |
 | Ortega's helm | `0xDE` | Helmet, Hero | 30 | cannot sell or drop | From Ortega in Zoma's castle |
-| Dragontail | `0x8C` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 52 | cannot sell | Not yet obtainable |
-| Dragon claw | `0x8D` | Weapon, Warrior/Fighter/Thief | 90 | cannot sell | Not yet obtainable |
-| Gringham whip | `0x8E` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 105 | cannot sell | Not yet obtainable |
-| Thunderang | `0x91` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 99 | cannot sell | Not yet obtainable |
-| Shining Claw | `0x9B` | Weapon, Warrior/Fighter/Thief | 120 | cannot sell | Not yet obtainable |
-| Sword of Light | `0x9C` | Weapon, Hero | 150 | cannot sell | Not yet obtainable |
+| Dragontail | `0x93` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 52 | cannot sell | Not yet obtainable |
+| Dragon claw | `0x9F` | Weapon, Warrior/Fighter/Thief | 90 | cannot sell | Not yet obtainable |
+| Gringham whip | `0xA1` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 105 | cannot sell | Not yet obtainable |
+| Thunderang | `0xA0` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 99 | cannot sell | Not yet obtainable |
+| Shining Claw | `0xA3` | Weapon, Warrior/Fighter/Thief | 120 | cannot sell | Not yet obtainable |
+| Sword of Light | `0xA5` | Weapon, Hero | 150 | cannot sell | Not yet obtainable |
 | Shining helm | `0xDF` | Helmet, Hero | 36 | cannot sell | Not yet obtainable |
-| Shining Ore | `0xFC` | Item |  | cannot sell | Not yet obtainable |
-| Dragon shield | `0xA3` | Shield, Hero/Warrior/Thief | 30 | 3500 | Cantlin weapon shop |
-| Tempest shield | `0xA4` | Shield, Hero/Sage/Warrior/Joker | 33 | cannot sell | Not yet obtainable |
-| Black Coat | `0xA9` | Armor, Fighter/Joker/Thief | 29 | 2400 | Shrine of Dhama merchant |
-| Mystery Bolero | `0xAA` | Armor, all classes | 30 | cannot sell | Not yet obtainable |
-| Stealth suit | `0xAB` | Armor, Fighter/Thief | 60 | 4200 | Cantlin weapon shop |
-| Dark robe | `0xAC` | Armor, Mage/Fighter/Joker/Thief | 58 | 16000 | Cantlin weapon shop |
-| Bandit mail | `0xAD` | Armor, Thief | 66 | cannot sell | Not yet obtainable |
+| Shining Ore | `0xFE` | Item |  | cannot sell | Not yet obtainable |
+| Dragon shield | `0xAA` | Shield, Hero/Warrior/Thief | 30 | 3500 | Cantlin weapon shop |
+| Ogre shield | `0xAE` | Shield, Hero/Warrior | 54 | 25000 | Rimuldar weapon shop |
+| Tempest shield | `0xAD` | Shield, Hero/Sage/Warrior/Joker | 33 | cannot sell | Not yet obtainable |
+| Silver platter | `0xA8` | Shield, Mage/Fighter/Priest/Sage/Joker/Thief | 22 | 1400 | Not yet obtainable |
+| Ice shield | `0xAB` | Shield, Hero/Warrior/Merchant | 31 | 30000 | Not yet obtainable |
+| Flame shield | `0xAC` | Shield, Hero/Warrior/Merchant | 32 | 32000 | Not yet obtainable |
+| Mirror shield | `0xAF` | Shield, Hero/Mage/Priest/Sage/Warrior/Fighter/Joker | 40 | 35000 | Not yet obtainable |
+| Black Coat | `0xB6` | Armor, Fighter/Joker/Thief | 29 | 2400 | Shrine of Dhama merchant, Muor weapon shop |
+| Mystery Bolero | `0xB7` | Armor, all classes | 30 | cannot sell | Not yet obtainable |
+| Stealth suit | `0xBD` | Armor, Fighter/Thief | 60 | 4200 | Cantlin weapon shop |
+| Dark robe | `0xBC` | Armor, Mage/Fighter/Joker/Thief | 58 | 16000 | Cantlin weapon shop |
+| Bandit mail | `0xC0` | Armor, Thief | 66 | cannot sell | Not yet obtainable |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a
   Boomerang, Bladerang or Flamerang every enemy. Each hit after the first does 1/8 less damage.
@@ -123,6 +150,9 @@ Item names and mentions of particular people are unchanged.
   The Staff of Force and the Magic Abacus spend MP on normal attacks only. A skill costs just its own MP.
 * Using the Magic Abacus as an item, in or out of battle, makes the Merchant say "Carry the 1... N!", N being its
   real attack value (INT plus the gold bonus).
+* A Morning star attack sweeps the chosen group, like a whip. The Uber Falcon Sword strikes twice.
+* Used in battle, the Staff of antimagic casts StopSpell, the Snooze stick Sleep, the Rod of Life Vivify and the
+  Sage's staff Healmore. They cost no MP and are not used up.
 * A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
 * A Magic shield cuts spell damage by 1/4, but not on top of armor that
@@ -138,10 +168,14 @@ Item names and mentions of particular people are unchanged.
   halves the chance of Sleep, Surround, Sap and Defence spells. A Fighter keeps the Shining Claw's full power.
 * The Tempest shield casts Infermore when used in battle and reduces Bang, Boom and Explodet damage by 25%. Only the larger
   of the shield's and armor's reductions applies.
+* The Ice shield reduces fire breath, Blaze and Firebal damage by 25%; the Flame shield does the same for ice breath and
+  ice spells. A Mirror shield reflects a monster's spell 1 time in 5.
 * The Dragon shield reduces fire and ice breath damage by 25%. Only the larger of the shield's and armor's
   reductions applies.
 * Bandit mail gives its wearer the Fighter's level-based critical hit chance.
 * The Stealth suit dodges attacks 12.5% of the time and the Dark robe 25%, the way the Cloak of Evasion does.
+* The Phantom Mask dodges attacks 12.5% of the time. It does not add to dodging armor, whose own chance is used.
+* The Thinking Cap and Shining helm give the wearer's damage spells a 1 in 8 chance per target of a critical hit (1.5 times damage). Skills and spells cast from items do not count.
 * The Mystery Bolero halves spell MP costs, rounded up. It replaces, and does not add to, the Mysterious Hat's discount.
 * A Mystic Nut raises max MP by 4, used from the menu or in battle.
 * Acorns of Life, Mystic Nuts and both apples use the same "uses the" message as seeds.

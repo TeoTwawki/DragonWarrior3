@@ -6331,7 +6331,9 @@ _msg_sand:	; "<name><-N> gets sand in its eyes!"
 
 ; ---- Servant of Appello ----
 _appello_msgs:
-		.WORD	_appello_0,_appello_1,_appello_2,_appello_3, _appello_4, _appello_5, _appello_6, _abacus_line
+		.WORD	_appello_0,_appello_1,_appello_2,_appello_3, _appello_4, _appello_5, _appello_6, _abacus_line, _crit_line
+_crit_line:	; Critical hit!
+		.BYTE	$27,$1C,$13,$1E,$13,$0D,$0B,$16,$60,$12,$13,$1E,$70,$EE
 _abacus_line:	; Carry the 1... <number>!
 		.BYTE	$66,$27,$0B,$1C,$1C,$23,$60,$1E,$12,$0F,$60,$02,$6C,$6C,$6C,$60,$F8,$70,$EE
 _appello_0:	; I am the servant of Appello, god of spiffy names. Is there one among you who wishes to change their name?
