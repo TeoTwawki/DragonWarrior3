@@ -2128,7 +2128,7 @@ _abacus_attack:
 		RTS
 ; As the Abacus strikes, the saved attack value becomes INT + 25 to 75. A skill
 ; that changes damage itself works from STR + 40 instead, as with any 40 power
-; weapon. Carry set: that was one.
+; weapon.
 _abacus_strike:
 		TXA
 		PHA
@@ -2160,7 +2160,6 @@ _abacus_strike:
 		LDA		#0
 		ADC		#0
 		STA		byte_6AAC,X
-		JSR		_abacus_skill	; the carry for the caller
 		PLA
 		STA		word_6+1
 		PLA
@@ -2265,13 +2264,18 @@ _army_weapon:
 		CMP		#$8B		; the Abacus: its own attack value, and from
 		BNE		.aw_not_abacus	; here it spends MP as the Staff of Force does
 		JSR		_abacus_strike
-		BCS		.aw_not_abacus	; a skill with its own damage: no MP
 		LDA		#$15
 		STA		word_4
 .aw_not_abacus:
 		LDA		byte_575
 		AND		#$40
 		BEQ		.aw_plain
+		LDA		word_4		; a skill pays only its own MP, so the Staff
+		CMP		#$15		; of Force and the Abacus (read as one by now)
+		BNE		.aw_skill	; are not seen by the MP check
+		LDA		#0
+		STA		word_4
+.aw_skill:
 		LDA		byte_49
 		CMP		#$FA
 		BNE		.aw_done

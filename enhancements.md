@@ -117,7 +117,8 @@ Item names and mentions of particular people are unchanged.
 * A Magic Abacus uses INT in place of STR and spends 3 MP a swing, as the Staff of Force does.
   The status screen shows INT + 40. In battle it is INT + 25 to 75: 25 plus half (rounded up) of the higher of
   the first two and last two digits of the party's gold.
-  FireSlsh, MetalSlsh, PowrPunch, SpinKick, Pebbles and Call-Army use STR + 40 instead, at no extra MP.
+  FireSlsh, MetalSlsh, PowrPunch, SpinKick, Pebbles and Call-Army use STR + 40 instead.
+  The Staff of Force and the Magic Abacus spend MP on normal attacks only. A skill costs just its own MP.
 * A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
 * A Magic shield cuts spell damage by 1/4, but not on top of armor that
