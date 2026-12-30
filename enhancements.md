@@ -59,6 +59,8 @@ Item names and mentions of particular people are unchanged.
   * Armors: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor, Black Coat
 * The merchant in Baharata who talked about Black Pepper now runs a weapon shop: Staff of Force,
   Giant Shears, Magic Abacus, Iron Shield, Dark Hood, Full Plate Armor.
+* Cantlin has a new weapon and armor shop: Flame Sword, Dragon shield, Stealth suit,
+  Magic Armor, Dark robe.
 * If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
 * Save RAM is expanded to 32K (NES 2.0 header, SXROM).
   Saves from the original game or from earlier builds are not supported.
@@ -84,7 +86,7 @@ Item names and mentions of particular people are unchanged.
 | Metal Knuckles | `0x86` | Weapon | 40 | 1800 | Muor weapon shop |
 | Spiked whip | `0x87` | Weapon | 40 | 3100 | Samanao weapon shop |
 | Flamerang | `0x88` | Weapon | 42 | 6500 | Soo weapon shop |
-| Flame Sword | `0x89` | Weapon | 68 | 12000 | Tedanki and Kol weapon shops |
+| Flame Sword | `0x89` | Weapon | 68 | 12000 | Tedanki, Kol and Cantlin weapon shops |
 | Magic Abacus | `0x8B` | Weapon, Merchant | 40 | 7700 | Baharata shop and the Assaram day shop |
 | Scale shield | `0x9F` | Shield | 9 | 600 | Kanave armor shop |
 | Leather dress | `0xA8` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
@@ -100,12 +102,12 @@ Item names and mentions of particular people are unchanged.
 | Sword of Light | `0x9C` | Weapon, Hero | 150 | cannot sell | Not yet obtainable |
 | Shining helm | `0xDF` | Helmet, Hero | 36 | cannot sell | Not yet obtainable |
 | Shining Ore | `0xFC` | Item |  | cannot sell | Not yet obtainable |
-| Dragon shield | `0xA3` | Shield, Hero/Warrior/Thief | 30 | 3500 | Not yet obtainable |
+| Dragon shield | `0xA3` | Shield, Hero/Warrior/Thief | 30 | 3500 | Cantlin weapon shop |
 | Tempest shield | `0xA4` | Shield, Hero/Sage/Warrior/Joker | 33 | cannot sell | Not yet obtainable |
 | Black Coat | `0xA9` | Armor, Fighter/Joker/Thief | 29 | 2400 | Shrine of Dhama merchant |
 | Mystery Bolero | `0xAA` | Armor, all classes | 30 | cannot sell | Not yet obtainable |
-| Stealth suit | `0xAB` | Armor, Fighter/Thief | 60 | 4200 | Not yet obtainable |
-| Dark robe | `0xAC` | Armor, Mage/Fighter/Joker/Thief | 58 | 16000 | Not yet obtainable |
+| Stealth suit | `0xAB` | Armor, Fighter/Thief | 60 | 4200 | Cantlin weapon shop |
+| Dark robe | `0xAC` | Armor, Mage/Fighter/Joker/Thief | 58 | 16000 | Cantlin weapon shop |
 | Bandit mail | `0xAD` | Armor, Thief | 66 | cannot sell | Not yet obtainable |
 
 * A plain attack with a Thorn Whip, Chain whip or Spiked whip hits the whole chosen group, and with a

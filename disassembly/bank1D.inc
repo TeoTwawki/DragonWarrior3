@@ -218,6 +218,7 @@ _it_shop_lists:
 		.WORD	_it_shop_2F
 		.WORD	_it_shop_30
 		.WORD	_it_shop_31
+		.WORD	_it_shop_32
 _it_shop_2E:	; Dhama merchant, tools: Wing of Wyvern, Medical Herb, Antidote Herb, Full Moon Herb
 		.BYTE	$68,$65,$66,$6C,$FF
 _it_shop_2F:	; Dhama merchant, weapons: Iron Spear, Iron Claw, Chain whip, Bladerang, Wizard's Wand
@@ -226,6 +227,8 @@ _it_shop_30:	; Dhama merchant, armor: Scale shield, Fighting Suit, Dark Hood, Fu
 		.BYTE	$9F,$2B,$CC,$25,$A9,$FF
 _it_shop_31:	; Baharata: Staff of Force, Giant Shears, Magic Abacus, Iron Shield, Dark Hood, Full Plate Armor
 		.BYTE	$15,$0B,$8B,$39,$CC,$25,$FF
+_it_shop_32:	; Cantlin: Flame Sword, Dragon shield, Stealth suit, Magic Armor, Dark robe
+		.BYTE	$89,$A3,$AB,$26,$AC,$FF
 _it_shop_00:	; Magic Knife, Chain Sickle, Iron Spear, Chain whip, Broad Sword, Battle Axe
 		.BYTE	$03,$0C,$04,$85,$06,$05,$FF
 _it_shop_01:	; Staff of Force, Sledge Hammer, Zombie Slasher, Flame Sword, Magic Armor, Sacred Robe, Bronze Shield, Iron Mask

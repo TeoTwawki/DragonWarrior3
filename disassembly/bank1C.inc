@@ -88,6 +88,7 @@
 		.WORD	_trend_mp	; $54
 		.WORD	_abacus_attack	; $55
 		.WORD	_abacus_field	; $56
+		.WORD	_added_shop	; $57
 
 ; Extra save RAM: banks 1-3 of $6000-$7FFF. Bank 0 is the original 8K, and
 ; holds code the game runs, so these routines must run from ROM with NMI off.
@@ -3525,10 +3526,29 @@ _shop_note:
 .sn_done:
 		RTS
 
+; The added weapon shops, by message $3xx. Carry set = byte_6FF chosen; carry
+; clear leaves A = the message's low byte.
+_added_shop:
+		LDA		word_4
+		CMP		#$FB			; $3FB: Cantlin, shop $32
+		BEQ		.as_cantlin
+		CMP		#$FC			; $3FC: Baharata, shop $31
+		BEQ		.as_baharata
+		CLC
+		RTS
+.as_baharata:
+		LDA		#$31
+		BNE		.as_open
+.as_cantlin:
+		LDA		#$32
+.as_open:
+		JSR		_shop_note
+		SEC
+		RTS
 _call_shop:
 		LDX		SHOP_LAST
 		DEX
-		CPX		#$32		; none, or not a shop number
+		CPX		#$33		; none, or not a shop number
 		BCC		.cl_open
 		LDX		#SHOP_DEFAULT
 .cl_open:

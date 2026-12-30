@@ -57,14 +57,11 @@ _rename_hook:
 		PLA
 		JMP		_merchant
 .other:
-		LDA		word_4
-		CMP		#$FC			; $3FC: the Baharata weapon shop, shop $31
-		BNE		.other2
-		PLA
-		PLA
-		LDA		#$31
 		BRK
-		.BYTE	$2E,$CF			; _shop_note: byte_6FF = A
+		.BYTE	$57,$CF			; _added_shop: carry set = byte_6FF chosen
+		BCC		.other2
+		PLA
+		PLA
 		JMP		sub_142135
 .other2:
 		CMP		#$FE
@@ -478,7 +475,9 @@ _bD_d1:
 		; green merchant: message $3FD is shop $2E
 		.ROM	$341AA, 814
 		.BYTE	$D8,$1D,$FC
-		.ROM	$344DB, 1208
+		.ROM	$344DB, 127
+		.BYTE	$D8,$1F,$FB,$98,$8F
+		.ROM	$3455A, 1081
 		.BYTE	$D8,$2E,$FE,$81,$85,$D8,$1E,$FD,$98,$A3
 		.ROM	$34993, 2345
 		.BYTE	$DE,$1D,$FC
