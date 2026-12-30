@@ -50,6 +50,9 @@ Item names and mentions of particular people are unchanged.
 * Locked doors open when you walk into them, if someone in the party holds a key that fits.
 * The Hero can be given any name at a new game, including Erdrick.
 * The King gives 100 gold at the start instead of 50.
+* A servant of Appello, on the first floor of the Shrine of Dhama, renames any party member.
+  A name already used by another registered character is refused.
+  As with recruits, only the Hero can be named Erdrick.
 * If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
 * Save RAM is expanded to 32K (NES 2.0 header, SXROM).
   Saves from the original game or from earlier builds are not supported.
