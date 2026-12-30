@@ -3299,13 +3299,16 @@ _shop_note:
 _call_shop:
 		LDX		SHOP_LAST
 		DEX
-		CPX		#$2E		; none, or not a shop number
+		CPX		#$31		; none, or not a shop number
 		BCC		.cl_open
 		LDX		#SHOP_DEFAULT
 .cl_open:
 		STX		byte_6FF
+		CPX		#$2F		; Dhama merchant's weapons and armor
+		BCS		.cl_weapons
 		CPX		#SHOP_TOOLS
 		BCS		.cl_tools
+.cl_weapons:
 		BRK
 		.BYTE	$87,7		; the weapon shop, as at its counter
 		RTS

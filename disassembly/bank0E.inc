@@ -2826,6 +2826,7 @@ _windows_lib:
 		.WORD	_wnd_milestones		; $6D
 		.WORD _wnd_statues	; $6E
 		.WORD _wnd_rename_list	; $6F
+		.WORD _wnd_merchant	; $70
 byte_15905C:
 		.BYTE	8,  4,$AA,$81,$60,$21,$22,$23,	0,  0,	0,$2C,$80,  3,$FF,$31
 					; DATA XREF: BANKE:_windows_lib-o
@@ -3013,6 +3014,11 @@ byte_15959C:
 ; the party list ($24) again, moved right for the renaming NPC: tile x 20, y 6, titled NAME
 _wnd_rename_list:
 		.BYTE	$A,$10,$3A,$81,$8C,$A1,$22,$A3,  2,  2,  0,$90,$41,$FF
+
+; the Dhama merchant's menu
+_wnd_merchant:
+		.BYTE	$A,4,$3A,0,$60,$21,$22,$A3,1,2,0
+		.BYTE	$38,$33,$33,$30,$37,$FF,$3B,$29,$25,$34,$33,$32,$37,$FF,$25,$36,$31,$33,$36,$37,$FF
 
 byte_1595AA:
 		.BYTE $10,$12,$16,$84,$46,$E1,$22,$A3,$41,  1,	0,$9E,$B6,$B0,$FF,$96
@@ -6325,7 +6331,7 @@ _msg_sand:	; "<name><-N> gets sand in its eyes!"
 
 ; ---- Servant of Appello ----
 _appello_msgs:
-		.WORD	_appello_0,_appello_1,_appello_2,_appello_3, _appello_4
+		.WORD	_appello_0,_appello_1,_appello_2,_appello_3, _appello_4, _appello_5, _appello_6
 _appello_0:	; I am the servant of Appello, god of spiffy names. Is there one among you who wishes to change their name?
 		.BYTE	$66,$2D,$60,$0B,$17,$60,$1E,$12,$0F,$60,$1D,$0F,$1C,$20,$0B,$18,$1E
 		.BYTE	$60,$19,$10,$60,$25,$1A,$1A,$0F,$16,$16,$19,$6A,$60,$11,$19,$0E
@@ -6351,6 +6357,18 @@ _appello_4:	; That name belongs to a legend. Choose another.
 		.BYTE	$66,$38,$12,$0B,$1E,$60,$18,$0B,$17,$0F,$60,$0C,$0F,$16,$19,$18,$11
 		.BYTE	$1D,$60,$1E,$19,$60,$0B,$60,$16,$0F,$11,$0F,$18,$0E,$6C,$60,$27
 		.BYTE	$12,$19,$19,$1D,$0F,$60,$0B,$18,$19,$1E,$12,$0F,$1C,$6C,$EE
+
+_appello_5:	; (merchant) Greetings! I am a traveling merchant. Are you in need of any tools, weapons, or armor?
+		.BYTE	$66,$2B,$1C,$0F,$0F,$1E,$13,$18,$11,$1D,$70,$60,$2D,$60,$0B,$17
+		.BYTE	$60,$0B,$60,$1E,$1C,$0B,$20,$0F,$16,$13,$18,$11,$60,$17,$0F,$1C
+		.BYTE	$0D,$12,$0B,$18,$1E,$6C,$60,$25,$1C,$0F,$60,$23,$19,$1F,$60,$13
+		.BYTE	$18,$60,$18,$0F,$0F,$0E,$60,$19,$10,$60,$0B,$18,$23,$60,$1E,$19
+		.BYTE	$19,$16,$1D,$6A,$60,$21,$0F,$0B,$1A,$19,$18,$1D,$6A,$60,$19,$1C
+		.BYTE	$60,$0B,$1C,$17,$19,$1C,$6F,$EE
+
+_appello_6:	; (merchant) Buying or selling?
+		.BYTE	$66,$26,$1F,$23,$13,$18,$11,$60,$19,$1C,$60,$1D,$0F,$16,$16,$13
+		.BYTE	$18,$11,$6F,$EE
 
 _get_msg_ptr:				; CODE XREF: _msg_display+2-p
 		NOP				; code used as ind data	at a000

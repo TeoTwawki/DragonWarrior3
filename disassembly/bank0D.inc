@@ -47,6 +47,16 @@
 ; =============== S U B	R O U T	I N E =======================================
 ; ---- Servant of Appello: renames a party member (NPC message $3FE) ----
 _rename_hook:
+		LDA		word_4+1
+		CMP		#3
+		BNE		.no
+		LDA		word_4
+		CMP		#$FD
+		BNE		.other
+		PLA					; the talk ends here
+		PLA
+		JMP		_merchant
+.other:
 		LDA		word_4
 		CMP		#$FE
 		BNE		.no
@@ -56,6 +66,34 @@ _rename_hook:
 .no:
 		LDA		word_4+1		; as the code after the call expects
 		RTS
+; The Dhama merchant: shops $2E (tools), $2F (weapons) and $30 (armor), picked
+; from a menu, going straight past each shop's own greeting
+_merchant:
+		LDA		#5
+		JSR		_rename_say
+		BRK
+		.BYTE	$70,$D7			; TOOLS / WEAPONS / ARMORS; $FF: backed out
+		CMP		#3
+		BCS		.mbye
+		ADC		#$2E			; carry is clear
+		PHA
+		BRK
+		.BYTE	$2E,$CF			; _shop_note: byte_6FF = A
+		LDX		#0				; close the windows
+		BRK
+		.BYTE	$84,$17
+		JSR		sub_174DF2
+		PLA
+		STA		byte_6FF
+		CMP		#$2E
+		BEQ		.mtools
+		JMP		loc_142147		; "What will you buy?"
+.mtools:
+		LDA		#6
+		JSR		_rename_say		; "Buying or selling?"
+		JMP		_tool_counter
+.mbye:
+		JMP		loc_1421F1		; "Come again"
 _rename_say:				; A = string in _appello_msgs
 		LDX		#$7F
 		BRK
@@ -550,7 +588,8 @@ _bD_d1:
 		.BYTE $78,$9A,$A7,$86,	0,  0,	0,$18,$4E,  0,$8B,$90,$18,  6,	4,$8D
 		.BYTE $8D,$18,$4E,  0,$8F,$90,$78,  6,$B2,$8F,$A4,$90,$12,$93,$85, $B
 		.BYTE $90,$12,$92,$95, $B,$90,$14,$94,$12,$1C,$90,$2D,$95, $B,$17,$90
-		.BYTE	$1F,$96,$A,$1D,$90,$22,$97,$F,$15,$D8,$2E,$FE,$81,$85,0,$F8,$A,$34,$92,$A5,0
+		.BYTE	$1F,$96,$A,$1D,$90,$22,$97,$F,$15,$D8,$2E,$FE,$81,$85
+		.BYTE	$D8,$1E,$FD,$98,$A3	; green merchant: message $3FD is shop $2E,0,$F8,$A,$34,$92,$A5,0
 		.BYTE	0,  0,	0,  0,	0,$F8,$12,$37,$84,$82,$F8,$13,$38,$85,$83,$F8
 		.BYTE $12,$3A,$8B,$A9,$F8,$12,$39,$8E,$A9,  0,	0,  0,$78,$22,$12,$97
 		.BYTE $9D,$78,$2E,$13,$AA,$87,$78,$2C,$14,$AA,$9A,  0,	0,$78,$13,$16
@@ -2915,6 +2954,7 @@ loc_14221D:				; CODE XREF: sub_142135+CC-j
 					; sub_142135+E1-j
 		BRK
 		.BYTE $2C, $87		; _msg_m00_arg2
+_tool_counter:
 		BRK
 		.BYTE $16, $D7		; _syscall0D
 		LDX		#7		; code used at a000

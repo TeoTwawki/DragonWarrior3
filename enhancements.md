@@ -53,6 +53,10 @@ Item names and mentions of particular people are unchanged.
 * A servant of Appello, on the first floor of the Shrine of Dhama, renames any party member.
   A name already used by another registered character is refused.
   As with recruits, only the Hero can be named Erdrick.
+* A traveling merchant on the first floor of the Shrine of Dhama sells from three lists:
+  * Tools: Wing of Wyvern, Medical Herb, Antidote Herb, Full Moon Herb
+  * Weapons: Iron Spear, Iron Claw, Chain whip, Bladerang, Wizard's Wand
+  * Armors: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor
 * If your chosen enemy group is already gone, your attack goes to the enemy with the most HP.
 * Save RAM is expanded to 32K (NES 2.0 header, SXROM).
   Saves from the original game or from earlier builds are not supported.
@@ -83,7 +87,7 @@ Item names and mentions of particular people are unchanged.
 | Leather dress | `0xA8` | Armor, female only | 14 | 400 | Reeve item shop, Romaly armor shop |
 | Magic shield | `0xA2` | Shield, all but Fighter | 25 | 2000 | Hauksness and Rimuldar armor shops |
 | Mythril helm | `0xDB` | Helmet, Hero/Warrior/Thief | 30 | 15000 | Hauksness armor shop |
-| Dark Hood | `0xCC` | Helmet, Fighter/Thief | 18 | 1200 | Not yet obtainable |
+| Dark Hood | `0xCC` | Helmet, Fighter/Thief | 18 | 1200 | Shrine of Dhama merchant |
 | Ortega's helm | `0xDE` | Helmet, Hero | 30 | cannot sell or drop | From Ortega in Zoma's castle |
 | Dragontail | `0x8C` | Weapon, Hero/Warrior/Merchant/Joker/Thief | 52 | cannot sell | Not yet obtainable |
 | Dragon claw | `0x8D` | Weapon, Warrior/Fighter/Thief | 90 | cannot sell | Not yet obtainable |
