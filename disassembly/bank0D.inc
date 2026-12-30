@@ -45,6 +45,189 @@
 		.WORD _bD_s29		; data used at 8000
 
 ; =============== S U B	R O U T	I N E =======================================
+; ---- Servant of Appello: renames a party member (NPC message $3FE) ----
+_rename_hook:
+		LDA		word_4
+		CMP		#$FE
+		BNE		.no
+		LDA		word_4+1
+		CMP		#3
+		BEQ		_npc_rename
+.no:
+		LDA		word_4+1		; as the code after the call expects
+		RTS
+_rename_say:				; A = string in _appello_msgs
+		LDX		#$7F
+		BRK
+		.BYTE	4,7				; _bE_s4_msg_m00
+		RTS
+		SUBROUTINE
+_npc_rename:
+		PLA					; the talk ends here
+		PLA
+		LDA		#0
+		JSR		_rename_say
+		BRK
+		.BYTE	$1C,$17			; YES/NO
+		BNE		.cancel
+		BRK
+		.BYTE	$6F,$D7			; the party list, placed right; $FF: backed out
+		CMP		#$FF
+		BEQ		.cancel
+		PHA					; party position
+		TAX
+		LDA		byte_7C1,X		; registry slot
+		AND		#$F
+		PHA
+.again:
+		BRK
+		.BYTE	$41,$D7
+		BRK
+		.BYTE	$61,$17			; name entry -> byte_9
+		LDX		#7				; keep it: byte_9 does not last
+.keep:
+		LDA		byte_9,X
+		STA		byte_6AB4,X
+		DEX
+		BPL		.keep
+		LDX		#0
+		BRK
+		.BYTE	$84,$17
+		JSR		sub_174DF2
+		TSX
+		LDA		$101,X			; registry slot; 0 is the hero
+		BEQ		.allowed
+		JSR		_rename_erdrick
+		BCC		.allowed
+		LDA		#4
+		BNE		.refuse			; always
+.allowed:
+		TSX
+		LDA		$101,X
+		JSR		_rename_taken
+		BCC		.free
+		LDA		#2
+.refuse:
+		JSR		_rename_say
+		JSR		__pause_or_skip	; hold it until a button press
+		JMP		.again
+.free:
+		PLA
+		ASL
+		ASL
+		ASL
+		TAX
+		LDY		#0
+.copy:
+		LDA		byte_6AB4,Y
+		STA		_character_names,X
+		INX
+		INY
+		CPY		#8
+		BNE		.copy
+		PLA					; menus read a copy, 8 bytes per position
+		ASL
+		ASL
+		ASL
+		TAX
+		LDY		#0
+.shown:
+		LDA		byte_6AB4,Y
+		STA		byte_75C,X
+		INX
+		INY
+		CPY		#8
+		BNE		.shown
+		LDA		#3
+		JMP		_rename_say
+.cancel:
+		LDX		#0				; close the windows, so the farewell starts clean
+		BRK
+		.BYTE	$84,$17
+		JSR		sub_174DF2
+		LDA		#1
+		JMP		_rename_say
+
+; carry set if the name at byte_6AB4 is Erdrick, by the same rules as for recruits:
+; either case per letter, one leading blank allowed, nothing after it
+		SUBROUTINE
+_rename_erdrick:
+		LDX		#0
+		LDA		byte_6AB4
+		BNE		.start
+		INX
+.start:
+		LDY		#0
+.letter:
+		LDA		byte_6AB4,X
+		CMP		_erdrick_upper,Y
+		BEQ		.match
+		CMP		_erdrick_lower,Y
+		BNE		.no
+.match:
+		INX
+		INY
+		CPY		#7
+		BNE		.letter
+.tail:
+		CPX		#8
+		BEQ		.yes
+		LDA		byte_6AB4,X
+		BNE		.no
+		INX
+		BNE		.tail
+.yes:
+		SEC
+		RTS
+.no:
+		CLC
+		RTS
+_erdrick_upper:
+		.BYTE	$29,$36,$28,$36,$2D,$27,$2F
+_erdrick_lower:
+		.BYTE	$0F,$1C,$0E,$1C,$13,$0D,$15
+
+; carry set if a registered character other than slot A has the name at byte_9
+		SUBROUTINE
+_rename_taken:
+		STA		byte_C3
+		LDA		byte_630D
+		STA		word_4
+		LDA		byte_630E
+		STA		word_4+1
+		LDX		#0
+.slot:
+		LSR		word_4+1
+		ROR		word_4
+		BCC		.next
+		CPX		byte_C3
+		BEQ		.next
+		TXA
+		ASL
+		ASL
+		ASL
+		TAY
+		STX		word_6
+		LDX		#0
+.char:
+		LDA		_character_names,Y
+		CMP		byte_6AB4,X
+		BNE		.differ
+		INY
+		INX
+		CPX		#8
+		BNE		.char
+		SEC
+		RTS
+.differ:
+		LDX		word_6
+.next:
+		INX
+		CPX		#12
+		BNE		.slot
+		CLC
+		RTS
+
 _bD_s19:				; CODE XREF: sub_9BC74+6C-P _b6_s19+1A-P
 					; _b6_s1A+23-P sub_B2846:loc_B285C-P
 					; _bC_s35+17-P _bC_s35+23-P _bC_s35+2F-P
@@ -243,7 +426,9 @@ _bD_d1_ofs:
 _bD_d1:
 					; DATA XREF: BANKD:_bD_d1_ofs-o
 		;	ind data used at 8000
-		.ROM	$341AA, 5126
+		.ROM	$341AA, 2025
+		.BYTE	$D8,$2E,$FE,$81,$85
+		.ROM	$34993, 3101
 
 ; =============== S U B	R O U T	I N E =======================================
 _bD_s28:				; CODE XREF: _b0_s64+3F-P _b4_s1A-P
@@ -4754,6 +4939,7 @@ sub_143179:				; CODE XREF: _bD_s16-p
 		BRK
 		.BYTE $F4, $47		; _msg_m00_b3_break
 loc_143182:				; CODE XREF: sub_143179+4-j
+		JSR		_rename_hook
 		LDA		word_4+1	; code used at a000
 		BNE		loc_143195	; code used at a000
 		LDA		word_4		; code used at a000

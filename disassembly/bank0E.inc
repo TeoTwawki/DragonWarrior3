@@ -2828,6 +2828,7 @@ _windows_lib:
 		.WORD	_wnd_three_schools	; $6C
 		.WORD	_wnd_milestones		; $6D
 		.WORD _wnd_statues	; $6E
+		.WORD _wnd_rename_list	; $6F
 byte_15905C:
 					; DATA XREF: BANKE:_windows_lib-o
 					; BANKE:910Co
@@ -2971,6 +2972,11 @@ byte_15959C:
 		.ROM	$395AC, 14
 					; DATA XREF: BANKE:8FCC-o
 					; ind data used	at 8000
+; the party list ($24) again, moved right for the renaming NPC: tile x 20, y 6, titled NAME
+_wnd_rename_list:
+		.BYTE	$0A,$10,$3A,$81,$8C
+		.ROM	$395B1, 9
+
 byte_1595AA:
 					; DATA XREF: BANKE:8FCE-o
 		; ind data used	at 8000
@@ -6165,6 +6171,18 @@ sub_15AE80:				; CODE XREF: sub_15AC41:loc_15ACB3-j
 ; As _get_msg_ptr, except that Sand, which runs Surround's code, prints its
 ; own line in place of message $02F. The text lives in this bank.
 _msg_ptr_skill:
+		CPX		#$7F			; the hack's own lines, A = which
+		BNE		.mp_table
+		ASL
+		TAY
+		LDA		_appello_msgs,Y
+		STA		word_72
+		LDA		_appello_msgs+1,Y
+		STA		word_72+1
+		LDA		#$E
+		STA		word_7C
+		RTS
+.mp_table:
 		CMP		#$01		; "attacks!"
 		BNE		.mp_not_attack
 		CPX		#0
@@ -6218,6 +6236,46 @@ _msg_sand:	; "<name><-N> gets sand in its eyes!"
 		.ROM	$40EDB, 8
 		.BYTE	$1D,$0B,$18,$0E,$60,$13,$18,$60,$13,$1E,$1D,$60,$0F,$23,$0F,$1D
 		.BYTE	$70,$EE
+
+; ---- Servant of Appello ----
+_appello_msgs:
+		.WORD	_appello_0,_appello_1,_appello_2,_appello_3, _appello_4
+_appello_0:	; I am the servant of Appello, god of spiffy names. Is there one among you who wishes to change their name?
+		.ROM	$447DA, 11
+		.BYTE	$0F,$1C,$20,$0B,$18,$1E,$60,$19,$10,$60,$25,$1A,$1A,$0F,$16,$16
+		.BYTE	$19,$6A,$60,$11,$19,$0E,$60,$19,$10,$60,$1D,$1A,$13,$10,$10,$23
+		.BYTE	$60,$18,$0B,$17,$0F,$1D,$6C,$60
+		.ROM	$524EA, 24
+		.BYTE	$12,$19,$60,$21,$13,$1D,$12,$0F,$1D
+		.ROM	$454D5, 11
+		.BYTE	$1E,$12,$0F,$13,$1C,$60,$18,$0B,$17,$0F,$6F,$EE
+_appello_1:	; Come back whenever a name displeases thee.
+		.ROM	$45EB5, 11
+		.BYTE	$21,$12,$0F,$18,$0F,$20,$0F,$1C
+		.ROM	$4E94A, 8
+		.BYTE	$0E,$13,$1D,$1A,$16
+		.ROM	$40A58, 9
+		.BYTE	$0F,$6C,$EE
+_appello_2:	; That name is already taken. Choose another.
+		.BYTE	$66,$38
+		.ROM	$4DF06, 9
+		.ROM	$42F51, 11
+		.BYTE	$1E,$0B,$15,$0F,$18,$6C,$60,$27,$12,$19,$19,$1D
+		.ROM	$48B95, 9
+		.BYTE	$6C,$EE
+_appello_3:	; So it is written. Wear thy new name well!
+		.BYTE	$66,$37,$19,$60,$13
+		.ROM	$429B1, 12
+		.BYTE	$6C,$60,$3B,$0F,$0B,$1C,$60,$1E,$12,$23,$60,$18,$0F,$21,$60,$18
+		.BYTE	$0B,$17,$0F,$60,$21,$0F,$16,$16,$70,$EE
+
+_appello_4:	; That name belongs to a legend. Choose another.
+		.BYTE	$66,$38
+		.ROM	$4DF06, 9
+		.ROM	$4BF33, 11
+		.BYTE	$0B,$60,$16,$0F,$11,$0F,$18,$0E,$6C,$60,$27,$12,$19,$19,$1D
+		.ROM	$48B95, 9
+		.BYTE	$6C,$EE
 
 _get_msg_ptr:				; CODE XREF: _msg_display+2-p
 		NOP				; code used as ind data	at a000
