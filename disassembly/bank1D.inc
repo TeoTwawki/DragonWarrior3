@@ -222,8 +222,8 @@ _it_shop_2E:	; Dhama merchant, tools: Wing of Wyvern, Medical Herb, Antidote Her
 		.BYTE	$68,$65,$66,$6C,$FF
 _it_shop_2F:	; Dhama merchant, weapons: Iron Spear, Iron Claw, Chain whip, Bladerang, Wizard's Wand
 		.BYTE	$04,$09,$85,$84,$07,$FF
-_it_shop_30:	; Dhama merchant, armor: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor
-		.BYTE	$9F,$2B,$CC,$25,$FF
+_it_shop_30:	; Dhama merchant, armor: Scale shield, Fighting Suit, Dark Hood, Full Plate Armor, Black Coat
+		.BYTE	$9F,$2B,$CC,$25,$A9,$FF
 _it_shop_31:	; Baharata: Staff of Force, Giant Shears, Magic Abacus, Iron Shield, Dark Hood, Full Plate Armor
 		.BYTE	$15,$0B,$8B,$39,$CC,$25,$FF
 _it_shop_00:	; Magic Knife, Chain Sickle, Iron Spear, Chain whip, Broad Sword, Battle Axe
