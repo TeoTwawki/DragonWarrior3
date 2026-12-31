@@ -278,6 +278,12 @@ Item names and mentions of particular people are unchanged.
   Sword of Light.
 * Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
 * Changes to existing items, which will need new bits or bytes of item data.
+* An accessory system: items put on by using them (as with the Meteorite Armband), with a table of
+  what each one does. For examples only, not specific items planned:
+  * A Ring of Might that gives +5 strength.
+  * An accessory that reduces damage from fire sources by 10%.
+  * An accessory that resists a family of spells, so they fail more often, as the existing
+    resistances work.
 * Record the Milestones story events:
   * On a Boat: acquiring the ship.
   * Final Key.
