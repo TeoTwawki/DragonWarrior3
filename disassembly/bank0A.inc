@@ -1989,10 +1989,29 @@ _bA_d14:
 					; DATA XREF: BANKA:8028-o
 		;	ind data used at 8000
 		.ROM	$291A7, 128
+; Chest contents. A chest whose bit is set in _chest_script_bits (bank 0C) is
+; scripted; otherwise the byte is the item it holds, $FF for empty.
 _bA_d15:
 					; DATA XREF: BANKA:802A-o
 		;	ind data used at 8000
-		.ROM	$29227, 193
+		.ROM	$29227, 16
+		.BYTE	$02,$30,$65,$68,$24,$21,$01,$1D,$67,$FD,$65,$45,$FD,$34,$1F
+		.ROM	$29246, 16
+		.BYTE	$10,$5F,$2A,$60,$2B,$52,$F9,$08,$09,$30,$64,$68,$63,$73,$0A,$FF
+		.BYTE	$FF,$FF,$75,$0B,$61,$74,$1E
+		.ROM	$2926D, 8
+		.BYTE	$10,$11,$12,$FE,$6C,$6B,$04
+		.ROM	$2927C, 8
+		.BYTE	$1C,$06,$0A,$5B,$62
+		.ROM	$29289, 12
+		.BYTE	$28,$FE,$FE,$03,$10,$47,$07
+		.ROM	$2929C, 8
+		.BYTE	$03,$FE,$51,$2A,$3B,$55,$7F,$FE,$78
+		.ROM	$292AD, 10
+		.BYTE	$16,$05,$5F,$0A,$03,$60,$65,$0E,$07,$68,$26,$03,$23,$05,$45,$68
+		.BYTE	$4C,$1F,$FD,$40,$6F,$45,$64,$64,$FD,$20,$FD,$30,$FF,$FF,$6C,$FE
+		.BYTE	$FE,$78
+		.ROM	$292D9, 15
 
 ; =============== S U B	R O U T	I N E =======================================
 _bA_s16:				; CODE XREF: _b7_s1E+3-P

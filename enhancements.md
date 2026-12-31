@@ -73,6 +73,9 @@ Item names and mentions of particular people are unchanged.
 
 ### Items
 
+* Treasure chests can hold any item. Gold, monster and event chests are flagged as scripted,
+  with room for three more chest monsters.
+
 | Item | ID | Kind | Power | Price | Sold in |
 |---|---|---|---|---|---|
 | Bronze knife | `0x82` | Weapon | 8 | 40 | Aliahan and Reeve weapon shops |
@@ -275,8 +278,6 @@ Item names and mentions of particular people are unchanged.
   Sword of Light.
 * Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
 * Changes to existing items, which will need new bits or bytes of item data.
-* Let chests hold any item ID: byte values 0x7F and up currently mean gold or a special result,
-  so add a 193-bit "holds an item" map.
 * Record the Milestones story events:
   * On a Boat: acquiring the ship.
   * Final Key.

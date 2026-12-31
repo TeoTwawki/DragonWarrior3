@@ -3392,23 +3392,9 @@ loc_129647:				; CODE XREF: _bC_s1D+26-j
 		BNE		loc_12967D	; code used at 8000
 		JSR		loc_1296F5
 loc_12967D:				; CODE XREF: _bC_s1D+5C-j
-		LDA		_pak_data_ptr	; code used at 8000
-		BMI		loc_12968B	; code used at 8000
-		CMP		#$7F       ; code used at 8000
-		BEQ		loc_129698	; code used at 8000
-		JMP		loc_12986B	; code used at 8000
+		JMP		_chest_result
 loc_129688:				; CODE XREF: _bC_s1D+46-j
-		JMP		loc_129847
-loc_12968B:				; CODE XREF: _bC_s1D+63-j
-		TAY				; code used at 8000
-		INY				; code used at 8000
-		BEQ		loc_1296BD	; code used at 8000
-		INY				; code used at 8000
-		BEQ		loc_1296C3	; code used at 8000
-		INY				; code used at 8000
-		BEQ		loc_1296D2	; code used at 8000
-		INY				; code used at 8000
-		BEQ		loc_1296E8	; code used at 8000
+		JMP		_chest_opened
 loc_129698:				; CODE XREF: _bC_s1D+67-j
 		LDX		#0		; code used at 8000
 		STX		byte_641	; code used at 8000
@@ -3692,8 +3678,7 @@ loc_129868:				; CODE XREF: _bC_s1D+229-j
 		JSR		sub_129A38
 loc_12986B:				; CODE XREF: _bC_s1D+69-j _bC_s1D+1CB-j
 					; _bC_s1D+23C-j	_bC_s1D+24A-j
-		LDA		_pak_data_ptr	; code used at 8000
-		BMI		loc_129804	; code used at 8000
+		JMP		_chest_give
 loc_12986F:				; CODE XREF: _bC_s1D+D0-p
 		STA		byte_D3		; code used at 8000
 		BRK
@@ -3850,7 +3835,7 @@ loc_129953:				; CODE XREF: sub_129874+CC-p
 		STA		byte_60CD
 loc_129961:				; CODE XREF: sub_129874+E3-j
 		LDA		_pak_data_ptr	; code used at 8000
-		AND		#$7F       ; code used at 8000
+		BMI		locret_12999B	; items $80 and up set none of these story flags
 		CMP		#$77       ; code used at 8000
 		BCC		loc_12997D	; code used at 8000
 		SBC		#$76 
@@ -4204,7 +4189,7 @@ loc_129AFE:				; CODE XREF: _bC_s1E+F-j
 		ADC		word_4
 		TAX
 		LDA		#$B7 
-		JSR		_get_syscall0_data_byte_X
+		JSR		_chest_peek
 		TAX
 		LDA		byte_8B
 		CMP		#$D3 
@@ -9434,6 +9419,103 @@ _door_pause:
 		JMP		sub_176C3C	; 30-frame pause
 .door_no_pause:
 		RTS
+
+; --- Chests -----------------------------------------------------------------
+; A scripted chest's byte says what happens: $00-$7F that many times 8 gold,
+; $F9 the armband event, $FA-$FC kept for new chest monsters, $FD Man-Eater,
+; $FE Mimic. $80-$F8 are free. Any other chest holds the item in its byte.
+; byte_60A8 = the chest's number.
+		SUBROUTINE
+_chest_scripted:			; carry set if it is scripted
+		LDA		byte_60A8
+		AND		#7
+		TAX
+		LDA		byte_60A8
+		LSR
+		LSR
+		LSR
+		TAY
+		LDA		_chest_script_bits,Y
+.shift:
+		ASL
+		DEX
+		BPL		.shift
+		RTS
+
+		SUBROUTINE
+_chest_result:
+		JSR		_chest_scripted
+		BCS		.script
+		LDA		_pak_data_ptr
+		CMP		#$FF
+		BEQ		.nothing
+		JMP		loc_12986B
+.script:
+		LDA		_pak_data_ptr
+		BPL		.gold
+		CMP		#$FE
+		BEQ		.mimic
+		CMP		#$FD
+		BEQ		.maneater
+		CMP		#$F9
+		BEQ		.armband
+.nothing:				; a script not written yet finds nothing
+		JMP		loc_1296BD
+.gold:
+		JMP		loc_129698
+.mimic:
+		JMP		loc_1296C3
+.maneater:
+		JMP		loc_1296D2
+.armband:
+		JMP		loc_1296E8
+
+		SUBROUTINE
+_chest_give:				; A item: $FF is nothing
+		LDA		_pak_data_ptr
+		CMP		#$FF
+		BEQ		.none
+		JMP		loc_12986F
+.none:
+		JMP		loc_129804
+
+		SUBROUTINE
+_chest_opened:				; only an item can be found again
+		JSR		_chest_scripted
+		BCS		.none
+		JMP		loc_129847
+.none:
+		JMP		loc_129804
+
+; For the spell that looks inside: A = $FF empty, $FE a monster, 0 anything else
+		SUBROUTINE
+_chest_peek:
+		JSR		_get_syscall0_data_byte_X
+		STA		word_6E
+		JSR		_chest_scripted
+		LDA		word_6E
+		BCS		.script
+		CMP		#$FF
+		BEQ		.done
+.other:
+		LDA		#0
+.done:
+		LDY		#$3A		; the caller's message number
+		RTS
+.script:
+		CMP		#$FA
+		BCC		.other
+		LDA		#$FE
+		BNE		.done
+
+
+_chest_script_bits:	; one bit per chest, high bit first
+		.BYTE	$00,$00,$89,$5B,$83,$0D,$47,$04
+		.BYTE	$24,$03,$C8,$07,$40,$33,$F9,$C6
+		.BYTE	$1D,$08,$D9,$B4,$64,$B1,$C2,$A0
+		.BYTE	$00
+
+		SUBROUTINE
 
 		ECHO "bank 0C size", [.-$8000], "free space", [$BFD8-.]
 
