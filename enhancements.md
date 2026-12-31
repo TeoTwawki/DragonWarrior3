@@ -276,7 +276,15 @@ Item names and mentions of particular people are unchanged.
 * The rest of the new items.
 * Use the Shining Ore to upgrade Ortega's helm into the Shining helm, and the Sword of Kings into the
   Sword of Light.
-* Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
+* Monster drops: move each monster's drop into its own full byte so any item can be dropped.
+  * A separate table of 142 bytes, including the Guardian Statue. Drop rates stay as they are.
+  * The drop code and Dig both read the new table.
+  * Dig tracks only 128 items; expand it to cover them all.
+  * Dig never finding a Golden Apple is deliberate; keep it blocked after the expansion.
+  * Leave the Orochi Sword drop alone: its once-only rule checks for that item (`0x1D`).
+  * This frees 7 bits per monster in the old byte (the eighth is used for something else),
+    possibly for on/off flags in the battle AI of future monsters.
+* Search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
 * Changes to existing items, which will need new bits or bytes of item data.
 * An accessory system: items put on by using them (as with the Meteorite Armband), with a table of
   what each one does. For examples only, not specific items planned:
