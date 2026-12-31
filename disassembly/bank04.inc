@@ -4639,8 +4639,8 @@ sub_69C0B:				; CODE XREF: sub_69370+A2-j
 		BPL		locret_69C7D	; code used at 8000
 		LDA		byte_47		; code used at 8000
 		BEQ		loc_69C2D	; code used at 8000
-		LDA		#$80 
-		JSR		sub_6A84F
+		JSR		sub_6ACBE	; Vivify: a flat 1 in 2, whatever the target's Luck
+		CMP		#$80
 		BCS		loc_69C7E
 loc_69C2D:				; CODE XREF: sub_69C0B+19-j
 		JSR		sub_69C62	; code used at 8000
