@@ -1,0 +1,6 @@
+		PROCESSOR 6502
+	
+		ORG	$0000
+		
+	; Mapper 1, 512 PRG + 0 CHR + SRAM BATTERY
+		.ROM	$00000, 16

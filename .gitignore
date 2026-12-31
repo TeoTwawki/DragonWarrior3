@@ -1,0 +1,6 @@
+# build output
+disassembly/build/
+
+# never commit a ROM or your local settings
+*.nes
+disassembly/config.ini
