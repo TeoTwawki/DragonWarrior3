@@ -15,6 +15,17 @@ Dragon Warrior III Reverse Engineering &amp; Reconstructing
  * This would facilitate a much more massive hack
  * This can be automatically validated against a longplay on the rom using the same inputlog (should be poll-based, not frame-based)
 
+## Building
+
+You supply your own ROM; the repository holds no ROM or game data.
+See [disassembly/BUILD.md](disassembly/BUILD.md).
+
+## Credits
+
+* CaH4e3 (BFS GMBH): original disassembly
+* zeromus: reverse engineering and documentation
+* adelikat: content editor
+
 ## Results
 
 To begin with, we have disassembled the game and made a process for automatically re-assembling to the rom.

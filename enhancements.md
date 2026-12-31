@@ -1,6 +1,6 @@
 # Enhancements
 
-Changes on the `hack-1` branch compared with the original US release of Dragon Warrior III.
+Changes on the `DW3-Extended` branch compared with the original US release of Dragon Warrior III.
 Build instructions are in [disassembly/BUILD.md](disassembly/BUILD.md).
 
 ## New content
@@ -70,6 +70,7 @@ Item names and mentions of particular people are unchanged.
 * Shop stock lists moved to the item bank.
 * The build is made from source and outputs a ROM plus BPS and IPS patches.
   The original ROM is only read.
+* You supply the ROM (path in `disassembly/config.ini`); the game's data is read from it at build time.
 
 ### Items
 
