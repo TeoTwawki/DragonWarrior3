@@ -95,7 +95,7 @@ Item names and mentions of particular people are unchanged.
 | Rune staff | `0x8E` | Weapon, Mage/Priest/Sage | 40 | cannot sell | Not yet obtainable |
 | Sage's staff | `0x92` | Weapon, Mage/Priest/Sage | 50 | 15000 | Not yet obtainable |
 | Uber Falcon Sword | `0x94` | Weapon, Hero/Warrior | 54 | cannot sell | Not yet obtainable |
-| Great axe | `0x95` | Weapon, Warrior | 56 | 8700 | Not yet obtainable |
+| Greataxe | `0x95` | Weapon, Warrior | 56 | 8700 | Not yet obtainable |
 | War hammer | `0x96` | Weapon, Warrior | 64 | 9500 | Not yet obtainable |
 | Slapstick | `0x89` | Weapon, Merchant/Joker | 31 | 1300 | Muor weapon shop |
 | Metal Knuckles | `0x8D` | Weapon | 40 | 1800 | Muor weapon shop |

@@ -687,7 +687,7 @@ _it_name1_lo:
 		.BYTE	<_it_n1_78,<_it_n1_79,<_it_n1_7A,<_it_n1_7B,<_it_n1_7C,<_it_n1_7D,<_it_n1_7E,<_it_n1_7F
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n1_82,<_it_n_empty,<_it_n_empty,<_it_n1_85,<_it_n1_86,<_it_n1_87
 		.BYTE	<_it_n1_88,<_it_n_empty,<_it_n1_8A,<_it_n1_8B,<_it_n1_8C,<_it_n1_8D,<_it_n1_8E,<_it_n1_8F
-		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n1_92,<_it_n_empty,<_it_n1_94,<_it_n1_95,<_it_n1_96,<_it_n1_97
+		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n1_92,<_it_n_empty,<_it_n1_94,<_it_n_empty,<_it_n1_96,<_it_n1_97
 		.BYTE	<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n_empty,<_it_n1_9F
 		.BYTE	<_it_n_empty,<_it_n1_A1,<_it_n_empty,<_it_n1_A3,<_it_n_empty,<_it_n1_A5,<_it_n1_A6,<_it_n1_A7
 		.BYTE	<_it_n1_A8,<_it_n1_A9,<_it_n1_AA,<_it_n1_AB,<_it_n1_AC,<_it_n1_AD,<_it_n1_AE,<_it_n1_AF
@@ -720,7 +720,7 @@ _it_name1_hi:
 		.BYTE	>_it_n1_78,>_it_n1_79,>_it_n1_7A,>_it_n1_7B,>_it_n1_7C,>_it_n1_7D,>_it_n1_7E,>_it_n1_7F
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n1_82,>_it_n_empty,>_it_n_empty,>_it_n1_85,>_it_n1_86,>_it_n1_87
 		.BYTE	>_it_n1_88,>_it_n_empty,>_it_n1_8A,>_it_n1_8B,>_it_n1_8C,>_it_n1_8D,>_it_n1_8E,>_it_n1_8F
-		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n1_92,>_it_n_empty,>_it_n1_94,>_it_n1_95,>_it_n1_96,>_it_n1_97
+		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n1_92,>_it_n_empty,>_it_n1_94,>_it_n_empty,>_it_n1_96,>_it_n1_97
 		.BYTE	>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n_empty,>_it_n1_9F
 		.BYTE	>_it_n_empty,>_it_n1_A1,>_it_n_empty,>_it_n1_A3,>_it_n_empty,>_it_n1_A5,>_it_n1_A6,>_it_n1_A7
 		.BYTE	>_it_n1_A8,>_it_n1_A9,>_it_n1_AA,>_it_n1_AB,>_it_n1_AC,>_it_n1_AD,>_it_n1_AE,>_it_n1_AF
@@ -1367,10 +1367,8 @@ _it_n0_94:	; Uber Falcon Sword
 		.BYTE	$39,$0C,$0F,$1C,$50,$2A,$0B,$16,$0D,$19,$18,$FF
 _it_n1_94:	; Uber Falcon Sword
 		.BYTE	$37,$21,$19,$1C,$0E,$FF
-_it_n0_95:	; Great axe
-		.BYTE	$2B,$1C,$0F,$0B,$1E,$FF
-_it_n1_95:	; Great axe
-		.BYTE	$0B,$22,$0F,$FF
+_it_n0_95:	; Greataxe
+		.BYTE	$2B,$1C,$0F,$0B,$1E,$0B,$22,$0F,$FF
 _it_n0_96:	; War hammer
 		.BYTE	$3B,$0B,$1C,$FF
 _it_n1_96:	; War hammer
