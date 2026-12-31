@@ -151,7 +151,7 @@ Item names and mentions of particular people are unchanged.
 * Using the Magic Abacus as an item, in or out of battle, makes the Merchant say "Carry the 1... N!", N being its
   real attack value (INT plus the gold bonus).
 * A Morning star attack sweeps the chosen group, like a whip. The Uber Falcon Sword strikes twice.
-* Used in battle, the Staff of antimagic casts StopSpell, the Snooze stick Sleep, the Rod of Life Vivify and the
+* Used in battle, the Staff of antimagic casts StopSkill, the Snooze stick Sleep, the Rod of Life Vivify and the
   Sage's staff Healmore. They cost no MP and are not used up.
 * A Flame Sword has the same monster bonus as the Zombie Slasher.
 * Using a Flame Sword in battle casts Firebane. Only Heroes, Warriors and Merchants can use it.
