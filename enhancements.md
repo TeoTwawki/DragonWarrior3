@@ -269,12 +269,12 @@ Item names and mentions of particular people are unchanged.
 
 ## TODO
 
-* Thief equipment.
 * Message `0x0A7` (the old Acorns of Life "peels" line) is no longer used and can be reused.
 * The rest of the new items.
+* Use the Shining Ore to upgrade Ortega's helm into the Shining helm, and the Sword of Kings into the
+  Sword of Light.
 * Monster drops and search spots still hold 7-bit item IDs; extend them for items `0x80` and up.
 * Changes to existing items, which will need new bits or bytes of item data.
-* Decide on a limit for Cleave repeats.
 * Let chests hold any item ID: byte values 0x7F and up currently mean gold or a special result,
   so add a 193-bit "holds an item" map.
 * Record the Milestones story events:
@@ -295,3 +295,12 @@ Item names and mentions of particular people are unchanged.
   * Orochi: award on the second win, from the script that places the orb chest.
     If that is awkward, award on the first fight.
   * Shown only in the status menu, with no after-battle message. An NPC added later checks the count.
+
+## Open questions
+
+* Whether Cleave repeats should have a limit, and what it should be.
+* Whether to split StopSpell and StopSkill into two separate things.
+* Where to sell or place the equipment that can't be obtained yet.
+* Which bosses award a Mini medal.
+* What goes in the open helmet slot (`0xDA`).
+* Whether to add Astraea's abacus and the Destructiball.
