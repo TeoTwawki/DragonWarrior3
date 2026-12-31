@@ -231,6 +231,7 @@ Item names and mentions of particular people are unchanged.
 * Luisa no longer allows a removal that leaves only dead members.
 * Walking damage is skipped when no member is alive.
 * A Merchant can no longer stay in the new town if the vault cannot hold his items.
+* Vivify succeeds 1 time in 2 whatever the target's Luck. Before, high Luck lowered the chance in battle.
 
 ## TODO
 
